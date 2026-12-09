@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulang Kaji Sains 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: cheerful, clear revision buddy for a Year 3 pupil
+   IDEA: a school science lab notebook, units grouped by bidang, cards you flip
+   COLOUR/TYPE: lab teal field, sunny amber accent, red for wrong; Baloo 2 + Nunito, hand fonts for the notes */
+:root{color-scheme:light dark;--bg:light-dark(#f1f7f9,#07171e);--card:light-dark(#fff,#0f2630);--ink:light-dark(#0f2a36,#eaf4f8);--mute:light-dark(#4a6672,#9fbcc7);--blue:#0d6c86;--blue2:light-dark(#dff0f5,#15394a);--yel:#ffb703;--red:#d62839;--grn:#178a4c;--line:light-dark(#d0e3ea,#22495a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sains3:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>.tbar{flex-wrap:wrap}.mohHome{margin-right:auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:#ffc93c;color:#1b1f4b;font:800 15px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.2)}.mohHome:focus-visible{outline:3px solid #fff;outline-offset:2px}</style><style id="mohScroll">html{overflow-y:scroll;scrollbar-gutter:stable}::-webkit-scrollbar{width:14px;height:14px;-webkit-appearance:none}::-webkit-scrollbar-track{background:#e9e6f5}::-webkit-scrollbar-thumb{background:#1b1f4b;border:3px solid #e9e6f5;border-radius:0;min-height:40px}::-webkit-scrollbar-thumb:hover{background:#3b4cc0}@media (prefers-color-scheme:dark){::-webkit-scrollbar-track{background:#14122a}::-webkit-scrollbar-thumb{background:#ffc93c;border-color:#14122a}}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:auto;scrollbar-color:#1b1f4b #e9e6f5}}</style></head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top h1{font-size:clamp(28px,6vw,42px)}
+.top p{margin:6px 0 0;opacity:.9;font-size:15px}
+.stripes{position:absolute;right:-20px;top:-20px;bottom:-20px;width:clamp(80px,22vw,240px);opacity:.2;
+ background:radial-gradient(circle,#fff 3px,transparent 3.5px) 0 0/26px 26px,radial-gradient(circle,#fff 1.5px,transparent 2px) 13px 13px/26px 26px;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.thm{margin-left:auto;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;min-height:40px}
+.home-btn{background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:8px 14px;color:#fff;font-weight:700;min-height:40px;}
+</style>
+<header class="top"><div class="stripes"></div><div class="wrap">
+<div class="tbar"><a class="mohHome moh-go" href="../../index.html" aria-label="Kembali ke laman utama Moh Studi!">🏠 Moh Studi!</a><button class="home-btn" id="homeBtn" hidden>← Semua unit</button><button class="thm" id="thm" aria-label="Tukar mod cerah atau gelap">Mod gelap</button></div>
+<h1 id="hTitle">Ulang Kaji Sains Tahun 3</h1>
+<p id="hSub">Kuiz, kad imbas, latihan dan peta minda bagi setiap unit buku teks</p>
+</div></header>
+
+<style>
+.home{padding-block:20px 40px}
+.mix{display:flex;gap:12px;align-items:center;background:var(--yel);color:#13204a;border:0;border-radius:18px;padding:16px 18px;width:100%;text-align:left;font-weight:800;margin-bottom:22px;box-shadow:0 3px 0 #c98a00}
+.mix span{font-weight:600;display:block;font-size:14px}
+.tj{margin:22px 0 10px;font-size:15px;color:var(--mute);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.u{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;display:flex;gap:14px;align-items:center;min-height:84px}
+.u:hover{border-color:var(--blue)}
+.num{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif}
+.u h3{font-size:18px}
+.u small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.best{color:var(--grn);font-weight:800}
+:root[data-theme=dark] .best{color:#5fd39a}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+</style>
+<main id="home" class="home wrap">
+<button class="mix" id="mixBtn"><div>Kuiz Campuran<span>20 soalan rawak daripada semua unit</span></div></button>
+<div id="units"></div>
+<p class="note">Semua soalan disediakan berdasarkan kandungan buku teks Sains Tahun 3 Sekolah Kebangsaan (KPM). Markah terbaik disimpan dalam pelayar ini sahaja.</p>
+</main>
+<style>
+.unit{padding-block:16px 48px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 12px minmax(0,1.3fr);gap:4px;margin:4px 0 18px;background:var(--blue2);padding:5px;border-radius:22px}
+.tabs .tmap{grid-column:6;border:2px dashed var(--blue)!important;font-family:Kalam,"Baloo 2",cursive;font-size:17px!important}
+:root[data-theme=dark] .tabs .tmap{border-color:var(--yel)!important}
+.tabs .tmap[aria-selected=true]{border-style:solid!important}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}.tabs button{font-size:13.5px;padding:10px 2px;white-space:nowrap}.tabs .tmap{grid-column:1/-1}}
+.tabs button[hidden]{display:none}
+.tabs button{font-size:15px;border:0;background:none;border-radius:999px;padding:10px;font-weight:800;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 4px 0 var(--line)}
+.q{font:700 21px/1.4 "Baloo 2",Nunito,sans-serif;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:52px;font-weight:600}
+.opt span{flex:1;text-align:start}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);font-weight:800}
+.opt:not(:disabled):hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.opt.ok b{background:var(--grn);color:#fff}
+.opt.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}.opt.no b{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--blue2);font-size:15px}
+.fb strong{display:block;font-size:16px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue);color:#fff;flex:1}
+.btn.alt{background:var(--blue2);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{background:none;border:0;color:var(--blue);font-weight:800;padding:8px 0;margin-top:6px}
+:root[data-theme=dark] .hint{color:var(--yel)}
+.score{text-align:center}
+.score .big{font:800 clamp(56px,14vw,84px)/1 "Baloo 2",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .score .big{color:var(--yel)}
+.rev{text-align:left;margin-top:18px}
+.rev div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev em{color:var(--grn);font-style:normal;font-weight:800}
+:root[data-theme=dark] .rev em{color:#5fd39a}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:0 4px 0 var(--line)}
+.flash .lab{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:10px}
+.flash .ans{font:800 24px/1.35 "Baloo 2",sans-serif;color:var(--blue);margin-bottom:10px}
+:root[data-theme=dark] .flash .ans{color:var(--yel)}
+.flash.back{background:var(--blue2)}
+.tip{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+</style>
+<style>
+.mmwrap{position:relative;border-radius:20px;padding:22px 16px 26px;border:1.5px solid var(--line);
+ --paper:light-dark(#ffffff,#10262f);--grid:light-dark(#d9ebf1,#1c4050);--pen:light-dark(#1b2a31,#e6f1f5);
+ background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+ font-family:"Patrick Hand","Kalam",cursive;color:var(--pen)}
+.mmwrap svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mmc{position:relative;z-index:1;margin:0 auto 34px;width:fit-content;max-width:92%;text-align:center;padding:14px 26px;
+ background:var(--yel);color:#1d2540;border:3px solid #1d2540;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;
+ font:700 clamp(22px,5vw,30px)/1.15 Kalam,cursive;transform:rotate(-1.2deg);box-shadow:4px 5px 0 rgba(29,37,64,.25)}
+.mmc small{display:block;font:400 16px "Patrick Hand",cursive;margin-top:2px}
+.mmg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-left:34px}
+@media(min-width:700px){.mmg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;padding-left:0}}
+.br{--c:#0d6c86;background:var(--paper);border:2.5px solid var(--ct);padding:12px 16px 14px;
+ border-radius:255px 18px 225px 18px/18px 225px 18px 255px;transform:rotate(var(--r,0deg));box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.br{--ct:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.br h3{font:700 22px/1.15 Kalam,cursive;color:var(--ct);margin:0 0 6px;display:inline;
+ background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 22%,transparent) 58%)}
+.br ul{margin:8px 0 0;padding:0;list-style:none}
+.br li{position:relative;padding-left:20px;font-size:18.5px;line-height:1.35;margin:5px 0}
+.br li::before{content:"";position:absolute;left:3px;top:.5em;width:8px;height:8px;border:2px solid var(--ct);border-radius:50% 40% 55% 45%}
+.br li li{font-size:17px}.br li li::before{border-radius:0;height:2px;top:.65em;border-width:1px;background:var(--ct)}
+.br b{color:var(--ct);font-weight:400;text-decoration:underline wavy color-mix(in srgb,var(--c) 55%,transparent);text-underline-offset:3px}
+.dz{position:relative;z-index:1;margin:0 auto 30px;max-width:520px;background:var(--paper);border:2.5px dashed color-mix(in srgb,var(--pen) 30%,transparent);border-radius:18px;padding:12px 10px 6px;transform:rotate(.4deg)}
+.dz svg{display:block;width:100%;height:auto;overflow:visible}
+.dz figcaption{text-align:center;font:400 17px/1.3 "Patrick Hand",Kalam,cursive;color:var(--mute);margin-top:4px}
+.dzs{--d0:light-dark(#178a4c,#5fd39a);--d1:light-dark(#c0392b,#ff8a7a);--d2:light-dark(#1c5fa6,#7fb6ff);--d3:light-dark(#b7791f,#f2c062);--d4:light-dark(#7b3fa0,#d29bf2);--d5:light-dark(#0f7c86,#6fd6df)}
+.dzs .hw{font-family:"Patrick Hand",Kalam,cursive;fill:var(--pen)}
+.dzs .ink{stroke:var(--pen)}.dzs .inkf{fill:var(--pen)}
+.dzs .s0{stroke:var(--d0)}.dzs .s1{stroke:var(--d1)}.dzs .s2{stroke:var(--d2)}.dzs .s3{stroke:var(--d3)}.dzs .s4{stroke:var(--d4)}.dzs .s5{stroke:var(--d5)}
+.dzs .f0{fill:color-mix(in srgb,var(--d0) 15%,var(--paper))}.dzs .f1{fill:color-mix(in srgb,var(--d1) 15%,var(--paper))}.dzs .f2{fill:color-mix(in srgb,var(--d2) 15%,var(--paper))}.dzs .f3{fill:color-mix(in srgb,var(--d3) 18%,var(--paper))}.dzs .f4{fill:color-mix(in srgb,var(--d4) 15%,var(--paper))}.dzs .f5{fill:color-mix(in srgb,var(--d5) 15%,var(--paper))}
+.dzs .F0{fill:var(--d0)}.dzs .F1{fill:var(--d1)}.dzs .F2{fill:var(--d2)}.dzs .F3{fill:var(--d3)}.dzs .F4{fill:var(--d4)}.dzs .F5{fill:var(--d5)}
+.dzs .t0{fill:var(--d0)}.dzs .t1{fill:var(--d1)}.dzs .t2{fill:var(--d2)}.dzs .t3{fill:var(--d3)}.dzs .t4{fill:var(--d4)}.dzs .t5{fill:var(--d5)}
+.br .bi{width:26px;height:26px;color:var(--ct);vertical-align:-5px;margin-right:7px;transform:rotate(-6deg)}
+.phs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px;margin:12px 0 6px}
+.ph{position:relative;margin:0;background:#fff;border:2px solid var(--ct);border-radius:10px;padding:6px 6px 4px;transform:rotate(var(--t));box-shadow:2px 3px 0 color-mix(in srgb,var(--c) 25%,transparent)}
+.ph::before{content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;margin-left:-23px;background:color-mix(in srgb,var(--yel) 55%,transparent);transform:rotate(-4deg)}
+.ph img{display:block;width:100%;height:130px;object-fit:cover;border-radius:6px}
+.ph.dg img{object-fit:contain;height:160px}
+.ph figcaption{font:400 15px/1.2 "Patrick Hand",Kalam,cursive;color:#2b3640;text-align:center;margin-top:5px}
+.cred{margin-top:12px;font-size:13px;color:var(--mute)}.cred summary{cursor:pointer;font-weight:700;min-height:32px}.cred ul{padding-left:18px;margin:6px 0}.cred a{color:inherit}
+.mmfoot{text-align:center;font:400 17px "Patrick Hand",cursive;color:var(--mute);margin-top:14px}
+</style>
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-weight:800;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#13204a}
+.lead{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:12px;border:2px dashed var(--line);border-radius:14px}
+.chip{border:1.5px solid var(--blue);background:var(--blue2);border-radius:10px;padding:7px 12px;min-height:40px;font-weight:700}
+.chip.used{opacity:.45}
+.sent{font-size:17.5px;line-height:2.2;margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.sent:first-of-type{border-top:0}
+.sent input{font:inherit;font-size:16px;font-weight:700;width:9.5em;max-width:60vw;border:0;border-bottom:2.5px dashed var(--blue);background:var(--blue2);border-radius:8px 8px 0 0;padding:3px 8px;color:var(--ink);text-align:center}
+.sent input:focus{outline:3px solid var(--yel)}
+.sent input.ok{border-bottom:2.5px solid var(--grn);background:light-dark(#e3f6ea,#123826)}
+.sent input.no{border-bottom:2.5px solid var(--red);background:light-dark(#fde8ea,#3d1520)}
+.fix{font-size:14px;color:var(--grn);font-weight:800;margin-left:6px}
+:root[data-theme=dark] .fix{color:#5fd39a}
+.ord h3,.kb h3{font-size:19px;margin-bottom:10px}
+.pool,.ans{display:flex;flex-direction:column;gap:8px;min-height:20px}
+.pool{margin-bottom:12px}
+.ans{counter-reset:n;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:6px}
+.ans:empty::before{content:"Ketik item di atas mengikut urutan yang betul";color:var(--mute);font-size:14px;padding:4px}
+.it{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:46px;font-weight:700;display:flex;gap:10px;align-items:center}
+.ans .it{counter-increment:n;background:var(--card)}
+.ans .it::before{content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
+.it.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.it.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}
+.ord+.ord{margin-top:16px}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mt .col{display:flex;flex-direction:column;gap:8px}
+.mt .it{font-size:15px;justify-content:center;text-align:center}
+.mt .it.sel{border-color:var(--blue);outline:3px solid var(--yel)}
+.mt .it:disabled{cursor:default}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.kb{margin-bottom:14px}
+.kb .no{font:800 13px Nunito,sans-serif;color:var(--mute);display:block;margin-bottom:4px}
+.kb textarea{width:100%;min-height:84px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.model{margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff6d6,#2b2a17);border:1.5px solid var(--yel)}
+.model strong{display:block;margin-bottom:4px}
+.model ul{margin:0;padding-left:20px}.model li{margin:3px 0}
+.model small{display:block;color:var(--mute);margin-top:8px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rgh"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+<main id="unit" class="unit wrap" hidden>
+<div class="tabs" role="tablist"><button role="tab" id="tQuiz" aria-selected="true">Kuiz</button><button role="tab" id="tFlash" aria-selected="false">Kad Imbas</button><button role="tab" id="tPrac" aria-selected="false">Latihan</button><button role="tab" id="tKbat" aria-selected="false">KBAT</button><button role="tab" id="tMap" aria-selected="false" class="tmap">Peta Minda</button></div>
+<div id="stage"></div>
+</main>
+<script>
+{
+const U=[],X=[],MM=[];
+// ===== UNIT 1: KEMAHIRAN SAINTIFIK =====
+U.push({t:1,n:"Kemahiran Saintifik",q:[
+["Memerhati ialah kemahiran menggunakan…",["Semua deria untuk mengumpul maklumat tentang objek dan fenomena","Satu deria sahaja","Alat pengukur sahaja","Buku teks untuk mencari jawapan"],"Memerhati bermaksud menggunakan semua deria: penglihatan, pendengaran, bau, rasa dan sentuhan."],
+["Aishah berkata, \"Sedap betul bau kuih ini!\" Deria apakah yang digunakan?",["Bau","Rasa","Sentuhan","Pendengaran"],"Aishah menghidu bau kuih menggunakan hidung, iaitu deria bau."],
+["Lim berkata, \"Mesin pengisar ais itu berbunyi kuat!\" Deria apakah yang digunakan?",["Pendengaran","Penglihatan","Bau","Rasa"],"Bunyi dikesan oleh telinga, iaitu deria pendengaran."],
+["\"Sejuknya cendol ini!\" Deria apakah yang membantu kita merasai sejuk?",["Sentuhan","Rasa","Bau","Penglihatan"],"Kulit ialah organ deria sentuhan yang dapat merasai panas dan sejuk."],
+["Dalam permainan Tekalah Saya, pemain meneka objek tanpa menggunakan deria…",["Penglihatan","Sentuhan","Bau","Pendengaran"],"Mata pemain ditutup, jadi mereka menggunakan deria lain kecuali penglihatan."],
+["Langgi mengasingkan setem datuknya mengikut warna dan bentuk. Kemahiran apakah ini?",["Mengelas","Meramal","Mengukur","Membuat inferens"],"Mengelas ialah mengasingkan atau mengumpulkan objek mengikut ciri yang sama."],
+["Mengukur ialah kemahiran membuat pemerhatian menggunakan…",["Nombor dan alat berunit piawai","Deria rasa sahaja","Tekaan","Jengkal tangan"],"Kita mengukur dengan alat seperti pembaris dan jam randik yang mempunyai unit piawai."],
+["Alat yang sesuai untuk mengukur masa larian ialah…",["Jam randik","Pembaris","Bikar","Kanta tangan"],"Jam randik digunakan untuk mengukur masa."],
+["Langkah pertama menggunakan jam randik digital ialah…",["Tekan butang untuk set semula bacaan kepada sifar","Tekan butang untuk berhenti","Baca nilai saat","Goncang jam randik"],"Bacaan mesti bermula dari sifar supaya ukuran masa tepat."],
+["Semasa mengukur panjang dengan pembaris, hujung objek mesti diletakkan pada senggat…",["0","1","5","10"],"Hujung objek diletakkan pada senggat 0, dan mata mesti tegak di atas tanda bacaan."],
+["Alat yang sesuai untuk mengukur panjang pensel ialah…",["Pembaris","Jam randik","Silinder penyukat","Termometer"],"Pembaris mengukur panjang dalam unit sentimeter (cm)."],
+["Membuat inferens ialah kemahiran…",["Menyatakan kesimpulan awal yang munasabah untuk menerangkan pemerhatian","Membuat jangkaan tentang peristiwa akan datang","Mengukur dengan pembaris","Melukis rajah"],"Inferens ialah kesimpulan awal yang munasabah tentang sesuatu pemerhatian."],
+["Sebatang pokok kelihatan layu dan daunnya kekuningan. Inferens yang sesuai ialah…",["Mungkin pokok itu tidak cukup air","Daun pokok itu berwarna kuning","Pokok itu ada banyak daun","Pokok itu berada di dalam pasu"],"\"Daun berwarna kuning\" ialah pemerhatian. \"Mungkin tidak cukup air\" ialah inferens."],
+["Inferens yang dibuat terhadap sesuatu pemerhatian…",["Mungkin benar atau tidak benar","Sentiasa benar","Sentiasa salah","Tidak perlu pemerhatian"],"Inferens ialah kesimpulan awal, jadi ia mungkin benar atau tidak benar."],
+["Meramal ialah kemahiran…",["Membuat jangkaan tentang sesuatu peristiwa yang akan berlaku","Menerangkan sebab sesuatu berlaku","Mengasingkan objek","Merekod data dalam jadual"],"Ramalan ialah jangkaan tentang apa yang akan berlaku."],
+["Meramal tidak sama dengan meneka kerana ramalan dibuat berdasarkan…",["Pemerhatian, pengalaman lalu, data atau pola","Nasib","Pendapat rakan sahaja","Warna kegemaran"],"Ramalan mempunyai asas, iaitu pemerhatian, pengalaman, data atau pola."],
+["Aishah menyusun manik: merah, biru, merah, biru, merah, … Ramalkan warna manik seterusnya.",["Biru","Merah","Hijau","Kuning"],"Polanya berulang merah, biru. Selepas merah ialah biru."],
+["Berkomunikasi ialah kemahiran memberi penerangan menggunakan…",["Perkataan atau simbol grafik seperti jadual, graf, rajah atau model","Deria bau sahaja","Alat pengukur","Tekaan"],"Maklumat boleh dikongsi melalui perkataan, jadual, graf, rajah atau model."],
+["Maklumat buah-buahan kegemaran murid dalam jadual dipindahkan ke bentuk lain, iaitu…",["Carta palang","Jam randik","Kertas litmus","Sauk"],"Data dalam jadual boleh dipindahkan kepada carta palang."],
+["Alat yang sesuai untuk menangkap belalang ialah…",["Sauk","Pembaris","Bikar","Penitis"],"Sauk digunakan untuk menangkap serangga dengan selamat."],
+["Mengapakah botol belalang ditutup dengan kain berlubang?",["Supaya belalang boleh bernafas","Supaya belalang lebih berat","Supaya botol tidak pecah","Supaya belalang tidak nampak"],"Udara boleh masuk melalui lubang, jadi belalang dapat bernafas."],
+["Kanta tangan digunakan untuk…",["Melihat spesimen dengan lebih jelas dan besar","Menangkap spesimen","Mengukur masa","Memanaskan bahan"],"Kanta tangan membesarkan imej spesimen supaya mudah diperhatikan dan dilakar."],
+["Selepas memerhati pepatung, apakah yang patut dilakukan?",["Lepaskan pepatung ke tempat asalnya","Buang ke dalam tong sampah","Simpan di dalam botol selama-lamanya","Buang ke dalam singki"],"Spesimen hidup perlu dikendalikan dengan cermat dan dilepaskan semula."],
+["Lakaran spesimen atau peralatan sains hendaklah…",["Jelas, tepat dan berlabel","Berwarna-warni sahaja","Kecil dan tanpa label","Dilukis di atas meja"],"Lakaran yang baik jelas, tepat dan dilabel dengan betul."],
+["Urutan yang betul selepas menggunakan peralatan sains ialah…",["Bersihkan, keringkan, simpan","Simpan, keringkan, bersihkan","Keringkan, simpan, bersihkan","Simpan terus tanpa dibersihkan"],"Peralatan dibersihkan, dikeringkan, kemudian disimpan dengan betul."],
+["Alat yang sesuai untuk memegang tabung uji yang panas ialah…",["Penyepit kayu","Tangan","Sauk","Kanta tangan"],"Penyepit kayu melindungi tangan daripada melecur."]
+]});
+X.push({
+b:[["Memerhati ialah menggunakan semua ___ untuk mengumpul maklumat.","deria"],["Alat untuk mengukur masa ialah jam ___.","randik"],["Hujung objek diletakkan pada senggat ___ semasa mengukur panjang.","0|sifar"],["Kesimpulan awal yang munasabah tentang sesuatu pemerhatian dipanggil ___.","inferens"],["Membuat jangkaan tentang peristiwa yang akan berlaku dipanggil ___.","meramal"],["Lakaran hendaklah jelas, tepat dan ___.","berlabel"],["Belalang ditangkap menggunakan ___.","sauk"]],
+o:[["Susun langkah membuat inferens",["Membuat pemerhatian","Memberi penerangan yang munasabah terhadap pemerhatian","Membuat kesimpulan awal"]],["Susun cara menggunakan jam randik digital",["Tekan butang untuk set semula bacaan kepada sifar","Tekan butang untuk mula mengambil bacaan","Tekan butang sekali lagi untuk berhenti","Baca nilai minit dan saat"]],["Susun langkah selepas penyiasatan sains",["Membersihkan peralatan","Mengeringkan peralatan","Menyimpan peralatan dengan betul"]]],
+p:[["Memerhati","Guna semua deria"],["Mengelas","Asingkan setem ikut warna"],["Mengukur","Guna jam randik"],["Membuat inferens","Mungkin pokok tidak cukup air"],["Meramal","Manik seterusnya berwarna biru"],["Berkomunikasi","Lukis carta palang"],["Kanta tangan","Lihat spesimen dengan jelas"]],
+k:[["Bolehkah ukuran panjang digunakan untuk mengukur masa? Mengapa?",["Tidak boleh","Panjang dan masa ialah kuantiti yang berbeza","Panjang diukur dengan pembaris dalam cm","Masa diukur dengan jam randik dalam saat atau minit"]],["Apakah perbezaan antara memerhati dengan membuat inferens?",["Memerhati: guna deria untuk mengumpul maklumat","Contoh: daun pokok berwarna kuning","Inferens: kesimpulan awal untuk menerangkan pemerhatian","Contoh: mungkin pokok tidak cukup air"]],["Lampu suluh kamu tidak menyala. Berikan dua inferens.",["Mungkin bateri sudah habis","Mungkin mentol sudah rosak","Mungkin suis rosak atau bateri dipasang terbalik"]],["Rakan kamu membuang spesimen tanah ke dalam singki. Apakah tindakan kamu? Mengapa?",["Tegur dan nasihat rakan dengan baik","Beritahu cara yang betul: buang spesimen di tempat yang disediakan","Tanah boleh menyumbat singki","Laporkan kepada guru jika perlu"]],["Mengapakah kanta tangan sesuai digunakan untuk melakar pepatung?",["Kanta tangan membesarkan imej pepatung","Bahagian kecil seperti sayap dan mata dapat dilihat dengan jelas","Lakaran menjadi lebih tepat"]]]
+});
+MM.push([
+["Kemahiran Proses Sains",["Bantu kita menyiasat secara *saintifik*",["6 kemahiran Tahun 3",["memerhati · mengelas · mengukur & guna nombor","membuat inferens · meramal · berkomunikasi"]]]],
+["Memerhati & Mengelas",["Memerhati: guna *semua deria* (lihat, dengar, hidu, rasa, sentuh)","Mengelas: asingkan objek ikut *ciri sepunya*","Cth: setem ikut *warna* dan *bentuk*"]],
+["Mengukur & Guna Nombor",["Guna *nombor* dan alat berunit *piawai*","Jam randik → *masa* (minit, saat)","Pembaris → *panjang* (cm); hujung objek di senggat *0*","Mata tegak di atas tanda bacaan"]],
+["Inferens & Meramal",["Inferens: *kesimpulan awal* yang munasabah","Pemerhatian → penerangan munasabah → kesimpulan awal","Meramal: *jangkaan* peristiwa akan datang","Ramalan ikut pemerhatian, pengalaman, data atau *pola* (bukan teka)"]],
+["Berkomunikasi",["Kongsi maklumat guna perkataan atau *simbol grafik*","Jadual, *carta palang*, graf, rajah, model","Cth: buah kegemaran murid → carta palang"]],
+["Kemahiran Manipulatif",["Kendali spesimen dengan *cermat*: sauk, botol berkain berlubang","*Kanta tangan* untuk lihat dengan jelas","Lakaran: *jelas, tepat, berlabel*","Bersihkan → keringkan → *simpan*","Lepaskan spesimen ke tempat asal"]]
+]);
+
+// ===== UNIT 2: PERATURAN BILIK SAINS =====
+U.push({t:1,n:"Peraturan Bilik Sains",q:[
+["Apakah yang perlu dilakukan sebaik-baik sahaja memasuki bilik sains?",["Membuka pintu dan tingkap","Menutup semua tingkap","Terus mengambil peralatan","Duduk di atas meja"],"Pintu dan tingkap dibuka supaya bilik sains mendapat cahaya dan aliran udara yang baik."],
+["Mengapakah pintu dan tingkap bilik sains perlu dibuka?",["Supaya mendapat cahaya dan aliran udara yang baik","Supaya rakan boleh melihat","Supaya bilik menjadi panas","Supaya bising"],"Udara segar dan cahaya membuatkan bilik sains selamat dan selesa."],
+["Kasut jenis apakah yang perlu dipakai di dalam bilik sains?",["Kasut yang bertutup","Selipar","Tiada kasut","Kasut tumit tinggi"],"Kasut bertutup melindungi kaki daripada serpihan kaca dan bahan berbahaya."],
+["Mengapakah kita perlu memakai kasut bertutup di dalam bilik sains?",["Untuk mengelakkan kecederaan","Supaya kelihatan cantik","Supaya lantai bersih","Supaya boleh berlari"],"Kasut bertutup mengelakkan kaki tercedera."],
+["Peralatan sains perlu diambil dengan…",["Cermat dan tertib","Berebut-rebut","Cepat dan berlari","Sebelah tangan sambil bermain"],"Mengambil dengan cermat dan tertib mengelakkan peralatan terjatuh."],
+["Apakah yang mungkin berlaku jika murid berebut-rebut mengambil peralatan sains?",["Peralatan terjatuh dan pecah","Peralatan menjadi lebih bersih","Aktiviti lebih cepat siap","Tiada apa-apa berlaku"],"Peralatan kaca mudah pecah dan boleh menyebabkan kecederaan."],
+["Mengapakah suis kipas dan lampu perlu ditutup apabila meninggalkan bilik sains?",["Untuk mengelakkan pembaziran elektrik","Supaya bilik gelap","Supaya kipas tidak kotor","Supaya guru marah"],"Menutup suis menjimatkan tenaga elektrik."],
+["Di manakah beg sekolah patut diletakkan?",["Di luar bilik sains","Di atas meja eksperimen","Di dalam singki","Di atas lantai berhampiran meja"],"Beg diletakkan di luar supaya ruang kerja tidak sempit dan selamat."],
+["Bolehkah murid makan dan minum di dalam bilik sains?",["Tidak boleh","Boleh pada bila-bila masa","Boleh jika lapar","Boleh semasa eksperimen"],"Makanan boleh tercemar oleh bahan kimia di dalam bilik sains."],
+["Apakah tindakan kamu jika berlaku kecederaan di bilik sains?",["Segera memaklumkan kepada guru","Merahsiakannya","Menyambung aktiviti","Pulang ke kelas"],"Guru perlu tahu dengan segera supaya bantuan dapat diberi."],
+["Bolehkah murid menjalankan aktiviti tanpa arahan guru?",["Tidak boleh","Boleh jika suka","Boleh jika guru tiada","Boleh jika rakan setuju"],"Aktiviti mesti dijalankan mengikut arahan guru untuk keselamatan."],
+["Apakah yang perlu dilakukan sebelum memasuki bilik sains?",["Beratur","Berlari masuk","Menolak rakan","Menjerit"],"Murid beratur dengan tertib sebelum masuk ke bilik sains."],
+["Mengapakah kita tidak boleh menconteng meja bilik sains?",["Supaya bilik sains sentiasa bersih dan kemas","Supaya pensel tidak patah","Supaya meja lebih berat","Supaya guru tidak nampak"],"Menjaga kelengkapan bilik sains membuatkannya bersih dan kemas."],
+["Bikar dan tabung uji perlu dikendalikan dengan berhati-hati kerana diperbuat daripada…",["Kaca yang mudah pecah","Besi yang kuat","Getah yang kenyal","Kertas yang ringan"],"Peralatan kaca mudah pecah dan serpihannya tajam."],
+["Antara berikut, yang manakah peraturan SEMASA menjalankan aktiviti?",["Tidak berlari atau bermain","Membuka pintu dan tingkap","Menutup suis kipas","Beratur di luar bilik"],"Semasa aktiviti, kita tidak berlari atau bermain dan mengambil peralatan dengan tertib."],
+["Antara berikut, yang manakah peraturan SELEPAS menjalankan aktiviti?",["Menutup suis kipas dan lampu","Memakai kasut bertutup","Membuka tingkap","Beratur"],"Selepas aktiviti, bersihkan peralatan dan tutup suis apabila keluar."],
+["Kamu ternampak rakan menggunakan bikar yang telah retak. Apakah tindakan kamu?",["Nasihat rakan berhenti dan beritahu guru","Biarkan sahaja","Ketawakan rakan","Sembunyikan bikar itu"],"Peralatan rosak berbahaya dan perlu dilaporkan kepada guru."],
+["Bagaimanakah keadaan bilik sains jika semua pintu dan tingkap ditutup semasa aktiviti?",["Panas, gelap dan udara tidak segar","Sejuk dan terang","Lebih selamat","Lebih bersih"],"Tanpa aliran udara, bilik menjadi panas dan pengap."],
+["Peraturan bilik sains dapat…",["Mendisiplinkan kita dan boleh diamalkan dalam kehidupan seharian","Menyusahkan murid","Hanya digunakan di bilik sains","Menjadikan aktiviti lambat"],"Peraturan ini membentuk disiplin yang berguna di rumah dan di sekolah."],
+["Selepas menggunakan peralatan sains, kita patut…",["Membersihkannya","Meninggalkannya di atas meja","Membawanya pulang","Membuangnya"],"Peralatan yang digunakan mesti dibersihkan dan disimpan."]
+]});
+X.push({
+b:[["Buka pintu dan ___ sebaik-baik sahaja masuk ke bilik sains.","tingkap"],["Pakai kasut yang ___ di dalam bilik sains.","bertutup"],["Ambil peralatan sains dengan cermat dan ___.","tertib"],["Tutup suis kipas dan ___ apabila keluar.","lampu"],["Segera maklumkan kepada ___ jika berlaku kecederaan.","guru|cikgu"],["Letakkan beg sekolah di ___ bilik sains.","luar"]],
+o:[["Susun peraturan mengikut masa: sebelum, semasa, selepas aktiviti",["Beratur sebelum masuk ke bilik sains","Membuka pintu dan tingkap","Mengambil peralatan dengan cermat dan tertib","Membersihkan peralatan yang digunakan","Menutup suis kipas dan lampu"]],["Susun tindakan jika peralatan kaca pecah",["Berhenti dan jangan sentuh serpihan kaca","Beritahu guru dengan segera","Ikut arahan guru untuk membersihkannya"]]],
+p:[["Buka pintu dan tingkap","Cahaya dan aliran udara baik"],["Pakai kasut bertutup","Elak kecederaan"],["Ambil alat dengan tertib","Elak alat terjatuh"],["Tutup suis kipas dan lampu","Elak pembaziran elektrik"],["Tidak menconteng meja","Bilik bersih dan kemas"],["Tidak makan dan minum","Elak makanan tercemar"]],
+k:[["Selain di bilik sains, di manakah peraturan bilik sains boleh diamalkan?",["Di rumah, contohnya tutup suis apabila keluar bilik","Di kelas, contohnya beratur dan tidak berebut","Di perpustakaan atau makmal komputer","Di dapur, contohnya mengendalikan barang kaca dengan cermat"]],["Guru meminta setiap murid mengambil satu kanta tangan. Apakah yang berlaku jika murid berebut-rebut? Jika murid beratur?",["Berebut: kanta tangan terjatuh, pecah atau murid tercedera","Berebut: keadaan menjadi bising dan tidak teratur","Beratur: semua murid mendapat alat dengan selamat","Beratur: aktiviti berjalan lancar"]],["Bolehkah kita melakar spesimen di atas permukaan meja bilik sains? Mengapa?",["Tidak boleh","Meja akan kotor dan rosak","Lakaran perlu dibuat di dalam buku latihan","Kita mesti menjaga kelengkapan bilik sains"]],["Nyatakan lima peraturan bilik sains yang perlu kamu amalkan.",["Beratur sebelum masuk","Pakai kasut bertutup","Tidak makan dan minum","Ambil peralatan dengan cermat dan tertib","Tutup suis kipas dan lampu apabila keluar"]]]
+});
+MM.push([
+["Sebelum Aktiviti",["*Beratur* sebelum masuk","Letak beg di *luar* bilik sains","Buka *pintu & tingkap* → cahaya + aliran udara","Pakai *kasut bertutup* → elak kecederaan"]],
+["Semasa Aktiviti",["Ambil peralatan dengan *cermat & tertib*","*Tidak* berlari, bermain, makan atau minum","Ikut *arahan guru*","Tidak menconteng meja → bilik *bersih & kemas*"]],
+["Selepas Aktiviti",["*Bersihkan* peralatan","Tutup suis *kipas & lampu* → jimat elektrik"]],
+["Keselamatan",["Kaca *mudah pecah*: kendali berhati-hati","Kecederaan / alat rosak → *segera* beritahu guru","Peralatan pecah: *jangan* guna"]],
+["Kenapa Patuh?",["Peraturan *mendisiplinkan* kita","Boleh diamal di *rumah* & sekolah","Senarai semak: tanda peraturan yang kamu amalkan"]]
+]);
+
+// ===== UNIT 3: MANUSIA =====
+U.push({t:2,n:"Manusia",q:[
+["Berapakah jenis gigi manusia?",["Tiga","Dua","Empat","Lima"],"Tiga jenis gigi: gigi kacip, gigi taring dan gigi geraham."],
+["Fungsi gigi kacip ialah…",["Memotong makanan","Mengoyakkan makanan","Melumatkan makanan","Menelan makanan"],"Gigi kacip di bahagian hadapan memotong makanan."],
+["Fungsi gigi taring ialah…",["Mengoyakkan makanan","Memotong makanan","Melumatkan makanan","Menyerap makanan"],"Gigi taring yang tajam mengoyakkan makanan."],
+["Fungsi gigi geraham ialah…",["Melumatkan makanan","Memotong makanan","Mengoyakkan makanan","Membersihkan gigi"],"Gigi geraham yang lebar melumatkan makanan."],
+["Dalam aktiviti Kenali Fungsi Gigi, botol yang melenyek batang sawi mewakili gigi…",["Geraham","Kacip","Taring","Susu"],"Botol melumatkan sawi seperti gigi geraham. Pembaris mewakili gigi kacip, pensel mewakili gigi taring."],
+["Lapisan paling luar dan paling keras pada gigi ialah…",["Enamel","Dentin","Saraf","Gusi"],"Enamel melindungi bahagian dalam gigi."],
+["Antara berikut, yang manakah BUKAN struktur gigi?",["Esofagus","Enamel","Dentin","Saraf"],"Struktur gigi: enamel, dentin, gusi, saraf dan salur darah. Esofagus ialah bahagian pencernaan."],
+["Berapakah bilangan gigi dalam set gigi susu?",["20 batang","32 batang","28 batang","10 batang"],"Gigi susu: 8 kacip, 4 taring, 8 geraham = 20 batang."],
+["Berapakah bilangan gigi dalam set gigi kekal?",["32 batang","20 batang","24 batang","40 batang"],"Gigi kekal: 8 kacip, 4 taring, 20 geraham = 32 batang."],
+["Berapakah bilangan gigi geraham dalam set gigi kekal?",["20 batang","8 batang","4 batang","12 batang"],"Gigi kekal mempunyai 20 batang gigi geraham."],
+["Gigi susu mula tumbuh pada usia…",["6 bulan","6 tahun","3 tahun","21 tahun"],"Gigi susu tumbuh pada usia 6 bulan dan lengkap pada usia 3 tahun."],
+["Gigi kekal mula tumbuh pada usia…",["6 tahun","6 bulan","1 tahun","12 tahun"],"Gigi kekal tumbuh pada usia 6 tahun dan lengkap pada usia 21 tahun."],
+["Apakah persamaan antara set gigi susu dengan set gigi kekal?",["Kedua-duanya mempunyai gigi kacip, taring dan geraham","Bilangan gigi sama","Saiz gigi sama","Jangka hayat sama"],"Kedua-dua set mempunyai jenis gigi yang sama."],
+["Ciri gigi susu ialah…",["Saiz kecil, kurang kuat dan enamel nipis","Saiz besar dan lebih kuat","Kekal sepanjang hayat","Ada 32 batang"],"Gigi susu kecil, enamel dan dentinnya nipis, dan jangka hayatnya pendek."],
+["Mengapakah sisa makanan perlu dikeluarkan dari celah gigi?",["Kuman akan membiak dan merosakkan gigi","Supaya gigi lebih panjang","Supaya mulut berbau","Supaya gigi berwarna kuning"],"Sisa makanan menjadi tempat kuman membiak lalu merosakkan gigi."],
+["Alat yang digunakan untuk mengeluarkan sisa makanan di celah gigi ialah…",["Flos","Penyepit","Sudu","Pembaris"],"Tali flos diselitkan di celah gigi untuk mengeluarkan sisa makanan."],
+["Berapa kerapkah kita perlu memberus gigi?",["Sekurang-kurangnya dua kali sehari","Seminggu sekali","Sebulan sekali","Apabila sakit gigi sahaja"],"Berus gigi sekurang-kurangnya dua kali sehari dengan ubat gigi."],
+["Pemeriksaan gigi di klinik perlu dibuat setiap…",["Enam bulan","Sepuluh tahun","Hari","Lima tahun"],"Pemeriksaan gigi dibuat setiap enam bulan."],
+["Antara berikut, yang manakah teknologi rawatan pergigian?",["Pendakap gigi","Kertas litmus","Kultur tisu","Takal"],"Contoh rawatan pergigian: tampalan, pendakap gigi, gigi palsu dan rawatan akar."],
+["Berapakah kelas makanan?",["Tujuh","Lima","Tiga","Sepuluh"],"Karbohidrat, protein, lemak, vitamin, mineral, pelawas dan air."],
+["Kelas makanan yang memberi tenaga ialah…",["Karbohidrat","Pelawas","Air","Mineral"],"Nasi, roti dan mi ialah karbohidrat yang memberi tenaga."],
+["Protein penting untuk…",["Tumbesaran","Mencegah sembelit","Memanaskan badan","Mengawal suhu badan"],"Ikan, ayam, telur dan susu kaya dengan protein untuk tumbesaran."],
+["Lemak penting untuk…",["Memanaskan badan","Tumbesaran","Mencegah sembelit","Menjaga kesihatan gigi"],"Lemak memanaskan badan."],
+["Pelawas penting untuk…",["Mencegah sembelit","Memberi tenaga","Memanaskan badan","Tumbesaran"],"Pelawas daripada sayur dan buah membantu mencegah sembelit."],
+["Kelas makanan yang mengawal suhu badan ialah…",["Air","Lemak","Karbohidrat","Protein"],"Air mengawal suhu badan."],
+["Vitamin dan mineral penting untuk…",["Menjaga kesihatan","Memanaskan badan","Mencegah sembelit sahaja","Memberi tenaga sahaja"],"Vitamin dan mineral menjaga kesihatan badan."],
+["Mengikut Piramid Makanan Malaysia, buah-buahan dan sayur-sayuran perlu dimakan…",["Banyak","Sedikit","Sederhana","Tidak perlu dimakan"],"Aras 2: makan banyak buah-buahan dan sayur-sayuran."],
+["Lemak, minyak, garam dan gula berada di aras piramid yang perlu dimakan…",["Sedikit","Banyak","Secukupnya","Sederhana"],"Aras 4 (paling atas): makan sedikit."],
+["Nasi, mi, bijirin dan ubi-ubian perlu dimakan…",["Secukupnya","Sedikit","Tidak perlu","Sebanyak-banyaknya"],"Aras 1 (paling bawah): makan secukupnya."],
+["Makanan seimbang ialah makanan yang…",["Mengandungi semua kelas makanan dalam jumlah yang mencukupi","Mengandungi lemak sahaja","Sangat manis","Mengandungi satu kelas makanan"],"Makanan seimbang ada semua kelas makanan mengikut saranan Piramid Makanan Malaysia."],
+["Kerap makan ayam goreng dan makanan berlemak boleh menyebabkan…",["Obesiti","Sembelit sahaja","Gigi lebih kuat","Badan lebih tinggi"],"Terlalu banyak lemak menyebabkan badan menjadi gemuk (obesiti)."],
+["Tidak suka makan sayur boleh menyebabkan…",["Sembelit","Obesiti","Gigi berlubang","Demam"],"Kurang pelawas daripada sayur menyebabkan susah membuang air besar (sembelit)."],
+["Pencernaan ialah proses…",["Menghancurkan makanan menjadi cebisan kecil supaya nutrien boleh diserap","Mengunyah gula-gula","Membuang peluh","Bernafas"],"Makanan dihancurkan supaya nutrien dapat diserap oleh badan."],
+["Urutan aliran makanan yang betul ialah…",["Mulut → esofagus → perut → usus → dubur","Mulut → perut → esofagus → usus → dubur","Esofagus → mulut → usus → perut → dubur","Mulut → usus → perut → esofagus → dubur"],"Makanan bermula di mulut dan berakhir di dubur."],
+["Di dalam mulut, makanan dihancurkan oleh…",["Gigi, lidah dan air liur","Perut dan usus","Esofagus","Dubur"],"Gigi mengunyah, lidah menggaul dan air liur melembutkan makanan."],
+["Nutrien daripada makanan diserap di…",["Usus","Mulut","Esofagus","Dubur"],"Nutrien diserap semasa makanan melalui usus."],
+["Makanan yang tidak tercerna akan menjadi tinja dan dikeluarkan melalui…",["Dubur","Mulut","Perut","Esofagus"],"Tinja (tahi) dikeluarkan melalui dubur."],
+["Makan sambil bercakap atau ketawa boleh menyebabkan…",["Tersedak","Gigi lebih kuat","Badan bertenaga","Tumbesaran"],"Perbuatan ini mengganggu pencernaan dan boleh menyebabkan tersedak atau tercekik."],
+["Antara berikut, yang manakah TIDAK mengganggu pencernaan?",["Makan di taman","Makan sambil melompat","Makan sambil ketawa","Makan pada lewat malam"],"Makan di taman tidak mengganggu pencernaan."]
+]});
+X.push({
+b:[["Gigi ___ berfungsi untuk memotong makanan.","kacip"],["Gigi ___ berfungsi untuk mengoyakkan makanan.","taring"],["Gigi ___ berfungsi untuk melumatkan makanan.","geraham"],["Lapisan paling luar gigi ialah ___.","enamel"],["Set gigi kekal mempunyai ___ batang gigi.","32|tiga puluh dua"],["Kelas makanan ___ membantu mencegah sembelit.","pelawas"],["Makanan bergerak dari mulut ke perut melalui ___.","esofagus"],["Tinja dikeluarkan melalui ___.","dubur"]],
+o:[["Susun urutan aliran makanan",["Mulut","Esofagus","Perut","Usus","Dubur"]],["Susun Piramid Makanan Malaysia dari aras 1 (bawah) ke aras 4 (atas)",["Nasi, mi, bijirin, ubi-ubian (secukupnya)","Buah-buahan dan sayur-sayuran (banyak)","Ikan, ayam, daging, kekacang, susu (sederhana)","Lemak, minyak, garam, gula (sedikit)"]],["Susun struktur gigi dari luar ke dalam",["Enamel","Dentin","Saraf dan salur darah"]]],
+p:[["Karbohidrat","Memberi tenaga"],["Protein","Tumbesaran"],["Lemak","Memanaskan badan"],["Vitamin dan mineral","Menjaga kesihatan"],["Pelawas","Mencegah sembelit"],["Air","Mengawal suhu badan"],["Gigi kacip","Memotong"],["Gigi geraham","Melumatkan"]],
+k:[["Apakah yang akan terjadi sekiranya manusia hanya mempunyai set gigi susu?",["Gigi kecil dan kurang kuat, mudah rosak","Sukar mengunyah makanan yang keras","Gigi tidak kekal dan akan tercabut, tiada gigi pengganti","Pencernaan makanan terganggu"]],["Nasi lemak ialah sarapan popular. Adakah hidangan ini seimbang? Berikan alasan.",["Kurang seimbang","Banyak karbohidrat (nasi) dan lemak (santan, sambal)","Kurang sayur-sayuran dan buah-buahan (vitamin, pelawas)","Boleh diseimbangkan dengan tambah sayur dan buah"]],["Berdasarkan Piramid Makanan Malaysia, mengapakah jumlah pengambilan makanan di setiap aras berbeza?",["Badan memerlukan kelas makanan dalam jumlah yang berbeza","Karbohidrat diperlukan secukupnya untuk tenaga","Lemak, gula dan garam berlebihan memudaratkan kesihatan","Supaya makanan kita seimbang"]],["Mengapakah amalan memberus gigi dan menggunakan flos perlu dilakukan setiap hari?",["Mengeluarkan sisa makanan dari celah gigi","Mengelakkan kuman membiak","Mengelakkan gigi berlubang dan rosak","Gigi kekal sihat dan cantik"]],["Jika kamu seorang doktor, apakah nasihat kamu kepada pesakit obesiti?",["Kurangkan makanan berlemak, manis dan bergaram","Makan banyak sayur dan buah","Makan mengikut Piramid Makanan Malaysia","Bersenam dengan kerap"]]]
+});
+MM.push([
+["Gigi",["*Kacip*: memotong","*Taring*: mengoyakkan","*Geraham*: melumatkan","Struktur: *enamel*, dentin, gusi, saraf, salur darah"]],
+["Gigi Susu vs Gigi Kekal",["Susu: *20* batang (8 kacip, 4 taring, 8 geraham)","Kekal: *32* batang (8 kacip, 4 taring, 20 geraham)","Susu: tumbuh *6 bulan*, lengkap 3 tahun, kecil, enamel nipis","Kekal: tumbuh *6 tahun*, lengkap 21 tahun, besar, kuat","Sama: ada kacip, taring, geraham"]],
+["Jaga Gigi",["*Berkumur* selepas makan","Berus gigi *2 kali sehari*","Guna *flos* di celah gigi","Kurangkan makanan manis","Periksa gigi setiap *6 bulan*","Rawatan: tampalan, pendakap, gigi palsu, rawatan akar"]],
+["7 Kelas Makanan",["*Karbohidrat*: tenaga","*Protein*: tumbesaran","*Lemak*: memanaskan badan","*Vitamin & mineral*: kesihatan","*Pelawas*: cegah sembelit","*Air*: kawal suhu badan"]],
+["Makanan Seimbang",["Semua kelas makanan, jumlah *mencukupi*",["Piramid Makanan Malaysia",["Aras 1: nasi, mi, bijirin → *secukupnya*","Aras 2: buah & sayur → *banyak*","Aras 3: ikan, ayam, susu → *sederhana*","Aras 4: lemak, garam, gula → *sedikit*"]],"Tidak seimbang → *obesiti*, sembelit"]],
+["Pencernaan",["Hancurkan makanan → nutrien *diserap*","*Mulut* → esofagus → perut → *usus* → dubur","Mulut: gigi, lidah, air liur","Tak tercerna → *tinja* → dubur","Makan sambil cakap/ketawa/lompat → *tersedak*, tercekik, muntah"]]
+]);
+
+// ===== UNIT 4: HAIWAN =====
+U.push({t:2,n:"Haiwan",q:[
+["Haiwan boleh dikelaskan berdasarkan…",["Tabiat pemakanannya","Warna badannya","Bilangan kakinya sahaja","Tempat tidurnya"],"Haiwan dikelaskan mengikut apa yang dimakannya."],
+["Haiwan yang makan tumbuh-tumbuhan sahaja dikenali sebagai…",["Herbivor","Karnivor","Omnivor","Mamalia"],"Herbivor makan tumbuh-tumbuhan sahaja."],
+["Haiwan yang makan haiwan lain sahaja dikenali sebagai…",["Karnivor","Herbivor","Omnivor","Amfibia"],"Karnivor makan haiwan lain sahaja."],
+["Haiwan yang makan tumbuh-tumbuhan dan haiwan lain dikenali sebagai…",["Omnivor","Herbivor","Karnivor","Reptilia"],"Omnivor makan kedua-duanya."],
+["Arnab makan lobak merah dan sawi. Arnab ialah haiwan…",["Herbivor","Karnivor","Omnivor","Pemangsa"],"Arnab hanya makan tumbuh-tumbuhan."],
+["Harimau hanya makan daging. Harimau ialah haiwan…",["Karnivor","Herbivor","Omnivor","Peliharaan"],"Harimau makan haiwan lain sahaja."],
+["Ayam makan bijirin dan cacing. Ayam ialah haiwan…",["Omnivor","Herbivor","Karnivor","Serangga"],"Bijirin ialah tumbuhan, cacing ialah haiwan. Jadi ayam omnivor."],
+["Antara berikut, yang manakah haiwan herbivor?",["Gajah","Burung helang","Ular","Harimau"],"Gajah makan daun, rumput dan buah."],
+["Antara berikut, yang manakah haiwan karnivor?",["Burung helang","Lembu","Arnab","Kambing"],"Burung helang memburu haiwan lain."],
+["Antara berikut, yang manakah haiwan omnivor?",["Monyet","Lembu","Kambing","Singa"],"Monyet makan buah dan juga serangga."],
+["Lembu makan rumput. Lembu ialah haiwan…",["Herbivor","Karnivor","Omnivor","Akuatik"],"Lembu hanya makan tumbuh-tumbuhan."],
+["Ikan jerung ialah haiwan…",["Karnivor","Herbivor","Omnivor","Tumbuhan"],"Jerung memburu ikan dan haiwan laut lain."],
+["Haiwan karnivor mempunyai gigi taring yang…",["Tajam untuk mengoyakkan daging","Tumpul untuk memotong rumput","Kecil dan lemah","Rata untuk minum"],"Gigi taring karnivor lebih tajam berbanding haiwan lain."],
+["Haiwan herbivor mempunyai gigi kacip yang kuat untuk…",["Memotong tumbuh-tumbuhan","Mengoyakkan daging","Menangkap mangsa","Menggigit tulang"],"Gigi kacip herbivor kuat untuk memotong tumbuh-tumbuhan."],
+["Gigi geraham herbivor besar untuk…",["Melumatkan tumbuh-tumbuhan supaya mudah ditelan","Mengoyakkan daging","Menakutkan musuh","Memotong ikan"],"Geraham yang besar melumatkan daun dan rumput."],
+["Haiwan omnivor mempunyai…",["Gigi kacip, gigi taring dan gigi geraham","Gigi taring sahaja","Gigi geraham sahaja","Tiada gigi"],"Omnivor makan pelbagai makanan, jadi ada ketiga-tiga jenis gigi."],
+["Mengapakah singa sukar memotong rumput?",["Singa tidak mempunyai gigi kacip dan geraham yang sesuai untuk tumbuhan","Singa tiada mulut","Rumput terlalu tinggi","Singa tidak lapar"],"Kegigian singa sesuai untuk mengoyakkan daging, bukan untuk tumbuhan."],
+["Kegigian haiwan berbeza kerana…",["Disesuaikan dengan tabiat pemakanannya","Disesuaikan dengan warna kulitnya","Haiwan suka bergaya","Saiz badannya sama"],"Bentuk gigi sesuai dengan jenis makanan yang dimakan."],
+["Secara semula jadi, beruang ialah haiwan…",["Omnivor","Herbivor","Karnivor","Pemakan rumput sahaja"],"Beruang makan tumbuh-tumbuhan dan haiwan lain."],
+["Beruang kutub dikelaskan sebagai karnivor kerana…",["Tiada tumbuh-tumbuhan di kawasan kutub yang sejuk dan berais","Beruang kutub tidak suka buah","Beruang kutub tiada gigi geraham","Beruang kutub tinggal di hutan hujan"],"Persekitaran berubah, jadi beruang kutub hanya boleh makan haiwan lain."],
+["Haiwan boleh mengalami perubahan tabiat pemakanan apabila…",["Berlaku perubahan keadaan di persekitarannya","Haiwan itu bertambah tua","Hari hujan","Haiwan itu tidur"],"Sumber makanan yang berubah menyebabkan tabiat pemakanan berubah."],
+["Katak makan serangga. Katak ialah haiwan…",["Karnivor","Herbivor","Omnivor","Pengurai"],"Serangga ialah haiwan, jadi katak ialah karnivor."]
+]});
+X.push({
+b:[["Haiwan yang makan tumbuh-tumbuhan sahaja ialah ___.","herbivor"],["Haiwan yang makan haiwan lain sahaja ialah ___.","karnivor"],["Haiwan yang makan tumbuhan dan haiwan lain ialah ___.","omnivor"],["Karnivor mempunyai gigi ___ yang tajam.","taring"],["Herbivor mempunyai gigi ___ yang besar untuk melumatkan tumbuhan.","geraham"],["Beruang ___ telah berubah menjadi karnivor.","kutub"]],
+o:[["Susun cara mengelaskan haiwan",["Perhatikan makanan yang dimakan oleh haiwan","Tentukan sama ada makan tumbuhan, haiwan lain atau kedua-duanya","Kelaskan sebagai herbivor, karnivor atau omnivor"]],["Susun kisah perubahan tabiat pemakanan beruang kutub",["Beruang secara semula jadi ialah omnivor","Beruang kutub hidup di kawasan kutub yang sejuk dan berais","Tiada tumbuh-tumbuhan boleh tumbuh di sana","Beruang kutub hanya makan haiwan lain (karnivor)"]]],
+p:[["Arnab","Herbivor"],["Harimau","Karnivor"],["Ayam","Omnivor"],["Gajah","Herbivor"],["Burung helang","Karnivor"],["Monyet","Omnivor"],["Gigi taring tajam","Karnivor"],["Gigi kacip kuat, geraham besar","Herbivor"]],
+k:[["Adakah semua haiwan omnivor mempunyai ciri kegigian yang sama? Mengapa?",["Tidak semua sama","Ada omnivor yang tidak bergigi, contohnya ayam (berparuh)","Kegigian bergantung pada jenis makanan yang dimakan","Ada omnivor yang gigi taringnya besar, ada yang kecil"]],["Sekiranya sumber makanan semula jadi haiwan berkurangan, apakah yang akan berlaku kepada tabiat pemakanannya?",["Haiwan akan mencari makanan lain untuk terus hidup","Tabiat pemakanannya mungkin berubah","Contoh: beruang kutub menjadi karnivor kerana tiada tumbuhan","Jika tidak dapat menyesuaikan diri, haiwan itu boleh mati"]],["Mengapakah kambing dapat memotong rumput dengan mudah tetapi singa tidak?",["Kambing ialah herbivor dengan gigi kacip yang kuat","Kambing ada gigi geraham besar untuk melumatkan rumput","Singa ialah karnivor dengan gigi taring tajam untuk daging","Kegigian disesuaikan dengan tabiat pemakanan"]],["Namakan dua haiwan lain yang mempunyai tabiat pemakanan sama seperti ikan jerung.",["Jerung ialah karnivor","Contoh: harimau, singa, buaya, burung helang, ular"]]]
+});
+MM.push([
+["Kelas Ikut Tabiat Makan",["*Herbivor*: tumbuh-tumbuhan sahaja","*Karnivor*: haiwan lain sahaja","*Omnivor*: tumbuhan *dan* haiwan lain"]],
+["Contoh Haiwan",["Herbivor: *arnab*, gajah, lembu, kambing","Karnivor: *harimau*, singa, helang, ular, jerung, katak","Omnivor: *ayam*, monyet, beruang"]],
+["Kegigian Haiwan",["Karnivor: gigi *taring tajam* → koyak daging","Herbivor: *kacip kuat* (potong) + *geraham besar* (lumat)","Omnivor: kacip + taring + geraham","Gigi sesuai dengan *makanan*"]],
+["Perubahan Tabiat Makan",["Berlaku bila *persekitaran berubah*","Beruang: omnivor → beruang *kutub*: karnivor","Kutub sejuk & berais → *tiada tumbuhan*"]]
+]);
+
+// ===== UNIT 5: TUMBUH-TUMBUHAN =====
+U.push({t:2,n:"Tumbuh-tumbuhan",q:[
+["Mengapakah tumbuh-tumbuhan perlu membiak?",["Supaya tidak pupus","Supaya lebih tinggi","Supaya berwarna-warni","Supaya tidak perlu air"],"Pembiakan menambah bilangan dan mengekalkan spesies tumbuhan."],
+["Pokok cili dan pokok betik membiak melalui…",["Biji benih","Spora","Daun","Anak pokok"],"Pokok yang berbuah membiak melalui biji benih."],
+["Pokok pisang dan pokok keladi membiak melalui…",["Anak pokok","Spora","Daun","Biji benih"],"Anak pokok tumbuh di sekeliling induknya dan boleh menjadi pokok baharu."],
+["Bawang dan ubi kentang membiak melalui…",["Batang bawah tanah","Keratan batang","Spora","Daun"],"Batang bawah tanah boleh menjadi pokok baharu apabila ditanam."],
+["Cendawan dan paku pakis membiak melalui…",["Spora","Biji benih","Anak pokok","Keratan batang"],"Pokok yang tidak berbunga seperti cendawan dan paku pakis membiak melalui spora."],
+["Pokok ubi kayu dan bunga kertas membiak melalui…",["Keratan batang","Daun","Spora","Batang bawah tanah"],"Keratan batang yang ditanam boleh menjadi pokok baharu."],
+["Pokok setawar dan lidah jin membiak melalui…",["Daun","Spora","Anak pokok","Biji benih"],"Pokok baharu tumbuh daripada daun induknya."],
+["Tumbuhan yang tidak berbunga biasanya membiak melalui…",["Spora","Biji benih","Buah","Bunga"],"Spora ialah cara pembiakan tumbuhan tidak berbunga."],
+["Cara pembiakan pokok bunga kertas ialah…",["Keratan batang","Spora","Daun","Batang bawah tanah"],"Batang bunga kertas dipotong dan ditanam."],
+["Antara berikut, yang manakah BUKAN kepentingan pembiakan tumbuh-tumbuhan?",["Mencemarkan udara","Membekalkan makanan","Menyediakan habitat","Membekalkan oksigen"],"Tumbuhan membekalkan makanan, habitat, oksigen dan kayu."],
+["Tumbuh-tumbuhan membekalkan gas … kepada hidupan lain.",["Oksigen","Karbon dioksida","Asap","Wap"],"Tumbuhan membekalkan oksigen untuk kita bernafas."],
+["Perabot seperti meja dan kerusi dibuat daripada kayu. Ini menunjukkan tumbuhan penting sebagai…",["Sumber kayu","Sumber spora","Sumber air","Sumber logam"],"Pembiakan tumbuhan memastikan sumber kayu sentiasa ada."],
+["Haiwan berlindung di hutan. Ini menunjukkan tumbuhan penting sebagai…",["Habitat","Bahan api","Ubat","Alat muzik"],"Hutan ialah habitat atau tempat tinggal haiwan."],
+["Pokok kangkung boleh membiak melalui…",["Keratan batang dan biji benih","Spora dan daun","Anak pokok sahaja","Daun sahaja"],"Kangkung boleh membiak lebih daripada satu cara."],
+["Pokok ubi keledek boleh membiak melalui keratan batang dan…",["Batang bawah tanah","Spora","Daun","Anak pokok"],"Ubi keledek mempunyai dua cara pembiakan."],
+["Antara berikut, tumbuhan yang mempunyai dua cara pembiakan ialah…",["Selasih","Cendawan","Paku pakis","Lidah jin"],"Kangkung, selasih dan ubi keledek mempunyai dua cara pembiakan."],
+["Teknologi yang menghasilkan pokok baharu daripada tisu pokok dalam nutrien ialah…",["Kultur tisu","Tut","Spora","Keratan batang"],"Kultur tisu menghasilkan banyak pokok daripada tisu yang kecil."],
+["Contoh tumbuhan yang dibiakkan melalui kultur tisu ialah…",["Pisang dan orkid","Cendawan dan paku pakis","Bawang dan kentang","Kangkung dan selasih"],"Pokok pisang dan orkid dibiakkan melalui kultur tisu."],
+["Tut menambah bilangan pokok buah-buahan tanpa…",["Menanam biji benih","Air","Cahaya matahari","Tanah"],"Tut menghasilkan pokok baharu tanpa melalui biji benih."],
+["Contoh pokok yang dibiakkan melalui tut ialah…",["Mangga dan limau kasturi","Cendawan","Paku pakis","Lidah jin"],"Mangga dan limau kasturi boleh dibiakkan melalui tut."]
+]});
+X.push({
+b:[["Pokok betik membiak melalui ___ benih.","biji"],["Cendawan membiak melalui ___.","spora"],["Pokok pisang membiak melalui ___ pokok.","anak"],["Bawang membiak melalui batang ___ tanah.","bawah"],["Tumbuhan membekalkan gas ___ kepada hidupan lain.","oksigen"],["Pokok orkid boleh dibiakkan melalui teknologi kultur ___.","tisu"],["Pokok mangga boleh dibiakkan melalui teknologi ___.","tut"]],
+o:[["Susun langkah pembiakan kangkung secara keratan batang",["Sediakan keratan batang kangkung berakar","Rendam keratan batang dalam botol berisi air","Perhatikan pertumbuhan pucuk setiap hari","Rekod pemerhatian dalam jadual"]],["Susun langkah pembiakan kangkung secara biji benih",["Semai biji benih dalam botol berisi tanah","Siram semaian setiap hari","Perhatikan pertumbuhan pucuk","Rekod pemerhatian"]]],
+p:[["Biji benih","Pokok cili"],["Anak pokok","Pokok pisang"],["Batang bawah tanah","Bawang"],["Spora","Cendawan"],["Keratan batang","Pokok ubi kayu"],["Daun","Pokok setawar"],["Kultur tisu","Orkid"],["Tut","Limau kasturi"]],
+k:[["Mengapakah pembiakan tumbuh-tumbuhan penting kepada hidupan?",["Membekalkan sumber makanan","Menyediakan habitat untuk haiwan berlindung","Membekalkan oksigen","Membekalkan sumber kayu","Mengelakkan tumbuhan pupus"]],["Mengapakah orang ramai perlu menanam semula anak pokok di hutan?",["Menggantikan pokok yang ditebang","Memastikan habitat haiwan tidak musnah","Mengekalkan bekalan oksigen dan kayu","Mengelakkan tumbuhan pupus"]],["Apakah kelebihan teknologi kultur tisu kepada petani?",["Banyak anak pokok dihasilkan dengan cepat","Anak pokok sama seperti induknya","Tidak perlu menunggu biji benih","Menambah hasil tanaman seperti pisang dan orkid"]],["Adakah pokok kangkung boleh membiak lebih daripada satu cara? Jelaskan.",["Boleh","Melalui keratan batang yang direndam dalam air","Melalui biji benih yang disemai dalam tanah","Kedua-dua kaedah menumbuhkan pucuk baharu"]]]
+});
+MM.push([
+["6 Cara Pembiakan",["*Biji benih*: cili, betik","*Anak pokok*: pisang, keladi","*Batang bawah tanah*: bawang, ubi kentang","*Spora*: cendawan, paku pakis (tak berbunga)","*Keratan batang*: ubi kayu, bunga kertas","*Daun*: setawar, lidah jin"]],
+["Kenapa Perlu Membiak?",["Tambah bilangan, *tidak pupus*","Sumber *makanan*","*Habitat* untuk berlindung","Bekalan *oksigen*","Sumber *kayu*"]],
+["Satu Pokok, Pelbagai Cara",["*Kangkung*: keratan batang + biji benih","*Selasih*","*Ubi keledek*: keratan batang + batang bawah tanah"]],
+["Teknologi Pembiakan",["*Kultur tisu*: tisu + nutrien → pokok baharu","Cth: pisang, orkid","*Tut*: tanpa menanam biji benih","Cth: mangga, limau kasturi"]]
+]);
+
+// ===== UNIT 6: PENGUKURAN =====
+U.push({t:3,n:"Pengukuran",q:[
+["Besarnya sesuatu kawasan atau permukaan dipanggil…",["Luas","Isi padu","Panjang","Jisim"],"Luas ialah besarnya sesuatu kawasan atau permukaan."],
+["Unit yang sesuai untuk luas sebuah buku ialah…",["Sentimeter persegi (cm²)","Kilometer persegi (km²)","Liter (ℓ)","Meter padu (m³)"],"Permukaan kecil seperti buku diukur dalam cm²."],
+["Unit yang sesuai untuk luas sehelai tikar ialah…",["Meter persegi (m²)","Sentimeter padu (cm³)","Mililiter (mℓ)","Kilometer persegi (km²)"],"Tikar lebih besar, jadi diukur dalam m²."],
+["Unit yang sesuai untuk luas negeri Sabah ialah…",["Kilometer persegi (km²)","Sentimeter persegi (cm²)","Meter persegi (m²)","Liter (ℓ)"],"Kawasan yang sangat luas diukur dalam km²."],
+["Luas permukaan sekata boleh diukur menggunakan…",["Kertas petak 1 cm × 1 cm","Silinder penyukat","Jam randik","Kertas litmus"],"Kertas petak 1 cm × 1 cm atau kertas graf digunakan untuk mengukur luas."],
+["Satu kertas petak 1 cm × 1 cm bersamaan dengan…",["1 cm²","1 cm³","1 mℓ","1 m²"],"1 cm × 1 cm = 1 sentimeter persegi."],
+["Sekeping kad berukuran 2 cm × 3 cm memerlukan 6 kertas petak 1 cm². Luasnya ialah…",["6 cm²","5 cm²","6 cm³","12 cm²"],"Kira bilangan petak: 6 petak = 6 cm²."],
+["Kad berukuran 4 cm × 5 cm. Berapakah luasnya?",["20 cm²","9 cm²","20 cm³","45 cm²"],"Ada 4 baris dengan 5 petak setiap baris: 20 petak = 20 cm²."],
+["Semasa menganggar luas daun dengan kertas graf, petak yang dikira ialah petak penuh dan petak…",["Separuh dan lebih separuh penuh","Yang kosong","Kurang daripada separuh","Di luar lakaran"],"Petak penuh serta petak separuh atau lebih separuh dikira."],
+["Langkah pertama menganggar luas permukaan daun ialah…",["Tekap dan lakar bentuk daun pada kertas graf","Masukkan daun ke dalam air","Timbang daun","Potong daun kecil-kecil"],"Bentuk daun ditekap pada kertas graf sebelum petak dikira."],
+["Isi padu ialah…",["Besarnya ruang yang dipenuhi oleh pepejal, cecair atau gas","Panjang sesuatu objek","Besarnya permukaan","Berat sesuatu objek"],"Isi padu menerangkan besarnya ruang yang dipenuhi."],
+["Bas dapat mengisi lebih ramai murid berbanding van kerana…",["Isi padu bas lebih besar","Bas lebih laju","Van lebih berat","Bas lebih panjang sahaja"],"Ruang di dalam bas lebih besar."],
+["Unit yang sesuai untuk isi padu susu kotak ialah…",["Mililiter (mℓ)","Meter padu (m³)","Kilometer persegi (km²)","Sentimeter persegi (cm²)"],"Isi padu cecair yang sedikit diukur dalam mℓ."],
+["Unit yang sesuai untuk isi padu air di dalam tangki ialah…",["Meter padu (m³)","Mililiter (mℓ)","Sentimeter persegi (cm²)","Sentimeter (cm)"],"Isi padu yang sangat besar diukur dalam m³."],
+["Isi padu kotak lohong boleh diukur menggunakan…",["Kubus 1 sentimeter padu","Kertas litmus","Pembaris sahaja","Jam randik"],"Kira bilangan kubus 1 cm³ yang memenuhi ruang kotak."],
+["Kotak lohong 2 cm × 2 cm × 2 cm diisi penuh dengan kubus 1 cm³. Isi padunya ialah…",["8 cm³","6 cm³","4 cm³","8 cm²"],"Ada 8 kubus, jadi isi padunya 8 cm³."],
+["Sebanyak 90 kubus 1 cm³ diperlukan untuk memenuhi sebuah kotak lohong. Isi padunya ialah…",["90 cm³","90 cm²","9 cm³","180 cm³"],"Setiap kubus = 1 cm³, jadi 90 kubus = 90 cm³."],
+["Kotak lohong 3 cm × 3 cm × 2 cm memerlukan berapa kubus 1 cm³?",["18","8","12","9"],"3 × 3 = 9 kubus satu lapisan, 2 lapisan = 18 kubus = 18 cm³."],
+["Alat yang sesuai untuk mengukur isi padu cecair ialah…",["Silinder penyukat","Pembaris","Kertas graf","Jam randik"],"Isi padu cecair diukur dengan silinder penyukat atau bikar."],
+["Permukaan cecair di dalam silinder penyukat yang kelihatan berkeluk dipanggil…",["Meniskus","Enamel","Orbit","Alur"],"Meniskus ialah permukaan cecair yang melengkung."],
+["Bacaan isi padu cecair yang betul diambil apabila mata berada…",["Pada aras meniskus","Di atas silinder","Di bawah silinder","Di sebelah tepi dengan condong"],"Aishah mendapat bacaan tepat kerana matanya pada aras meniskus."],
+["Isi padu pepejal tidak sekata seperti batu ditentukan melalui kaedah…",["Sesaran air","Kertas petak","Kubus 1 cm³","Litmus"],"Isi padu air yang tersesar sama dengan isi padu objek."],
+["Bacaan awal 20 mℓ. Selepas batu dimasukkan, bacaan akhir 30 mℓ. Isi padu batu ialah…",["10 mℓ","50 mℓ","30 mℓ","20 mℓ"],"Isi padu batu = bacaan akhir − bacaan awal = 30 − 20 = 10 mℓ."],
+["Bacaan awal 30 mℓ. Selepas kunci dimasukkan, bacaan akhir 34 mℓ. Isi padu kunci ialah…",["4 mℓ","64 mℓ","34 mℓ","30 mℓ"],"34 − 30 = 4 mℓ (sama dengan 4 cm³)."],
+["Bekas yang digunakan untuk mengumpul air yang tersesar dalam kaedah 2 ialah…",["Tin Eureka","Piring petri","Tabung uji","Penitis"],"Air yang tersesar mengalir keluar dari tin Eureka."],
+["Mengapakah pengukuran penting dalam kehidupan?",["Mendapatkan ukuran tepat dan mengelakkan pembaziran","Supaya barang lebih mahal","Supaya kerja lambat","Tiada kepentingan"],"Ukuran yang tepat mengelakkan pembaziran bahan seperti jubin dan cat."]
+]});
+X.push({
+b:[["Besarnya sesuatu permukaan dipanggil ___.","luas"],["Luas permukaan tidak sekata dianggar menggunakan kertas ___.","graf"],["Unit isi padu air dalam botol ialah ___.","liter|ℓ"],["Permukaan cecair yang berkeluk dipanggil ___.","meniskus"],["Isi padu batu ditentukan melalui kaedah sesaran ___.","air"],["Isi padu cecair diukur menggunakan silinder ___.","penyukat"],["Kotak 2 cm × 2 cm × 2 cm mempunyai isi padu ___ cm³.","8|lapan"]],
+o:[["Susun unit luas dari paling kecil ke paling besar",["cm² (buku)","m² (tikar)","km² (negeri Sabah)"]],["Susun langkah menentukan isi padu kunci",["Isi 30 mℓ air ke dalam silinder penyukat dan rekod bacaan awal","Ikat kunci dengan benang dan masukkan ke dalam silinder","Perhatikan aras air naik dan rekod bacaan akhir","Tolak bacaan akhir dengan bacaan awal"]],["Susun langkah menganggar luas daun",["Tekap dan lakar bentuk daun pada kertas graf","Tanda petak penuh, separuh dan lebih separuh","Kira semua petak yang ditanda","Tulis anggaran luas dalam cm²"]]],
+p:[["Luas buku","cm²"],["Luas tikar","m²"],["Luas negeri Sabah","km²"],["Isi padu susu kotak","mℓ"],["Isi padu botol air","ℓ"],["Isi padu tangki air","m³"],["Isi padu kotak lohong","cm³"]],
+k:[["Bagaimanakah mengukur isi padu sebatang paku menggunakan gelas berisi air penuh, besen, picagari dan benang?",["Letakkan gelas berisi air penuh di dalam besen","Ikat paku dengan benang dan masukkan perlahan-lahan ke dalam gelas","Air yang tersesar akan tumpah ke dalam besen","Sedut air dalam besen dengan picagari dan baca isi padunya","Isi padu air tersesar = isi padu paku"]],["Ayah Lim ingin memasang jubin di lantai rumah. Apakah yang berlaku jika ayahnya tidak mengukur luas lantai?",["Jubin yang dibeli mungkin tidak cukup","Atau jubin terlebih dan membazir wang","Kerja memasang jubin tertangguh","Pengukuran mengelakkan pembaziran"]],["Lim membaca 210 mℓ, Langgi membaca 190 mℓ dan Aishah membaca 200 mℓ bagi susu yang sama. Siapakah yang betul? Mengapa?",["Aishah betul","Kedudukan mata Aishah berada pada aras meniskus","Lim dan Langgi melihat dari kedudukan terlalu tinggi atau rendah","Bacaan mesti diambil pada aras mata"]],["Kad A (2 cm × 4 cm) dan kad B (3 cm × 4 cm). Kad manakah memerlukan lebih banyak kertas petak 1 cm²? Mengapa?",["Kad B","Kad A = 8 petak (8 cm²)","Kad B = 12 petak (12 cm²)","Luas kad B lebih besar"]]]
+});
+MM.push([
+["Luas",["Besarnya *permukaan* atau kawasan","Unit: *cm²* (buku), *m²* (tikar), *km²* (Sabah)","Sekata: kira *kertas petak 1 cm × 1 cm*","2 cm × 3 cm → *6 cm²*"]],
+["Luas Tidak Sekata",["Tekap pada *kertas graf*","Kira petak *penuh* + *separuh & lebih separuh*","Cth: daun ≈ 15 cm²"]],
+["Isi Padu",["Besarnya *ruang* dipenuhi pepejal, cecair, gas","Unit: *mℓ* (susu kotak), *ℓ* (botol), *cm³*, *m³* (tangki)","Kotak lohong: kira *kubus 1 cm³*","2 × 2 × 2 → *8 cm³*"]],
+["Isi Padu Cecair",["Alat: *silinder penyukat*, bikar","*Meniskus*: permukaan cecair berkeluk","Mata pada *aras meniskus*"]],
+["Pepejal Tidak Sekata",["Kaedah *sesaran air*","Isi padu = bacaan *akhir* − bacaan *awal*","30 mℓ − 20 mℓ = *10 mℓ*","Kaedah 2: *tin Eureka*, air tersesar = isi padu objek"]],
+["Kenapa Mengukur?",["Dapat ukuran *tepat*","Elak *pembaziran*","Cth: beli jubin cukup-cukup"]]
+]);
+
+// ===== UNIT 7: KETUMPATAN =====
+U.push({t:3,n:"Ketumpatan",q:[
+["Objek yang berada di permukaan air dikatakan…",["Timbul","Tenggelam","Melarut","Mencair"],"Objek timbul berada di permukaan air."],
+["Objek yang berada di dasar air dikatakan…",["Tenggelam","Timbul","Terapung","Meruap"],"Objek tenggelam berada di dasar air."],
+["Batu dilontar ke dalam sungai. Apakah yang berlaku?",["Batu tenggelam","Batu timbul","Batu melarut","Batu terapung di udara"],"Batu lebih tumpat daripada air."],
+["Objek yang kurang tumpat daripada air akan…",["Timbul","Tenggelam","Pecah","Larut"],"Objek kurang tumpat daripada air akan timbul."],
+["Objek yang lebih tumpat daripada air akan…",["Tenggelam","Timbul","Terapung","Mengembang"],"Objek lebih tumpat daripada air akan tenggelam."],
+["Antara berikut, objek yang timbul di permukaan air ialah…",["Gabus","Duit syiling","Guli","Sabun"],"Gabus kurang tumpat daripada air."],
+["Antara berikut, objek yang tenggelam di dalam air ialah…",["Duit syiling","Bola pingpong","Span","Gabus"],"Duit syiling lebih tumpat daripada air."],
+["Mengapakah span timbul di permukaan air?",["Span mempunyai banyak rongga udara","Span berwarna kuning","Span sangat berat","Span tiada rongga udara"],"Rongga udara menjadikan span kurang tumpat daripada air."],
+["Mengapakah sabun tenggelam?",["Sabun tiada rongga udara dan lebih tumpat daripada air","Sabun banyak rongga udara","Sabun ringan","Sabun boleh berenang"],"Sabun padat tanpa rongga udara, jadi lebih tumpat daripada air."],
+["Kayu balak timbul di permukaan air kerana…",["Kayu balak kurang tumpat daripada air","Kayu balak lebih tumpat daripada air","Kayu balak kecil","Air terlalu cetek"],"Walaupun besar, kayu balak kurang tumpat daripada air."],
+["Gelang getah tenggelam di dalam air kerana…",["Gelang getah lebih tumpat daripada air","Gelang getah kurang tumpat","Gelang getah ringan","Gelang getah berwarna"],"Gelang getah lebih tumpat daripada air."],
+["Bagaimanakah buah anggur yang tenggelam boleh ditimbulkan?",["Larutkan garam ke dalam air","Tambah air paip","Potong anggur","Sejukkan air"],"Garam menjadikan air lebih tumpat, jadi anggur boleh timbul."],
+["Apabila garam atau gula dilarutkan ke dalam air, air menjadi…",["Lebih tumpat","Kurang tumpat","Lebih ringan","Berwarna"],"Air bergaram atau bergula lebih tumpat daripada air biasa."],
+["Model ikan lobak merah boleh timbul selepas ditambah…",["Gula yang dilarutkan","Minyak","Batu","Ais"],"Gula yang larut menjadikan air lebih tumpat."],
+["Minyak timbul di permukaan air kerana minyak…",["Kurang tumpat daripada air","Lebih tumpat daripada air","Lebih berat","Tidak bercampur dengan udara"],"Minyak masak kurang tumpat daripada air."],
+["Dalam botol berisi air berwarna, minyak masak dan gliserin, cecair yang berada di lapisan paling bawah ialah…",["Gliserin","Minyak masak","Air berwarna","Semua bercampur"],"Gliserin paling tumpat, jadi berada di bawah. Minyak paling atas."],
+["Kapal dan sauh diperbuat daripada besi. Mengapakah kapal timbul tetapi sauh tenggelam?",["Kapal mempunyai banyak ruang udara, jadi kurang tumpat daripada air","Kapal lebih kecil daripada sauh","Sauh diperbuat daripada kayu","Kapal tidak menyentuh air"],"Ruang udara di dalam kapal menjadikannya kurang tumpat daripada air."],
+["Jaket keselamatan membantu perenang kerana jaket itu…",["Kurang tumpat daripada air dan membantu perenang timbul","Lebih tumpat daripada air","Berwarna terang sahaja","Menyerap air"],"Jaket keselamatan membantu perenang timbul dan menyelamatkan nyawa."],
+["Pelampung pada sangkar ternakan ikan membolehkan sangkar…",["Timbul di permukaan air","Tenggelam ke dasar","Bergerak laju","Menjadi lebih berat"],"Pelampung kurang tumpat daripada air."],
+["Apabila udara dihembus masuk ke dalam model kapal selam, model itu akan…",["Timbul","Tenggelam lebih dalam","Pecah","Larut"],"Udara menolak air keluar, jadi kapal selam menjadi kurang tumpat dan timbul."]
+]});
+X.push({
+b:[["Objek yang kurang tumpat daripada air akan ___.","timbul"],["Objek yang lebih tumpat daripada air akan ___.","tenggelam"],["Span timbul kerana mempunyai banyak rongga ___.","udara"],["Air menjadi lebih tumpat apabila ___ atau gula dilarutkan.","garam"],["Minyak ___ di permukaan air.","timbul"],["Jaket ___ membantu perenang timbul.","keselamatan"]],
+o:[["Susun lapisan cecair dalam botol dari atas ke bawah",["Minyak masak","Air berwarna","Gliserin"]],["Susun langkah menimbulkan model ikan",["Ukir lobak merah menjadi bentuk ikan","Masukkan model ikan ke dalam 200 mℓ air","Masukkan satu sudu gula dan kacau sehingga larut","Tambah gula lagi sehingga model ikan timbul"]]],
+p:[["Gabus","Timbul"],["Duit syiling","Tenggelam"],["Span","Timbul"],["Guli","Tenggelam"],["Bola pingpong","Timbul"],["Sabun","Tenggelam"],["Sauh besi","Tenggelam"]],
+k:[["Bagaimanakah buah oren boleh ditenggelamkan ke dalam air?",["Kupas kulit oren","Kulit oren mempunyai banyak rongga udara","Tanpa kulit, oren menjadi lebih tumpat daripada air","Oren yang dikupas akan tenggelam"]],["Bagaimanakah jaket keselamatan perenang boleh menyelamatkan nyawa?",["Jaket keselamatan kurang tumpat daripada air","Jaket membantu badan perenang timbul","Perenang tidak lemas walaupun penat"]],["Mengapakah kita lebih mudah terapung di laut berbanding di kolam renang?",["Air laut mengandungi garam","Air laut lebih tumpat daripada air kolam","Objek lebih mudah timbul di dalam air yang lebih tumpat"]],["Nyatakan dua kepentingan ketumpatan dalam kehidupan.",["Jaket keselamatan membantu perenang timbul","Pelampung pada sangkar ternakan ikan","Kapal besi boleh timbul untuk mengangkut barang","Sauh tenggelam untuk menahan kapal"]]]
+});
+MM.push([
+["Timbul & Tenggelam",["*Timbul*: di permukaan air","*Tenggelam*: di dasar air","Timbul: gabus, span, bola pingpong, ranting","Tenggelam: duit syiling, guli, sabun, batu"]],
+["Ketumpatan",["*Kurang tumpat* daripada air → timbul","*Lebih tumpat* daripada air → tenggelam","Span: banyak *rongga udara* → timbul","Sabun: tiada rongga udara → tenggelam"]],
+["Air Lebih Tumpat",["Larutkan *garam* atau *gula*","Anggur tenggelam → *timbul* dalam air garam","Model ikan lobak merah timbul selepas tambah gula"]],
+["Ketumpatan Cecair",["Setiap cecair berbeza ketumpatan","Atas: *minyak masak*","Tengah: air","Bawah: *gliserin* (paling tumpat)"]],
+["Aplikasi",["*Jaket keselamatan* perenang","*Kapal* besi timbul (ruang udara), *sauh* tenggelam","*Pelampung* sangkar ternakan ikan","Kapal selam: hembus udara → timbul"]]
+]);
+
+// ===== UNIT 8: ASID DAN ALKALI =====
+U.push({t:4,n:"Asid dan Alkali",q:[
+["Bahan penunjuk yang digunakan untuk menguji sifat asid, alkali atau neutral ialah…",["Kertas litmus","Kertas graf","Kertas petak","Kertas manila"],"Kertas litmus berubah warna apabila diuji."],
+["Kertas litmus mempunyai dua warna, iaitu…",["Merah dan biru","Hijau dan kuning","Putih dan hitam","Ungu dan oren"],"Ada kertas litmus merah dan kertas litmus biru."],
+["Apabila bahan berasid diuji, kertas litmus biru berubah kepada…",["Merah","Hijau","Kuning","Tidak berubah"],"Asid menukar kertas litmus biru menjadi merah."],
+["Apabila bahan beralkali diuji, kertas litmus merah berubah kepada…",["Biru","Merah jambu","Putih","Tidak berubah"],"Alkali menukar kertas litmus merah menjadi biru."],
+["Apabila bahan neutral diuji, kertas litmus…",["Tidak berubah warna","Biru menjadi merah","Merah menjadi biru","Menjadi hitam"],"Kedua-dua kertas litmus tidak berubah warna bagi bahan neutral."],
+["Kertas litmus biru menjadi merah, kertas litmus merah tidak berubah. Sifat bahan itu ialah…",["Asid","Alkali","Neutral","Tidak dapat ditentukan"],"Hanya kertas litmus biru berubah, jadi bahan itu berasid."],
+["Kertas litmus merah menjadi biru, kertas litmus biru tidak berubah. Sifat bahan itu ialah…",["Alkali","Asid","Neutral","Air"],"Hanya kertas litmus merah berubah, jadi bahan itu beralkali."],
+["Kebanyakan bahan berasid berasa…",["Masam","Pahit","Tawar","Manis"],"Contohnya lemon dan limau nipis berasa masam."],
+["Kebanyakan bahan beralkali berasa…",["Pahit dan licin apabila disentuh","Masam dan perit","Manis","Masin"],"Contohnya sabun terasa licin."],
+["Bahan neutral boleh berasa…",["Tawar, manis atau masin","Masam sahaja","Pahit sahaja","Perit"],"Air minuman tawar, air gula manis, air garam masin."],
+["Air kopi berasa pahit tetapi menukar kertas litmus biru menjadi merah. Ini menunjukkan…",["Rasa bukan penunjuk saintifik","Kopi ialah alkali","Kertas litmus rosak","Semua bahan pahit ialah asid"],"Tidak semua bahan pahit bersifat alkali. Kertas litmus lebih tepat."],
+["Antara berikut, yang manakah bahan berasid?",["Limau nipis","Sabun","Air garam","Kapur sirih"],"Limau nipis, asam jawa dan cuka ialah bahan berasid."],
+["Antara berikut, yang manakah bahan beralkali?",["Sabun","Cuka","Jus oren","Air gula"],"Sabun, kapur sirih dan ubat gigi ialah bahan beralkali."],
+["Antara berikut, yang manakah bahan neutral?",["Air garam","Asam jawa","Cuka","Air kapur sirih"],"Air garam dan air gula ialah bahan neutral."],
+["Cuka bersifat…",["Asid","Alkali","Neutral","Gas"],"Cuka menukar kertas litmus biru menjadi merah."],
+["Air kapur sirih bersifat…",["Alkali","Asid","Neutral","Tawar"],"Kapur sirih menukar kertas litmus merah menjadi biru."],
+["Air gula bersifat…",["Neutral","Asid","Alkali","Masam"],"Air gula tidak mengubah warna kertas litmus."],
+["Selain kertas litmus, bahan yang boleh digunakan sebagai penunjuk ialah ekstrak…",["Kunyit, kubis ungu dan bunga raya","Garam dan gula","Minyak dan air","Pasir dan batu"],"Ekstrak kunyit, kubis ungu dan bunga raya berubah warna dalam asid atau alkali."],
+["Ekstrak yang hanya memberikan kesan terhadap bahan beralkali ialah ekstrak…",["Kunyit","Kubis ungu","Bunga raya","Lemon"],"Ekstrak kunyit hanya berubah warna dalam bahan beralkali."],
+["Bahan berasid, beralkali dan neutral digunakan dalam bidang…",["Pertanian, perubatan, kesihatan dan perindustrian","Sukan sahaja","Muzik","Tiada bidang"],"Contohnya ubat gigi (kesihatan) dan baja (pertanian)."],
+["Mengapakah kertas litmus tidak dicelupkan terus ke dalam bahan yang diuji?",["Supaya bahan tidak tercemar dan lebih selamat","Supaya kertas lebih cantik","Supaya cepat kering","Supaya warna lebih gelap"],"Gunakan penitis untuk menitiskan bahan pada kertas litmus."]
+]});
+X.push({
+b:[["Kertas litmus mempunyai dua warna, iaitu merah dan ___.","biru"],["Bahan berasid menukar kertas litmus biru menjadi ___.","merah"],["Bahan beralkali menukar kertas litmus merah menjadi ___.","biru"],["Bahan ___ tidak mengubah warna kertas litmus.","neutral"],["Kebanyakan bahan berasid berasa ___.","masam"],["Kebanyakan bahan beralkali berasa pahit dan ___.","licin"],["Ekstrak ___ hanya memberikan kesan terhadap alkali.","kunyit"]],
+o:[["Susun langkah menguji cuka dengan kertas litmus",["Tuang cuka ke dalam piring petri berlabel","Titiskan cuka pada kertas litmus merah dan biru","Perhatikan perubahan warna kertas litmus","Catat keputusan dalam jadual"]],["Susun langkah meneroka pengganti kertas litmus",["Masukkan air limau nipis dan larutan soda bikarbonat ke dalam piring petri","Titiskan ekstrak kunyit dan perhatikan perubahan warna","Ulang dengan ekstrak kubis ungu dan bunga raya","Catat pemerhatian dan bincangkan"]]],
+p:[["Limau nipis","Asid"],["Cuka","Asid"],["Asam jawa","Asid"],["Sabun","Alkali"],["Kapur sirih","Alkali"],["Air garam","Neutral"],["Air gula","Neutral"]],
+k:[["Mengapakah ubat gigi dibuat bersifat alkali?",["Kuman dalam mulut menghasilkan asid daripada sisa makanan manis","Asid boleh merosakkan enamel gigi","Ubat gigi beralkali meneutralkan asid di dalam mulut","Gigi lebih sihat dan tidak berlubang"]],["Amar menguji jus peria: rasa pahit, licin, kertas litmus biru menjadi merah. Adakah rasa dan sentuhan boleh dijadikan penunjuk saintifik? Mengapa?",["Tidak boleh","Rasa pahit dan licin menunjukkan alkali, tetapi kertas litmus menunjukkan asid","Jus peria sebenarnya berasid","Rasa dan sentuhan tidak tepat, gunakan kertas litmus"]],["Bolehkah kertas litmus dicelupkan terus ke dalam bahan yang diuji? Jelaskan.",["Tidak digalakkan","Bahan boleh tercemar","Gunakan penitis untuk menitiskan sedikit bahan","Lebih selamat dan jimat"]],["Mengapakah kita tidak boleh merasa bahan di makmal untuk mengenal pasti sifatnya?",["Sesetengah bahan beracun atau merbahaya","Rasa bukan penunjuk saintifik","Gunakan kertas litmus yang lebih tepat dan selamat"]]]
+});
+MM.push([
+["Kertas Litmus",["Penunjuk yang *berubah warna*","Dua warna: *merah* & *biru*","Titis bahan guna *penitis*, jangan celup terus"]],
+["Perubahan Warna",["*Asid*: litmus biru → *merah*","*Alkali*: litmus merah → *biru*","*Neutral*: kedua-dua *tidak berubah*"]],
+["Rasa & Sentuhan",["Asid: *masam*, perit","Alkali: *pahit*, licin","Neutral: tawar, manis, masin","Kopi pahit tetapi *asid* → rasa *bukan* penunjuk saintifik"]],
+["Contoh Bahan",["Asid: *limau nipis*, asam jawa, cuka, jus oren","Alkali: *sabun*, kapur sirih, ubat gigi, soda bikarbonat","Neutral: *air garam*, air gula, air minuman"]],
+["Pengganti Kertas Litmus",["Ekstrak *kunyit* (hanya kesan pada alkali)","Ekstrak *kubis ungu*","Ekstrak *bunga raya*","Kertas pH"]],
+["Kegunaan",["Bidang *pertanian*, *perubatan*, kesihatan, perindustrian","Cth: ubat gigi, sabun, produk isi rumah"]]
+]);
+
+// ===== UNIT 9: SISTEM SURIA =====
+U.push({t:5,n:"Sistem Suria",q:[
+["Pusat Sistem Suria ialah…",["Matahari","Bumi","Bulan","Musytari"],"Matahari berada di tengah dan dikelilingi oleh ahli Sistem Suria yang lain."],
+["Berapakah bilangan planet dalam Sistem Suria?",["Lapan","Sembilan","Tujuh","Sepuluh"],"Lapan planet: Utarid, Zuhrah, Bumi, Marikh, Musytari, Zuhal, Uranus, Neptun."],
+["Planet yang paling dekat dengan Matahari ialah…",["Utarid","Zuhrah","Bumi","Neptun"],"Utarid ialah planet pertama dari Matahari."],
+["Planet yang paling jauh dari Matahari ialah…",["Neptun","Uranus","Zuhal","Utarid"],"Neptun ialah planet kelapan."],
+["Bumi berada di urutan ke berapa dari Matahari?",["Ketiga","Pertama","Kedua","Keempat"],"Utarid, Zuhrah, kemudian Bumi."],
+["Planet yang berada di antara Bumi dengan Musytari ialah…",["Marikh","Zuhrah","Zuhal","Utarid"],"Urutan: Bumi, Marikh, Musytari."],
+["Bulan ialah contoh…",["Satelit semula jadi","Planet","Komet","Asteroid"],"Bulan beredar mengelilingi Bumi, jadi ia satelit semula jadi."],
+["Objek semula jadi yang beredar mengelilingi sesebuah planet dikenali sebagai…",["Satelit semula jadi","Meteoroid","Matahari","Orbit"],"Bulan ialah satelit semula jadi Bumi."],
+["Asteroid terletak di antara planet…",["Marikh dengan Musytari","Bumi dengan Marikh","Zuhal dengan Uranus","Utarid dengan Zuhrah"],"Asteroid berada di antara Marikh dengan Musytari."],
+["Serpihan batu kecil hasil perlanggaran antara asteroid dikenali sebagai…",["Meteoroid","Komet","Planet","Satelit"],"Meteoroid ialah serpihan batu kecil di ruang angkasa."],
+["Antara berikut, yang manakah BUKAN ahli Sistem Suria?",["Awan","Komet","Asteroid","Meteoroid"],"Ahli Sistem Suria: Matahari, planet, satelit semula jadi, asteroid, meteoroid dan komet."],
+["Pluto kini dikelaskan sebagai…",["Planet kerdil","Planet kesembilan","Bintang","Satelit Bumi"],"Pluto diklasifikasikan semula sebagai planet kerdil pada tahun 2006."],
+["Sumber haba dalam Sistem Suria ialah…",["Matahari","Bulan","Bumi","Neptun"],"Matahari sangat panas dan menjadi sumber haba."],
+["Secara umum, planet yang dekat dengan Matahari…",["Lebih panas","Lebih sejuk","Sama suhu","Tiada suhu"],"Planet dekat Matahari menerima lebih banyak haba."],
+["Planet yang paling panas dalam Sistem Suria ialah…",["Zuhrah","Utarid","Bumi","Marikh"],"Zuhrah paling panas kerana atmosferanya tebal dan memerangkap haba."],
+["Mengapakah Zuhrah lebih panas daripada Utarid walaupun Utarid lebih dekat dengan Matahari?",["Atmosfera Zuhrah tebal dan memerangkap haba","Zuhrah lebih besar daripada Matahari","Zuhrah tiada orbit","Utarid ada banyak air"],"Atmosfera tebal Zuhrah memerangkap haba."],
+["Planet yang paling sejuk dalam Sistem Suria ialah…",["Neptun","Utarid","Zuhrah","Bumi"],"Neptun paling jauh dari Matahari, jadi paling sejuk."],
+["Laluan planet mengelilingi Matahari dipanggil…",["Orbit","Meniskus","Alur","Atmosfera"],"Orbit ialah laluan bayangan planet."],
+["Bentuk orbit planet ialah…",["Elips (bulat bujur)","Segi tiga","Segi empat sama","Garis lurus"],"Orbit berbentuk elips, seakan-akan bujur telur."],
+["Semakin jauh planet dari Matahari, masa peredarannya mengelilingi Matahari…",["Semakin bertambah","Semakin berkurang","Tidak berubah","Menjadi sifar"],"Orbit lebih panjang, jadi masa peredaran lebih lama."],
+["Planet yang mengambil masa paling singkat untuk mengelilingi Matahari ialah…",["Utarid","Neptun","Bumi","Musytari"],"Utarid paling dekat, jadi orbitnya paling pendek."],
+["Masa peredaran Marikh lebih lama daripada Bumi kerana…",["Marikh lebih jauh dari Matahari dan orbitnya lebih panjang","Marikh lebih kecil","Marikh lebih panas","Marikh lebih dekat dengan Matahari"],"Laluan Marikh lebih panjang berbanding Bumi."],
+["Bumi mengambil masa … untuk membuat satu peredaran lengkap mengelilingi Matahari.",["Satu tahun","Satu hari","Satu bulan","Satu minggu"],"Satu peredaran lengkap Bumi = satu Tahun Bumi."],
+["Selain Zuhal, planet yang mempunyai gelang ialah…",["Musytari, Uranus dan Neptun","Utarid dan Zuhrah","Bumi dan Marikh","Tiada planet lain"],"Musytari, Uranus dan Neptun juga mempunyai gelang yang nipis."]
+]});
+X.push({
+b:[["Pusat Sistem Suria ialah ___.","matahari"],["Bulan ialah satelit semula ___ bagi Bumi.","jadi"],["Planet yang paling panas ialah ___.","zuhrah"],["Planet yang paling sejuk ialah ___.","neptun"],["Laluan planet mengelilingi Matahari dipanggil ___.","orbit"],["Asteroid terletak di antara Marikh dengan ___.","musytari"],["Planet yang paling dekat dengan Matahari ialah ___.","utarid"]],
+o:[["Susun planet bermula dari yang paling dekat dengan Matahari",["Utarid","Zuhrah","Bumi","Marikh","Musytari","Zuhal","Uranus","Neptun"]],["Susun planet mengikut masa peredaran, paling singkat dahulu",["Zuhrah","Bumi","Marikh","Zuhal","Neptun"]],["Susun planet mengikut suhu, paling sejuk dahulu",["Neptun","Zuhal","Musytari","Bumi","Zuhrah"]]],
+p:[["Matahari","Pusat dan sumber haba"],["Bulan","Satelit semula jadi Bumi"],["Asteroid","Antara Marikh dengan Musytari"],["Meteoroid","Serpihan hasil perlanggaran asteroid"],["Zuhrah","Planet paling panas"],["Neptun","Planet paling sejuk"],["Orbit","Laluan berbentuk elips"]],
+k:[["Sekiranya Bumi berada di kedudukan planet Uranus, adakah Bumi sesuai untuk kehidupan? Mengapa?",["Tidak sesuai","Bumi akan terlalu jauh dari Matahari","Suhu menjadi terlalu sejuk","Air akan membeku dan tumbuhan tidak dapat hidup"]],["Mengapakah Utarid mengambil masa paling singkat untuk mengelilingi Matahari?",["Utarid paling dekat dengan Matahari","Orbitnya paling pendek","Semakin dekat, semakin singkat masa peredaran"]],["Dalam aktiviti berjalan mengelilingi tiang dengan tali, apakah hubungan panjang tali dengan masa peredaran?",["Semakin panjang tali, semakin jauh dari pusat","Semakin jauh dari pusat, semakin panjang laluan bulatan","Semakin lama masa untuk satu peredaran lengkap","Sama seperti planet yang jauh dari Matahari"]],["Bandingkan masa peredaran planet lain dengan Bumi dalam unit Tahun Bumi.",["Utarid dan Zuhrah: kurang daripada 1 Tahun Bumi","Bumi: 1 Tahun Bumi","Marikh hingga Neptun: lebih daripada 1 Tahun Bumi","Neptun paling lama kerana paling jauh"]]]
+});
+MM.push([
+["Ahli Sistem Suria",["*Matahari* (pusat)","8 *planet*","*Satelit semula jadi*: cth Bulan (Bumi)","*Asteroid*: antara Marikh & Musytari","*Meteoroid*: serpihan perlanggaran asteroid","*Komet*","Pluto: *planet kerdil* (2006)"]],
+["Urutan Planet",["*Utarid* → Zuhrah → *Bumi* → Marikh","Musytari → *Zuhal* (bergelang) → Uranus → *Neptun*","Bumi: planet ke-*3*"]],
+["Suhu Planet",["Matahari: *sumber haba*","Dekat Matahari → *lebih panas*","Jauh → *lebih sejuk*","*Zuhrah* paling panas: atmosfera tebal","*Neptun* paling sejuk"]],
+["Orbit",["Laluan planet mengelilingi Matahari","Bentuk *elips* (bulat bujur)"]],
+["Masa Peredaran",["Makin *jauh* → orbit makin *panjang* → masa makin *lama*","*Utarid* paling singkat","Bumi: *1 Tahun Bumi*","Marikh lebih lama daripada Bumi"]]
+]);
+
+// ===== UNIT 10: MESIN =====
+U.push({t:6,n:"Mesin",q:[
+["Takal ialah contoh…",["Mesin ringkas","Mesin kompleks","Planet","Penunjuk"],"Takal ialah mesin ringkas yang memudahkan beban diangkat."],
+["Takal memudahkan beban diangkat ke atas dengan menggunakan…",["Daya yang kecil","Daya yang sangat besar","Air","Elektrik sahaja"],"Takal membolehkan kita mengangkat beban dengan daya yang kecil."],
+["Kren mengangkat bahan binaan dengan bantuan…",["Takal","Kertas litmus","Silinder penyukat","Kanta tangan"],"Kren menggunakan takal untuk mengangkat bahan binaan."],
+["Takal tetap mempunyai satu…",["Roda beralur","Planet","Gigi taring","Meniskus"],"Roda beralur membolehkan tali melaluinya."],
+["Bahagian takal tempat tali melalui dipanggil…",["Alur","Gandar","Beban","Tiang"],"Tali berada di dalam alur pada roda."],
+["Batang yang menjadi paksi putaran roda takal dipanggil…",["Gandar","Alur","Tali","Lengan"],"Roda berputar pada gandar."],
+["Antara berikut, yang manakah komponen takal tetap?",["Roda, alur, gandar dan tali","Enamel, dentin dan gusi","Matahari dan planet","Kertas litmus merah dan biru"],"Takal tetap terdiri daripada roda, alur, gandar dan tali."],
+["Apabila tali pada takal tetap ditarik ke bawah, beban akan…",["Terangkat ke atas","Turun ke bawah","Tidak bergerak","Bergerak ke kiri"],"Tarikan ke bawah mengangkat beban ke atas melalui takal tetap."],
+["Model kren mempunyai bahagian tapak, tiang, lengan, takal dan…",["Tali","Gigi","Spora","Orbit"],"Tali disambungkan pada takal untuk mengangkat beban."],
+["Bendera dinaikkan ke puncak tiang menggunakan…",["Takal","Tuas","Skru","Baji"],"Takal pada tiang bendera memudahkan bendera dinaikkan."],
+["Apakah yang akan berlaku jika tiang bendera tidak mempunyai takal?",["Sukar menaikkan bendera ke puncak tiang","Bendera naik lebih mudah","Bendera bertukar warna","Tiang menjadi lebih tinggi"],"Tanpa takal, seseorang perlu memanjat tiang."],
+["Menimba air dari perigi menggunakan takal adalah lebih mudah kerana…",["Kita menarik tali ke bawah untuk mengangkat baldi","Baldi menjadi lebih ringan","Air menjadi lebih sedikit","Perigi menjadi cetek"],"Menarik ke bawah lebih mudah daripada mengangkat terus ke atas."],
+["Antara berikut, yang manakah BUKAN kegunaan takal?",["Mengukur isi padu cecair","Menaikkan bendera","Menarik pukat","Mengangkat bahan binaan"],"Isi padu cecair diukur dengan silinder penyukat."],
+["Kereta kabel boleh bergerak kerana adanya…",["Takal","Kertas litmus","Gliserin","Meniskus"],"Kereta kabel menggunakan takal untuk bergerak."],
+["Selain takal tetap, jenis takal yang lain ialah…",["Takal bergerak dan takal bergabung","Takal planet","Takal asid","Takal susu"],"Terdapat takal tetap, takal bergerak dan takal bergabung."],
+["Di pelabuhan, takal pada kren memudahkan kerja…",["Memunggah kontena dari kapal ke lori","Menanam pokok","Menguji kertas litmus","Mengukur luas"],"Kren pelabuhan mengangkat kontena yang berat."],
+["Langkah pertama mereka cipta model takal ialah…",["Mengenal pasti masalah","Membina model","Menguji model","Mewarna model"],"Proses reka cipta bermula dengan mengenal pasti masalah."],
+["Penduduk pangsapuri perlu mengangkat air ke tingkat atas. Mesin ringkas yang sesuai ialah…",["Takal","Kanta tangan","Jam randik","Piring petri"],"Model takal tetap boleh mengangkat air ke tingkat atas."],
+["Bahan yang sesuai untuk membina model takal ialah…",["Bahan kitar semula seperti kotak, botol, straw dan lidi","Bahan kimia","Kertas litmus","Gliserin"],"Bahan kitar semula murah dan mesra alam."],
+["Nelayan menggunakan takal untuk…",["Menarik pukat","Menimbang ikan","Menangkap rama-rama","Menguji air laut"],"Takal memudahkan pukat yang berat ditarik."]
+]});
+X.push({
+b:[["Takal ialah sejenis mesin ___.","ringkas"],["Tali pada takal melalui ___ pada roda.","alur"],["Roda takal berputar pada ___.","gandar"],["Apabila tali ditarik ke bawah, beban akan terangkat ke ___.","atas"],["Takal pada tiang ___ memudahkan kita menaikkan bendera.","bendera"],["Selain takal tetap, ada takal bergerak dan takal ___.","bergabung"]],
+o:[["Susun langkah mereka cipta model takal",["Mengenal pasti masalah","Menjana idea","Membuat lakaran idea","Menyediakan alat dan bahan","Membina model takal","Menguji model takal"]],["Susun cara takal tetap mengangkat beban",["Beban diikat pada hujung tali","Tali melalui alur pada roda takal","Tali ditarik ke bawah","Beban terangkat ke atas"]]],
+p:[["Roda","Bahagian yang berputar"],["Alur","Laluan tali"],["Gandar","Paksi roda"],["Tali","Ditarik untuk mengangkat beban"],["Tiang bendera","Menaikkan bendera"],["Perigi","Menimba air"],["Kren pelabuhan","Memunggah kontena"]],
+k:[["Bagaimanakah takal dapat memindahkan kontena yang berat daripada kapal ke lori dengan mudah?",["Kren di pelabuhan menggunakan gabungan beberapa takal","Takal mengurangkan daya yang diperlukan","Kontena diangkat, dipindahkan dan diturunkan ke atas lori","Kerja menjadi cepat dan selamat"]],["Bagaimanakah proses pembinaan sesebuah bangunan tanpa menggunakan takal?",["Bahan binaan perlu diangkat secara manual","Kerja menjadi sangat sukar dan lambat","Lebih ramai pekerja diperlukan","Risiko kemalangan lebih tinggi"]],["Apakah perbezaan menimba air dari perigi dengan dan tanpa takal? Yang manakah lebih mudah?",["Dengan takal lebih mudah","Tali ditarik ke bawah menggunakan daya yang kecil","Tanpa takal, baldi perlu diangkat terus ke atas","Tanpa takal lebih memenatkan"]],["Cadangkan satu cara menggunakan takal di rumah atau sekolah.",["Mengangkat bakul pakaian ke tingkat atas","Menaikkan langsir atau bidai tingkap","Menaikkan bendera sekolah","Mengangkat baldi air semasa gotong-royong"]]]
+});
+MM.push([
+["Takal",["Mesin *ringkas*","Angkat beban dengan *daya kecil*","Cth: kren, kereta kabel"]],
+["Bahagian Takal Tetap",["*Roda* beralur","*Alur*: laluan tali","*Gandar*: paksi roda","*Tali* + beban"]],
+["Cara Berfungsi",["Tali ditarik *ke bawah*","Beban terangkat *ke atas*","Model kren: tapak, tiang, lengan, takal, tali"]],
+["Kegunaan Takal",["Menaikkan *bendera*","Menimba air dari *perigi*","Menarik *pukat*","Mengangkat bahan binaan (*kren*)"]],
+["Jenis Takal",["*Takal tetap*","*Takal bergerak*","*Takal bergabung*","Pelabuhan: punggah *kontena*","Tapak pembinaan: angkat bahan binaan"]],
+["Reka Cipta Model",["Kenal pasti *masalah* → jana idea → *lakar*","Sedia alat & bahan → *bina* → uji","Guna bahan *kitar semula*"]]
+]);
+
+// ---------- DOODLE HELPERS ----------
+const ae=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n1=v=>Math.round(v*10)/10;
+const SV=(h,b,t)=>`<svg class="dzs" viewBox="0 0 360 ${h}" role="img" aria-label="${ae(t)}">${b}</svg>`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${o.s||14}" class="hw${o.c!=null?" t"+o.c:""}"${o.w?' font-weight="700"':""}>${ae(t)}</text>`;
+const K=c=>c==null?"ink":"s"+c;
+const R=(x,y,w,h,c,r=10,o="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${K(c)} ${c==null?"":"f"+c}" fill="${c==null?"var(--paper)":""}" stroke-width="2.2" filter="url(#rgh)" ${o}/>`;
+const P=(d,c,w=2.2,f="none",o="")=>`<path d="${d}" class="${K(c)}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const PF=(d,c,w=2.2,o="")=>`<path d="${d}" class="${K(c)} f${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const CI=(x,y,r,c,f,w=2.2)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${K(c)}${f?" "+f:""}" ${f?"":'fill="none"'} stroke-width="${w}"/>`;
+const AR=(x1,y1,x2,y2,c,w=2.4)=>{const a=Math.atan2(y2-y1,x2-x1),h=9,p=t=>`${n1(x2-h*Math.cos(a+t))} ${n1(y2-h*Math.sin(a+t))}`;return P(`M${x1} ${y1} L${x2} ${y2} M${p(.5)} L${x2} ${y2} L${p(-.5)}`,c,w)};
+const arc=(cx,cy,r,a0,a1)=>{const p=a=>`${n1(cx+r*Math.cos(a*Math.PI/180))} ${n1(cy+r*Math.sin(a*Math.PI/180))}`;return `M${p(a0)} A${r} ${r} 0 0 1 ${p(a1)}`};
+const chipW=(t,s)=>t.length*s*.47+22;
+const chips=(L,y,o={})=>{const s=o.s||13,g=8,ws=L.map(t=>chipW(t,s)),tot=ws.reduce((a,b)=>a+b,0)+g*(L.length-1);let x=180-tot/2,out="";
+  L.forEach((t,i)=>{const c=o.cyc?i%6:(o.c??0);out+=`<rect x="${n1(x)}" y="${y}" width="${n1(ws[i])}" height="${s+14}" rx="${(s+14)/2}" class="s${c} f${c}" stroke-width="1.8"/>`+T(n1(x+ws[i]/2),y+s+3,t,{s,c});x+=ws[i]+g});return out};
+const sunD=(x,y,r)=>CI(x,y,r,3,"f3",2.4)+[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return P(`M${n1(x+c*(r+5))} ${n1(y+s*(r+5))} L${n1(x+c*(r+13))} ${n1(y+s*(r+13))}`,3,2.4)}).join("");
+const leafD=(x,y,dir,c=0)=>{const d=dir;return PF(`M${x} ${y} C${x+d*10} ${y-16} ${x+d*38} ${y-16} ${x+d*50} ${y} C${x+d*38} ${y+14} ${x+d*10} ${y+14} ${x} ${y}Z`,c,2.2)+P(`M${x} ${y} L${x+d*44} ${y}`,c,1.4)};
+const fishD=(x,y,c=5)=>`<ellipse cx="${x}" cy="${y}" rx="24" ry="13" class="s${c} f${c}" stroke-width="2.2"/>`+PF(`M${x+22} ${y} L${x+36} ${y-11} L${x+36} ${y+11}Z`,c)+`<circle cx="${x-14}" cy="${y-3}" r="2.2" class="inkf"/>`+P(`M${x-6} ${y-9} Q${x-1} ${y} ${x-6} ${y+9} M${x-1} ${y-9} Q${x+4} ${y} ${x-1} ${y+9}`,c,1.8);
+const lungD=(x,y,c=2,k=1)=>{const s=v=>n1(v*k);return P(`M${x} ${y-s(26)} V${y-s(12)} M${x} ${y-s(12)} L${x-s(6)} ${y-s(4)} M${x} ${y-s(12)} L${x+s(6)} ${y-s(4)}`,null,2)+PF(`M${x-s(4)} ${y-s(10)} C${x-s(24)} ${y-s(14)} ${x-s(28)} ${y+s(10)} ${x-s(24)} ${y+s(20)} C${x-s(18)} ${y+s(26)} ${x-s(6)} ${y+s(22)} ${x-s(4)} ${y+s(14)}Z`,c)+PF(`M${x+s(4)} ${y-s(10)} C${x+s(20)} ${y-s(12)} ${x+s(24)} ${y+s(8)} ${x+s(20)} ${y+s(18)} C${x+s(15)} ${y+s(23)} ${x+s(6)} ${y+s(20)} ${x+s(4)} ${y+s(13)}Z`,c)};
+const quad=(x,y,c,title,ex,draw)=>R(x,y,165,100,c,14)+T(x+12,y+26,title,{a:"start",s:16,w:1,c})+ex.map((t,i)=>T(x+12,y+52+i*17,t,{a:"start",s:12.5})).join("")+draw(x+122,y+56);
+
+const ART=[
+// 1 Kemahiran saintifik
+()=>{let b=T(180,20,"Memerhati: guna semua deria",{s:15,w:1})+chips(["lihat","dengar","hidu","rasa","sentuh"],30,{s:13,cyc:1});
+  b+=T(180,84,"Membuat inferens",{s:15,w:1});
+  [["Pemerhatian","daun kuning, layu",2,8],["Penerangan","tanah nampak kering",4,128],["Inferens","mungkin kurang air",1,248]].forEach(([h,t,c,x])=>{b+=R(x,94,104,56,c,12)+T(x+52,116,h,{s:14,w:1,c})+T(x+52,137,t,{s:12})});
+  b+=AR(113,122,126,122,null,2)+AR(233,122,246,122,null,2);
+  b+=T(180,180,"Meramal ikut pola",{s:15,w:1});
+  for(let i=0;i<6;i++){const x=70+i*36;b+=i<5?CI(x,206,12,i%2?2:1,i%2?"F2":"F1",2):`<circle cx="${x}" cy="206" r="12" class="ink" fill="none" stroke-width="2" stroke-dasharray="4 3"/>`+T(x,211,"?",{s:15,w:1})}
+  b+=T(180,236,"Mengukur panjang: mula di senggat 0",{s:15,w:1});
+  b+=`<rect x="40" y="268" width="280" height="30" rx="3" class="s3 f3" stroke-width="2" filter="url(#rgh)"/>`;
+  for(let i=0;i<=10;i++){const x=50+i*26;b+=P(`M${x} 298 V${i%5?288:282}`,null,1.6)+(i%2?"":T(x,314,String(i),{s:11}))}
+  b+=`<rect x="50" y="254" width="234" height="9" rx="2" class="s0 F0" stroke-width="1.5"/>`+PF("M284 254 L298 258.5 L284 263Z",3)+P("M50 252 V302",1,2,"none",'stroke-dasharray="3 3"');
+  return {cap:"Memerhati, membuat inferens, meramal dan mengukur",svg:SV(322,b,"Kemahiran proses sains")}},
+// 2 Peraturan bilik sains
+()=>{let b="";
+  [["Sebelum",0,8],["Semasa",2,125],["Selepas",4,242]].forEach(([h,c,x])=>{b+=R(x,10,110,196,c,14)+T(x+55,34,h,{s:16,w:1,c})});
+  b+=`<rect x="20" y="48" width="34" height="62" rx="2" class="s0 f0" stroke-width="2"/><circle cx="48" cy="80" r="2.5" class="inkf"/>`+`<rect x="64" y="52" width="42" height="34" rx="2" class="ink" fill="none" stroke-width="2"/>`+P("M85 52 V86 M64 69 H106",null,1.6);
+  b+=T(63,128,"buka pintu",{s:12.5})+T(63,144,"dan tingkap",{s:12.5});
+  b+=P("M28 170 Q30 154 46 154 L60 154 Q66 160 80 162 Q96 164 98 174 L98 178 L28 178Z",0,2,"none")+P("M44 156 L50 164 M52 156 L58 164",0,1.4);
+  b+=T(63,196,"kasut bertutup",{s:12.5,w:1,c:0});
+  b+=P("M160 56 V100 Q160 108 168 108 H196 Q204 108 204 100 V56",null,2.2,"none",'filter="url(#rgh)"')+`<rect x="163" y="80" width="38" height="25" rx="5" class="f2"/>`+P("M156 56 H208",null,2);
+  b+=T(180,128,"ambil dengan",{s:12.5})+T(180,144,"cermat & tertib",{s:12.5,w:1,c:2});
+  b+=T(180,170,"tidak berlari,",{s:12.5})+T(180,186,"makan atau minum",{s:12.5});
+  b+=CI(297,72,20,3,"f3",2.2)+P("M289 92 H305 M290 99 H304 M292 106 H302",null,2)+P("M276 52 L318 96",1,3);
+  b+=T(297,128,"tutup suis",{s:12.5})+T(297,144,"kipas & lampu",{s:12.5,w:1,c:4});
+  b+=T(297,170,"bersihkan",{s:12.5})+T(297,186,"peralatan",{s:12.5});
+  b+=chips(["beg di luar","tak makan & minum","lapor kepada guru"],220,{s:12.5,c:1});
+  return {cap:"Peraturan bilik sains: sebelum, semasa dan selepas aktiviti",svg:SV(254,b,"Peraturan bilik sains")}},
+// 3 Manusia
+()=>{let b="";
+  b+=`<path d="M22 102 Q40 92 52 100 L58 118 Q86 108 112 118 L118 100 Q132 92 150 102 L150 124 L22 124Z" class="s1 f1" stroke-width="2" stroke-linejoin="round"/>`;
+  b+=PF("M40 46 Q40 22 62 24 Q74 34 86 26 Q98 34 110 24 Q132 22 130 46 L126 96 L120 168 Q113 182 106 168 L98 112 Q86 104 74 112 L66 168 Q59 182 52 168 L44 96Z",5,2.4);
+  b+=PF("M50 50 Q52 36 64 38 Q76 46 86 40 Q96 46 108 38 Q120 36 120 50 L116 100 L111 160 Q108 168 105 160 L98 106 Q86 98 72 106 L65 160 Q62 168 59 160 L54 100Z",3,1.6);
+  b+=PF("M72 58 Q86 52 100 58 L98 98 L106 150 Q105 156 103 150 L92 104 Q86 100 80 104 L67 150 Q65 156 64 150 L74 98Z",1,1.4);
+  b+=P("M84 62 L76 104 L67 146",3,1.6)+P("M90 62 L96 104 L104 146",2,1.6);
+  b+=P("M128 34 L150 24",null,1.2)+T(152,28,"enamel",{s:13,a:"start",c:5,w:1});
+  b+=P("M112 70 L150 62",null,1.2)+T(152,66,"dentin",{s:13,a:"start",c:3,w:1});
+  b+=P("M138 110 L156 112",null,1.2)+T(158,116,"gusi",{s:13,a:"start",c:1,w:1});
+  b+=P("M78 90 L14 70",null,1.2)+T(8,64,"saraf",{s:13,a:"start",c:3,w:1});
+  b+=P("M100 132 L70 176",null,1.2)+T(30,190,"salur darah",{s:13,a:"start",c:2,w:1});
+  b+=T(86,216,"Struktur gigi",{s:14,w:1});
+  ["Mulut","Esofagus","Perut","Usus","Dubur"].forEach((t,i)=>{const y=14+i*42;b+=R(214,y,132,30,i%6,10)+T(280,y+20,t,{s:14,w:1,c:i});if(i<4)b+=AR(280,y+31,280,y+41,null,1.8)});
+  b+=T(280,232,"nutrien diserap di usus",{s:12,c:3});
+  b+=chips(["kacip: potong","taring: koyak","geraham: lumat"],248,{s:12.5,cyc:1});
+  return {cap:"Struktur gigi dan urutan aliran makanan",svg:SV(282,b,"Gigi dan pencernaan")}},
+// 4 Haiwan
+()=>{let b="";
+  const jaw=(x,c,set)=>{let s=P(`M${x+6} 70 Q${x+56} 58 ${x+106} 70`,1,3);let cx=x+12;
+    set.forEach(([k,n])=>{for(let i=0;i<n;i++){
+      if(k==="k"){s+=`<rect x="${cx}" y="70" width="8" height="20" rx="2" class="ink" fill="var(--paper)" stroke-width="1.6"/>`;cx+=10}
+      else if(k==="t"){s+=P(`M${cx} 70 L${cx+6} 100 L${cx+12} 70Z`,null,1.6,"var(--paper)");cx+=14}
+      else if(k==="T"){s+=P(`M${cx} 70 L${cx+7} 112 L${cx+14} 70Z`,1,2,"var(--paper)");cx+=16}
+      else if(k==="g"){s+=`<rect x="${cx}" y="70" width="15" height="16" rx="3" class="ink" fill="var(--paper)" stroke-width="1.6"/>`+P(`M${cx+3} 82 L${cx+7.5} 78 L${cx+12} 82`,null,1.2);cx+=17}
+      else if(k==="G"){s+=`<rect x="${cx}" y="70" width="15" height="20" rx="3" class="s0" fill="var(--paper)" stroke-width="2"/>`+P(`M${cx+3} 84 H${cx+12}`,0,1.4);cx+=17}}
+      cx+=3});return s};
+  [["Herbivor",0,8,[["k",3],["G",3]],"geraham besar","arnab, lembu"],["Karnivor",1,125,[["k",2],["T",2],["g",1]],"taring tajam","harimau, helang"],["Omnivor",3,242,[["k",2],["t",1],["g",3]],"3 jenis gigi","ayam, monyet"]].forEach(([h,c,x,set,ft,ex])=>{
+    b+=R(x,10,110,214,c,14)+T(x+55,34,h,{s:16,w:1,c})+T(x+55,52,c===0?"tumbuhan sahaja":c===1?"haiwan lain sahaja":"tumbuhan + haiwan",{s:11.5})+jaw(x,c,set)+T(x+55,140,ft,{s:11.5,w:1,c})+T(x+55,206,ex,{s:11.5});
+    b+=c===0?leafD(x+30,168,1,0):c===1?fishD(x+56,170,1):leafD(x,168,1,0)+fishD(x+70,170,5)});
+  return {cap:"Tabiat pemakanan dan kegigian haiwan",svg:SV(234,b,"Kegigian haiwan")}},
+// 5 Tumbuhan
+()=>{let b="";const box=(i,h,ex,c,draw)=>{const x=8+(i%3)*118,y=8+Math.floor(i/3)*122;return R(x,y,110,114,c,14)+draw(x+55,y+48)+T(x+55,y+92,h,{s:h.length>14?11.5:13,w:1,c})+T(x+55,y+107,ex,{s:11})};
+  const gnd=(x,y)=>P(`M${x-40} ${y} H${x+40}`,3,2);
+  const lf=(x,y,d,c=0)=>PF(`M${x} ${y} Q${x+d*8} ${y-10} ${x+d*18} ${y-4} Q${x+d*10} ${y+4} ${x} ${y}Z`,c,1.6);
+  b+=box(0,"Biji benih","cili, betik",3,(x,y)=>gnd(x,y+10)+`<ellipse cx="${x}" cy="${y+20}" rx="12" ry="7" class="s3 F3" stroke-width="1.6"/>`+P(`M${x} ${y+14} V${y-22}`,0,2)+lf(x,y-14,1)+lf(x,y-20,-1));
+  b+=box(1,"Anak pokok","pisang, keladi",0,(x,y)=>gnd(x,y+16)+P(`M${x-14} ${y+16} V${y-30}`,0,3)+lf(x-14,y-26,1)+lf(x-14,y-30,-1)+lf(x-14,y-12,1)+P(`M${x+20} ${y+16} V${y-2}`,0,2)+lf(x+20,y-2,1)+lf(x+20,y,-1));
+  b+=box(2,"Batang bawah tanah","bawang, kentang",4,(x,y)=>gnd(x,y)+PF(`M${x} ${y-2} Q${x-18} ${y+6} ${x-12} ${y+20} Q${x} ${y+28} ${x+12} ${y+20} Q${x+18} ${y+6} ${x} ${y-2}Z`,4,1.8)+P(`M${x-6} ${y+26} L${x-10} ${y+34} M${x} ${y+28} V${y+36} M${x+6} ${y+26} L${x+10} ${y+34}`,3,1.4)+P(`M${x} ${y-2} L${x-6} ${y-32} M${x} ${y-2} L${x+4} ${y-34}`,0,2.2));
+  b+=box(3,"Spora","cendawan, paku pakis",5,(x,y)=>PF(`M${x-30} ${y} Q${x} ${y-40} ${x+30} ${y}Z`,1,2)+`<rect x="${x-7}" y="${y}" width="14" height="22" rx="4" class="ink" fill="var(--paper)" stroke-width="1.8"/>`+[[-20,10],[18,14],[-14,22],[24,26],[-26,28]].map(([a,c])=>`<circle cx="${x+a}" cy="${y+c}" r="2" class="F1"/>`).join(""));
+  b+=box(4,"Keratan batang","ubi kayu, bunga kertas",2,(x,y)=>gnd(x,y+8)+P(`M${x-4} ${y+24} L${x+4} ${y-26}`,3,4)+P(`M${x-4} ${y+22} l-8 8 M${x-3} ${y+22} l6 9`,3,1.2)+lf(x+3,y-22,1)+lf(x+2,y-16,-1));
+  b+=box(5,"Daun","setawar, lidah jin",0,(x,y)=>PF(`M${x-30} ${y+10} Q${x-10} ${y-30} ${x+30} ${y-10} Q${x+10} ${y+20} ${x-30} ${y+10}Z`,0,2)+P(`M${x-30} ${y+10} L${x+28} ${y-9}`,0,1.2)+[[-6,14],[16,4]].map(([a,c])=>P(`M${x+a} ${y+c} v6 M${x+a} ${y+c+2} l-5 -4 M${x+a} ${y+c+2} l5 -4`,0,1.6)).join(""));
+  b+=T(180,268,"Teknologi pembiakan",{s:14,w:1})+chips(["kultur tisu: pisang, orkid","tut: mangga, limau kasturi"],278,{s:12.5,cyc:1});
+  return {cap:"Enam cara pembiakan tumbuh-tumbuhan",svg:SV(310,b,"Cara pembiakan tumbuhan")}},
+// 6 Pengukuran
+()=>{let b=T(64,18,"Luas",{s:15,w:1,c:0});
+  for(let r=0;r<2;r++)for(let c=0;c<3;c++)b+=`<rect x="${16+c*32}" y="${30+r*32}" width="32" height="32" class="s0 f0" stroke-width="1.8"/>`+T(32+c*32,51+r*32,String(r*3+c+1),{s:12});
+  b+=T(64,112,"3 cm × 2 cm",{s:12})+T(64,130,"= 6 cm²",{s:15,w:1,c:0});
+  b+=T(196,18,"Isi padu",{s:15,w:1,c:4});
+  const X0=160,Y0=56,S=60,d=[24,-16];
+  b+=`<path d="M${X0} ${Y0} h${S} l${d[0]} ${d[1]} h${-S} Z" class="s4 f4" stroke-width="2"/><path d="M${X0+S} ${Y0} l${d[0]} ${d[1]} v${S} l${-d[0]} ${-d[1]} Z" class="s4 f4" stroke-width="2" opacity=".85"/><rect x="${X0}" y="${Y0}" width="${S}" height="${S}" class="s4 f4" stroke-width="2"/>`;
+  b+=P(`M${X0+30} ${Y0} V${Y0+S} M${X0} ${Y0+30} H${X0+S} M${X0+30} ${Y0} l24 -16 M${X0+12} ${Y0-8} h${S} M${X0+S+12} ${Y0-8} v${S} M${X0+S} ${Y0+30} l24 -16`,4,1.4);
+  b+=T(196,136,"8 kubus 1 cm³",{s:12})+T(196,154,"= 8 cm³",{s:15,w:1,c:4});
+  b+=P("M292 20 V130 Q292 138 300 138 H324 Q332 138 332 130 V20",null,2.2,"none",'filter="url(#rgh)"');
+  b+=`<path d="M294 70 Q312 80 330 70 V130 Q330 136 324 136 H300 Q294 136 294 130Z" class="f2"/>`+P("M294 70 Q312 80 330 70",2,2);
+  for(let i=0;i<5;i++)b+=P(`M292 ${40+i*20} h8`,null,1.2);
+  b+=`<ellipse cx="262" cy="77" rx="9" ry="6" class="ink" fill="var(--paper)" stroke-width="1.6"/><circle cx="264" cy="77" r="2.6" class="inkf"/>`+P("M272 77 H340",1,1.4,"none",'stroke-dasharray="4 3"');
+  b+=T(312,160,"aras mata",{s:11.5,c:1})+T(312,175,"= meniskus",{s:11.5,c:1});
+  b+=T(180,206,"Sesaran air (pepejal tidak sekata)",{s:15,w:1});
+  [[60,20,"awal 20 mℓ",false],[180,30,"akhir 30 mℓ",true]].forEach(([x,ml,t,stone])=>{const top=300-ml*2.6;
+    b+=P(`M${x-22} 224 V296 Q${x-22} 304 ${x-14} 304 H${x+14} Q${x+22} 304 ${x+22} 296 V224`,null,2.2,"none",'filter="url(#rgh)"')+`<rect x="${x-20}" y="${top}" width="40" height="${302-top}" rx="4" class="f2"/>`+P(`M${x-20} ${top} H${x+20}`,2,1.8)+T(x,322,t,{s:12.5,w:1});
+    if(stone)b+=P(`M${x} 214 V284`,null,1)+PF(`M${x-10} 290 Q${x-12} 280 ${x-2} 279 Q${x+10} 278 ${x+10} 288 Q${x+6} 298 ${x-4} 297Z`,3,1.6)});
+  b+=AR(92,262,146,262,null,2)+T(290,262,"30 − 20",{s:14})+T(290,284,"= 10 mℓ",{s:15,w:1,c:2});
+  return {cap:"Mengukur luas, isi padu kotak, cecair dan pepejal tidak sekata",svg:SV(330,b,"Pengukuran")}},
+// 7 Ketumpatan
+()=>{let b=P("M16 30 V186 H344 V30",null,2.4,"none",'filter="url(#rgh)"')+`<rect x="18" y="64" width="324" height="120" class="f2"/>`+P("M18 64 Q60 58 100 64 T180 64 T260 64 T342 64",2,2);
+  b+=T(180,22,"Kurang tumpat → TIMBUL",{s:14,w:1,c:0});
+  b+=`<rect x="40" y="52" width="40" height="18" rx="3" class="s3 F3" stroke-width="1.6"/>`+T(60,92,"gabus",{s:12});
+  b+=CI(150,58,11,null,"",2)+T(150,92,"bola pingpong",{s:12});
+  b+=`<rect x="226" y="50" width="56" height="22" rx="4" class="s3 f3" stroke-width="1.8"/>`+[[236,58],[250,64],[264,57],[274,65]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" class="ink" fill="none" stroke-width="1.2"/>`).join("")+T(254,92,"span (rongga udara)",{s:12});
+  b+=T(180,124,"Lebih tumpat → TENGGELAM",{s:14,w:1,c:1});
+  b+=`<ellipse cx="60" cy="178" rx="16" ry="5" class="s3 F3" stroke-width="1.4"/>`+T(60,160,"syiling",{s:12});
+  b+=CI(150,174,9,2,"F2",1.6)+T(150,156,"guli",{s:12});
+  b+=`<rect x="232" y="166" width="44" height="18" rx="4" class="s0 f0" stroke-width="1.8"/>`+T(254,156,"sabun",{s:12});
+  b+=T(180,214,"Air jadi lebih tumpat: tambah garam / gula",{s:14,w:1});
+  [[100,"air biasa",false],[260,"air garam",true]].forEach(([x,t,salt])=>{
+    b+=P(`M${x-34} 226 V292 Q${x-34} 300 ${x-26} 300 H${x+26} Q${x+34} 300 ${x+34} 292 V226`,null,2.2,"none",'filter="url(#rgh)"')+`<rect x="${x-32}" y="240" width="64" height="58" rx="5" class="${salt?"f4":"f2"}"/>`;
+    b+=`<circle cx="${x}" cy="${salt?244:288}" r="9" class="s4 F4" stroke-width="1.4"/>`+T(x,318,t+(salt?": anggur timbul":": anggur tenggelam"),{s:12.5,w:1,c:salt?0:1});
+    if(salt)b+=[[x-18,270],[x+14,282],[x-6,290],[x+20,262]].map(([a,c])=>`<rect x="${a}" y="${c}" width="3" height="3" class="inkf"/>`).join("")});
+  return {cap:"Objek timbul dan tenggelam bergantung pada ketumpatan",svg:SV(326,b,"Ketumpatan")}},
+// 8 Asid dan alkali
+()=>{let b="";
+  b+=T(46,82,"Litmus",{s:13,w:1})+T(46,98,"biru",{s:13,w:1,c:2})+T(46,158,"Litmus",{s:13,w:1})+T(46,174,"merah",{s:13,w:1,c:1});
+  const strip=(x,y,c)=>`<rect x="${x}" y="${y}" width="16" height="44" rx="3" class="s${c} F${c}" stroke-width="1.4"/>`;
+  [["Asid",1,100,[1,null]],["Alkali",2,190,[null,2]],["Neutral",0,280,[null,null]]].forEach(([h,c,x,res])=>{
+    b+=R(x-8,14,82,200,c,12)+T(x+33,38,h,{s:15,w:1,c});
+    [[2,66],[1,140]].forEach(([orig,y],i)=>{const r=res[i];b+=strip(x+2,y,orig)+AR(x+24,y+22,x+42,y+22,null,1.8)+strip(x+48,y,r==null?orig:r)+T(x+33,y+62,r==null?"tiada ubah":"→ "+(r===1?"merah":"biru"),{s:11,w:r!=null?1:0,c:r==null?null:r})});
+  });
+  b+=chips(["limau nipis","cuka"],226,{s:12,c:1})+chips(["sabun","kapur sirih","ubat gigi"],256,{s:12,c:2})+chips(["air garam","air gula"],286,{s:12,c:0});
+  b+=T(28,246,"asid",{s:11,c:1,a:"start"})+T(28,276,"alkali",{s:11,c:2,a:"start"})+T(28,306,"neutral",{s:11,c:0,a:"start"});
+  return {cap:"Perubahan warna kertas litmus",svg:SV(316,b,"Kertas litmus")}},
+// 9 Sistem suria
+()=>{let b=`<circle cx="-14" cy="120" r="50" class="s3 F3" stroke-width="2.4"/>`+T(14,124,"Matahari",{s:12,a:"start",w:1});
+  const pl=[["Utarid",84,4,3],["Zuhrah",106,6,3],["Bumi",130,6.5,2],["Marikh",154,5,1],["Musytari",200,14,3],["Zuhal",246,11,3],["Uranus",288,8,5],["Neptun",326,8,2]];
+  pl.forEach(([n,x,r,c],i)=>{b+=P(arc(-14,120,x+14,-20,20),null,1,"none",'stroke-dasharray="3 4" opacity=".55"');
+    b+=CI(x,120,r,c,"F"+c,1.4);if(n==="Zuhal")b+=`<ellipse cx="${x}" cy="120" rx="19" ry="5" class="s3" fill="none" stroke-width="2"/>`;
+    b+=T(x,i%2?(120+r+18):(120-r-9),n,{s:11.5,w:1,c})});
+  
+  for(let i=0;i<9;i++){const a=(-20+i*5)*Math.PI/180;b+=`<circle cx="${n1(-14+(177+(i%3)*3)*Math.cos(a))}" cy="${n1(120+(177+(i%3)*3)*Math.sin(a))}" r="1.6" class="inkf"/>`}
+  b+=T(186,56,"asteroid",{s:11,c:4});
+  b+=T(180,256,"Dekat Matahari → lebih panas · jauh → lebih sejuk",{s:12.5,w:1});
+  b+=T(180,276,"Zuhrah paling panas (atmosfera tebal) · Neptun paling sejuk",{s:12,c:1});
+  b+=T(180,298,"Makin jauh → orbit makin panjang → masa peredaran makin lama",{s:12,c:4,w:1});
+  return {cap:"Lapan planet beredar mengelilingi Matahari mengikut orbit",svg:SV(310,b,"Sistem Suria")}},
+// 10 Mesin
+()=>{let b=`<rect x="110" y="14" width="140" height="14" rx="3" class="s3 f3" stroke-width="2" filter="url(#rgh)"/>`+P("M180 28 V58",null,2.4);
+  b+=CI(180,76,36,null,"",2.4)+CI(180,76,29,4,"",1.6)+CI(180,76,6,null,"inkf",1);
+  b+=P("M144 76 V188",3,2.6)+P("M216 76 V230",3,2.6)+P(arc(180,76,36,180,360),3,2.6);
+  b+=`<rect x="118" y="188" width="52" height="40" rx="4" class="s1 f1" stroke-width="2.2" filter="url(#rgh)"/>`+T(144,213,"beban",{s:13,w:1,c:1});
+  b+=AR(100,222,100,180,0,2.6)+T(84,240,"beban naik",{s:12,w:1,c:0});
+  b+=AR(236,190,236,236,2,2.6)+T(262,256,"tarik tali ke bawah",{s:12,w:1,c:2});
+  b+=P("M206 54 L262 40",null,1.2)+T(266,44,"roda",{s:13,a:"start",w:1});
+  b+=P("M200 96 L262 104",null,1.2)+T(266,108,"alur",{s:13,a:"start",w:1,c:4});
+  b+=P("M174 78 L100 70",null,1.2)+T(54,74,"gandar",{s:13,w:1});
+  b+=P("M216 150 L262 150",null,1.2)+T(266,154,"tali",{s:13,a:"start",w:1,c:3});
+  b+=T(180,282,"Kegunaan takal",{s:14,w:1})+chips(["naik bendera","timba air perigi","tarik pukat","kren"],292,{s:12.5,cyc:1});
+  return {cap:"Takal tetap: roda, alur, gandar dan tali",svg:SV(324,b,"Takal tetap")}}
+];
+
+// ---------- BRANCH ICONS ----------
+const IC={
+flask:'<path d="M9 3h6 M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3 M7 15h10"/>',
+lungs:'<path d="M12 3v8 M12 11l-3 2 M12 11l3 2 M9 8C5 8 3 13 3 17c0 3 3 4 6 2z M15 8c4 0 6 5 6 9 0 3-3 4-6 2z"/>',
+drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+chart:'<path d="M4 20V4 M4 20h16 M8 16v-4 M12 16V8 M16 16v-6"/>',
+ruler:'<path d="M3 17L17 3l4 4L7 21z M7 13l2 2 M10 10l2 2 M13 7l2 2"/>',
+scale:'<path d="M12 3v17 M7 21h10 M4 7h16 M4 7l-2.5 6a2.5 2.5 0 0 0 5 0z M20 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+bulb:'<path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c1 1 1.5 2 1.5 3.5h5c0-1.5.5-2.5 1.5-3.5A6 6 0 0 0 12 3z"/>',
+paw:'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 17c0-3 2-6 4-6s4 3 4 6-2 3-4 3-4 0-4-3z"/>',
+fish:'<path d="M3 12c3-5 10-6 14 0-4 6-11 5-14 0z M17 12l4-4v8z"/><circle cx="8" cy="11" r=".8"/>',
+leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z M5 19L14 10"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5"/>',
+list:'<path d="M9 6h11 M9 12h11 M9 18h11 M4 6h.01 M4 12h.01 M4 18h.01"/>',
+check:'<path d="M4 12l5 5L20 6"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/>',
+mirror:'<ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16v5 M9 21h6 M9 6l2-2"/>',
+rainbow:'<path d="M3 18a9 9 0 0 1 18 0 M6.5 18a5.5 5.5 0 0 1 11 0 M10 18a2 2 0 0 1 4 0"/>',
+wave:'<path d="M3 12h2l2-6 3 12 3-9 2 6 2-3h4"/>',
+warn:'<path d="M12 3l10 18H2z M12 10v4 M12 17h.01"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+repeat:'<path d="M17 2l4 4-4 4 M3 11V9a3 3 0 0 1 3-3h15 M7 22l-4-4 4-4 M21 13v2a3 3 0 0 1-3 3H3"/>',
+gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9L7 7 M17 17l2.1 2.1 M4.9 19.1L7 17 M17 7l2.1-2.1"/>',
+star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/>',
+lever:'<path d="M2 16l20-6 M9 20l3-6 3 6z M3 9h4v4H3z"/>',
+pencil:'<path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/>'
+};
+Object.assign(IC,{
+tooth:'<path d="M7 3c-2 0-3 2-3 4 0 3 1 5 2 8l1 6c.3 1 1.7 1 2 0l1-5c.3-1 1.7-1 2 0l1 5c.3 1 1.7 1 2 0l1-6c1-3 2-5 2-8 0-2-1-4-3-4-1.5 0-2.5 1-5 1S8.5 3 7 3z"/>',
+apple:'<path d="M12 7c-2-2-7-1.5-7 4 0 5 3 10 5 10 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-5 5-10 0-5.5-5-6-7-4z M12 7c0-2 1-4 3-4"/>',
+door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17 M3 21h18 M15 12h.01"/>',
+test:'<path d="M8 3h8 M9 3v6l-4 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-9V3 M7.5 15h9"/>',
+pulley:'<circle cx="12" cy="8" r="5"/><circle cx="12" cy="8" r="1"/><path d="M12 1v2 M7 8v11 M17 8v5 M5 19h4v3H5z M15 13l2 3 2-3"/>'
+});
+const BIC=[["manipulatif", "flask"], ["kemahiran", "flask"], ["memerhati", "eye"], ["kenapa mengukur", "check"], ["mengukur", "ruler"], ["inferens", "bulb"], ["berkomunikasi", "chart"], ["sebelum", "door"], ["semasa", "flask"], ["selepas", "check"], ["keselamatan", "warn"], ["patuh", "star"], ["gigi susu", "tooth"], ["jaga gigi", "shield"], ["kegigian", "tooth"], ["gigi", "tooth"], ["kelas makanan", "apple"], ["seimbang", "scale"], ["pencernaan", "repeat"], ["kelas ikut", "list"], ["contoh haiwan", "paw"], ["perubahan tabiat", "repeat"], ["membiak", "heart"], ["teknologi", "gear"], ["satu pokok", "leaf"], ["pembiakan", "leaf"], ["luas", "ruler"], ["isi padu cecair", "drop"], ["pepejal", "cube"], ["isi padu", "cube"], ["timbul", "drop"], ["ketumpatan cecair", "drop"], ["air lebih", "drop"], ["ketumpatan", "scale"], ["aplikasi", "gear"], ["pengganti", "leaf"], ["kertas litmus", "test"], ["perubahan warna", "rainbow"], ["rasa &", "eye"], ["contoh bahan", "list"], ["ahli", "star"], ["urutan", "list"], ["suhu", "sun"], ["orbit", "globe"], ["peredaran", "clock"], ["kegunaan", "check"], ["bahagian takal", "gear"], ["berfungsi", "repeat"], ["reka cipta", "bulb"], ["takal", "pulley"]];
+const bic=t=>{const s=t.toLowerCase();const m=BIC.find(([k])=>s.includes(k));return m?m[1]:"pencil"};
+const icoSvg=n=>`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const PH={"0": [[2, "clock", "Jam: alat untuk mengukur masa"], [5, "beakers", "Bikar: peralatan kaca yang mudah pecah"]], "1": [[0, "shoes", "Kasut bertutup melindungi kaki"], [2, "fan", "Tutup suis kipas apabila keluar"]], "2": [[3, "rice", "Nasi: karbohidrat untuk tenaga"], [3, "milk", "Susu: protein untuk tumbesaran"], [4, "vegetables", "Sayur-sayuran: makan banyak"], [4, "fruits", "Buah-buahan: vitamin dan pelawas"], [4, "nasilemak", "Nasi lemak: adakah seimbang?"]], "3": [[1, "sheep", "Biri-biri: herbivor"], [1, "wolf", "Serigala: karnivor"], [1, "crow", "Burung gagak: omnivor"], [1, "frog", "Katak makan serangga: karnivor"], [1, "bat", "Keluang makan buah: herbivor"]], "4": [[0, "garlic", "Bawang putih: batang bawah tanah"], [1, "forest", "Hutan: habitat haiwan dan sumber oksigen"], [1, "wood", "Kayu balak daripada pokok"]], "5": [[2, "cube", "Kiub: setiap bentuk mempunyai isi padu"], [3, "beakers", "Bikar boleh mengukur isi padu cecair"]], "6": [[0, "wood", "Kayu balak timbul di permukaan air"], [1, "soap", "Sabun: tiada rongga udara, tenggelam"]], "7": [[3, "limau", "Limau: rasa masam, bersifat asid"], [3, "soap", "Sabun: bersifat alkali"]], "8": [[1, "earth", "Bumi: planet ketiga dari Matahari"]], "9": [[0, "pulley", "Takal kayu dengan tali"]]};
+const DIAG=[];const JPG=["clock", "crow", "cube", "earth", "fan", "forest", "fruits", "garlic", "limau", "milk", "nasilemak", "rice", "sheep", "shoes", "soap", "vegetables", "wolf", "wood"];
+const CR={"bat": ["Mike's Birds from Riverside, CA, US", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Fruit_bat_flying_(35883279984).jpg"], "beakers": ["Penyumbang Wikimedia Commons", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Beakers.jpg"], "clock": ["Christoph Braun", "CC0", "https://commons.wikimedia.org/wiki/File:Pendulum_clock_by_Jacob_Kock,_antique_furniture_photography,_IMG_0931_edit.jpg"], "crow": ["Tisha Mukherjee", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Large-billed_Crow_in_Bhigwan_August_2025_by_Tisha_Mukherjee_01.jpg"], "cube": ["Lars Karlsson (Keqs)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Rubiks_cube_by_keqs.jpg"], "earth": ["NASA", "Public domain", "https://commons.wikimedia.org/wiki/File:Earth_Eastern_Hemisphere.jpg"], "fan": ["Muthukumaran Esakkiappan", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Fan_2024.jpg"], "forest": ["Vyacheslav Argenberg", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Taman_Negara,_Malaysia,_Tropical_rainforest.jpg"], "frog": ["Charles J. Sharp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Green_frog_(Pelophylax_esculentus_complex)_Danube_delta.jpg"], "fruits": ["Suyash Dwivedi", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:A_basket_of_fruits.jpg"], "garlic": ["Ivar Leidus", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg"], "limau": ["Jiafei Slay Queen", "CC0", "https://commons.wikimedia.org/wiki/File:Kaffir_lime.jpg"], "milk": ["Bowarsiuc", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:HK_%E6%97%BA%E8%A7%92_Mongkok_%E5%A7%8B%E5%89%B5%E4%B8%AD%E5%BF%83_Pioneer_Centre_exhibition_Oct_2017_IX1_item_cocount_water_white_milk_glass_iced_drink.jpg"], "nasilemak": ["Mw12310", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Nasi_Lemak,_Mamak,_Sydney.jpg"], "pulley": ["GK Bloemsma", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:PulleyShip.JPG"], "rice": ["Penyumbang Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Rice_grains.jpg"], "sheep": ["Keith Weller", "Public domain", "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg"], "shoes": ["Eugenepik", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Red_leather_oxford_shoes_by_Eugene_Pik_(2021)_04.jpg"], "soap": ["Bernard Gagnon", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Aleppo_soap_01.jpg"], "vegetables": ["Gaurav Dhwaj Khadka", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Fresh_Vegetables_for_sell.jpg"], "wolf": ["Gary Kramer", "Public domain", "https://commons.wikimedia.org/wiki/File:Front_view_of_a_resting_Canis_lupus_ssp.jpg"], "wood": ["Radomianin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Pine_log_cross-sections,_Teutendorf,_2016-09-17.jpg"]};
+const TJ={1:"Inkuiri dalam Sains",2:"Sains Hayat",3:"Sains Fizikal",4:"Sains Bahan",5:"Bumi dan Sains Angkasa",6:"Teknologi dan Kelestarian Hidup"};
+const MMC=["#0d6c86","#c0392b","#178a4c","#b7791f","#7b3fa0","#1c5fa6"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return JSON.parse(localStorage.getItem("sains3:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("sains3:"+k,k==="theme"?v:JSON.stringify(v))}catch(e){}}};
+const GOOD=["Tepat sekali!","Betul!","Hebat!","Bagus!","Pandai!","Saintis cilik!"],BAD=["Belum tepat.","Hampir!","Cuba ingat semula.","Tidak mengapa, teruskan!"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const thm=$("thm");
+function setTheme(t){document.documentElement.dataset.theme=t;thm.textContent=t==="dark"?"Mod cerah":"Mod gelap";store.set("theme",t);if(mode==="map"&&!$("unit").hidden)drawLines()}
+thm.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+thm.textContent=document.documentElement.dataset.theme==="dark"?"Mod cerah":"Mod gelap";
+function home(){
+  $("home").hidden=false;$("unit").hidden=true;$("homeBtn").hidden=true;
+  $("hTitle").textContent="Ulang Kaji Sains Tahun 3";$("hSub").textContent="Kuiz, kad imbas, latihan dan peta minda bagi setiap unit buku teks";
+  let h="",last=0;
+  U.forEach((u,i)=>{
+    if(u.t!==last){if(last)h+="</div>";h+=`<h2 class="tj">${TJ[u.t]}</h2><div class="grid">`;last=u.t}
+    const b=store.get("best"+(i+1));
+    h+=`<button class="u" data-u="${i+1}"><div class="num">${i+1}</div><div><h3>${esc(u.n)}</h3><small>${u.q.length} soalan${b!=null?` · <span class="best">Terbaik ${b}/${u.q.length}</span>`:""}</small></div></button>`;
+  });
+  $("units").innerHTML=h+"</div>";
+  window.scrollTo(0,0);
+}
+$("units").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(b)location.hash="unit-"+b.dataset.u});
+$("homeBtn").addEventListener("click",()=>{location.hash=""; if(!location.hash)route()});
+$("mixBtn").addEventListener("click",()=>{location.hash="campuran"});
+
+let S=null,mode="quiz",ro=null;
+function openSet(key){
+  let qs,title,sub;
+  if(key==="mix"){qs=shuf(U.flatMap((u,i)=>u.q.map(q=>({q,u:i+1})))).slice(0,20);title="Kuiz Campuran";sub="20 soalan rawak daripada Unit 1 hingga "+U.length}
+  else{const u=U[key-1];qs=u.q.map(q=>({q,u:key}));title=`Unit ${key}: ${u.n}`;sub=TJ[u.t]}
+  S={key,all:qs};
+  $("home").hidden=true;$("unit").hidden=false;$("homeBtn").hidden=false;
+  $("hTitle").textContent=title;$("hSub").textContent=sub;
+  ["tMap","tPrac","tKbat"].forEach(t=>$(t).hidden=key==="mix");if(key==="mix"&&!["quiz","flash"].includes(mode))mode="quiz";
+  setMode(mode);window.scrollTo(0,0);
+}
+function setMode(m){
+  mode=m;$("tQuiz").setAttribute("aria-selected",m==="quiz");$("tFlash").setAttribute("aria-selected",m==="flash");$("tMap").setAttribute("aria-selected",m==="map");$("tPrac").setAttribute("aria-selected",m==="prac");$("tKbat").setAttribute("aria-selected",m==="kbat");
+  if(ro){ro.disconnect();ro=null}
+  ({quiz:()=>startQuiz(),flash:startFlash,map:drawMap,prac:()=>drawPrac(),kbat:drawKbat})[m]();
+}
+$("tQuiz").addEventListener("click",()=>setMode("quiz"));
+$("tFlash").addEventListener("click",()=>setMode("flash"));
+$("tMap").addEventListener("click",()=>setMode("map"));
+$("tPrac").addEventListener("click",()=>setMode("prac"));
+$("tKbat").addEventListener("click",()=>setMode("kbat"));
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+let PS="b";
+function drawPrac(sub){
+  if(sub)PS=sub;
+  const lab={b:"Isi tempat kosong",o:"Susun mengikut urutan",p:"Padankan"};
+  $("stage").innerHTML=`<div class="seg">${Object.keys(lab).map(k=>`<button data-s="${k}" aria-pressed="${k===PS}">${lab[k]}</button>`).join("")}</div><div id="ps"></div>`;
+  $("stage").querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)drawPrac(b.dataset.s)});
+  ({b:drawBlanks,o:drawOrder,p:drawMatch})[PS]();
+}
+function drawBlanks(){
+  const d=shuf(X[S.key-1].b),bank=shuf(d.map(x=>x[1].split("|")[0]));let last=null;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Taip jawapan, atau ketik ruang kosong kemudian ketik perkataan dalam bank kata.</p>
+  <div class="bank">${bank.map(w=>`<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+  ${d.map((x,i)=>{const [a,b]=x[0].split("___");return `<p class="sent">${esc(a)}<input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jawapan ${i+1}">${esc(b)}</p>`}).join("")}
+  <div id="bres"></div><div class="row"><button class="btn" id="bchk">Semak jawapan</button><button class="btn alt" id="bnew">Ulang</button></div></div>`;
+  const ins=[...$("ps").querySelectorAll(".sent input")];
+  ins.forEach(n=>n.addEventListener("focus",()=>last=n));
+  $("ps").querySelector(".bank").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;
+    const t=last&&!last.disabled?last:ins.find(n=>!n.value&&!n.disabled);if(!t)return;t.value=c.dataset.w;c.classList.add("used");
+    const nx=ins.find(n=>!n.value&&!n.disabled);last=nx||t;if(nx)nx.focus({preventScroll:true})});
+  $("bchk").addEventListener("click",()=>{let ok=0;ins.forEach(n=>{const x=d[+n.dataset.i],v=norm(n.value),good=!!v&&x[1].split("|").map(norm).includes(v);
+    n.classList.toggle("ok",good);n.classList.toggle("no",!good);n.nextElementSibling?.classList.contains("fix")&&n.nextElementSibling.remove();
+    if(good)ok++;else n.insertAdjacentHTML("afterend",`<span class="fix">✓ ${esc(x[1].split("|")[0])}</span>`)});
+    $("bres").innerHTML=`<div class="fb"><strong>${ok}/${d.length} betul</strong>${ok===d.length?"Cemerlang! Semua tepat.":"Lihat jawapan hijau di sebelah ruang yang salah, kemudian tekan Ulang."}</div>`});
+  $("bnew").addEventListener("click",drawBlanks);
+}
+function drawOrder(){
+  const sets=X[S.key-1].o;
+  $("ps").innerHTML=sets.map((s,i)=>`<div class="card ord" data-o="${i}"><h3>${esc(s[0])}</h3><div class="pool">${shuf(s[1].map((t,j)=>({t,j}))).map(x=>`<button class="it" data-j="${x.j}"><span>${esc(x.t)}</span></button>`).join("")}</div><div class="ans"></div><div class="res"></div><div class="row"><button class="btn chk" disabled>Semak</button><button class="btn alt rst">Ulang</button></div></div>`).join("");
+  $("ps").querySelectorAll(".ord").forEach(c=>{
+    const pool=c.querySelector(".pool"),ans=c.querySelector(".ans"),chk=c.querySelector(".chk"),items=sets[+c.dataset.o][1];let done=false;
+    const upd=()=>{chk.disabled=pool.children.length>0||done};
+    pool.addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||done)return;ans.appendChild(b);upd()});
+    ans.addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||done)return;pool.appendChild(b);upd()});
+    chk.addEventListener("click",()=>{done=true;let ok=0;[...ans.children].forEach((b,k)=>{const g=+b.dataset.j===k;b.classList.add(g?"ok":"no");if(g)ok++});upd();
+      c.querySelector(".res").innerHTML=`<div class="fb"><strong>${ok===items.length?"Tepat sekali! Urutan betul.":ok+"/"+items.length+" di tempat yang betul"}</strong>${ok===items.length?"":"Urutan betul: "+items.map((t,k)=>(k+1)+". "+esc(t)).join(" → ")}</div>`});
+    c.querySelector(".rst").addEventListener("click",drawOrder);
+  });
+}
+function drawMatch(){
+  const d=X[S.key-1].p,L=shuf(d.map((x,i)=>i)),Rr=shuf(d.map((x,i)=>i));let sel=null,miss=0,got=0;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Ketik satu item di kiri, kemudian padankan dengan item di kanan.</p><div class="mt"><div class="col" id="ml">${L.map(i=>`<button class="it" data-i="${i}"><span>${esc(d[i][0])}</span></button>`).join("")}</div><div class="col" id="mr">${Rr.map(i=>`<button class="it" data-i="${i}"><span>${esc(d[i][1])}</span></button>`).join("")}</div></div><div id="mres"></div><div class="row"><button class="btn alt" id="mnew">Ulang</button></div></div>`;
+  $("ml").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;$("ml").querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b});
+  $("mr").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;
+    if(!sel){b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);return}
+    if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok");x.disabled=true});sel=null;got++;
+      if(got===d.length)$("mres").innerHTML=`<div class="fb"><strong>${miss===0?"Hebat! Semua dipadankan tanpa silap.":"Selesai!"}</strong>${miss?"Anda tersilap "+miss+" kali. Cuba lagi untuk sifar silap.":""}</div>`}
+    else{miss++;b.classList.add("no","shake");setTimeout(()=>b.classList.remove("no","shake"),500)}});
+  $("mnew").addEventListener("click",drawMatch);
+}
+function drawKbat(){
+  const d=X[S.key-1].k;
+  $("stage").innerHTML=`<p class="lead">Soalan Kemahiran Berfikir Aras Tinggi. Fikir dan tulis jawapan anda dahulu, kemudian bandingkan dengan jawapan contoh.</p>`+d.map((x,i)=>`<div class="card kb"><span class="no">SOALAN ${i+1}</span><h3>${esc(x[0])}</h3><textarea aria-label="Jawapan soalan ${i+1}" placeholder="Tulis jawapan anda di sini…"></textarea><button class="hint" data-k="${i}">Lihat jawapan contoh</button><div class="mdl"></div></div>`).join("");
+}
+$("stage").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b||mode!=="kbat")return;const x=X[S.key-1].k[+b.dataset.k],m=b.nextElementSibling;
+  if(m.innerHTML){m.innerHTML="";b.textContent="Lihat jawapan contoh";return}
+  m.innerHTML=`<div class="model"><strong>Jawapan contoh</strong><ul>${x[1].map(t=>`<li>${esc(t)}</li>`).join("")}</ul><small>Jawapan anda baik jika mengandungi sekurang-kurangnya 2–3 isi seperti di atas, walaupun ayatnya berbeza.</small></div>`;b.textContent="Sembunyikan jawapan contoh"});
+const fmt=t=>esc(t).replace(/\*([^*]+)\*/g,"<b>$1</b>");
+const li=x=>typeof x==="string"?`<li>${fmt(x)}</li>`:`<li>${fmt(x[0])}${x[1]&&x[1].length?`<ul>${x[1].map(li).join("")}</ul>`:""}</li>`;
+function drawMap(){
+  const u=U[S.key-1],br=MM[S.key-1];
+  let art="";try{const a=ART[S.key-1]();art=`<figure class="dz">${a.svg}<figcaption>${esc(a.cap)}</figcaption></figure>`}catch(e){console.error(e)}
+  $("stage").innerHTML=`<div class="mmwrap" id="mmw"><svg class="lines" id="mml" aria-hidden="true"></svg>
+  <div class="mmc" id="mmc">${esc(u.n)}<small>Unit ${S.key} · ${esc(TJ[u.t])}</small></div>${art}
+  <div class="mmg">${br.map((b,i)=>`<section class="br" style="--c:${MMC[i%MMC.length]};--r:${(i%2?0.6:-0.5)*(i%3?1:0.6)}deg"><h3>${icoSvg(bic(b[0]))}${fmt(b[0])}</h3>${phs(i)}<ul>${b[1].map(li).join("")}</ul></section>`).join("")}</div></div>
+  <p class="mmfoot">Lukisan dan peta minda ini merangkumi isi penting Unit ${S.key} dalam buku teks.</p>${creds()}`;
+  ro=new ResizeObserver(drawLines);ro.observe($("mmw"));
+}
+function phs(i){const L=(PH[S.key-1]||[]).filter(x=>x[0]===i);if(!L.length)return "";
+  return `<div class="phs">${L.map(([,k,c],j)=>`<figure class="ph${DIAG.includes(k)?" dg":""}" style="--t:${j%2?1.2:-1}deg"><img src="img/${k}.${JPG.includes(k)?"jpg":"webp"}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`}
+function creds(){const L=PH[S.key-1]||[];if(!L.length)return "";
+  return `<details class="cred"><summary>Sumber gambar (Wikimedia Commons)</summary><ul>${L.map(([,k,c])=>{const [a,l,u]=CR[k];return `<li>${esc(c)}: ${esc(a)}, ${esc(l)}. <a href="${esc(u)}" target="_blank" rel="noopener">Lihat fail</a></li>`}).join("")}</ul></details>`}
+function drawLines(){
+  const w=$("mmw"),svg=$("mml");if(!w||!svg)return;
+  const W=w.getBoundingClientRect(),c=$("mmc").getBoundingClientRect(),bs=[...w.querySelectorAll(".br")];
+  const one=window.innerWidth<700,tx=one?17:W.width/2,ty=c.bottom-W.top-4;
+  const ink=getComputedStyle(w).getPropertyValue("--pen").trim()||"#1d2540";
+  let maxY=ty,paths="";
+  bs.forEach((b,i)=>{const r=b.getBoundingClientRect(),y=r.top-W.top+24,L=r.left-W.left,Rr=r.right-W.left;
+    const ex=L>=tx-2?L:Rr,col=`light-dark(${MMC[i%MMC.length]},color-mix(in srgb,${MMC[i%MMC.length]} 45%,#fff))`,mx=tx+(ex-tx)*.55;maxY=Math.max(maxY,y-14);
+    paths+=`<path d="M${tx} ${y-16} C${tx} ${y+2} ${mx} ${y-3} ${ex} ${y}" style="stroke:${col}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${tx+1.5} ${y-15} C${tx+1} ${y+4} ${mx} ${y-1} ${ex} ${y+1.5}" style="stroke:${col}" stroke-width="1.2" fill="none" opacity=".45"/><circle cx="${ex}" cy="${y}" r="3.5" style="fill:${col}"/>`});
+  svg.innerHTML=`<path d="M${tx} ${ty} Q${tx-4} ${(ty+maxY)/2} ${tx} ${maxY}" style="stroke:${ink}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${tx+2} ${ty+2} Q${tx+5} ${(ty+maxY)/2} ${tx+1.5} ${maxY-2}" style="stroke:${ink}" stroke-width="1.2" fill="none" opacity=".4"/>`+paths;
+}
+
+let Q=null;
+function startQuiz(list){
+  const items=shuf(list||S.all).map(x=>({...x,opts:shuf(x.q[1].map((t,i)=>({t,ok:i===0})))}));
+  Q={items,i:0,score:0,wrong:[],done:false};drawQ();
+}
+function drawQ(){
+  const it=Q.items[Q.i],n=Q.items.length,L="ABCD";
+  $("stage").innerHTML=`<div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
+  <div class="meta"><span>Soalan ${Q.i+1} / ${n}</span><span>Markah: ${Q.score}</span></div>
+  <div class="card"><div class="q">${esc(it.q[0])}</div>${S.key==="mix"?`<div class="meta" style="margin:-8px 0 12px">Unit ${it.u}</div>`:""}
+  <div class="opts">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o.t)}</span></button>`).join("")}</div>
+  <div id="fb"></div></div>`;
+  $("stage").querySelector(".opts").addEventListener("click",answer);
+}
+function answer(e){
+  const b=e.target.closest(".opt");if(!b||Q.done)return;Q.done=true;
+  const it=Q.items[Q.i],k=+b.dataset.k,ok=it.opts[k].ok;
+  document.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(it.opts[j].ok)x.classList.add("ok")});
+  if(!ok){b.classList.add("no");Q.wrong.push(it)}else Q.score++;
+  const last=Q.i===Q.items.length-1;
+  $("fb").innerHTML=`<div class="fb"><strong>${ok?pick(GOOD):pick(BAD)}</strong>${esc(it.q[2])}</div>
+  <div class="row"><button class="btn" id="nx">${last?"Lihat keputusan":"Soalan seterusnya →"}</button></div>`;
+  $("nx").addEventListener("click",()=>{if(last)result();else{Q.i++;Q.done=false;drawQ();window.scrollTo({top:0})}});
+  $("nx").focus({preventScroll:true});
+}
+function result(){
+  const n=Q.items.length,p=Math.round(Q.score/n*100);
+  if(S.key!=="mix"&&n===S.all.length){const k="best"+S.key,b=store.get(k);if(b==null||Q.score>b)store.set(k,Q.score)}
+  const msg=p===100?"Cemerlang! Semua betul.":p>=80?"Syabas! Hampir sempurna.":p>=50?"Bagus, teruskan berusaha!":"Ulang kaji kad imbas dan cuba lagi.";
+  $("stage").innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="card score">
+  <div class="big">${Q.score}/${n}</div><h2 style="margin:8px 0 4px">${msg}</h2><div class="meta" style="justify-content:center">${p}% betul</div>
+  <div class="row"><button class="btn" id="again">Cuba lagi</button>${Q.wrong.length?`<button class="btn alt" id="redo">Ulang ${Q.wrong.length} soalan salah</button>`:""}</div>
+  ${Q.wrong.length?`<div class="rev"><h3>Semak jawapan yang salah</h3>${Q.wrong.map(w=>`<div><span>${esc(w.q[0])}</span><br><em>✓ ${esc(w.q[1][0])}</em></div>`).join("")}</div>`:""}</div>`;
+  $("again").addEventListener("click",()=>startQuiz());
+  const r=$("redo");if(r){const w=Q.wrong;r.addEventListener("click",()=>startQuiz(w))}
+  window.scrollTo({top:0});
+}
+
+let F=null;
+function startFlash(){F={items:S.all.slice(),i:0,back:false};drawF()}
+function drawF(){
+  const it=F.items[F.i],n=F.items.length;
+  $("stage").innerHTML=`<div class="bar"><i style="width:${(F.i+1)/n*100}%"></i></div>
+  <div class="meta"><span>Kad ${F.i+1} / ${n}</span><button class="hint" id="sh" style="margin:0;padding:0">Kocok kad</button></div>
+  <button class="flash${F.back?" back":""}" id="fc" aria-live="polite">${F.back?
+   `<div class="lab">JAWAPAN</div><div class="ans">${esc(it.q[1][0])}</div><div>${esc(it.q[2])}</div>`:
+   `<div class="lab">SOALAN${S.key==="mix"?" · UNIT "+it.u:""}</div><div class="q" style="margin:0">${esc(it.q[0])}</div>`}</button>
+  <p class="tip">Ketik kad untuk ${F.back?"lihat soalan":"lihat jawapan"} · guna anak panah ← → pada papan kekunci</p>
+  <div class="row"><button class="btn alt" id="pv" ${F.i===0?"disabled":""}>← Sebelum</button><button class="btn" id="nv">${F.i===n-1?"Mula semula":"Seterusnya →"}</button></div>`;
+  $("fc").addEventListener("click",()=>{F.back=!F.back;drawF();$("fc").focus()});
+  $("pv").addEventListener("click",()=>move(-1));$("nv").addEventListener("click",()=>move(1));
+  $("sh").addEventListener("click",()=>{F.items=shuf(F.items);F.i=0;F.back=false;drawF()});
+}
+function move(d){const n=F.items.length;F.i=d>0&&F.i===n-1?0:Math.max(0,F.i+d);F.back=false;drawF()}
+document.addEventListener("keydown",e=>{if($("unit").hidden||mode!=="flash"||!F)return;if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1)});
+
+function route(){
+  const h=location.hash.slice(1),m=h.match(/^unit-(\d+)$/);
+  if(m&&+m[1]>=1&&+m[1]<=U.length)openSet(+m[1]);else if(h==="campuran")openSet("mix");else home();
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script><script>try{localStorage.setItem("moh:last:sains3",Date.now());localStorage.setItem("moh:lastApp","sains3")}catch(e){}</script><script src="../../assets/moh-loader.js"></script></body></html>

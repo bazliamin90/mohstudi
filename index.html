@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moh Studi!</title>
-<meta name="claude:search" content="Moh Studi! is a simple pixel-art home page for eight primary-school revision apps: Tahun 4 Sejarah, Bahasa Arab, Pendidikan Islam and Sains, and Tahun 3 Bahasa Arab, Pendidikan Islam and Mathematics Parts 1 and 2. Pupils pick their year, then tap a chunky retro game-style button to open a subject. Looks like an 8-bit video game menu with little pixel book sprites.">
+<meta name="claude:search" content="Moh Studi! is a simple pixel-art home page for nine primary-school revision apps: Tahun 4 Sejarah, Bahasa Arab, Pendidikan Islam and Sains, and Tahun 3 Bahasa Arab, Pendidikan Islam, Sains and Mathematics Parts 1 and 2. Pupils pick their year, then tap a chunky retro game-style button to open a subject. Looks like an 8-bit video game menu with little pixel book sprites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
@@ -85,7 +85,8 @@ const APPS=[
  {id:'ba3',y:3,t:'Bahasa Arab',c:'#1570c0',u:'tahun-3/bahasa-arab/index.html'},
  {id:'mt3p1',y:3,t:'Mathematics 1',c:'#3b4cc0',u:'tahun-3/maths-1/index.html'},
  {id:'mt3p2',y:3,t:'Mathematics 2',c:'#c2410c',u:'tahun-3/maths-2/index.html'},
- {id:'pi3',y:3,t:'Pendidikan Islam',c:'#15803d',u:'tahun-3/pendidikan-islam/index.html'}
+ {id:'pi3',y:3,t:'Pendidikan Islam',c:'#15803d',u:'tahun-3/pendidikan-islam/index.html'},
+ {id:'sains3',y:3,t:'Sains',c:'#0e7490',u:'tahun-3/sains/index.html'}
 ];
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -98,7 +99,7 @@ const list=document.getElementById('list');
 const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function show(y){
  for(const b of document.querySelectorAll('.yr button'))b.setAttribute('aria-selected',b.dataset.y==y);
- list.innerHTML=APPS.filter(a=>a.y==y).map(a=>`<a class="sub px moh-go" data-c="${a.c}" href="${a.u}"><svg viewBox="0 0 12 12" aria-hidden="true">${sprite(a.c)}</svg><span><b>${esc(a.t)}</b><small>Tahun ${a.y}</small></span><span class="go" aria-hidden="true">▶</span></a>`).join('');
+ list.innerHTML=APPS.filter(a=>a.y==y).sort((p,q)=>p.t.localeCompare(q.t,'ms')).map(a=>`<a class="sub px moh-go" data-c="${a.c}" href="${a.u}"><svg viewBox="0 0 12 12" aria-hidden="true">${sprite(a.c)}</svg><span><b>${esc(a.t)}</b><small>Tahun ${a.y}</small></span><span class="go" aria-hidden="true">▶</span></a>`).join('');
  set('moh:year',y);
 }
 for(const b of document.querySelectorAll('.yr button'))b.addEventListener('click',()=>show(b.dataset.y));
