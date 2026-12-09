@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulang Kaji Sejarah 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: cheerful, clear revision buddy for a Year 4 pupil
+   IDEA: a school revision booklet — units as tabs, cards you flip
+   PICTURE: the working unit grid and the quiz card itself
+   COLOUR/TYPE: Jalur Gemilang blue field, yellow accent, red for wrong; Baloo 2 + Nunito
+   LAYOUT: blue band header, unit cards grouped by Tajuk, one-column quiz view */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fc,#0b1230);--card:light-dark(#fff,#151f45);--ink:light-dark(#13204a,#eef1fb);--mute:light-dark(#56628a,#a7b0d4);--blue:#1c3fa6;--blue2:light-dark(#e6ecfb,#1d2b5e);--yel:#ffc72c;--red:#d62839;--grn:#178a4c;--line:light-dark(#d9dfef,#26336b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sej4:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>.tbar{flex-wrap:wrap}.mohHome{margin-right:auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:#ffc93c;color:#1b1f4b;font:800 15px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.2)}.mohHome:focus-visible{outline:3px solid #fff;outline-offset:2px}</style><style id="mohScroll">html{overflow-y:scroll;scrollbar-gutter:stable}::-webkit-scrollbar{width:14px;height:14px;-webkit-appearance:none}::-webkit-scrollbar-track{background:#e9e6f5}::-webkit-scrollbar-thumb{background:#1b1f4b;border:3px solid #e9e6f5;border-radius:0;min-height:40px}::-webkit-scrollbar-thumb:hover{background:#3b4cc0}@media (prefers-color-scheme:dark){::-webkit-scrollbar-track{background:#14122a}::-webkit-scrollbar-thumb{background:#ffc93c;border-color:#14122a}}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:auto;scrollbar-color:#1b1f4b #e9e6f5}}</style></head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top h1{font-size:clamp(30px,6vw,44px)}
+.top p{margin:6px 0 0;opacity:.9;font-size:15px}
+.stripes{position:absolute;right:-20px;top:0;bottom:0;width:clamp(48px,14vw,180px);opacity:.14;background:repeating-linear-gradient(180deg,#fff 0 12px,var(--red) 12px 24px)}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.thm{margin-left:auto;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;min-height:40px}
+.home-btn{background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:8px 14px;color:#fff;font-weight:700;min-height:40px;}
+</style>
+<header class="top"><div class="stripes"></div><div class="wrap">
+<div class="tbar"><a class="mohHome moh-go" href="../../index.html" aria-label="Kembali ke laman utama Moh Studi!">🏠 Moh Studi!</a><button class="home-btn" id="homeBtn" hidden>← Semua unit</button><button class="thm" id="thm" aria-label="Tukar mod cerah atau gelap">Mod gelap</button></div>
+<h1 id="hTitle">Ulang Kaji Sejarah Tahun 4</h1>
+<p id="hSub">Kuiz dan kad imbas bagi setiap unit buku teks Sejarah Tahun 4 SK</p>
+</div></header>
+
+<style>
+.home{padding-block:20px 40px}
+.mix{display:flex;gap:12px;align-items:center;background:var(--yel);color:#13204a;border:0;border-radius:18px;padding:16px 18px;width:100%;text-align:left;font-weight:800;margin-bottom:22px;box-shadow:0 3px 0 #c99a10}
+.mix span{font-weight:600;display:block;font-size:14px}
+.tj{margin:22px 0 10px;font-size:15px;color:var(--mute);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.u{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;display:flex;gap:14px;align-items:center;min-height:84px}
+.u:hover{border-color:var(--blue)}
+.num{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif}
+.u h3{font-size:18px}
+.u small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.best{color:var(--grn);font-weight:800}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+</style>
+<main id="home" class="home wrap">
+<button class="mix" id="mixBtn"><div>Kuiz Campuran<span>20 soalan rawak daripada semua unit</span></div></button>
+<div id="units"></div>
+<p class="note">Semua soalan disediakan berdasarkan kandungan buku teks Sejarah Tahun 4 Sekolah Kebangsaan (KPM, 2019). Markah terbaik disimpan dalam pelayar ini sahaja.</p>
+</main>
+
+<style>
+.unit{padding-block:16px 48px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 12px minmax(0,1.3fr);gap:4px;margin:4px 0 18px;background:var(--blue2);padding:5px;border-radius:22px}
+.tabs .tmap{grid-column:6;border:2px dashed var(--blue)!important;font-family:Kalam,"Baloo 2",cursive;font-size:17px!important}
+.tabs .tmap[aria-selected=true]{border-style:solid!important}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}.tabs button{font-size:13.5px;padding:10px 2px;white-space:nowrap}.tabs .tmap{grid-column:1/-1}}
+.tabs button[hidden]{display:none}
+.tabs button{font-size:15px;border:0;background:none;border-radius:999px;padding:10px;font-weight:800;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 4px 0 var(--line)}
+.q{font:700 21px/1.3 "Baloo 2",Nunito,sans-serif;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:52px;font-weight:600}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);font-weight:800}
+.opt:not(:disabled):hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.opt.ok b{background:var(--grn);color:#fff}
+.opt.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}.opt.no b{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--blue2);font-size:15px}
+.fb strong{display:block;font-size:16px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue);color:#fff;flex:1}
+.btn.alt{background:var(--blue2);color:var(--ink)}
+.hint{background:none;border:0;color:var(--blue);font-weight:800;padding:8px 0;margin-top:6px}
+:root[data-theme=dark] .hint{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hint{color:var(--yel)}}
+.score{text-align:center}
+.score .big{font:800 clamp(56px,14vw,84px)/1 "Baloo 2",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .score .big{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .score .big{color:var(--yel)}}
+.rev{text-align:left;margin-top:18px}
+.rev div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev em{color:var(--grn);font-style:normal;font-weight:800}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:0 4px 0 var(--line)}
+.flash .lab{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:10px}
+.flash .ans{font:800 24px/1.25 "Baloo 2",sans-serif;color:var(--blue);margin-bottom:10px}
+:root[data-theme=dark] .flash .ans{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .flash .ans{color:var(--yel)}}
+.flash.back{background:var(--blue2)}
+.tip{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+</style>
+<style>
+.mmwrap{position:relative;border-radius:20px;padding:22px 16px 26px;border:1.5px solid var(--line);
+ --paper:light-dark(#ffffff,#16203f);--grid:light-dark(#dfe8fb,#23305c);--pen:light-dark(#1d2540,#e8ecf7);
+ background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+ font-family:"Patrick Hand","Kalam",cursive;color:var(--pen)}
+.mmwrap svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mmc{position:relative;z-index:1;margin:0 auto 34px;width:fit-content;max-width:92%;text-align:center;padding:14px 26px;
+ background:var(--yel);color:#1d2540;border:3px solid #1d2540;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;
+ font:700 clamp(24px,5.5vw,32px)/1.1 Kalam,cursive;transform:rotate(-1.2deg);box-shadow:4px 5px 0 rgba(29,37,64,.25)}
+.mmc small{display:block;font:400 16px "Patrick Hand",cursive;margin-top:2px}
+.mmg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-left:34px}
+@media(min-width:700px){.mmg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;padding-left:0}}
+.br{--c:#1c3fa6;background:var(--paper);border:2.5px solid var(--ct);padding:12px 16px 14px;
+ border-radius:255px 18px 225px 18px/18px 225px 18px 255px;transform:rotate(var(--r,0deg));box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.br{--ct:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.br h3{font:700 22px/1.15 Kalam,cursive;color:var(--ct);margin:0 0 6px;display:inline;
+ background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 22%,transparent) 58%)}
+.br ul{margin:8px 0 0;padding:0;list-style:none}
+.br li{position:relative;padding-left:20px;font-size:18.5px;line-height:1.3;margin:5px 0}
+.br li::before{content:"";position:absolute;left:3px;top:.5em;width:8px;height:8px;border:2px solid var(--ct);border-radius:50% 40% 55% 45%}
+.br li li{font-size:17px}.br li li::before{border-radius:0;height:2px;top:.65em;border-width:1px;background:var(--ct)}
+.br b{color:var(--ct);font-weight:400;text-decoration:underline wavy color-mix(in srgb,var(--c) 55%,transparent);text-underline-offset:3px}
+.br{position:relative}
+.br h3{padding-right:2px}.br>h3{display:inline-block;margin-right:48px}
+.dd{position:absolute;top:-20px;right:-10px;width:62px;height:62px;transform:rotate(var(--dr,8deg));overflow:visible}
+.dd .hl,.cd .hl{fill:var(--yel);opacity:.42}
+:root[data-theme=dark] .dd .hl,:root[data-theme=dark] .cd .hl{opacity:.25}
+.dd .ink{fill:none;stroke:var(--ct);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mmtop{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:4px;margin:0 auto 34px}
+.mmtop .mmc{margin:0}
+.cd{flex:none;width:clamp(44px,12vw,78px);height:clamp(44px,12vw,78px);overflow:visible}
+.cd:first-child{transform:rotate(-10deg)}.cd:last-child{transform:rotate(9deg)}
+.cd .ink{fill:none;stroke:var(--pen);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ph{margin:14px 4px 6px;background:#fff;padding:8px 8px 6px;box-shadow:0 3px 10px rgba(0,0,0,.18);transform:rotate(var(--pr,-1.5deg));position:relative;max-width:340px}
+.ph::before{content:"";position:absolute;top:-10px;left:50%;width:78px;height:20px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--yel) 70%,transparent);opacity:.85}
+.ph img{display:block;width:100%;height:auto;border-radius:2px;background:#eee}
+.ph figcaption{font:400 16px/1.25 "Patrick Hand",cursive;color:#1d2540;margin-top:6px}
+.ph sup{color:#56628a;font-family:Nunito,sans-serif;font-size:11px}
+.phrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.ph.sm{margin:12px 0 4px;padding:5px 5px 4px}.ph.sm::before{width:44px;height:14px;top:-7px}
+.ph.sm img{aspect-ratio:3/4;object-fit:cover;object-position:top}.ph.sm figcaption{font-size:15px;text-align:center}
+.phnote{font:400 15px "Patrick Hand",cursive;color:var(--mute);margin:6px 0 0}
+.cred{position:relative;z-index:1;margin-top:22px;font:14px/1.45 Nunito,sans-serif;color:var(--mute)}
+.cred summary{cursor:pointer;font-weight:800;min-height:40px;display:flex;align-items:center}
+.cred ol{margin:4px 0 0;padding-left:22px}.cred li{margin:4px 0;overflow-wrap:anywhere}
+.cred a{color:inherit}
+.mmfoot{text-align:center;font:400 17px "Patrick Hand",cursive;color:var(--mute);margin-top:14px}
+</style>
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-weight:800;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#13204a}
+.lead{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:12px;border:2px dashed var(--line);border-radius:14px}
+.chip{border:1.5px solid var(--blue);background:var(--blue2);border-radius:10px;padding:7px 12px;min-height:40px;font-weight:700}
+.chip.used{opacity:.45}
+.sent{font-size:17.5px;line-height:2.2;margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.sent:first-of-type{border-top:0}
+.sent input{font:inherit;font-size:16px;font-weight:700;width:9.5em;max-width:60vw;border:0;border-bottom:2.5px dashed var(--blue);background:var(--blue2);border-radius:8px 8px 0 0;padding:3px 8px;color:var(--ink);text-align:center}
+.sent input:focus{outline:3px solid var(--yel)}
+.sent input.ok{border-bottom:2.5px solid var(--grn);background:light-dark(#e3f6ea,#123826)}
+.sent input.no{border-bottom:2.5px solid var(--red);background:light-dark(#fde8ea,#3d1520)}
+.fix{font-size:14px;color:var(--grn);font-weight:800;margin-left:6px}
+.ord h3,.kb h3{font-size:19px;margin-bottom:10px}
+.pool,.ans{display:flex;flex-direction:column;gap:8px;min-height:20px}
+.pool{margin-bottom:12px}
+.ans{counter-reset:n;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:6px}
+.ans:empty::before{content:"Ketik item di atas mengikut urutan yang betul";color:var(--mute);font-size:14px;padding:4px}
+.it{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:46px;font-weight:700;display:flex;gap:10px;align-items:center}
+.ans .it{counter-increment:n;background:var(--card)}
+.ans .it::before{content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
+.it.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.it.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}
+.ord+.ord{margin-top:16px}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mt .col{display:flex;flex-direction:column;gap:8px}
+.mt .it{font-size:15px;justify-content:center;text-align:center}
+.mt .it.sel{border-color:var(--blue);outline:3px solid var(--yel)}
+.mt .it:disabled{cursor:default}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.kb{margin-bottom:14px}
+.kb .no{font:800 13px Nunito,sans-serif;color:var(--mute);display:block;margin-bottom:4px}
+.kb textarea{width:100%;min-height:84px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.model{margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff6d6,#2b2a17);border:1.5px solid var(--yel)}
+.model strong{display:block;margin-bottom:4px}
+.model ul{margin:0;padding-left:20px}.model li{margin:3px 0}
+.model small{display:block;color:var(--mute);margin-top:8px}
+</style>
+<main id="unit" class="unit wrap" hidden>
+<div class="tabs" role="tablist"><button role="tab" id="tQuiz" aria-selected="true">Kuiz</button><button role="tab" id="tFlash" aria-selected="false">Kad Imbas</button><button role="tab" id="tPrac" aria-selected="false">Latihan</button><button role="tab" id="tKbat" aria-selected="false">KBAT</button><button role="tab" id="tMap" aria-selected="false" class="tmap">Peta Minda</button></div>
+<div id="stage"></div>
+</main>
+
+<script>
+{
+const U=[
+{t:1,n:"Mengenali Sejarah",q:[
+["Apakah maksud sejarah?",["Peristiwa yang benar-benar berlaku pada masa lalu","Cerita rekaan tentang raja-raja","Ramalan tentang masa hadapan","Peristiwa yang sedang berlaku hari ini"],"Sejarah ialah peristiwa yang benar-benar berlaku pada masa lalu. Ia memberi iktibar dan teladan kepada manusia."],
+["Sumber sejarah dibahagikan kepada dua jenis, iaitu…",["Sumber primer dan sumber sekunder","Sumber lisan dan sumber bertulis","Sumber tempatan dan sumber asing","Sumber lama dan sumber baharu"],"Dua jenis sumber sejarah ialah sumber primer dan sumber sekunder."],
+["Yang manakah contoh sumber primer?",["Fosil","Buku teks","Majalah","Akhbar hari ini"],"Sumber primer berada dalam bentuk asal dan belum diolah, contohnya fosil, manuskrip, dokumen rasmi dan artifak."],
+["Manuskrip Hikayat Hang Tuah dan Sulalatus Salatin ialah contoh…",["Sumber primer","Sumber sekunder","Sumber lisan","Kaedah arkeologi"],"Manuskrip tulisan tangan seperti Hikayat Hang Tuah dan Sulalatus Salatin ialah sumber primer."],
+["Sumber sekunder ialah sumber yang…",["Dihasilkan daripada sumber asal","Belum diolah langsung","Hanya terdapat di dasar laut","Diperoleh melalui gali cari"],"Sumber sekunder dihasilkan daripada sumber asal, contohnya buku, majalah dan akhbar."],
+["Yang manakah BUKAN kaedah penyelidikan sejarah?",["Kaedah ramalan","Kaedah arkeologi","Kaedah lisan","Kaedah bertulis"],"Tiga kaedah penyelidikan sejarah ialah kaedah arkeologi, kaedah lisan dan kaedah bertulis."],
+["Kaedah arkeologi dilakukan melalui proses…",["Gali cari (ekskavasi)","Temu bual","Menyalin rakaman","Membaca akhbar"],"Kaedah arkeologi mendapatkan maklumat daripada bahan tinggalan sejarah melalui proses gali cari atau ekskavasi."],
+["Tapak kapal karam di dasar laut dikaji melalui bidang…",["Arkeologi maritim (bawah air)","Kaedah lisan","Kaedah bertulis","Sumber sekunder"],"Arkeologi maritim mengkaji tinggalan manusia di dasar laut, sungai atau tasik seperti tapak kapal karam."],
+["Individu yang ditemu bual dalam kaedah lisan dikenali sebagai…",["Orang sumber","Sejarawan","Ahli arkeologi","Pengkaji"],"Orang sumber ialah mereka yang terlibat, melihat atau mendengar tentang peristiwa sejarah."],
+["Apakah langkah PERTAMA dalam kaedah lisan?",["Mengenal pasti orang sumber dan menyediakan soalan","Menemu bual dan merakam perbualan","Menyalin rakaman dan membuat penulisan","Mentafsir maklumat"],"Langkah pertama: kenal pasti orang sumber dan sediakan soalan. Kedua: temu bual dan rakam. Ketiga: salin rakaman, simpan data dan tulis."],
+["Kaedah bertulis mendapatkan maklumat daripada…",["Tulisan dan lakaran pada dinding gua, kayu, batu dan bahan bercetak","Temu bual dengan orang tua","Gali cari di tapak arkeologi","Tapak kapal karam"],"Kaedah bertulis menggunakan tulisan dan lakaran, contohnya lukisan pada dinding gua."],
+["Urutan masa atau rentetan peristiwa mengikut masa dikenali sebagai…",["Kronologi","Abad","Arkeologi","Biodata"],"Kronologi ialah rentetan peristiwa yang berlaku mengikut urutan masa."],
+["Dekad ialah tempoh selama…",["10 tahun","100 tahun","1000 tahun","5 tahun"],"Dekad = 10 tahun, abad = 100 tahun, alaf = 1000 tahun."],
+["Alaf ialah tempoh selama…",["1000 tahun","100 tahun","10 tahun","10 000 tahun"],"Alaf ialah tempoh selama 1000 tahun."],
+["Apakah maksud Sebelum Masihi (SM)?",["Zaman sebelum kelahiran Nabi Isa","Zaman selepas kelahiran Nabi Isa","Zaman sebelum merdeka","Zaman Air Batu"],"SM ialah zaman sebelum kelahiran Nabi Isa, manakala Masihi (M) ialah zaman selepasnya."],
+["Persekutuan Tanah Melayu mencapai kemerdekaan pada…",["31 Ogos 1957","16 September 1963","31 Ogos 1963","1 Januari 1957"],"Kemerdekaan Persekutuan Tanah Melayu diisytiharkan pada 31 Ogos 1957."],
+["Mengkaji sebab dan akibat peristiwa sejarah membolehkan kita…",["Mengambil iktibar dan pengajaran","Mengubah peristiwa yang telah berlaku","Meramal cuaca","Mencipta cerita baharu"],"Sebab dan akibat membantu kita memahami mengapa sesuatu berlaku, lalu kita dapat mengambil iktibar."],
+["Ruang sejarah membolehkan sejarawan mengkaji mengikut bidang seperti…",["Politik, ekonomi dan sosial","Matematik dan sains","Muzik dan seni","Sukan dan permainan"],"Ruang sejarah yang luas membolehkan kajian mengikut bidang politik, ekonomi dan sosial."]]},
+{t:1,n:"Saya dan Keluarga",q:[
+["Biodata diri merujuk…",["Maklumat diri seperti nama, jantina, nama ibu bapa, tarikh dan tempat lahir","Senarai kawan-kawan","Keputusan peperiksaan","Alamat sekolah sahaja"],"Biodata diri ialah maklumat diri seperti nama, jantina, nama ibu bapa serta tarikh dan tempat kelahiran."],
+["Dokumen manakah yang mengandungi maklumat biodata diri?",["Sijil kelahiran","Buku cerita","Kad hari jadi","Buku latihan"],"Maklumat diri terdapat dalam sijil kelahiran, MyKid dan kad pengenalan sekolah."],
+["Sijil kelahiran boleh digunakan untuk urusan…",["Pendaftaran sekolah dan membuka akaun bank","Membeli makanan","Menaiki bas","Meminjam buku perpustakaan sahaja"],"Sijil kelahiran ialah dokumen rasmi, contohnya untuk mendaftar sekolah dan membuka akaun bank."],
+["Keluarga asas terdiri daripada…",["Bapa, ibu dan anak-anak","Datuk dan nenek sahaja","Bapa, ibu, datuk dan nenek","Sepupu dan saudara-mara"],"Keluarga asas ialah keluarga yang terdiri daripada bapa, ibu dan anak-anak."],
+["Keluarga kembangan terdiri daripada…",["Keluarga asas bersama datuk dan nenek","Bapa dan ibu sahaja","Adik-beradik sahaja","Kawan-kawan sekelas"],"Keluarga kembangan ialah keluarga asas ditambah datuk dan nenek."],
+["Yang manakah peranan ibu bapa terhadap keluarga?",["Menyara keluarga","Mendengar nasihat anak","Belajar bersungguh-sungguh","Menjaga nama baik sekolah"],"Ibu bapa menyara keluarga, memberi kasih sayang, menjaga keselamatan dan memberi pendidikan."],
+["Yang manakah peranan anak-anak terhadap keluarga?",["Menjaga nama baik keluarga","Menyara keluarga","Menyediakan keperluan asas","Membayar bil rumah"],"Anak-anak perlu menjaga nama baik keluarga, membantu, menghormati, mendengar nasihat dan belajar bersungguh-sungguh."],
+["Perkembangan diri boleh digambarkan dalam bentuk…",["Garis masa","Peta lokasi","Carta organisasi","Lencana"],"Garis masa menunjukkan peristiwa dalam hidup kita mengikut urutan tahun."],
+["Dalam cerita datuk, apakah yang berlaku kepada Arif pada tahun 2017?",["Arif memasuki tahun 1","Arif dilahirkan","Keluarga berpindah ke Kuala Lumpur","Datuk dan nenek menunaikan haji"],"Garis masa Arif: lahir 2010, pindah ke KL 2014, datuk dan nenek ke Makkah 2016, masuk tahun 1 pada 2017."],
+["Contoh adab yang baik dalam keluarga ialah…",["Bersalam ketika bertemu dan menggunakan panggilan yang sopan","Bercakap kasar dengan datuk","Tidak menegur saudara","Bergaduh dengan adik"],"Keluarga kembangan mengamalkan adab seperti bersalam dan menggunakan nama panggilan yang sopan."],
+["Nilai teras sivik dalam unit Saya dan Keluarga ialah…",["Kasih sayang dan hormat-menghormati","Berani dan tangkas","Bersaing dan menang","Berjimat dan berbelanja"],"Unit ini menekankan nilai kasih sayang dan hormat-menghormati."]]},
+{t:1,n:"Sejarah Sekolah",q:[
+["Nama sekolah lazimnya diambil sempena…",["Nama tempat, jalan atau tokoh terkenal","Nama guru besar","Nama murid terbaik","Warna bangunan"],"Nama sekolah biasanya sempena nama tempat, jalan atau tokoh terkenal. Nama ialah identiti sekolah."],
+["Alamat sekolah mengandungi maklumat…",["Nama tempat, nama jalan, poskod dan nama negeri","Nama guru dan murid","Lagu sekolah","Cogan kata"],"Alamat memudahkan kita mencari lokasi sekolah."],
+["Sekolah Kebangsaan (SK) menggunakan bahasa pengantar…",["Bahasa Melayu","Bahasa Inggeris","Bahasa Cina","Bahasa Tamil"],"SK menggunakan bahasa Melayu. SJK menggunakan bahasa Cina atau bahasa Tamil."],
+["Sekolah Jenis Kebangsaan (SJK) menggunakan bahasa pengantar…",["Bahasa Cina atau bahasa Tamil","Bahasa Melayu sahaja","Bahasa Arab","Bahasa Inggeris sahaja"],"SJK(C) menggunakan bahasa Cina dan SJK(T) menggunakan bahasa Tamil."],
+["Apakah maksud mercu tanda?",["Objek yang mudah dikenal pasti sebagai panduan menentukan lokasi","Tanda nama murid","Papan kenyataan sekolah","Lencana sekolah"],"Mercu tanda seperti bangunan, pokok atau binaan membantu kita mencari sesuatu lokasi."],
+["Sekolah Kebangsaan Permatang Tok Mahat diasaskan pada tahun…",["1890","1957","1900","1855"],"Sekolah ini diasaskan pada tahun 1890 dan mendapat nama sempena Kampung Permatang Tok Mahat."],
+["Penduduk tempatan menggelar SK Permatang Tok Mahat sebagai…",["Sekolah itik","Sekolah ayam","Sekolah atas bukit","Sekolah tepi sungai"],"Ia dikenali sebagai 'sekolah itik' kerana bangunan pertamanya didirikan rendah."],
+["Cogan kata SUKAMAJU bermaksud…",["Semua warga sekolah suka memajukan diri dalam apa-apa bidang","Suka bermain di sekolah","Sekolah paling maju di Malaysia","Murid suka bersukan"],"SUKAMAJU ialah cogan kata SK Permatang Tok Mahat."],
+["Identiti sesebuah sekolah termasuklah…",["Lencana, lagu dan bendera sekolah","Kantin dan padang","Bas sekolah","Jadual waktu"],"Lencana, lagu dan bendera sekolah ialah identiti yang perlu dihormati."],
+["Warna putih pada lencana SK Permatang Tok Mahat melambangkan…",["Kemurnian dan kesucian ilmu","Kemesraan murid dan guru","Cita-cita dan matlamat","Keberanian"],"Biru melambangkan kemesraan, putih kemurnian ilmu, jingga cita-cita dan dorongan memajukan diri."],
+["Mengapakah SK Permatang Tok Mahat dipindahkan ke tapak yang lebih luas pada tahun 1956?",["Bilangan murid bertambah","Bangunan lama terbakar","Banjir besar","Jalan raya baharu dibina"],"Pada 2001 pula, bangunan tambahan didirikan untuk menampung pertambahan murid."],
+["Pada tahun 2005, SK Permatang Tok Mahat dianugerahi…",["Sekolah Harapan Negara peringkat kebangsaan","Sekolah Kluster Kecemerlangan","Double Gold Award","Sekolah Antarabangsa"],"2014: Sekolah Kluster Kecemerlangan. 2017: Double Gold Award dan Best Inventor di pertandingan inovasi antarabangsa."],
+["Siapakah yang menerajui pentadbiran sekolah?",["Guru besar","Pengawas","Ketua kelas","Pengawal keselamatan"],"Guru besar dibantu oleh penolong kanan pentadbiran, hal ehwal murid dan kokurikulum."],
+["Mengapakah organisasi sekolah diwujudkan?",["Supaya pengurusan pentadbiran lebih teratur","Supaya murid tidak perlu belajar","Untuk menghias sekolah","Untuk menambah cuti"],"Organisasi sekolah memastikan pengurusan lebih teratur dan membawa kecemerlangan."]]},
+{t:1,n:"Sejarah Tempat Tinggal",q:[
+["Maklumat yang terdapat pada alamat rumah ialah…",["Nombor rumah, nama jalan, poskod, nama bandar dan negeri","Nama ibu bapa","Tarikh lahir","Nama sekolah"],"Setiap tempat tinggal mempunyai alamat yang lengkap."],
+["Contoh bentuk muka bumi kawasan tempat tinggal ialah…",["Tanah tinggi, tanah pamah, pesisir laut dan pinggir sungai","Bangunan dan jalan raya","Sekolah dan hospital","Pasar dan kedai"],"Bentuk muka bumi mempengaruhi kegiatan masyarakat setempat."],
+["Gunung tertinggi di Asia Tenggara ialah…",["Gunung Kinabalu","Gunung Ledang","Gunung Tahan","Gunung Jerai"],"Gunung Kinabalu terletak di Ranau, Sabah."],
+["Nama asal Johor Bahru ialah…",["Tanjung Puteri","Temasik","Tanjung Pelepas","Teluk Danga"],"Tanjung Puteri ialah nama asal Johor Bahru."],
+["Siapakah yang mengasaskan Tanjung Puteri pada tahun 1855?",["Temenggong Daeng Ibrahim","Sultan Abu Bakar","Parameswara","Tun Perak"],"Temenggong Daeng Ibrahim mengasaskannya pada 1855. Sultan Abu Bakar menukar namanya kepada Johor Bahru pada 1866."],
+["Tanjung Puteri ditukar nama kepada Johor Bahru pada tahun…",["1866","1855","1957","1890"],"Sultan Abu Bakar menukar nama Tanjung Puteri kepada Johor Bahru pada tahun 1866."],
+["Tambak Johor menghubungkan Johor Bahru dengan…",["Singapura","Melaka","Pulau Pinang","Batam"],"Tambak Johor ialah keistimewaan Johor Bahru yang menghubungkannya dengan Singapura."],
+["Di tempat tinggal manakah petroleum pernah dijumpai?",["Miri, Sarawak","Ranau, Sabah","Johor Bahru, Johor","Parit Buntar, Perak"],"Miri terkenal dengan penemuan petroleum dan industri petroleumnya."],
+["Kolam Air Panas Poring terletak di…",["Ranau, Sabah","Miri, Sarawak","Johor Bahru","Kuala Lumpur"],"Ranau mempunyai tanah tinggi, Kolam Air Panas Poring dan ladang lembu di Mesilau."],
+["Taman Negara Mulu di Sarawak terkenal dengan…",["Gua batu kapur","Pantai berpasir putih","Ladang teh","Menara berkembar"],"Keunikan Miri termasuk gua batu kapur di Taman Negara Mulu."],
+["Nama Ranau berasal daripada perkataan ‘Ranahon’ yang bermaksud…",["Kawasan sawah padi","Gunung tinggi","Sungai deras","Tanah berbukit"],"Ranau juga pernah menjadi kubu pertahanan Mat Salleh ketika menentang British."],
+["Taman Negara Kinabalu diiktiraf sebagai Tapak Warisan Dunia oleh UNESCO pada tahun…",["2000","1957","2005","1866"],"Taman Negara Kinabalu terletak di Ranau, Sabah."],
+["Miri pernah dikuasai oleh…",["Kesultanan Brunei dan keluarga Brooke","Kesultanan Melaka dan Portugis","Siam dan Majapahit","Jepun dan Belanda"],"Miri maju kerana industri petroleum sejak 1910 dan diiktiraf sebagai bandar raya pada 2005."],
+["Siti Jaharah binti Matassan ialah tokoh setempat Miri yang terkenal sebagai…",["Usahawan kek lapis","Malim gunung","Guru dan aktivis pencegahan dadah","Ahli arkeologi"],"Perniagaannya berkembang ke luar negara dan beliau membuka peluang pekerjaan kepada penduduk."],
+["Apakah maksud tokoh setempat?",["Individu yang banyak menyumbang jasa kepada komuniti","Pemain bola sepak terkenal dunia","Pelancong asing","Murid paling pandai"],"Tokoh setempat dikenali oleh penduduk dan biasanya memegang jawatan dalam komuniti."],
+["Malim gunung ialah…",["Penunjuk jalan semasa pendakian gunung","Pemilik gunung","Penjual cenderamata","Pengawal pantai"],"Malim gunung menjaga keselamatan pendaki dan membantu menjaga alam sekitar."]]},
+{t:2,n:"Zaman Air Batu",q:[
+["Zaman Air Batu ialah zaman bumi dilitupi air batu yang tebal disebabkan oleh…",["Penurunan suhu yang ketara","Peningkatan suhu bumi","Hujan lebat","Gempa bumi"],"Suhu bumi menurun dengan ketara sehingga bumi dilitupi air batu."],
+["Dalam sejarah dunia, Zaman Air Batu berlaku sebanyak…",["Lima kali","Sekali","Dua kali","Sepuluh kali"],"Zaman Air Batu berlaku lima kali. Yang terakhir dipanggil Zaman Air Batu Akhir."],
+["Zaman Air Batu Akhir berlaku pada kala…",["Kuaterner","Pleistosen","Holosen","Neolitik"],"Kala Kuaterner bermula 2.5 juta tahun dahulu dan dibahagikan kepada Epok Pleistosen dan Holosen."],
+["Dua epok Zaman Air Batu Akhir ialah…",["Pleistosen dan Holosen","Paleolitik dan Mesolitik","Neolitik dan Logam","Kuaterner dan Holosen"],"Pleistosen ialah epok sejuk; Holosen ialah epok suhu meningkat."],
+["Epok Holosen bermula kira-kira…",["11 700 tahun dahulu","2.5 juta tahun dahulu","200 000 tahun dahulu","1000 tahun dahulu"],"Pleistosen: 2.5 juta hingga 11 700 tahun dahulu. Holosen: 11 700 tahun dahulu hingga kini."],
+["Apakah yang berlaku pada Epok Pleistosen?",["Suhu rendah dan manusia mula tahu cara membuat api","Air batu mencair dengan cepat","Paras air laut meningkat","Manusia mula menulis"],"Pada Pleistosen, suhu rendah, banyak kawasan dilitupi air batu dan manusia mula tahu membuat api."],
+["Apakah yang berlaku pada Epok Holosen?",["Suhu meningkat, air batu mencair dan paras laut naik","Suhu menurun dan bumi membeku","Manusia mula membuat api","Tanah dataran menjadi lebih luas"],"Pada Holosen, suhu bumi meningkat dan air batu mula mencair."],
+["Pengglasieran bermaksud…",["Bongkah air batu besar bergerak perlahan-lahan dan mencair","Air laut menjadi masin","Gunung berapi meletus","Hujan turun berterusan"],"Pengglasieran berlaku apabila suhu bumi meningkat."],
+["Selepas Zaman Air Batu Akhir, iklim berubah daripada terlalu sejuk kepada…",["Sederhana sejuk","Sangat panas","Lebih sejuk","Bersalji"],"Perubahan iklim disebabkan oleh sinaran matahari dan pemanasan bumi."],
+["Haiwan yang pupus selepas Zaman Air Batu Akhir ialah…",["Harimau bertaring lengkung","Kucing","Ayam","Lembu"],"Perubahan suhu menyebabkan kepupusan haiwan seperti harimau bertaring lengkung."],
+["Pentas Sunda ialah…",["Kawasan tanah luas di Asia Tenggara yang menghubungkan daratan dengan kepulauan","Sebuah gunung di Sabah","Sebuah sungai di Jawa","Nama kerajaan Melayu awal"],"Kecairan air batu menenggelamkan kawasan rendah di Pentas Sunda."],
+["Apakah kesan kenaikan paras air laut kepada manusia di Asia Tenggara?",["Manusia bergerak ke kawasan yang lebih tinggi","Manusia berpindah ke bulan","Manusia berhenti mencari makanan","Manusia tinggal di dalam air"],"Manusia bergerak ke kawasan tinggi, berpindah-randah dan akhirnya menetap di petempatan baharu."],
+["Yang manakah BUKAN negara di Asia Tenggara?",["Jepun","Brunei","Vietnam","Timor Leste"],"Asia Tenggara: Malaysia, Singapura, Brunei, Filipina, Indonesia, Thailand, Laos, Kemboja, Myanmar, Timor Leste dan Vietnam."]]},
+{t:3,n:"Zaman Prasejarah",q:[
+["Zaman prasejarah ialah zaman…",["Sebelum manusia mengenal tulisan","Selepas merdeka","Kesultanan Melayu Melaka","Penjajahan British"],"Kajian zaman prasejarah membolehkan kita mengetahui cara hidup dan kebudayaan manusia awal."],
+["Empat tahap zaman prasejarah mengikut urutan ialah…",["Paleolitik, Mesolitik, Neolitik, Logam","Logam, Neolitik, Mesolitik, Paleolitik","Mesolitik, Paleolitik, Logam, Neolitik","Neolitik, Paleolitik, Logam, Mesolitik"],"Urutan: Paleolitik → Mesolitik → Neolitik → Logam."],
+["Zaman Paleolitik bermula kira-kira…",["200 000 SM","14 000 SM","3000 SM","700 SM"],"Paleolitik 200 000 SM, Mesolitik 14 000 SM, Neolitik 3000 SM, Logam 700 SM."],
+["Zaman Logam bermula kira-kira…",["700 SM","3000 SM","14 000 SM","200 000 SM"],"Zaman Logam ialah tahap terakhir zaman prasejarah, bermula kira-kira 700 SM."],
+["Kapak genggam ialah alat daripada Zaman…",["Paleolitik","Neolitik","Logam","Mesolitik"],"Kapak genggam ialah alat batu Zaman Paleolitik."],
+["Tembikar ialah tinggalan Zaman…",["Neolitik","Paleolitik","Mesolitik","Air Batu"],"Manusia Neolitik menghasilkan tembikar tanah."],
+["Kapak bersoket ialah alat Zaman…",["Logam","Paleolitik","Mesolitik","Neolitik"],"Manusia Zaman Logam menggunakan peralatan daripada logam seperti kapak bersoket."],
+["Apakah maksud nomad?",["Kumpulan yang selalu berpindah-randah","Kumpulan yang tinggal tetap di bandar","Pedagang dari luar negara","Pemerintah kerajaan"],"Manusia Paleolitik dan Mesolitik hidup secara nomad dalam kelompok kecil."],
+["Manusia Zaman Paleolitik menggunakan api untuk…",["Menghalau haiwan buas","Melebur logam","Membakar tembikar","Memberi isyarat kepada kapal"],"Mereka tinggal di dalam gua, hidup nomad dan mahir menggunakan api."],
+["Manusia mula hidup menetap dan bercucuk tanam pada Zaman…",["Neolitik","Paleolitik","Mesolitik","Air Batu"],"Manusia Neolitik membina petempatan di lembah sungai dan pesisir pantai."],
+["Ciri kehidupan sosial Zaman Logam ialah…",["Mempunyai ketua sebagai pemimpin","Hidup nomad dalam kelompok kecil","Tinggal di dalam gua sahaja","Tidak berkongsi makanan"],"Masyarakat Zaman Logam hidup menetap, ada ketua dan mengamalkan adat yang tersusun."],
+["Aktiviti ekonomi utama Zaman Logam ialah…",["Perdagangan dan pelayaran","Memburu sahaja","Mengutip hasil hutan sahaja","Tinggal di gua"],"Zaman Logam turut menjalinkan hubungan dengan kerajaan luar."],
+["Gua Niah terletak di…",["Miri, Sarawak","Gua Musang, Kelantan","Raub, Pahang","Semporna, Sabah"],"Gua Niah ialah lokasi prasejarah terkenal di Miri, Sarawak."],
+["Bukit Tengkorak terletak di…",["Semporna, Sabah","Lenggong, Perak","Banting, Selangor","Hulu Terengganu"],"Bukit Tengkorak di Semporna ialah lokasi prasejarah di Sabah."],
+["Bukit Jawa ialah lokasi prasejarah di…",["Lenggong, Perak","Miri, Sarawak","Jerantut, Pahang","Gua Musang, Kelantan"],"Bukit Jawa terletak di Lembah Lenggong, Perak."],
+["Pada masa dahulu, manusia berkomunikasi menggunakan…",["Lukisan, asap dan bunyi","Telefon bimbit","Surat elektronik","Radio"],"Teknologi komunikasi telah berkembang daripada lukisan, asap dan bunyi kepada alat moden."]]},
+{t:4,n:"Kerajaan Melayu Awal",q:[
+["Kerajaan Melayu awal di Alam Melayu wujud sejak…",["Abad pertama","Abad ke-15","Tahun 1957","Zaman Paleolitik"],"Kerajaan Melayu awal muncul sejak abad pertama lagi."],
+["Kerajaan Melayu awal yang paling awal dalam garis masa ialah…",["Funan","Srivijaya","Majapahit","Beruas"],"Funan muncul pada abad pertama, diikuti Champa (abad kedua) dan Kedah Tua (abad kelima)."],
+["Candi Po Nagar dibina oleh kerajaan…",["Champa","Kedah Tua","Mataram","Funan"],"Champa muncul pada abad kedua."],
+["Kerajaan Kedah Tua terletak di…",["Lembah Bujang, Kedah","Tanah Merah, Kelantan","Sungai Sarawak","Jawa Tengah"],"Kedah Tua terletak di Sungai Mas dan Pangkalan Bujang, Lembah Bujang."],
+["Candi Bukit Batu Pahat ialah peninggalan kerajaan…",["Kedah Tua","Champa","Srivijaya","Majapahit"],"Candi Bukit Batu Pahat terletak di Lembah Bujang."],
+["Kerajaan Chih-Tu terletak di…",["Tanah Merah, Kelantan","Lembah Bujang, Kedah","Perak","Sumatera"],"Chih-Tu muncul pada abad keenam."],
+["Kerajaan Gangga Nagara dan Beruas terletak di negeri…",["Perak","Kedah","Kelantan","Pahang"],"Kedua-duanya terletak di pantai barat bahagian tengah Tanah Melayu, iaitu Perak."],
+["Kerajaan Santubong terletak di…",["Sungai Sarawak, Sarawak","Sungai Musi, Sumatera","Jawa Timur","Tanah Merah"],"Santubong ialah kerajaan Melayu awal di Sarawak."],
+["Kerajaan Srivijaya terletak di…",["Lembah Sungai Musi, Sumatera","Jawa Tengah","Lembah Bujang","Trowulan, Jawa Timur"],"Srivijaya muncul pada abad ketujuh."],
+["Candi Prambanan dikaitkan dengan kerajaan…",["Mataram","Srivijaya","Champa","Kedah Tua"],"Mataram terletak di Jawa Tengah dan terkenal dengan Candi Prambanan."],
+["Kerajaan Majapahit berpusat di…",["Trowulan, Mojokerto, Jawa Timur","Palembang","Lembah Bujang","Tanah Merah"],"Majapahit muncul pada abad ke-13."],
+["Monumen kerajaan Melayu awal memperlihatkan pengaruh…",["Hindu–Buddha","Portugis","British","Jepun"],"Candi dan monumen membuktikan kewujudan kerajaan Melayu awal dan pengaruh Hindu–Buddha."],
+["Gapura bermaksud…",["Pintu gerbang istana atau kuil","Kapal dagang","Bangunan sekolah","Senjata purba"],"Contohnya Gapura Bajang Ratu."],
+["Kerajaan Melayu awal menjalinkan hubungan diplomatik dengan dua kuasa besar, iaitu…",["China dan India","Portugis dan Belanda","Arab dan Parsi","Jepun dan Siam"],"Tujuan politik: mendapat pengiktirafan dan menjamin keselamatan."],
+["Barang yang dipasarkan oleh kerajaan Melayu awal kepada China dan India ialah…",["Rempah-ratus, bijih timah dan emas","Sutera dan tembikar","Kereta dan kapal","Kertas dan dakwat"],"Sebagai balasan, kerajaan Melayu awal menerima barang mewah seperti tembikar, sutera dan perhiasan."],
+["Dari segi sosial, hubungan diplomatik mengeratkan persahabatan melalui…",["Perkahwinan","Peperangan","Perlombongan","Pertanian"],"Hubungan kekeluargaan melalui perkahwinan mewujudkan keamanan."],
+["Yang manakah hasil laut kerajaan Melayu awal?",["Mutiara dan teripang","Gaharu dan rotan","Kapur barus","Padi"],"Hasil hutan pula termasuk gaharu, kapur barus dan rotan."],
+["Penanaman padi ialah kegiatan ekonomi masyarakat kerajaan…",["Kedah Tua dan Majapahit","Champa dan Funan","Santubong dan Beruas","Chih-Tu dan Mataram"],"Lembah sungai yang subur sesuai untuk pertanian."],
+["Relau untuk melebur besi ditemui di kerajaan…",["Kedah Tua","Champa","Mataram","Funan"],"Kedah Tua, Gangga Nagara dan Santubong menjalankan perlombongan dan pembuatan."]]},
+{t:5,n:"Tokoh Terbilang Kesultanan Melayu Melaka",q:[
+["Struktur masyarakat Kesultanan Melayu Melaka dibahagikan kepada dua golongan, iaitu…",["Golongan pemerintah dan golongan diperintah","Golongan kaya dan miskin","Golongan bandar dan kampung","Golongan pedagang dan nelayan"],"Setiap golongan mempunyai peranan dan tanggungjawab masing-masing."],
+["Siapakah pemerintah tertinggi dalam pentadbiran Melaka?",["Sultan","Bendahara","Laksamana","Temenggung"],"Sultan ialah pemerintah tertinggi dan simbol perpaduan rakyat."],
+["Pembesar dilantik oleh…",["Sultan","Rakyat","Pedagang asing","Bendahara sahaja"],"Pembesar membantu sultan dalam pentadbiran negeri."],
+["Dalam masyarakat Melaka, bilangan hamba melambangkan…",["Ketinggian status dan kekayaan pemiliknya","Kekuatan tentera","Bilangan kapal","Kepandaian rakyat"],"Hamba ialah orang suruhan sultan dan pembesar."],
+["Bolehkah rakyat biasa menjadi pembesar?",["Boleh, apabila diberikan jawatan oleh sultan","Tidak boleh sama sekali","Hanya jika kaya","Hanya jika lahir di istana"],"Contohnya Hang Tuah, rakyat biasa yang dilantik menjadi laksamana."],
+["Tokoh terbilang bermaksud…",["Individu yang dihormati dan disanjungi oleh masyarakat","Orang yang paling kaya","Orang yang paling tua","Pedagang yang terkenal"],"Parameswara, Tun Perak dan Hang Tuah ialah antara tokoh terbilang Melaka."],
+["Sultan juga merupakan ketua…",["Agama Islam dan adat istiadat","Angkatan laut","Pasar","Sekolah"],"Sultan turut menentukan hubungan diplomatik dan mengetuai angkatan tentera."],
+["Siapakah yang menjadi pemangku sultan apabila sultan gering atau ke luar negara?",["Bendahara","Laksamana","Syahbandar","Temenggung"],"Bendahara menjalankan tugas sultan semasa ketiadaan baginda."],
+["Bendahara menjadi penasihat sultan dalam urusan…",["Pentadbiran","Pelayaran sahaja","Pertanian sahaja","Perkahwinan sahaja"],"Bendahara juga ketua pembesar, ketua diplomat, ketua hakim dan mengetuai angkatan perang."],
+["Siapakah yang mengetuai angkatan laut Melaka?",["Laksamana","Bendahara","Sultan","Penghulu"],"Laksamana menjaga keamanan perairan Melaka dan keselamatan pedagang."],
+["Siapakah yang mengetuai utusan rasmi Melaka ke luar negara?",["Laksamana","Hamba","Rakyat","Penghulu Bendahari"],"Laksamana juga menjadi duta Melaka."],
+["Sultan Melaka dibantu oleh dua pembesar utama, iaitu…",["Bendahara dan laksamana","Penghulu dan ketua kampung","Guru dan ulama","Pedagang dan nelayan"],"Kerjasama mereka membawa kegemilangan Kesultanan Melayu Melaka."]]},
+{t:5,n:"Pengasas Kesultanan Melayu Melaka",q:[
+["Dua buah buku yang merekodkan pengasas Kesultanan Melayu Melaka ialah…",["Sulalatus Salatin dan Suma Oriental","Hikayat Hang Tuah dan Hikayat Merong Mahawangsa","Tuhfat al-Nafis dan Misa Melayu","Sejarah Melayu dan Hikayat Abdullah"],"Kedua-dua sumber menyatakan Parameswara atau Sultan Iskandar Shah sebagai pengasas."],
+["Sulalatus Salatin juga dikenali sebagai Sejarah Melayu dan naskhah asalnya ditulis oleh…",["Tun Sri Lanang","Tome Pires","Tun Perak","Hang Tuah"],"Sulalatus Salatin ialah sumber tempatan."],
+["Suma Oriental ialah sumber Portugis yang ditulis oleh…",["Tome Pires","Tun Sri Lanang","Francisco Rodrigues","Laksamana Cheng Ho"],"Menurut Suma Oriental, Parameswara ialah pengasas Melaka."],
+["Menurut Sulalatus Salatin, pengasas Kesultanan Melayu Melaka ialah…",["Sultan Iskandar Shah","Sultan Mansur Shah","Sultan Mahmud Shah","Sultan Muzaffar Shah"],"Sulalatus Salatin menyebut Sultan Iskandar Shah, manakala Suma Oriental menyebut Parameswara."],
+["Parameswara ialah putera raja kerajaan Melayu dari…",["Palembang","Temasik","Pasai","Majapahit"],"Parameswara terpaksa meninggalkan Palembang kerana diserang oleh Majapahit."],
+["Mengapakah Majapahit menyerang Palembang?",["Parameswara cuba membebaskan Palembang daripada jajahan Majapahit","Palembang enggan berdagang","Parameswara membunuh Temagi","Kerana banyak biawak"],"Selepas serangan itu, Parameswara dan pengikutnya menuju ke Temasik."],
+["Temasik ialah nama lama bagi…",["Singapura","Johor Bahru","Melaka","Palembang"],"Di Temasik, Parameswara disambut oleh Temagi."],
+["Temagi ialah wakil kerajaan… di Temasik.",["Siam","Majapahit","China","Pasai"],"Parameswara membunuh Temagi kerana ingin menjadi pemerintah Temasik."],
+["Selepas mengetahui serangan Siam, Parameswara berundur ke…",["Muar","Palembang","Sening Ujong","Pasai"],"Parameswara meninggalkan Muar kerana tempat itu terlalu banyak biawak."],
+["Urutan perjalanan Parameswara yang betul ialah…",["Palembang → Temasik → Muar → Sening Ujong → Melaka","Temasik → Palembang → Melaka → Muar","Muar → Temasik → Palembang → Melaka","Melaka → Sening Ujong → Muar → Temasik"],"Parameswara melantik wakil pemerintah di Sening Ujong sebelum tiba di muara Sungai Bertam."],
+["Parameswara singgah di perkampungan nelayan di muara Sungai…",["Bertam","Musi","Sarawak","Muar"],"Di situlah kemudiannya dibuka kerajaan Melaka."],
+["Menurut Sulalatus Salatin, haiwan yang menendang anjing perburuan Parameswara ialah…",["Pelanduk putih","Kancil hitam","Harimau","Rusa"],"Parameswara menganggap tempat itu bertuah kerana haiwan kecil dapat mengalahkan haiwan besar."],
+["Menurut Sulalatus Salatin, nama Melaka diambil sempena…",["Pokok Melaka tempat Parameswara bersandar","Nama seorang puteri","Nama sungai","Nama kapal"],"Baginda bertitah, 'Jika demikian, Melakalah namanya negeri ini.'"],
+["Sumber Arab menyebut Melaka sebagai Malakat yang bermaksud…",["Perhimpunan segala dagang","Tempat perlindungan","Pokok pertama di alam semesta","Negeri bertuah"],"Kepelbagaian sumber membuktikan Melaka ialah pusat pertemuan pelbagai bangsa."],
+["Menurut Suma Oriental, nama Melaka berasal daripada Malaqa yang bermaksud…",["Tempat perlindungan","Perhimpunan segala dagang","Pokok pertama di alam semesta","Pelabuhan besar"],"Sumber India pula menyebut Amalaka, iaitu pokok pertama yang tumbuh di alam semesta."],
+["Mengapakah kapal dapat belayar dengan selamat di perairan Melaka?",["Selat Melaka terlindung daripada angin monsun","Tiada kapal lain","Air laut sentiasa surut","Dijaga oleh Majapahit"],"Melaka juga strategik kerana terletak di antara jalan laut timur dan barat."]]},
+{t:5,n:"Tun Perak Bendahara Terbilang",q:[
+["Bapa Tun Perak ialah…",["Bendahara Seri Wak Raja Tun Perpatih Serdang","Sultan Muzaffar Shah","Hang Mahmud","Temenggong Daeng Ibrahim"],"Tun Perak berasal daripada keluarga pembesar. Bapanya juga pernah menjadi Bendahara Melaka."],
+["Adik-beradik Tun Perak ialah…",["Tun Kudu dan Tun Perpatih Putih","Hang Jebat dan Hang Kasturi","Tun Teja dan Tun Besar","Hang Lekir dan Hang Lekiu"],"Tun Besar pula ialah anak Tun Perak."],
+["Sebelum menjadi bendahara, jawatan pertama Tun Perak ialah…",["Penghulu Klang","Laksamana Melaka","Syahbandar","Temenggung"],"Jawatannya: Penghulu Klang → Penghulu Bendahari Melaka → Bendahara Melaka."],
+["Semasa menjadi Penghulu Klang, Tun Perak membawa penduduk Klang termasuk keluarga tentera ke Melaka. Apakah kesannya?",["Menaikkan semangat juang tentera melawan Siam","Tentera Melaka melarikan diri","Melaka kalah dalam peperangan","Penduduk Klang berpindah ke Siam"],"Tentera berjuang lebih bersungguh-sungguh kerana keluarga mereka turut berada di Melaka."],
+["Tun Perak dilantik sebagai Bendahara Melaka oleh…",["Sultan Muzaffar Shah","Sultan Mahmud Shah","Parameswara","Sultan Iskandar Shah"],"Beliau dianugerahi gelaran Bendahara Paduka Raja."],
+["Gelaran yang dianugerahi kepada Tun Perak ialah…",["Bendahara Paduka Raja","Laksamana Melaka","Seri Wak Raja","Penghulu Bendahari"],"Gelaran ini diberikan atas kebijaksanaannya."],
+["Tun Perak berkhidmat sebagai bendahara kepada berapa orang sultan?",["Empat","Dua","Tiga","Lima"],"Sultan Muzaffar Shah, Sultan Mansur Shah, Sultan Alauddin Riayat Shah dan Sultan Mahmud Shah."],
+["Apakah wasiat Tun Perak kepada Sultan Mahmud Shah?",["Supaya menjadi pemerintah yang adil","Supaya menyerang Siam","Supaya berpindah ke Temasik","Supaya melantik Hang Tuah"],"Tun Perak meninggal dunia semasa pemerintahan Sultan Mahmud Shah."],
+["Empat peranan Tun Perak ialah ketua pembesar, penasihat sultan, ketua diplomat dan…",["Panglima tentera","Ketua angkatan laut","Guru agama","Syahbandar"],"Melaka mencapai zaman kegemilangan semasa Tun Perak menjadi bendahara."],
+["Apakah strategi Tun Perak untuk menakutkan tentera Siam?",["Memasang jamung pada pokok bakau di sepanjang pantai","Membina tembok besar","Menenggelamkan kapal Siam","Menghantar hadiah emas"],"Tentera Siam menyangka ramai tentera Melaka bersiap sedia lalu membatalkan serangan."],
+["Selepas ancaman Siam, Tun Perak menulis surat kepada Raja Siam untuk…",["Menjalinkan hubungan persahabatan","Mengisytiharkan perang","Meminta wang","Menyerahkan Melaka"],"Raja Siam menyambut baik hubungan itu, dan Melaka kekal aman."],
+["Sebagai panglima tentera, Tun Perak berjaya mengalahkan…",["Pahang yang berada di bawah penguasaan Siam","Majapahit di Jawa","China","Portugis"],"Beliau juga membantu Sultan Mansur Shah meluaskan empayar Melaka."],
+["Tun Perak membantu Sultan… yang menghadapi perang saudara.",["Pasai","Siam","Majapahit","Champa"],"Tun Perak juga menyambut utusan dari Pasai dan China ke Melaka."],
+["Anak Tun Perak, Tun Besar, dibunuh oleh Raja Muhammad kerana…",["Destar Raja Muhammad jatuh terkena bola raga yang disepak Tun Besar","Tun Besar mencuri harta istana","Tun Besar menderhaka","Tun Besar bergaduh dengan Hang Tuah"],"Tun Perak melarang pengikutnya menuntut bela dan meminta mereka terus setia kepada sultan."],
+["Tun Perak menggalakkan kedatangan… ke Melaka.",["Ulama","Lanun","Tentera Siam","Penjajah"],"Beliau menasihati sultan supaya memerintah mengikut ajaran Islam."]]},
+{t:5,n:"Hang Tuah Laksamana Terbilang",q:[
+["Hang Tuah berasal dari…",["Kampung Sungai Duyung","Palembang","Klang","Temasik"],"Bapanya Hang Mahmud dan ibunya Dang Merdu Wati."],
+["Nama ibu Hang Tuah ialah…",["Dang Merdu Wati","Tun Teja","Tun Kudu","Puteri Gunung Ledang"],"Bapanya pula bernama Hang Mahmud."],
+["Siapakah yang BUKAN sahabat karib Hang Tuah?",["Hang Mahmud","Hang Jebat","Hang Kasturi","Hang Lekir"],"Empat sahabat Hang Tuah: Hang Jebat, Hang Kasturi, Hang Lekir dan Hang Lekiu. Hang Mahmud ialah bapanya."],
+["Hang Tuah dilantik sebagai Laksamana Melaka pada zaman pemerintahan…",["Sultan Mansur Shah","Parameswara","Sultan Mahmud Shah","Sultan Muzaffar Shah"],"Bendahara yang mencadangkan Hang Tuah dilantik sebagai laksamana."],
+["Hang Tuah mendapat perhatian kerana keberaniannya menyelamatkan…",["Bendahara dalam peristiwa amuk","Sultan daripada lemas","Pedagang China","Puteri Majapahit"],"Keberanian dan ketangkasan Hang Tuah terbukti dalam peristiwa itu."],
+["Hang Tuah menguasai berapa bahasa?",["12","5","3","20"],"Kebolehan ini memudahkannya menjalankan tugas rasmi sebagai utusan."],
+["Siapakah guru silat Hang Tuah?",["Aria Putera","Taming Sari","Patih Gajah Mada","Tun Perak"],"Hang Tuah mahir dalam ilmu persilatan."],
+["Hang Tuah berjaya mendapat keris selepas menewaskan pendekar Jawa bernama…",["Taming Sari","Patih Gajah Mada","Hang Jebat","Aria Putera"],"Hang Tuah menggunakan kebijaksanaannya ketika bertarung dengan Taming Sari."],
+["Hang Tuah mengalahkan orang upahan Majapahit yang dihantar oleh…",["Patih Gajah Mada","Raja Siam","Maharaja China","Temagi"],"Peristiwa ini menunjukkan taat setia Hang Tuah kepada sultan."],
+["Semasa menjadi utusan ke China, Hang Tuah berjaya…",["Melihat wajah Maharaja China","Membawa pulang Tun Teja","Mengalahkan Siam","Membuka kerajaan baharu"],"Wajah Maharaja China tidak boleh ditatap oleh sesiapa pun, tetapi Hang Tuah berjaya melihatnya dengan bijak."],
+["Hang Tuah memujuk… untuk berkahwin dengan Sultan Melaka.",["Tun Teja","Dang Merdu Wati","Tun Kudu","Puteri Hang Li Po"],"Hang Tuah berjaya membawa Tun Teja ke Melaka."],
+["Apabila Hang Tuah difitnah dan dijatuhi hukuman bunuh, siapakah yang menyelamatkannya?",["Bendahara, dengan menyembunyikannya","Hang Jebat","Sultan Siam","Hang Kasturi"],"Sultan kemudian menyesal, dan bendahara memberitahu bahawa Hang Tuah masih hidup."],
+["Mengapakah Hang Jebat mengamuk?",["Mahu menuntut bela atas kematian sahabatnya, Hang Tuah","Mahu menjadi sultan","Kerana dihina pedagang","Kerana kalah bersilat"],"Hang Tuah kemudian menumpaskan Hang Jebat dan dilantik semula sebagai laksamana."],
+["Hang Tuah menjaga nama baik Melaka semasa menjadi utusan ke…",["China, India dan Turki","Portugis dan Belanda","Jepun dan Korea","Siam sahaja"],"Ini menunjukkan sifat bertanggungjawab Hang Tuah."],
+["Yang manakah peranan Hang Tuah sebagai laksamana?",["Menjamin keselamatan pedagang di perairan Melaka","Menjadi pemangku sultan","Menulis Sulalatus Salatin","Menjadi Penghulu Klang"],"Hang Tuah juga ketua angkatan laut, pengawal sultan dan pelaksana perintah sultan."],
+["Kualiti diri Hang Tuah termasuklah…",["Bijaksana, taat setia, jujur dan bertanggungjawab","Pemalas dan penakut","Sombong dan tamak","Pendiam dan pemalu"],"Kualiti ini membawa kestabilan dan kemakmuran Melaka."]]}
+];
+const MM=[
+// 1
+[["Pengertian Sejarah",["Peristiwa yang *benar-benar berlaku* pada masa lalu","Melibatkan tindakan manusia, perubahan dan catatan peristiwa","Prof. Emeritus Tan Sri Dr. Khoo Kay Kim: sejarah merujuk peristiwa yang pernah atau sudah berlaku","Memberi *iktibar dan teladan* kepada manusia"]],
+ ["Sumber Sejarah",[["*Sumber primer*: bentuk asal, belum diolah",["fosil, manuskrip, dokumen rasmi, artifak","manuskrip: Hikayat Hang Tuah, Sulalatus Salatin"]],["*Sumber sekunder* (sumber kedua): dihasilkan daripada sumber asal",["buku, majalah, akhbar"]],"Sumber = bukti untuk memahami peristiwa"]],
+ ["Kaedah Penyelidikan",[["*Arkeologi*: maklumat daripada bahan tinggalan",["proses gali cari (ekskavasi)","cth: fosil, tembikar, barang logam, kulit siput","arkeologi maritim / bawah air: kapal karam, struktur purba"]],["*Lisan*: temu bual dengan orang sumber",["1. kenal pasti orang sumber + sediakan soalan","2. temu bual + rakam","3. salin rakaman, simpan data, tulis"]],["*Bertulis*: tulisan & lakaran (dinding gua, kayu, batu, bahan bercetak)",["1. kenal pasti sumber tepat","2. kumpul sumber","3. tafsir maklumat","4. buat penulisan"]]]],
+ ["Konsep Masa & Ruang",["*Kronologi* = urutan masa peristiwa","Dekad = 10 tahun · Abad = 100 tahun · Alaf = 1000 tahun","*SM* = sebelum kelahiran Nabi Isa; *M* = selepasnya","Ruang sejarah: bidang *politik, ekonomi, sosial*"]],
+ ["Sebab & Akibat",["Setiap peristiwa ada sebab dan akibat","Cth: Hari Anugerah Kecemerlangan → murid lebih tekun belajar","Cth: dijajah British → rakyat berjuang (tentang Malayan Union) → *merdeka 31 Ogos 1957*","Membolehkan kita ambil *iktibar dan pengajaran*"]]],
+// 2
+[["Biodata Diri",["Nama, jantina, nama ibu bapa, tarikh & tempat lahir",["Terdapat dalam:",["*sijil kelahiran*, *MyKid*, kad pengenalan sekolah"]],"Sijil kelahiran untuk urusan rasmi: daftar sekolah, buka akaun bank"]],
+ ["Keluarga",["*Keluarga asas*: bapa + ibu + anak-anak","*Keluarga kembangan*: keluarga asas + datuk + nenek","Adab: bersalam ketika bertemu, guna panggilan sopan","Salasilah keluarga menunjukkan hubungan anggota"]],
+ ["Peranan Ibu Bapa",["Menyara keluarga","Memberi kasih sayang","Menjaga keselamatan","Menyediakan keperluan asas","Menjadi contoh teladan","Memberi pendidikan sempurna"]],
+ ["Peranan Anak-anak",["Menjaga nama baik keluarga","Membantu ahli keluarga","Saling menghormati","Mendengar nasihat","Belajar bersungguh-sungguh"]],
+ ["Perkembangan Diri",["Digambarkan melalui *garis masa*",["Cth garis masa Arif:",["2008 abang lahir · 2010 Arif lahir","2014 pindah ke Kuala Lumpur","2016 datuk & nenek tunai haji","2017 masuk tahun 1 · 2020 tahun 4, pengawas"]],"Garis masa boleh disimpan sebagai kenangan"]],
+ ["Nilai",["*Kasih sayang*","*Hormat-menghormati*","Keluarga bahagia → masyarakat harmoni"]]],
+// 3
+[["Nama & Alamat",["Nama sekolah = *identiti*; sempena nama tempat, jalan atau tokoh","Alamat: nama tempat, jalan, poskod, negeri","Ada sekolah guna alamat tempat lain (d/a)","*SK* guna bahasa Melayu; *SJK* guna bahasa Cina / Tamil"]],
+ ["Lokasi Sekolah",["Dikenal pasti melalui *mercu tanda*",["Cth SK Permatang Tok Mahat:",["Masjid Permatang Tok Mahat","Hospital Parit Buntar","Stesen KTM Parit Buntar"]],"Papan tanda arah & aplikasi terkini membantu","Lakar pelan lokasi sekolah"]],
+ ["Sejarah SK Permatang Tok Mahat",["*1890* diasaskan; sempena Kampung Permatang Tok Mahat","Digelar *sekolah itik*: bangunan pertama rendah seperti bangsal itik","*1956* pindah ke tapak lebih luas (murid bertambah)","*2001* bangunan tambahan didirikan","*2005* Sekolah Harapan Negara (kategori luar bandar)","*2014* Sekolah Kluster Kecemerlangan","*2017* Double Gold Award & Best Inventor (antarabangsa)"]],
+ ["Identiti Sekolah",["*Lencana, lagu, bendera* sekolah","Cogan kata *SUKAMAJU*: suka memajukan diri",["Warna lencana:",["biru: kemesraan murid & kakitangan","putih: kemurnian & kesucian ilmu","jingga: cita-cita & dorongan maju"]],"Mesti dihormati dan dibanggakan"]],
+ ["Organisasi Sekolah",["Diterajui *guru besar*",["dibantu 3 penolong kanan:",["pentadbiran","hal ehwal murid","kokurikulum"]],"Tujuan: pengurusan pentadbiran lebih teratur","Murid perlu patuhi arahan & peraturan"]]],
+// 4
+[["Maklumat Tempat Tinggal",["Alamat: no. rumah, nama jalan, poskod, bandar, negeri","Cth: Rumah Panjang Sungai Mamut, Miri (dekat gua prasejarah)","Cth: Taman Saujana, Johor Bahru (dekat Teluk Danga, Istana Bukit Serene)","Cth: Kundasang, Ranau (dekat *Gunung Kinabalu*, tertinggi di Asia Tenggara)"]],
+ ["Bentuk Muka Bumi",["Tanah tinggi, tanah pamah, pesisir laut, pinggir sungai",["*Miri*: berbukit-bukau & tanah pamah",["kelapa sawit; batu kuda laut Pantai Tusan; gua batu kapur Taman Negara Mulu"]],["*Johor Bahru*: pinggir laut & tanah pamah",["Tambak Johor (ke Singapura), Pelabuhan Tanjung Pelepas, kilang"]],["*Ranau*: tanah tinggi & sungai",["pelancongan, pertanian, Kolam Air Panas Poring, ladang lembu Mesilau"]]]],
+ ["Sejarah Tempat Tinggal",[["*Miri*",["pernah dikuasai Kesultanan Brunei & keluarga Brooke","maju kerana industri petroleum sejak 1910","diiktiraf bandar raya pada 2005"]],["*Johor Bahru*",["nama asal *Tanjung Puteri*","diasaskan Temenggong Daeng Ibrahim, 1855","Sultan Abu Bakar tukar nama, 1866"]],["*Ranau*",["daripada ‘Ranahon’ = kawasan sawah padi","kubu pertahanan Mat Salleh menentang British","Taman Negara Kinabalu: Tapak Warisan Dunia UNESCO, 2000"]]]],
+ ["Tokoh Setempat",["Individu yang banyak *berjasa kepada komuniti*",["Junaydie bin Sihan",["Ketua Malim Gunung Kinabalu; jaga keselamatan pendaki & alam sekitar"]],["Muhammad Azali Kalki bin Abdullah",["guru di Johor Bahru; aktivis pencegahan dadah"]],["Siti Jaharah binti Matassan",["usahawan kek lapis Miri; buka peluang pekerjaan"]]]]],
+// 5
+[["Maksud Zaman Air Batu",["Bumi dilitupi air batu tebal kerana *penurunan suhu* ketara","Berlaku *5 kali* dalam sejarah dunia","*Pengglasieran*: bongkah air batu besar bergerak perlahan & mencair"]],
+ ["Garis Masa Zaman Air Batu Akhir",["Berlaku pada *Kala Kuaterner* (bermula 2.5 juta tahun dahulu)",["*Epok Pleistosen* (2.5 juta – 11 700 tahun dahulu)",["suhu rendah, banyak kawasan dilitupi air batu","manusia mula tahu membuat api","tanah dataran lebih luas"]],["*Epok Holosen* (11 700 tahun dahulu – kini)",["suhu meningkat, air batu mencair","paras air laut naik"]]]],
+ ["Perubahan Zaman Air Batu Akhir",["Bentuk muka bumi: air melimpah ke kawasan rendah → *tasik & laut*","Iklim: terlalu sejuk → *sederhana sejuk* (sinaran matahari, pemanasan bumi)","Fizikal bumi: paras laut naik; aliran sungai berubah","Haiwan: kepupusan, cth *harimau bertaring lengkung*","Manusia: keluar mencari tempat membina petempatan baharu"]],
+ ["Kesan di Asia Tenggara",["*Pentas Sunda*: tanah luas hubungkan daratan & kepulauan","Paras laut naik → tanah rendah tenggelam","Terbentuk sungai & tasik","Manusia ke kawasan tinggi → berpindah-randah → menetap","Petempatan baharu wujud","ASEAN: Malaysia, Singapura, Brunei, Filipina, Indonesia, Thailand, Laos, Kemboja, Myanmar, Timor Leste, Vietnam"]],
+ ["Iktibar",["Peka terhadap suhu bumi","Jaga & pulihara alam sekitar, cth tanam semula pokok bakau","Kelestarian untuk generasi akan datang"]]],
+// 6
+[["Maksud",["Zaman *sebelum manusia mengenal tulisan*","Mengetahui sejarah & kebudayaan manusia awal","*4 tahap*: Paleolitik → Mesolitik → Neolitik → Logam"]],
+ ["Garis Masa & Alatan",["*Paleolitik* 200 000 SM: kapak genggam","*Mesolitik* 14 000 SM: kapak batu","*Neolitik* 3000 SM: tembikar","*Logam* 700 SM: kapak bersoket, tulang mawas"]],
+ ["Lokasi di Malaysia",["Bukti: penemuan *artifak & fosil*","Bukit Jawa, Lenggong, Perak","Gua Cha, Gua Musang, Kelantan","Gua Kechil, Raub & Sungai Tembeling, Jerantut, Pahang","Gua Bewah, Hulu Terengganu","Kg Sungai Lang, Banting, Selangor (gendang gangsa)","Bukit Tengkorak, Semporna, Sabah","Gua Niah, Miri, Sarawak"]],
+ ["Kegiatan Sosial",["Paleolitik: *nomad* kelompok kecil, tinggal di gua, guna api halau haiwan buas","Mesolitik: nomad kelompok kecil; gua, pesisir pantai, muara sungai","Neolitik: *menetap* kelompok besar; lembah sungai & pesisir pantai","Logam: menetap kelompok lebih besar; ada *ketua*; adat & upacara tersusun"]],
+ ["Kegiatan Ekonomi",["Paleolitik: alat batu; kutip hasil hutan, memburu; kongsi makanan","Mesolitik: alat batu lebih baik; + tangkap ikan; masih berkongsi makanan","Neolitik: alat batu licin pelbagai fungsi; *bercucuk tanam*, ternak, tembikar; tukar barang, pengkhususan kerja","Logam: alat logam; *perdagangan & pelayaran* utama; hubungan dengan kerajaan luar"]],
+ ["Sumbangan Teknologi",["Pertanian: batu & kayu → jentera","Komunikasi: lukisan, asap, bunyi → alat moden","Pengangkutan: perahu batang pokok → kapal","Rumah: kayu api → dapur elektrik"]]],
+// 7
+[["Garis Masa",["Wujud sejak *abad pertama*; bukti monumen pengaruh *Hindu–Buddha*","Abad 1 *Funan* (tapak Oc-Eo)","Abad 2 *Champa* (Candi Po Nagar)","Abad 5 *Kedah Tua* (Candi Bukit Batu Pahat)","Abad 6 *Chih-Tu*, *Gangga Nagara*","Abad 7 *Srivijaya* (Candi Muara Jambi)","Abad 9 *Mataram* (Candi Prambanan)","Abad 10 *Santubong* · Abad 13 *Majapahit* (Gapura Bajang Ratu) · Abad 15 *Beruas*"]],
+ ["Lokasi",["Bermula petempatan kecil → pelabuhan → kerajaan","Kedah Tua: Sungai Mas & Pangkalan Bujang, *Lembah Bujang*","Gangga Nagara & Beruas: pantai barat tengah, *Perak*","Chih-Tu: *Tanah Merah, Kelantan*","Santubong: *Sungai Sarawak*","Srivijaya: Lembah Sungai Musi, *Sumatera*","Mataram: *Jawa Tengah*","Majapahit: Trowulan, Mojokerto, *Jawa Timur*","Strategik di pesisir pantai"]],
+ ["Hubungan Diplomatik",["Dengan kuasa besar *China & India*","*Politik*: pengiktirafan & jamin keselamatan","*Ekonomi*: jual rempah-ratus, bijih timah, emas; terima tembikar, sutera, perhiasan","*Sosial*: persahabatan & perkahwinan → keamanan"]],
+ ["Kegiatan Ekonomi",[["*Pertanian* (tanah lembah subur)",["padi, pisang, buah pala, ubi kayu","padi: Kedah Tua & Majapahit"]],["*Perdagangan*",["di jalan laut timur–barat; pelabuhan","lada hitam, bunga cengkih, buah pala"]],["*Hasil hutan & laut*",["rotan, gaharu, kapur barus, sarang burung","kulit penyu, teripang, mutiara","Gangga Nagara, Chih-Tu, Srivijaya"]],["*Perlombongan & pembuatan*",["bijih timah, besi, emas → perhiasan, tembikar, senjata","Kedah Tua (relau besi), Gangga Nagara, Santubong"]]]],
+ ["Glosari",["*Alam Melayu*: gugusan kepulauan & tanah besar tenggara Asia","*Monumen*: binaan peringati peristiwa penting","*Gapura*: pintu gerbang istana atau kuil"]]],
+// 8
+[["Struktur Masyarakat",[["*Golongan pemerintah*",["Sultan: pemerintah tertinggi, simbol perpaduan","Pembesar: dilantik sultan, bantu pentadbiran"]],["*Golongan diperintah*",["Rakyat: penduduk Melaka, setia kepada sultan & pembesar","Hamba: orang suruhan; bilangan hamba = status & kekayaan tuan"]],"Rakyat boleh jadi pembesar jika diberi jawatan oleh sultan"]],
+ ["Tokoh Terbilang",["Individu yang *dihormati & disanjungi* masyarakat","Sultan: Parameswara, Sultan Muzaffar Shah, Sultan Mansur Shah, Sultan Alauddin Riayat Shah","Pembesar: *Bendahara Tun Perak*, *Laksamana Hang Tuah*","Parameswara: asas Melaka, majukan pusat perdagangan","Tun Perak: pertahankan Melaka daripada ancaman luar","Hang Tuah: setia, pertahankan perairan Melaka"]],
+ ["Peranan Sultan",["Kedudukan tertinggi; lambang perpaduan","Melantik pembesar","Menentukan hubungan diplomatik","Menerima pedagang asing","Ketua angkatan tentera; luaskan jajahan","*Ketua agama Islam & adat istiadat*","Jamin keselamatan; galakkan perkembangan ilmu"]],
+ ["Peranan Bendahara",["*Penasihat sultan* dalam pentadbiran","Ketua pembesar","*Pemangku sultan* bila sultan gering / ke luar negara","Bantu kembangkan agama Islam","Ketua diplomat, ketua hakim, ketua angkatan perang"]],
+ ["Peranan Laksamana",["Ketua *angkatan laut*","Jaga keamanan perairan & keselamatan pedagang","Ketua utusan rasmi ke luar negara (duta)","Pengawal sultan"]]],
+// 9
+[["Sumber Pengasas",[["*Sulalatus Salatin* (Sejarah Melayu)",["ditulis Tun Sri Lanang","pengasas: *Sultan Iskandar Shah*"]],["*Suma Oriental* (sumber Portugis)",["ditulis Tome Pires","pengasas: *Parameswara*"]]]],
+ ["Latar Belakang",["Putera raja Melayu dari *Palembang*","Cuba bebaskan Palembang daripada jajahan Majapahit","Diserang *Majapahit* → tinggalkan Palembang","Pemimpin bijaksana; ada pembesar & pengikut setia"]],
+ ["Pengembaraan",[["*Palembang* → *Temasik* (nama lama Singapura)",["disambut Temagi, wakil *Siam*","Parameswara bunuh Temagi → Siam mahu serang"]],"→ *Muar*: terlalu banyak biawak, tidak sesuai","→ *Sening Ujong*: lantik wakil pemerintah","→ muara *Sungai Bertam*: perkampungan nelayan"]],
+ ["Pembukaan Melaka",["Parameswara keluar berburu","Anjing perburuan ditendang *pelanduk putih* ke dalam sungai","Haiwan kecil kalahkan besar → tempat bertuah","Bersandar pada *pokok Melaka* → ‘Melakalah namanya negeri ini’"]],
+ ["Asal Usul Nama Melaka",["Tempatan (Sulalatus Salatin): *pokok Melaka*","Arab: *Malakat* = perhimpunan segala dagang","India: *Amalaka* = pokok pertama tumbuh di alam semesta","Suma Oriental: *Malaqa* = tempat perlindungan","Bukti Melaka pusat pertemuan pelbagai bangsa"]],
+ ["Keistimewaan Melaka",["*Terlindung daripada angin monsun* → kapal belayar selamat","*Strategik*: antara jalan laut timur & barat","*Kebijaksanaan pemerintah*: pentadbiran cekap & terbuka"]]],
+// 10
+[["Riwayat Hidup",["Daripada keluarga pembesar","Bapa: *Bendahara Seri Wak Raja Tun Perpatih Serdang*","Adik-beradik: Tun Kudu, Tun Perpatih Putih",["Jawatan:",["1. *Penghulu Klang*","2. Penghulu Bendahari Melaka","3. Bendahara Melaka"]],"Dilantik oleh *Sultan Muzaffar Shah*; gelaran *Bendahara Paduka Raja*","Berkhidmat dengan *4 sultan*: Muzaffar Shah, Mansur Shah, Alauddin Riayat Shah, Mahmud Shah","Meninggal zaman Sultan Mahmud Shah; wasiat: jadi pemerintah adil"]],
+ ["Peranan",[["*Ketua pembesar*",["ganti sultan bila gering / ke luar negara","urus pentadbiran; pastikan undang-undang dipatuhi"]],["*Penasihat sultan*",["hal ehwal pemerintahan; ikut ajaran Islam"]],["*Ketua diplomat*",["hubungan dengan China & Siam","sambut utusan Pasai & China; hantar rombongan ke Siam"]],["*Panglima tentera*",["bantu Sultan Mansur Shah luaskan empayar","kalahkan Pahang (di bawah Siam)","bantu Sultan Pasai dalam perang saudara"]]]],
+ ["Kebijaksanaan",["*Pentadbiran*: Melaka capai zaman kegemilangan","*Pertahanan*: Penghulu Klang bawa keluarga tentera ke Melaka → semangat juang naik","*Jamung* di pokok bakau → Siam batal serangan","*Diplomatik*: surat persahabatan kepada Raja Siam","*Agama Islam*: galakkan ulama datang; nasihat sultan","*Pertahankan kesultanan*: Tun Besar dibunuh Raja Muhammad (destar jatuh kena bola raga) → larang tuntut bela, minta setia kepada sultan"]],
+ ["Nilai & Iktibar",["Bijaksana, bertanggungjawab, taat setia","Kewibawaan pemimpin penting untuk kestabilan kerajaan"]]],
+// 11
+[["Riwayat Hidup",["Dari *Kampung Sungai Duyung*","Bapa *Hang Mahmud*, ibu *Dang Merdu Wati*","Sahabat: Hang Jebat, Hang Kasturi, Hang Lekir, Hang Lekiu","Berani & tangkas: selamatkan bendahara dalam peristiwa amuk","Bendahara cadang dilantik laksamana (zaman *Sultan Mansur Shah*)","Status rakyat boleh berubah bila diberi jawatan"]],
+ ["Peristiwa Penting",["Utusan ke China: berjaya *melihat wajah Maharaja China*","Bijak memujuk *Tun Teja* berkahwin dengan Sultan Melaka","Difitnah & dihukum bunuh; *bendahara menyembunyikannya*","Hang Jebat mengamuk menuntut bela","Sultan menyesal; Hang Tuah *menumpaskan Hang Jebat*","Dilantik semula sebagai laksamana"]],
+ ["Kualiti Diri",[["*Bijaksana*",["menang bertarung dengan Taming Sari, dapat kerisnya","kuasai *12 bahasa*"]],["*Jujur & amanah*",["jalankan tugas demi kesejahteraan Melaka"]],["*Bertanggungjawab*",["jaga perairan Melaka","jaga nama baik Melaka sebagai utusan ke China, India, Turki"]],["*Taat setia*",["patuh perintah sultan; selamatkan Tun Perak","kalahkan orang upahan Majapahit (dihantar Patih Gajah Mada)"]],["*Mahir silat*",["berguru dengan *Aria Putera*"]]]],
+ ["Peranan Laksamana",["Pahlawan setia kepada sultan","*Ketua angkatan laut*","Pengawal sultan","Laksanakan perintah sultan","*Jamin keselamatan pedagang*; tawan lanun","Laut aman → Melaka maju"]]]
+];
+const MMC=["#1c3fa6","#d62839","#178a4c","#c26a00","#7b3fb0","#0f7f8c","#b8326e"];
+
+const X=[
+// 1
+{b:[["Sumber ___ berada dalam bentuk asal dan belum diolah.","primer"],["Kaedah arkeologi dilakukan melalui proses gali ___.","cari"],["Individu yang ditemu bual dikenali sebagai orang ___.","sumber"],["Urutan masa dikenali sebagai ___.","kronologi"],["Abad ialah tempoh selama ___ tahun.","100|seratus"],["Persekutuan Tanah Melayu mencapai kemerdekaan pada 31 Ogos ___.","1957"]],
+o:[["Susun langkah kaedah lisan",["Kenal pasti orang sumber & sediakan soalan","Temu bual & rakam perbualan","Salin rakaman, simpan data & buat penulisan"]],["Susun langkah kaedah bertulis",["Kenal pasti sumber sejarah yang tepat","Kumpulkan sumber","Tafsir maklumat","Buat penulisan"]],["Susun tempoh masa, paling pendek dahulu",["Dekad","Abad","Alaf"]]],
+p:[["Sumber primer","Fosil"],["Sumber sekunder","Buku"],["Kaedah arkeologi","Gali cari"],["Kaedah lisan","Temu bual"],["Kaedah bertulis","Lukisan pada dinding gua"],["Alaf","1000 tahun"]],
+k:[["Mengapakah kita perlu mempelajari sejarah?",["Memahami peristiwa yang berlaku pada masa lalu","Mengambil iktibar dan teladan","Tidak mengulangi kesilapan lalu","Memupuk semangat cinta akan negara","Menghargai jasa pejuang negara"]],["Mengapakah sejarawan perlu menggunakan sumber sejarah?",["Sumber menjadi bukti peristiwa benar-benar berlaku","Penulisan sejarah lebih tepat dan boleh dipercayai","Mengelakkan cerita rekaan"]],["Anda ingin mengkaji sejarah kampung datuk anda. Kaedah apakah yang sesuai? Jelaskan.",["Kaedah lisan: temu bual datuk atau orang tua kampung sebagai orang sumber","Sediakan soalan, rakam perbualan, kemudian tulis","Boleh tambah kaedah bertulis: gambar lama, surat atau dokumen keluarga"]],["Apakah pengajaran daripada perjuangan mencapai kemerdekaan?",["Perpaduan rakyat membawa kejayaan","Berani mempertahankan tanah air","Menghargai dan menjaga kemerdekaan","Mengekalkan keamanan negara"]],["Mengapakah bangunan bersejarah perlu dipelihara?",["Menjadi bukti dan sumber sejarah","Memudahkan kita memahami peristiwa sejarah","Warisan untuk generasi akan datang","Tarikan pelancong"]]]},
+// 2
+{b:[["Keluarga ___ terdiri daripada bapa, ibu dan anak-anak.","asas"],["Keluarga kembangan terdiri daripada keluarga asas, datuk dan ___.","nenek"],["Maklumat diri terdapat dalam sijil kelahiran dan ___.","mykid"],["Perkembangan diri boleh digambarkan dalam bentuk garis ___.","masa"],["Ibu bapa berperanan ___ keluarga.","menyara"],["Anak-anak perlu menjaga nama ___ keluarga.","baik"]],
+o:[["Susun garis masa keluarga Arif",["Abang Arif dilahirkan","Arif dilahirkan","Keluarga berpindah ke Kuala Lumpur","Datuk dan nenek menunaikan haji","Arif memasuki tahun 1","Arif di tahun 4 dan dilantik pengawas"]]],
+p:[["Biodata diri","Nama, jantina, tarikh lahir"],["Keluarga asas","Bapa, ibu dan anak-anak"],["Keluarga kembangan","Keluarga asas + datuk & nenek"],["Peranan ibu bapa","Menyara keluarga"],["Peranan anak-anak","Mendengar nasihat"],["Garis masa","Perkembangan diri"]],
+k:[["Bagaimanakah setiap anggota keluarga dapat mewujudkan keluarga yang bahagia?",["Menjalankan peranan masing-masing","Saling menghormati dan menyayangi","Tolong-menolong dan bertolak ansur","Mengamalkan adab yang baik"]],["Mengapakah sijil kelahiran perlu disimpan dengan baik?",["Dokumen rasmi pengenalan diri","Diperlukan untuk mendaftar sekolah dan membuka akaun bank","Sukar diganti jika hilang"]],["Apakah kepentingan garis masa perkembangan diri?",["Melihat perubahan diri dari kecil hingga sekarang","Menyusun peristiwa mengikut urutan","Disimpan sebagai kenangan"]],["Apakah yang akan berlaku jika anak-anak tidak menghormati ibu bapa?",["Keluarga tidak harmoni dan sering bergaduh","Nama baik keluarga tercemar","Masyarakat juga menjadi tidak harmoni"]]]},
+// 3
+{b:[["Nama sekolah merupakan ___ sesebuah sekolah.","identiti"],["SK menggunakan bahasa ___ sebagai bahasa pengantar.","melayu"],["Lokasi sekolah mudah dicari melalui mercu ___ berhampiran.","tanda"],["SK Permatang Tok Mahat diasaskan pada tahun ___.","1890"],["Cogan kata SK Permatang Tok Mahat ialah ___.","sukamaju"],["Sekolah diterajui oleh guru ___.","besar"]],
+o:[["Susun sejarah SK Permatang Tok Mahat",["Diasaskan; digelar ‘sekolah itik’","Dipindahkan ke tapak yang lebih luas","Bangunan tambahan didirikan","Sekolah Harapan Negara","Sekolah Kluster Kecemerlangan","Double Gold Award & Best Inventor"]]],
+p:[["Biru (lencana)","Kemesraan murid & kakitangan"],["Putih (lencana)","Kemurnian & kesucian ilmu"],["Jingga (lencana)","Cita-cita & dorongan maju"],["SUKAMAJU","Cogan kata sekolah"],["Guru besar","Menerajui sekolah"],["Mercu tanda","Panduan mencari lokasi"]],
+k:[["Mengapakah kita perlu mengetahui sejarah sekolah?",["Mengenali latar belakang sekolah","Menghargai dan berbangga dengan sekolah","Panduan untuk menjadi lebih baik"]],["Bagaimanakah anda boleh mengharumkan nama sekolah?",["Belajar bersungguh-sungguh","Menyertai pertandingan","Berdisiplin dan berakhlak mulia","Menjaga kebersihan sekolah"]],["Mengapakah lencana, lagu dan bendera sekolah perlu dihormati?",["Identiti sekolah","Lambang kebanggaan warga sekolah","Memupuk semangat sayang akan sekolah"]],["Apakah kesan jika sekolah tidak mempunyai organisasi?",["Pentadbiran tidak teratur","Tugas setiap guru tidak jelas","Sukar mencapai kecemerlangan"]]]},
+// 4
+{b:[["Gunung ___ ialah gunung tertinggi di Asia Tenggara.","kinabalu"],["Nama asal Johor Bahru ialah Tanjung ___.","puteri"],["Tanjung Puteri diasaskan oleh Temenggong Daeng ___.","ibrahim"],["Miri maju kerana industri ___.","petroleum"],["Ranau pernah menjadi kubu pertahanan Mat ___.","salleh"],["Tokoh ___ ialah individu yang banyak berjasa kepada komuniti.","setempat"]],
+o:[["Susun peristiwa mengikut tahun",["Tanjung Puteri diasaskan","Tanjung Puteri ditukar nama kepada Johor Bahru","Miri mula maju dengan industri petroleum","Taman Negara Kinabalu diiktiraf UNESCO","Miri diiktiraf sebagai bandar raya"]]],
+p:[["Miri","Industri petroleum"],["Johor Bahru","Tambak Johor"],["Ranau","Kolam Air Panas Poring"],["Junaydie bin Sihan","Malim gunung"],["Siti Jaharah binti Matassan","Usahawan kek lapis"],["Muhammad Azali Kalki","Aktivis pencegahan dadah"]],
+k:[["Mengapakah kita perlu menghargai kawasan tempat tinggal?",["Setiap tempat mempunyai keistimewaan tersendiri","Sumber ekonomi dan peluang pekerjaan","Tarikan pelancongan","Untuk kesejahteraan generasi akan datang"]],["Cadangkan langkah menjaga kebersihan tempat tinggal anda.",["Bergotong-royong","Membuang sampah di tempat yang betul","Mengitar semula","Menjaga kemudahan awam"]],["Bagaimanakah bentuk muka bumi mempengaruhi kegiatan penduduk?",["Tanah tinggi (Ranau): pertanian dan pelancongan","Pinggir laut (Johor Bahru): pelabuhan dan perindustrian","Kawasan berbukit (Miri): ladang kelapa sawit"]],["Mengapakah kita perlu mengenali tokoh setempat?",["Menghargai jasa mereka","Menjadikan mereka contoh teladan","Mengenali sejarah tempat sendiri"]]]},
+// 5
+{b:[["Zaman Air Batu berlaku kerana ___ suhu bumi.","penurunan"],["Zaman Air Batu Akhir berlaku pada Kala ___.","kuaterner"],["Epok ___ bermula 11 700 tahun dahulu.","holosen"],["Pada Epok Pleistosen, manusia mula mengetahui cara membuat ___.","api"],["Kenaikan paras air laut berlaku di Pentas ___.","sunda"],["Harimau bertaring ___ telah pupus.","lengkung"]],
+o:[["Susun peristiwa Zaman Air Batu Akhir",["Suhu bumi menurun","Bumi dilitupi air batu (Pleistosen)","Suhu bumi meningkat (Holosen)","Air batu mencair","Paras air laut naik di Pentas Sunda","Manusia berpindah ke kawasan tinggi"]]],
+p:[["Pleistosen","Suhu rendah, manusia tahu buat api"],["Holosen","Air batu mencair"],["Kala Kuaterner","Bermula 2.5 juta tahun dahulu"],["Pengglasieran","Bongkah air batu bergerak & mencair"],["Pentas Sunda","Tanah luas Asia Tenggara"],["Harimau bertaring lengkung","Haiwan yang pupus"]],
+k:[["Apakah yang akan berlaku jika suhu bumi terus meningkat pada hari ini?",["Air batu di kutub mencair","Paras air laut naik","Kawasan rendah dan pantai tenggelam atau banjir","Haiwan pupus","Manusia terpaksa berpindah"]],["Mengapakah manusia pada Zaman Air Batu Akhir berpindah ke kawasan tinggi?",["Kawasan rendah ditenggelami air","Mencari tempat yang selamat","Mencari makanan dan petempatan baharu"]],["Bagaimanakah Zaman Air Batu Akhir membentuk rupa Asia Tenggara hari ini?",["Paras laut naik menenggelamkan tanah rendah Pentas Sunda","Terbentuk laut, sungai dan tasik","Daratan terpisah menjadi kepulauan"]],["Cadangkan langkah memelihara alam sekitar.",["Menanam pokok, termasuk pokok bakau","Mengurangkan pembakaran terbuka","Mengitar semula","Tidak membuang sampah ke dalam sungai"]]]},
+// 6
+{b:[["Zaman prasejarah ialah zaman sebelum manusia mengenal ___.","tulisan"],["Kapak ___ ialah alat Zaman Paleolitik.","genggam"],["Manusia Zaman Neolitik menghasilkan ___ tanah.","tembikar"],["Kumpulan yang selalu berpindah-randah dikenali sebagai ___.","nomad"],["Gua ___ terletak di Miri, Sarawak.","niah"],["Gendang gangsa dijumpai di Kampung Sungai Lang, ___, Selangor.","banting"]],
+o:[["Susun tahap zaman prasejarah",["Paleolitik","Mesolitik","Neolitik","Logam"]],["Susun alatan mengikut zaman",["Kapak genggam","Kapak batu Mesolitik","Tembikar","Kapak bersoket"]]],
+p:[["Paleolitik","Kapak genggam, tinggal di gua"],["Mesolitik","Nomad di pesisir pantai & muara sungai"],["Neolitik","Tembikar & bercucuk tanam"],["Logam","Kapak bersoket & ada ketua"],["Gua Niah","Miri, Sarawak"],["Bukit Tengkorak","Semporna, Sabah"]],
+k:[["Mengapakah manusia Zaman Neolitik mula hidup menetap?",["Mereka bercucuk tanam dan menternak, jadi perlu menjaganya","Tinggal di lembah sungai yang subur","Bekalan makanan lebih tetap"]],["Apakah persamaan kehidupan zaman prasejarah dengan kehidupan hari ini?",["Berdagang (dahulu tukar barang, kini jual beli)","Bertani dan menangkap ikan","Mempunyai pemimpin","Hidup bermasyarakat"]],["Mengapakah artifak prasejarah perlu dipelihara?",["Bukti sejarah","Warisan negara yang bernilai","Bahan kajian","Tarikan pelancong"]],["Apakah sikap manusia prasejarah yang boleh dicontohi?",["Kreatif dan inovatif menggunakan sumber alam","Berkongsi makanan","Bekerjasama","Tabah menghadapi perubahan persekitaran"]],["Bagaimanakah perkembangan teknologi memudahkan kehidupan kita?",["Jentera meningkatkan hasil pertanian","Komunikasi lebih cepat","Pengangkutan lebih selamat dan jimat masa","Dapur elektrik lebih mudah dan selamat"]]]},
+// 7
+{b:[["Kerajaan ___ wujud pada abad pertama.","funan"],["Kerajaan Kedah Tua terletak di Lembah ___.","bujang"],["Kerajaan Chih-Tu terletak di Tanah ___, Kelantan.","merah"],["Kerajaan Srivijaya terletak di Lembah Sungai ___.","musi"],["Kerajaan Melayu awal menjalinkan hubungan diplomatik dengan China dan ___.","india"],["Gapura ialah pintu ___ istana atau kuil.","gerbang"]],
+o:[["Susun kerajaan mengikut garis masa",["Funan","Champa","Kedah Tua","Srivijaya","Mataram","Santubong","Majapahit","Beruas"]]],
+p:[["Kedah Tua","Lembah Bujang"],["Chih-Tu","Tanah Merah, Kelantan"],["Santubong","Sungai Sarawak"],["Srivijaya","Lembah Sungai Musi"],["Mataram","Candi Prambanan"],["Champa","Candi Po Nagar"],["Majapahit","Trowulan, Jawa Timur"]],
+k:[["Mengapakah kerajaan Melayu awal muncul di pesisir pantai dan lembah sungai?",["Kedudukan strategik dan mudah perhubungan","Sesuai dijadikan pelabuhan","Tanah subur untuk pertanian"]],["Apakah kepentingan hubungan diplomatik dengan China dan India?",["Mendapat pengiktirafan dan jaminan keselamatan","Perdagangan berkembang, kerajaan makmur","Persahabatan dan keamanan"]],["Bagaimanakah kedudukan di jalan laut timur–barat membantu kerajaan Melayu awal?",["Pedagang singgah di pelabuhan","Pelabuhan berkembang maju","Rempah-ratus dan hasil tempatan mudah dijual","Kerajaan menjadi kaya"]],["Bandingkan kegiatan ekonomi kerajaan Melayu awal dengan Malaysia hari ini.",["Pertanian masih dijalankan (padi, kelapa sawit)","Perdagangan melalui pelabuhan masih penting","Perlombongan: dahulu bijih timah dan emas, kini petroleum","Pembuatan: dahulu tembikar dan senjata, kini kilang"]],["Bagaimanakah kita boleh menghargai peninggalan kerajaan Melayu awal?",["Melawat muzium seperti di Lembah Bujang","Menjaga candi dan tidak menconteng","Mempelajari sejarahnya","Berbangga dengan warisan negara"]]]},
+// 8
+{b:[["Struktur masyarakat terbahagi kepada golongan pemerintah dan golongan ___.","diperintah"],["Sultan ialah simbol ___ rakyat.","perpaduan"],["Bendahara menjadi ___ sultan semasa sultan gering.","pemangku"],["Laksamana mengetuai angkatan ___.","laut"],["Pembesar dilantik oleh ___.","sultan"],["Bilangan ___ melambangkan status dan kekayaan pemiliknya.","hamba"]],
+o:[["Susun struktur masyarakat, paling tinggi dahulu",["Sultan","Pembesar","Rakyat","Hamba"]]],
+p:[["Sultan","Ketua agama Islam & adat istiadat"],["Bendahara","Pemangku sultan"],["Laksamana","Ketua angkatan laut"],["Pembesar","Dilantik oleh sultan"],["Rakyat","Penduduk Melaka yang setia"],["Hamba","Orang suruhan"]],
+k:[["Mengapakah sultan dianggap simbol perpaduan rakyat?",["Semua rakyat taat kepada sultan","Sultan pemerintah tertinggi","Menyatukan semua golongan masyarakat"]],["Apakah yang akan berlaku jika bendahara dan laksamana tidak menjalankan tugas?",["Pentadbiran menjadi lemah","Perairan tidak selamat, pedagang tidak datang","Melaka mudah diserang musuh"]],["Bandingkan peranan bendahara dengan laksamana.",["Bendahara: penasihat, ketua pembesar, pemangku sultan, ketua hakim","Laksamana: ketua angkatan laut, jaga perairan, ketua utusan","Persamaan: kedua-duanya membantu sultan dan mempertahankan Melaka"]],["Apakah nilai tokoh terbilang yang boleh dicontohi?",["Taat setia","Bertanggungjawab","Berani","Bijaksana","Sanggup berkorban untuk negara"]],["Mengapakah institusi raja berperlembagaan penting kepada Malaysia hari ini?",["Lambang perpaduan rakyat","Menjamin kestabilan negara","Negara maju dan makmur"]]]},
+// 9
+{b:[["Sulalatus Salatin ditulis oleh Tun Sri ___.","lanang"],["Suma Oriental ditulis oleh Tome ___.","pires"],["Parameswara berasal dari ___.","palembang"],["Temasik ialah nama lama ___.","singapura"],["Anjing Parameswara ditendang oleh pelanduk ___.","putih"],["Sumber Arab menyebut Melaka sebagai ___.","malakat"]],
+o:[["Susun perjalanan Parameswara",["Palembang","Temasik","Muar","Sening Ujong","Muara Sungai Bertam (Melaka)"]],["Susun peristiwa pembukaan Melaka",["Singgah di perkampungan nelayan","Keluar berburu","Pelanduk putih menendang anjing perburuan","Bersandar pada pokok Melaka","Menamakan negeri itu Melaka"]]],
+p:[["Sulalatus Salatin","Tun Sri Lanang"],["Suma Oriental","Tome Pires"],["Malakat","Perhimpunan segala dagang"],["Amalaka","Pokok pertama di alam semesta"],["Malaqa","Tempat perlindungan"],["Temagi","Wakil Siam di Temasik"]],
+k:[["Mengapakah Parameswara tidak memilih Muar sebagai pusat pemerintahan?",["Terlalu banyak biawak","Tempat itu tidak sesuai","Beliau mahu mencari tempat yang lebih baik dan strategik"]],["Mengapakah Parameswara menganggap tempat pelanduk putih menendang anjingnya sebagai bertuah?",["Haiwan kecil dapat mengalahkan haiwan besar","Tanda negeri kecil boleh menjadi kuat","Petanda baik untuk membuka kerajaan"]],["Mengapakah Melaka sesuai dijadikan pusat perdagangan?",["Terlindung daripada angin monsun","Strategik di antara jalan laut timur dan barat","Pemerintahan cekap dan terbuka"]],["Mengapakah terdapat pelbagai sumber tentang asal usul nama Melaka?",["Melaka menjadi pusat pertemuan pelbagai bangsa","Pedagang Arab, India dan Barat mengenali Melaka","Melaka terkenal di seluruh dunia"]],["Apakah sifat kepimpinan Parameswara yang boleh dicontohi?",["Bijak memilih tempat","Tidak berputus asa walaupun menghadapi cabaran","Berani","Mendapat sokongan pengikut yang setia"]]]},
+// 10
+{b:[["Bapa Tun Perak ialah Bendahara Seri Wak Raja Tun Perpatih ___.","serdang"],["Sebelum menjadi bendahara, Tun Perak ialah Penghulu ___.","klang"],["Tun Perak dianugerahi gelaran Bendahara Paduka ___.","raja"],["Tun Perak memasang ___ pada pokok bakau.","jamung"],["Tun Perak berkhidmat kepada ___ orang sultan.","empat|4"],["Anak Tun Perak, Tun ___, dibunuh oleh Raja Muhammad.","besar"]],
+o:[["Susun jawatan Tun Perak",["Penghulu Klang","Penghulu Bendahari Melaka","Bendahara Melaka"]],["Susun sultan yang dikhidmati Tun Perak",["Sultan Muzaffar Shah","Sultan Mansur Shah","Sultan Alauddin Riayat Shah","Sultan Mahmud Shah"]]],
+p:[["Ketua pembesar","Ganti sultan semasa gering"],["Penasihat sultan","Nasihat ikut ajaran Islam"],["Ketua diplomat","Sambut utusan Pasai & China"],["Panglima tentera","Kalahkan Pahang"],["Jamung di pokok bakau","Siam batal serangan"],["Tun Besar","Destar Raja Muhammad"]],
+k:[["Mengapakah strategi jamung Tun Perak dianggap bijak?",["Melaka menang tanpa berperang","Tentera Siam tertipu, menyangka tentera Melaka ramai","Menyelamatkan nyawa dan harta"]],["Mengapakah Tun Perak melarang pengikutnya menuntut bela atas kematian Tun Besar?",["Mengelakkan perpecahan dan huru-hara","Taat setia kepada sultan","Mengutamakan keamanan Melaka"]],["Apakah kesan peranan Tun Perak kepada Melaka?",["Melaka mencapai zaman kegemilangan","Empayar Melaka bertambah luas","Melaka aman dan berhubungan baik dengan Siam","Agama Islam berkembang"]],["Mengapakah Tun Perak dipercayai oleh empat orang sultan?",["Bijaksana","Berpengalaman","Taat setia","Bertanggungjawab"]]]},
+// 11
+{b:[["Hang Tuah berasal dari Kampung Sungai ___.","duyung"],["Ibu Hang Tuah bernama Dang Merdu ___.","wati"],["Hang Tuah menguasai ___ bahasa.","12|dua belas"],["Guru silat Hang Tuah ialah Aria ___.","putera"],["Hang Tuah memperoleh keris selepas menewaskan Taming ___.","sari"],["Hang Tuah menumpaskan sahabatnya, Hang ___, yang mengamuk.","jebat"]],
+o:[["Susun peristiwa hidup Hang Tuah",["Menyelamatkan bendahara dalam peristiwa amuk","Dilantik sebagai Laksamana Melaka","Difitnah dan dijatuhi hukuman bunuh","Disembunyikan oleh bendahara","Hang Jebat mengamuk","Menumpaskan Hang Jebat","Dilantik semula sebagai laksamana"]]],
+p:[["Hang Mahmud","Bapa Hang Tuah"],["Aria Putera","Guru silat"],["Taming Sari","Pendekar Jawa"],["Patih Gajah Mada","Hantar orang upahan Majapahit"],["Tun Teja","Dipujuk berkahwin dengan sultan"],["Hang Jebat","Mengamuk menuntut bela"]],
+k:[["Mengapakah Hang Tuah dilantik sebagai laksamana walaupun berasal daripada rakyat biasa?",["Berani dan tangkas; menyelamatkan bendahara","Mempunyai kebolehan dan kualiti diri yang tinggi","Status rakyat boleh berubah apabila diberi jawatan oleh sultan"]],["Mengapakah kebolehan menguasai 12 bahasa penting kepada Hang Tuah?",["Memudahkan tugas sebagai utusan ke luar negara","Boleh berunding dengan kerajaan lain","Menjaga hubungan baik dengan negara luar"]],["Bagaimanakah peranan laksamana membantu Melaka menjadi pusat perdagangan?",["Perairan Melaka selamat daripada lanun","Pedagang berasa selamat untuk datang","Melaka menjadi maju dan makmur"]],["Apakah pengajaran daripada kisah Hang Tuah difitnah?",["Jangan mudah percaya fitnah tanpa menyiasat","Membuat keputusan terburu-buru boleh membawa penyesalan","Kebenaran akhirnya akan terbukti"]],["Kualiti diri Hang Tuah yang manakah boleh anda amalkan sebagai murid?",["Bertanggungjawab menyiapkan kerja sekolah","Jujur dan amanah","Rajin mempelajari bahasa","Taat kepada ibu bapa dan guru"]]]}
+];
+
+const DD={
+book:"M8 12q8-4 16 2q8-6 16-2v26q-8-4-16 2q-8-6-16-2z M24 14v26",
+scroll:"M14 10h22q4 0 4 4v20 M14 10q-5 0-5 4t5 4h3 M17 14v24q0 4 4 4h17q4 0 4-4t-4-4H22 M22 19h12M22 25h12M22 31h7",
+shell:"M24 24a3 3 0 1 1 6 0a6 6 0 1 1-12 0a9 9 0 1 1 18 0a12 12 0 1 1-24 0a15 15 0 1 1 30 0",
+shovel:"M24 6v22 M18 6h12 M24 28l-7 4q-1 8 7 12q8-4 7-12z",
+magnifier:"M9 20a11 11 0 1 0 22 0a11 11 0 1 0-22 0 M28 28l12 12 M14 16q3-5 8-5",
+hourglass:"M12 6h24M12 42h24M15 6q0 12 9 18q9-6 9-18M15 42q0-12 9-18q9 6 9 18 M19 38h10",
+flag:"M12 44V6 M12 8q8-4 14 0t14 0v16q-8 4-14 0t-14 0 M18 12l2 4 4 1-3 3 1 4-4-2",
+idcard:"M6 12h36v26H6z M12 20a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M10 32q6-6 12 0 M26 20h10M26 26h10M26 32h6",
+family:"M10 14a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M30 14a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M21 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M8 42q0-16 6-16t6 16 M28 42q0-16 6-16t6 16 M19 43q0-11 5-11t5 11",
+heart:"M24 40Q6 28 8 16q2-8 10-8q4 0 6 6q2-6 6-6q8 0 10 8q2 12-16 24z M14 16q1-3 4-3",
+star:"M24 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z",
+sprout:"M24 42V20 M24 28q-12 0-14-12q12-2 14 12 M24 20q2-12 14-12q0 12-14 12 M12 42h24",
+house:"M8 22L24 8l16 14 M12 20v20h24V20 M20 40V28h8v12 M31 12v-5h4v9",
+signpost:"M24 6v36 M16 42h16 M12 10h22l5 5-5 5H12z M36 24H14l-5 5 5 5h22z",
+pin:"M24 44q-14-16-14-24a14 14 0 1 1 28 0q0 8-14 24z M19 20a5 5 0 1 0 10 0a5 5 0 1 0-10 0",
+school:"M6 42h36 M10 42V22h28v20 M6 22L24 10l18 12 M20 42v-10h8v10 M24 10V4l8 2-8 2 M14 28h4M30 28h4",
+shield:"M24 6l16 5v12q0 12-16 19Q8 35 8 23V11z M24 15l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z",
+orgchart:"M18 6h12v8H18z M5 32h11v8H5z M18.5 32h11v8h-11z M32 32h11v8H32z M24 14v9M10.5 32v-9h27v9M24 23v9",
+mountain:"M4 40l14-24 8 12 6-8 12 20z M14 23l4 3 4-3 M30 26l2 2 2-2",
+clock:"M7 24a17 17 0 1 0 34 0a17 17 0 1 0-34 0 M24 13v11l8 5",
+medal:"M16 6l6 14M32 6l-6 14 M14 32a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M24 27l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z",
+snowflake:"M24 4v40M7 14l34 20M7 34l34-20 M18 6l6 6 6-6M18 42l6-6 6 6",
+thermo:"M20 30V10a4 4 0 0 1 8 0v20 M17 36a7 7 0 1 0 14 0a7 7 0 1 0-14 0 M24 20v16 M32 12h6M32 18h4M32 24h6",
+waves:"M4 30q5-5 10 0t10 0 10 0 10 0 M4 40q5-5 10 0t10 0 10 0 10 0 M14 22l6-14 7 6 5 8z",
+globe:"M6 24a18 18 0 1 0 36 0a18 18 0 1 0-36 0 M6 24h36 M24 6q-10 18 0 36q10-18 0-36 M10 14h28M10 34h28",
+tree:"M24 44V22 M24 22q-14 2-14-8q0-8 8-8q2-4 6-4t6 4q8 0 8 8q0 10-14 8 M24 34l-8 10M24 34l8 10",
+cave:"M4 42q2-30 20-34q18 4 20 34z M16 42q0-14 8-16q8 2 8 16 M10 22l3 2M36 20l-3 3",
+axe:"M24 4q12 10 12 24q0 14-12 16Q12 42 12 28 12 14 24 4z M20 16l6 4M18 26l8 2M20 34l6-2",
+fire:"M24 40q-12 0-12-11q0-8 8-14q0 6 4 8q-2-12 6-19q0 10 6 16q4 4 4 9q0 11-16 11z M10 44l28-4M10 40l28 4",
+pot:"M14 12h20 M16 12q-8 8-6 18q2 12 14 12t14-12q2-10-6-18 M11 24h26 M15 33q9 4 18 0",
+gear:"M17 24a7 7 0 1 0 14 0a7 7 0 1 0-14 0 M24 6v7M24 35v7M6 24h7M35 24h7M11 11l5 5M32 32l5 5M37 11l-5 5M11 37l5-5",
+temple:"M6 42h36 M10 42v-8h28v8 M14 34v-8h20v8 M18 26v-8h12v8 M21 18v-6h6v6 M24 12V5 M22 42v-4h4v4",
+link:"M15 31a7 7 0 0 1 0-14h8a7 7 0 0 1 0 14 M25 17h8a7 7 0 0 1 0 14h-8a7 7 0 0 1 0-14",
+ship:"M6 32h36l-6 10H12z M24 32V6 M24 8l12 18H24 M24 11L14 26h10 M4 46q5-3 10 0t10 0 10 0 10 0",
+pyramid:"M24 6L4 42h40z M11 30h26 M17 19h14 M24 30v12",
+crown:"M8 36l-2-22 10 10 8-14 8 14 10-10-2 22z M8 42h32 M24 28a2 2 0 1 0 .1 0",
+quill:"M10 42l22-22 M32 20q2-12 10-14q0 10-10 14z M28 24q4-10 12-14 M8 44h10",
+anchor:"M20 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M24 12v30 M16 20h16 M8 30q2 12 16 12t16-12 M8 30l-2 5M8 30l5 1M40 30l2 5M40 30l-5 1",
+deer:"M10 30q2-10 14-10h8q4-6 8-6l3 4-4 2v4q0 6-8 8H14q-4 0-4-2z M14 33v10M20 33v10M30 33v10M35 31v12 M38 14l1-5 M37 18a1 1 0 1 0 .1 0",
+wind:"M6 18h24a5 5 0 1 0-5-5 M6 26h32a5 5 0 1 1-5 5 M6 34h16",
+torch:"M24 44V25 M19 25h10 M24 23q-8-4-6-12q2 4 4 4q-2-6 4-10q0 6 4 8q2 2 2 4q0 6-8 6z",
+keris:"M24 4q4 4 0 8q-4 4 0 8q4 4 0 8q-4 4 0 8v2 M17 38h14 M24 38v6 M21 44h6",
+person:"M18 12a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 44q0-18 12-18t12 18 M18 34l-6 4M30 34l6 4",
+sparkle:"M24 8v12M24 28v12M8 24h12M28 24h12"
+};
+const MI=[
+{c:["book","magnifier"],b:["scroll","shell","shovel","hourglass","flag"]},
+{c:["family","heart"],b:["idcard","family","house","star","sprout","heart"]},
+{c:["school","star"],b:["signpost","pin","clock","shield","orgchart"]},
+{c:["house","mountain"],b:["pin","mountain","scroll","medal"]},
+{c:["snowflake","thermo"],b:["snowflake","hourglass","waves","globe","tree"]},
+{c:["cave","fire"],b:["cave","axe","pin","fire","pot","gear"]},
+{c:["temple","ship"],b:["temple","pin","link","ship","book"]},
+{c:["crown","medal"],b:["pyramid","medal","crown","quill","anchor"]},
+{c:["deer","tree"],b:["book","crown","ship","deer","tree","wind"]},
+{c:["quill","torch"],b:["scroll","shield","torch","star"]},
+{c:["keris","anchor"],b:["person","keris","star","anchor"]}];
+const doodle=(n,cls)=>`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#wob)"><circle cx="29" cy="29" r="15" class="hl"/><path d="${DD[n]}" class="ink"/></g></svg>`;
+
+const PH=[{"u": 1, "b": 1, "src": "img/manuskrip.webp", "cap": "Halaman manuskrip lama tulisan Jawi (Hikayat Merong Mahawangsa) — contoh sumber primer", "title": "Hkyt merong mahawgsa.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hkyt_merong_mahawgsa.jpg", "lic": "Public domain", "licurl": "", "art": "Cassiopeta7 (Wikipedia Bahasa Melayu)", "w": 468, "h": 560, "mod": true}, {"u": 4, "b": 1, "src": "img/kinabalu.webp", "cap": "Gunung Kinabalu, Ranau — gunung tertinggi di Asia Tenggara", "title": "Morning view of Mount Kinabalu in Malaysia, with its peak clearly visible.jpg", "page": "https://commons.wikimedia.org/wiki/File:Morning_view_of_Mount_Kinabalu_in_Malaysia,_with_its_peak_clearly_visible.jpg", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "art": "This photo was taken by Anton Zelenov. Please credit this with : Photo", "w": 640, "h": 427, "mod": false}, {"u": 4, "b": 1, "src": "img/tambak-johor.webp", "cap": "Tambak Johor menghubungkan Johor Bahru dengan Singapura", "title": "Singapore-Johor Causeway.jpg", "page": "https://commons.wikimedia.org/wiki/File:Singapore-Johor_Causeway.jpg", "lic": "CC BY-SA 3.0", "licurl": "http://creativecommons.org/licenses/by-sa/3.0/", "art": "Img by Calvin Teo", "w": 640, "h": 480, "mod": false}, {"u": 4, "b": 2, "src": "img/grand-old-lady.webp", "cap": "‘Grand Old Lady’, telaga minyak pertama di Miri (1910)", "title": "Grand Old Lady Miri Malaysia.jpg", "page": "https://commons.wikimedia.org/wiki/File:Grand_Old_Lady_Miri_Malaysia.jpg", "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "art": "Pierre cb", "w": 448, "h": 560, "mod": true}, {"u": 5, "b": 3, "src": "img/pentas-sunda.webp", "cap": "Peta: kawasan kelabu gelap ialah daratan Pentas Sunda yang timbul semasa Zaman Air Batu", "title": "Map of Sunda and Sahul 2.png", "page": "https://commons.wikimedia.org/wiki/File:Map_of_Sunda_and_Sahul_2.png", "lic": "CC BY-SA 3.0", "licurl": "https://creativecommons.org/licenses/by-sa/3.0", "art": "Altaileopard", "w": 595, "h": 487, "mod": true}, {"u": 6, "b": 2, "src": "img/gua-niah.webp", "cap": "Gua Niah, Miri, Sarawak — lokasi prasejarah", "title": "Niah Great Cave, Sarawak, Malaysia.jpg", "page": "https://commons.wikimedia.org/wiki/File:Niah_Great_Cave,_Sarawak,_Malaysia.jpg", "lic": "CC BY 2.0", "licurl": "https://creativecommons.org/licenses/by/2.0", "art": "Michael Elleray from England, United Kingdom", "w": 640, "h": 427, "mod": false}, {"u": 6, "b": 1, "src": "img/gendang-gangsa.webp", "cap": "Gendang gangsa jenis Dong Son — artifak Zaman Logam", "title": "Dong Son Bronze Drum 19.jpg", "page": "https://commons.wikimedia.org/wiki/File:Dong_Son_Bronze_Drum_19.jpg", "lic": "CC0", "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "art": "Gary Todd", "w": 640, "h": 427, "mod": false}, {"u": 7, "b": 0, "src": "img/po-nagar.webp", "cap": "Candi Po Nagar, peninggalan kerajaan Champa", "title": "Po Nagar Nha Trang Vietnam.JPG", "page": "https://commons.wikimedia.org/wiki/File:Po_Nagar_Nha_Trang_Vietnam.JPG", "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "art": "Tervlugt", "w": 640, "h": 555, "mod": true}, {"u": 7, "b": 0, "src": "img/prambanan.webp", "cap": "Ukiran batu di Candi Prambanan (kerajaan Mataram)", "title": "Yogyakarta Indonesia Prambanan-temple-complex-24.jpg", "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Prambanan-temple-complex-24.jpg", "lic": "CC BY-SA 3.0", "licurl": "https://creativecommons.org/licenses/by-sa/3.0", "art": "CEphoto, Uwe Aranas", "w": 640, "h": 427, "mod": false}, {"u": 7, "b": 1, "src": "img/batu-pahat.webp", "cap": "Candi Bukit Batu Pahat, Lembah Bujang — peninggalan Kedah Tua", "title": "Candi Batu Pahat of Bujang Valley.jpg", "page": "https://commons.wikimedia.org/wiki/File:Candi_Batu_Pahat_of_Bujang_Valley.jpg", "lic": "CC BY-SA 2.0", "licurl": "https://creativecommons.org/licenses/by-sa/2.0", "art": "abdullatif hamidin", "w": 500, "h": 548, "mod": false}, {"u": 7, "b": 4, "src": "img/bajang-ratu.webp", "cap": "Gapura Bajang Ratu, Trowulan — peninggalan Majapahit", "title": "Candi Gapura Bajang Ratu.jpg", "page": "https://commons.wikimedia.org/wiki/File:Candi_Gapura_Bajang_Ratu.jpg", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "art": "Ivuvisual", "w": 640, "h": 427, "mod": false}, {"u": 8, "b": 0, "src": "img/istana-melaka.webp", "cap": "Replika Istana Kesultanan Melaka (Muzium Istana Kesultanan Melaka)", "title": "Malacca Sultanate Palace.JPG", "page": "https://commons.wikimedia.org/wiki/File:Malacca_Sultanate_Palace.JPG", "lic": "Public domain", "licurl": "", "art": "Adiput (talk)", "w": 640, "h": 480, "mod": false}, {"u": 9, "b": 3, "src": "img/pelanduk.webp", "cap": "Pelanduk (kancil) — haiwan dalam kisah pembukaan Melaka", "title": "Lesser Mouse Deer (Tragulus javanicus).jpg", "page": "https://commons.wikimedia.org/wiki/File:Lesser_Mouse_Deer_(Tragulus_javanicus).jpg", "lic": "CC BY 2.0", "licurl": "https://creativecommons.org/licenses/by/2.0", "art": "Mahbob Yusof", "w": 640, "h": 428, "mod": false}, {"u": 9, "b": 4, "src": "img/pokok-melaka.webp", "cap": "Pokok Melaka (Phyllanthus emblica)", "title": "Amla tree (Phyllanthus emblica) at Vivekananda Park in Kakinada.jpg", "page": "https://commons.wikimedia.org/wiki/File:Amla_tree_(Phyllanthus_emblica)_at_Vivekananda_Park_in_Kakinada.jpg", "lic": "CC BY 4.0", "licurl": "https://creativecommons.org/licenses/by/4.0", "art": "Adityamadhav83", "w": 640, "h": 445, "mod": false}, {"u": 10, "b": 2, "src": "img/bakau.webp", "cap": "Pokok bakau — Tun Perak memasang jamung pada pokok seperti ini", "title": "Mangrove (Rhizophora sp.) (14606063886).jpg", "page": "https://commons.wikimedia.org/wiki/File:Mangrove_(Rhizophora_sp.)_(14606063886).jpg", "lic": "CC BY-SA 2.0", "licurl": "https://creativecommons.org/licenses/by-sa/2.0", "art": "Bernard DUPONT from FRANCE", "w": 640, "h": 421, "mod": false}, {"u": 11, "b": 2, "src": "img/keris.webp", "cap": "Keris Melayu", "title": "Malay Keris.jpg", "page": "https://commons.wikimedia.org/wiki/File:Malay_Keris.jpg", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "art": "Zamwan", "w": 467, "h": 560, "mod": true}, {"u": 9, "b": 1, "src": "img/parameswara.webp", "cap": "Parameswara — lakaran pelukis (rupa sebenar tidak diketahui)", "page": "https://commons.wikimedia.org/wiki/File:Retrato_de_Parameswara.jpg", "lic": "Public domain", "licurl": "", "art": "L joo", "w": 363, "h": 500, "mod": false, "sm": false}, {"u": 10, "b": 0, "src": "img/tun-perak.webp", "cap": "Tun Perak — lukisan di Muzium Istana Kesultanan Melaka (gambaran pelukis)", "page": "https://commons.wikimedia.org/wiki/File:Tun_Perak.jpg", "lic": "CC BY-SA 3.0", "licurl": "https://creativecommons.org/licenses/by-sa/3.0", "art": "Orhanghazi", "w": 341, "h": 560, "mod": false, "sm": false}, {"u": 11, "b": 0, "src": "img/hang-tuah.webp", "cap": "Hang Tuah — ukiran di Muzium Negara (gambaran pelukis)", "page": "https://commons.wikimedia.org/wiki/File:Hang_Tuah,_Muzium_Negara_-_cropped.jpg", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "art": "Chainwit", "w": 500, "h": 500, "mod": false, "sm": false}, {"u": 11, "b": 3, "src": "img/tugu-hang-tuah.webp", "cap": "Tugu ‘Takkan Melayu Hilang di Dunia’, Kompleks Makam Hang Tuah, Melaka", "page": "https://commons.wikimedia.org/wiki/File:Tugu_Amanat_Hang_Tuah.jpg", "lic": "CC0", "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "art": "Saufy Jauhary", "w": 373, "h": 560, "mod": false, "sm": false}, {"u": 8, "b": 1, "src": "img/parameswara.webp", "cap": "Parameswara", "page": "https://commons.wikimedia.org/wiki/File:Retrato_de_Parameswara.jpg", "lic": "Public domain", "licurl": "", "art": "L joo", "w": 363, "h": 500, "mod": false, "sm": true}, {"u": 8, "b": 1, "src": "img/tun-perak.webp", "cap": "Tun Perak", "page": "https://commons.wikimedia.org/wiki/File:Tun_Perak.jpg", "lic": "CC BY-SA 3.0", "licurl": "https://creativecommons.org/licenses/by-sa/3.0", "art": "Orhanghazi", "w": 341, "h": 560, "mod": false, "sm": true}, {"u": 8, "b": 1, "src": "img/hang-tuah.webp", "cap": "Hang Tuah", "page": "https://commons.wikimedia.org/wiki/File:Hang_Tuah,_Muzium_Negara_-_cropped.jpg", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "art": "Chainwit", "w": 500, "h": 500, "mod": false, "sm": true}];
+const TJ={1:"Tajuk 1: Mari Belajar Sejarah",2:"Tajuk 2: Zaman Air Batu",3:"Tajuk 3: Zaman Prasejarah",4:"Tajuk 4: Kerajaan Melayu Awal",5:"Tajuk 5: Tokoh Terbilang Kesultanan Melayu Melaka"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return JSON.parse(localStorage.getItem("sej4:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("sej4:"+k,k==="theme"?v:JSON.stringify(v))}catch(e){}}};
+const GOOD=["Tepat sekali!","Betul!","Hebat!","Bagus!","Pandai!"],BAD=["Belum tepat.","Hampir!","Cuba ingat semula.","Tidak mengapa, teruskan!"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const thm=$("thm");
+function setTheme(t){document.documentElement.dataset.theme=t;thm.textContent=t==="dark"?"Mod cerah":"Mod gelap";store.set("theme",t);if(mode==="map"&&!$("unit").hidden)drawLines()}
+thm.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+try{thm.textContent=document.documentElement.dataset.theme==="dark"?"Mod cerah":"Mod gelap"}catch(e){}
+function home(){
+  $("home").hidden=false;$("unit").hidden=true;$("homeBtn").hidden=true;
+  $("hTitle").textContent="Ulang Kaji Sejarah Tahun 4";$("hSub").textContent="Kuiz dan kad imbas bagi setiap unit buku teks Sejarah Tahun 4 SK";
+  let h="",last=0;
+  U.forEach((u,i)=>{
+    if(u.t!==last){if(last)h+="</div>";h+=`<h2 class="tj">${TJ[u.t]}</h2><div class="grid">`;last=u.t}
+    const b=store.get("best"+(i+1));
+    h+=`<button class="u" data-u="${i+1}"><div class="num">${i+1}</div><div><h3>${esc(u.n)}</h3><small>${u.q.length} soalan${b!=null?` · <span class="best">Terbaik ${b}/${u.q.length}</span>`:""}</small></div></button>`;
+  });
+  $("units").innerHTML=h+"</div>";
+  window.scrollTo(0,0);
+}
+$("units").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(b)location.hash="unit-"+b.dataset.u});
+$("homeBtn").addEventListener("click",()=>{location.hash=""; if(!location.hash)route()});
+$("mixBtn").addEventListener("click",()=>{location.hash="campuran"});
+
+let S=null,mode="quiz";
+function openSet(key){
+  let qs,title,sub;
+  if(key==="mix"){qs=shuf(U.flatMap((u,i)=>u.q.map(q=>({q,u:i+1})))).slice(0,20);title="Kuiz Campuran";sub="20 soalan rawak daripada Unit 1 hingga 11"}
+  else{const u=U[key-1];qs=u.q.map(q=>({q,u:key}));title=`Unit ${key}: ${u.n}`;sub=TJ[u.t]}
+  S={key,all:qs};
+  $("home").hidden=true;$("unit").hidden=false;$("homeBtn").hidden=false;
+  $("hTitle").textContent=title;$("hSub").textContent=sub;
+  ["tMap","tPrac","tKbat"].forEach(t=>$(t).hidden=key==="mix");if(key==="mix"&&!["quiz","flash"].includes(mode))mode="quiz";
+  setMode(mode);window.scrollTo(0,0);
+}
+function setMode(m){
+  mode=m;$("tQuiz").setAttribute("aria-selected",m==="quiz");$("tFlash").setAttribute("aria-selected",m==="flash");$("tMap").setAttribute("aria-selected",m==="map");$("tPrac").setAttribute("aria-selected",m==="prac");$("tKbat").setAttribute("aria-selected",m==="kbat");
+  if(ro){ro.disconnect();ro=null}
+  ({quiz:startQuiz,flash:startFlash,map:drawMap,prac:()=>drawPrac(),kbat:drawKbat})[m]();
+}
+$("tQuiz").addEventListener("click",()=>setMode("quiz"));
+$("tFlash").addEventListener("click",()=>setMode("flash"));
+$("tMap").addEventListener("click",()=>setMode("map"));
+$("tPrac").addEventListener("click",()=>setMode("prac"));
+$("tKbat").addEventListener("click",()=>setMode("kbat"));
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+let PS="b";
+function drawPrac(sub){
+  if(sub)PS=sub;
+  const lab={b:"Isi tempat kosong",o:"Susun mengikut urutan",p:"Padankan"};
+  $("stage").innerHTML=`<div class="seg">${Object.keys(lab).map(k=>`<button data-s="${k}" aria-pressed="${k===PS}">${lab[k]}</button>`).join("")}</div><div id="ps"></div>`;
+  $("stage").querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)drawPrac(b.dataset.s)});
+  ({b:drawBlanks,o:drawOrder,p:drawMatch})[PS]();
+}
+function drawBlanks(){
+  const d=shuf(X[S.key-1].b),bank=shuf(d.map(x=>x[1].split("|")[0]));let last=null;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Taip jawapan, atau ketik ruang kosong kemudian ketik perkataan dalam bank kata.</p>
+  <div class="bank">${bank.map(w=>`<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+  ${d.map((x,i)=>{const [a,b]=x[0].split("___");return `<p class="sent">${esc(a)}<input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jawapan ${i+1}">${esc(b)}</p>`}).join("")}
+  <div id="bres"></div><div class="row"><button class="btn" id="bchk">Semak jawapan</button><button class="btn alt" id="bnew">Ulang</button></div></div>`;
+  const ins=[...$("ps").querySelectorAll(".sent input")];
+  ins.forEach(n=>n.addEventListener("focus",()=>last=n));
+  $("ps").querySelector(".bank").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;
+    const t=last&&!last.disabled?last:ins.find(n=>!n.value&&!n.disabled);if(!t)return;t.value=c.dataset.w;c.classList.add("used");
+    const nx=ins.find(n=>!n.value&&!n.disabled);last=nx||t;if(nx)nx.focus({preventScroll:true})});
+  $("bchk").addEventListener("click",()=>{let ok=0;ins.forEach(n=>{const x=d[+n.dataset.i],good=x[1].split("|").map(norm).includes(norm(n.value));
+    n.classList.toggle("ok",good);n.classList.toggle("no",!good);n.nextElementSibling?.classList.contains("fix")&&n.nextElementSibling.remove();
+    if(good)ok++;else n.insertAdjacentHTML("afterend",`<span class="fix">✓ ${esc(x[1].split("|")[0])}</span>`)});
+    $("bres").innerHTML=`<div class="fb"><strong>${ok}/${d.length} betul</strong>${ok===d.length?"Cemerlang! Semua tepat.":"Lihat jawapan hijau di sebelah ruang yang salah, kemudian tekan Ulang."}</div>`});
+  $("bnew").addEventListener("click",drawBlanks);
+}
+function drawOrder(){
+  const sets=X[S.key-1].o;
+  $("ps").innerHTML=sets.map((s,i)=>`<div class="card ord" data-o="${i}"><h3>${esc(s[0])}</h3><div class="pool">${shuf(s[1].map((t,j)=>({t,j}))).map(x=>`<button class="it" data-j="${x.j}">${esc(x.t)}</button>`).join("")}</div><div class="ans"></div><div class="res"></div><div class="row"><button class="btn chk" disabled>Semak</button><button class="btn alt rst">Ulang</button></div></div>`).join("");
+  $("ps").querySelectorAll(".ord").forEach(c=>{
+    const pool=c.querySelector(".pool"),ans=c.querySelector(".ans"),chk=c.querySelector(".chk"),items=sets[+c.dataset.o][1];let done=false;
+    const upd=()=>{chk.disabled=pool.children.length>0||done};
+    pool.addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||done)return;ans.appendChild(b);upd()});
+    ans.addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||done)return;pool.appendChild(b);upd()});
+    chk.addEventListener("click",()=>{done=true;let ok=0;[...ans.children].forEach((b,k)=>{const g=+b.dataset.j===k;b.classList.add(g?"ok":"no");if(g)ok++});upd();
+      c.querySelector(".res").innerHTML=`<div class="fb"><strong>${ok===items.length?"Tepat sekali! Urutan betul.":ok+"/"+items.length+" di tempat yang betul"}</strong>${ok===items.length?"":"Urutan betul: "+items.map((t,k)=>(k+1)+". "+esc(t)).join(" → ")}</div>`});
+    c.querySelector(".rst").addEventListener("click",drawOrder);
+  });
+}
+function drawMatch(){
+  const d=X[S.key-1].p,L=shuf(d.map((x,i)=>i)),Rr=shuf(d.map((x,i)=>i));let sel=null,miss=0,got=0;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Ketik satu item di kiri, kemudian padankan dengan item di kanan.</p><div class="mt"><div class="col" id="ml">${L.map(i=>`<button class="it" data-i="${i}">${esc(d[i][0])}</button>`).join("")}</div><div class="col" id="mr">${Rr.map(i=>`<button class="it" data-i="${i}">${esc(d[i][1])}</button>`).join("")}</div></div><div id="mres"></div><div class="row"><button class="btn alt" id="mnew">Ulang</button></div></div>`;
+  $("ml").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;$("ml").querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b});
+  $("mr").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;
+    if(!sel){b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);return}
+    if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok");x.disabled=true});sel=null;got++;
+      if(got===d.length)$("mres").innerHTML=`<div class="fb"><strong>${miss===0?"Hebat! Semua dipadankan tanpa silap.":"Selesai!"}</strong>${miss?"Anda tersilap "+miss+" kali. Cuba lagi untuk sifar silap.":""}</div>`}
+    else{miss++;b.classList.add("no","shake");setTimeout(()=>b.classList.remove("no","shake"),500)}});
+  $("mnew").addEventListener("click",drawMatch);
+}
+function drawKbat(){
+  const d=X[S.key-1].k;
+  $("stage").innerHTML=`<p class="lead">Soalan Kemahiran Berfikir Aras Tinggi. Fikir dan tulis jawapan anda dahulu, kemudian bandingkan dengan jawapan contoh.</p>`+d.map((x,i)=>`<div class="card kb"><span class="no">SOALAN ${i+1}</span><h3>${esc(x[0])}</h3><textarea aria-label="Jawapan soalan ${i+1}" placeholder="Tulis jawapan anda di sini…"></textarea><button class="hint" data-k="${i}">Lihat jawapan contoh</button><div class="mdl"></div></div>`).join("");
+}
+$("stage").addEventListener("click",e=>kbClick(e));
+function kbClick(e){const b=e.target.closest("[data-k]");if(!b||mode!=="kbat")return;const x=X[S.key-1].k[+b.dataset.k],m=b.nextElementSibling;
+  if(m.innerHTML){m.innerHTML="";b.textContent="Lihat jawapan contoh";return}
+  m.innerHTML=`<div class="model"><strong>Jawapan contoh</strong><ul>${x[1].map(t=>`<li>${esc(t)}</li>`).join("")}</ul><small>Jawapan anda baik jika mengandungi sekurang-kurangnya 2–3 isi seperti di atas, walaupun ayatnya berbeza.</small></div>`;b.textContent="Sembunyikan jawapan contoh"}
+let ro=null;
+const fmt=t=>esc(t).replace(/\*([^*]+)\*/g,"<b>$1</b>");
+const li=x=>typeof x==="string"?`<li>${fmt(x)}</li>`:`<li>${fmt(x[0])}${x[1]&&x[1].length?`<ul>${x[1].map(li).join("")}</ul>`:""}</li>`;
+function drawMap(){
+  const u=U[S.key-1],br=MM[S.key-1],phs=PH.filter(p=>p.u===S.key);
+  $("stage").innerHTML=`<div class="mmwrap" id="mmw"><svg class="lines" id="mml" aria-hidden="true"></svg>
+  <svg width="0" height="0" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="${S.key}"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+  <div class="mmtop">${doodle(MI[S.key-1].c[0],"cd")}<div class="mmc" id="mmc">${esc(u.n)}<small>Unit ${S.key} · ${esc(TJ[u.t].split(": ")[1])}</small></div>${doodle(MI[S.key-1].c[1],"cd")}</div>
+  <div class="mmg">${br.map((b,i)=>`<section class="br" style="--c:${MMC[i%MMC.length]};--r:${(i%2?0.6:-0.5)*(i%3?1:0.6)}deg;--dr:${i%2?-9:8}deg">${doodle(MI[S.key-1].b[i]||"sparkle","dd")}<h3>${fmt(b[0])}</h3><ul>${b[1].map(li).join("")}</ul>${(()=>{const sm=phs.filter(p=>p.b===i&&p.sm);return sm.length?`<div class="phrow">${sm.map((p,j)=>`<figure class="ph sm" style="--pr:${j%2?2:-2}deg"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="${esc(p.cap)}"><figcaption>${esc(p.cap)} <sup>[${phs.indexOf(p)+1}]</sup></figcaption></figure>`).join("")}</div><p class="phnote">Gambaran pelukis — rupa sebenar tokoh-tokoh ini tidak diketahui.</p>`:""})()}${phs.filter(p=>p.b===i&&!p.sm).map((p,j)=>`<figure class="ph" style="--pr:${(i+j)%2?1.6:-1.4}deg"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="${esc(p.cap)}"><figcaption>${esc(p.cap)} <sup>[${phs.indexOf(p)+1}]</sup></figcaption></figure>`).join("")}</section>`).join("")}</div>
+  ${phs.length?`<details class="cred"><summary>Kredit gambar (${phs.length})</summary><ol>${phs.map(p=>`<li>${esc(p.cap.split(" — ")[0])}: <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.art)}</a>, ${p.licurl?`<a href="${esc(p.licurl)}" target="_blank" rel="noopener">${esc(p.lic)}</a>`:esc(p.lic)}, Wikimedia Commons${p.mod?" (dipotong)":""}</li>`).join("")}</ol></details>`:""}</div>
+  <p class="mmfoot">Peta minda ini merangkumi semua isi penting Unit ${S.key} dalam buku teks.</p>`;
+  ro=new ResizeObserver(drawLines);ro.observe($("mmw"));
+}
+function drawLines(){
+  const w=$("mmw"),svg=$("mml");if(!w||!svg)return;
+  const W=w.getBoundingClientRect(),c=$("mmc").getBoundingClientRect(),bs=[...w.querySelectorAll(".br")];
+  const one=window.innerWidth<700,tx=one?17:W.width/2,ty=c.bottom-W.top-4;
+  const ink=getComputedStyle(w).getPropertyValue("--pen").trim()||"#1d2540";
+  let maxY=ty,paths="";
+  bs.forEach((b,i)=>{const r=b.getBoundingClientRect(),y=r.top-W.top+24,L=r.left-W.left,Rr=r.right-W.left;
+    const ex=L>=tx-2?L:Rr,col=`light-dark(${MMC[i%MMC.length]},color-mix(in srgb,${MMC[i%MMC.length]} 45%,#fff))`,mx=tx+(ex-tx)*.55;maxY=Math.max(maxY,y-14);
+    paths+=`<path d="M${tx} ${y-16} C${tx} ${y+2} ${mx} ${y-3} ${ex} ${y}" style="stroke:${col}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${tx+1.5} ${y-15} C${tx+1} ${y+4} ${mx} ${y-1} ${ex} ${y+1.5}" style="stroke:${col}" stroke-width="1.2" fill="none" opacity=".45"/><circle cx="${ex}" cy="${y}" r="3.5" style="fill:${col}"/>`});
+  svg.innerHTML=`<path d="M${tx} ${ty} Q${tx-4} ${(ty+maxY)/2} ${tx} ${maxY}" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${tx+2} ${ty+2} Q${tx+5} ${(ty+maxY)/2} ${tx+1.5} ${maxY-2}" stroke="${ink}" stroke-width="1.2" fill="none" opacity=".4"/>`+paths;
+}
+
+let Q=null;
+function startQuiz(list){
+  const items=shuf(list||S.all).map(x=>({...x,opts:shuf(x.q[1].map((t,i)=>({t,ok:i===0})))}));
+  Q={items,i:0,score:0,wrong:[],done:false};drawQ();
+}
+function drawQ(){
+  const it=Q.items[Q.i],n=Q.items.length,L="ABCD";
+  $("stage").innerHTML=`<div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
+  <div class="meta"><span>Soalan ${Q.i+1} / ${n}</span><span>Markah: ${Q.score}</span></div>
+  <div class="card"><div class="q">${esc(it.q[0])}</div>${S.key==="mix"?`<div class="meta" style="margin:-8px 0 12px">Unit ${it.u}</div>`:""}
+  <div class="opts">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o.t)}</span></button>`).join("")}</div>
+  <div id="fb"></div></div>`;
+  $("stage").querySelector(".opts").addEventListener("click",answer);
+}
+function answer(e){
+  const b=e.target.closest(".opt");if(!b||Q.done)return;Q.done=true;
+  const it=Q.items[Q.i],k=+b.dataset.k,ok=it.opts[k].ok;
+  document.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(it.opts[j].ok)x.classList.add("ok")});
+  if(!ok){b.classList.add("no");Q.wrong.push(it)}else Q.score++;
+  const last=Q.i===Q.items.length-1;
+  $("fb").innerHTML=`<div class="fb"><strong>${ok?pick(GOOD):pick(BAD)}</strong>${esc(it.q[2])}</div>
+  <div class="row"><button class="btn" id="nx">${last?"Lihat keputusan":"Soalan seterusnya →"}</button></div>`;
+  $("nx").addEventListener("click",()=>{if(last)result();else{Q.i++;Q.done=false;drawQ();window.scrollTo({top:0})}});
+  $("nx").focus({preventScroll:true});
+}
+function result(){
+  const n=Q.items.length,p=Math.round(Q.score/n*100);
+  if(S.key!=="mix"&&n===S.all.length){const k="best"+S.key,b=store.get(k);if(b==null||Q.score>b)store.set(k,Q.score)}
+  const msg=p===100?"Cemerlang! Semua betul.":p>=80?"Syabas! Hampir sempurna.":p>=50?"Bagus, teruskan berusaha!":"Ulang kaji kad imbas dan cuba lagi.";
+  $("stage").innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="card score">
+  <div class="big">${Q.score}/${n}</div><h2 style="margin:8px 0 4px">${msg}</h2><div class="meta" style="justify-content:center">${p}% betul</div>
+  <div class="row"><button class="btn" id="again">Cuba lagi</button>${Q.wrong.length?`<button class="btn alt" id="redo">Ulang ${Q.wrong.length} soalan salah</button>`:""}</div>
+  ${Q.wrong.length?`<div class="rev"><h3>Semak jawapan yang salah</h3>${Q.wrong.map(w=>`<div>${esc(w.q[0])}<br><em>✓ ${esc(w.q[1][0])}</em></div>`).join("")}</div>`:""}</div>`;
+  $("again").addEventListener("click",()=>startQuiz());
+  const r=$("redo");if(r){const w=Q.wrong;r.addEventListener("click",()=>startQuiz(w))}
+  window.scrollTo({top:0});
+}
+
+let F=null;
+function startFlash(){F={items:S.all.slice(),i:0,back:false,known:0};drawF()}
+function drawF(){
+  const it=F.items[F.i],n=F.items.length;
+  $("stage").innerHTML=`<div class="bar"><i style="width:${(F.i+1)/n*100}%"></i></div>
+  <div class="meta"><span>Kad ${F.i+1} / ${n}</span><button class="hint" id="sh" style="margin:0;padding:0">Kocok kad</button></div>
+  <button class="flash${F.back?" back":""}" id="fc" aria-live="polite">${F.back?
+   `<div class="lab">JAWAPAN</div><div class="ans">${esc(it.q[1][0])}</div><div>${esc(it.q[2])}</div>`:
+   `<div class="lab">SOALAN${S.key==="mix"?" · UNIT "+it.u:""}</div><div class="q" style="margin:0">${esc(it.q[0])}</div>`}</button>
+  <p class="tip">Ketik kad untuk ${F.back?"lihat soalan":"lihat jawapan"} · guna anak panah ← → pada papan kekunci</p>
+  <div class="row"><button class="btn alt" id="pv" ${F.i===0?"disabled":""}>← Sebelum</button><button class="btn" id="nv">${F.i===n-1?"Mula semula":"Seterusnya →"}</button></div>`;
+  $("fc").addEventListener("click",()=>{F.back=!F.back;drawF();$("fc").focus()});
+  $("pv").addEventListener("click",()=>move(-1));$("nv").addEventListener("click",()=>move(1));
+  $("sh").addEventListener("click",()=>{F.items=shuf(F.items);F.i=0;F.back=false;drawF()});
+}
+function move(d){const n=F.items.length;F.i=d>0&&F.i===n-1?0:Math.max(0,F.i+d);F.back=false;drawF()}
+document.addEventListener("keydown",e=>{if($("unit").hidden||mode!=="flash"||!F)return;if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1)});
+
+function route(){
+  const h=location.hash.slice(1),m=h.match(/^unit-(\d+)$/);
+  if(m&&+m[1]>=1&&+m[1]<=U.length)openSet(+m[1]);else if(h==="campuran")openSet("mix");else home();
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+<script>try{localStorage.setItem("moh:last:sej4",Date.now());localStorage.setItem("moh:lastApp","sej4")}catch(e){}</script><script src="../../assets/moh-loader.js"></script></body>
+</html>

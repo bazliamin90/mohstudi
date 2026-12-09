@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulang Kaji Pendidikan Islam 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Amiri+Quran&display=swap">
+<style>
+/* VOICE: cheerful, clear revision buddy for a Year 3 pupil
+   IDEA: a school revision booklet, units grouped by bidang, cards you flip
+   COLOUR/TYPE: deep mosque green field, gold accent, red for wrong; Baloo 2 + Nunito, Noto Naskh Arabic for Jawi/Arabic */
+:root{color-scheme:light dark;--bg:light-dark(#f3f8f4,#08180f);--card:light-dark(#fff,#10291c);--ink:light-dark(#11301f,#eef6f0);--mute:light-dark(#4d6858,#a3c0ae);--blue:#0b6e45;--blue2:light-dark(#e2f2e8,#173b29);--yel:#f2b632;--red:#d62839;--grn:#178a4c;--line:light-dark(#d3e5d9,#24503a);
+ --ar:"Noto Naskh Arabic"}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Noto Naskh Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,"Noto Naskh Arabic",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("pi3:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>.tbar{flex-wrap:wrap}.mohHome{margin-right:auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:#ffc93c;color:#1b1f4b;font:800 15px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.2)}.mohHome:focus-visible{outline:3px solid #fff;outline-offset:2px}</style><style id="mohScroll">html{overflow-y:scroll;scrollbar-gutter:stable}::-webkit-scrollbar{width:14px;height:14px;-webkit-appearance:none}::-webkit-scrollbar-track{background:#e9e6f5}::-webkit-scrollbar-thumb{background:#1b1f4b;border:3px solid #e9e6f5;border-radius:0;min-height:40px}::-webkit-scrollbar-thumb:hover{background:#3b4cc0}@media (prefers-color-scheme:dark){::-webkit-scrollbar-track{background:#14122a}::-webkit-scrollbar-thumb{background:#ffc93c;border-color:#14122a}}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:auto;scrollbar-color:#1b1f4b #e9e6f5}}</style></head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top h1{font-size:clamp(28px,6vw,42px)}
+.top p{margin:6px 0 0;opacity:.9;font-size:15px}
+.stripes{position:absolute;right:-30px;top:-20px;bottom:-20px;width:clamp(70px,20vw,220px);opacity:.16;
+ background:repeating-conic-gradient(from 45deg,#fff 0 25%,transparent 0 50%) 0 0/28px 28px;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.thm{margin-left:auto;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;min-height:40px}
+.home-btn{background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:8px 14px;color:#fff;font-weight:700;min-height:40px;}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate}
+</style>
+<header class="top"><div class="stripes"></div><div class="wrap">
+<div class="tbar"><a class="mohHome moh-go" href="../../index.html" aria-label="Kembali ke laman utama Moh Studi!">🏠 Moh Studi!</a><button class="home-btn" id="homeBtn" hidden>← Semua unit</button><button class="thm" id="thm" aria-label="Tukar mod cerah atau gelap">Mod gelap</button></div>
+<h1 id="hTitle">Ulang Kaji Pendidikan Islam Tahun 3</h1>
+<p id="hSub">Kuiz, kad imbas, latihan dan peta minda bagi setiap unit buku teks</p>
+</div></header>
+
+<style>
+.home{padding-block:20px 40px}
+.mix{display:flex;gap:12px;align-items:center;background:var(--yel);color:#13204a;border:0;border-radius:18px;padding:16px 18px;width:100%;text-align:left;font-weight:800;margin-bottom:22px;box-shadow:0 3px 0 #b8860b}
+.mix span{font-weight:600;display:block;font-size:14px}
+.tj{margin:22px 0 10px;font-size:15px;color:var(--mute);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.u{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;display:flex;gap:14px;align-items:center;min-height:84px}
+.u:hover{border-color:var(--blue)}
+.num{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif}
+.u h3{font-size:18px}
+.u small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.best{color:var(--grn);font-weight:800}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+</style>
+<main id="home" class="home wrap">
+<button class="mix" id="mixBtn"><div>Kuiz Campuran<span>20 soalan rawak daripada semua unit</span></div></button>
+<div id="units"></div>
+<p class="note">Semua soalan disediakan berdasarkan kandungan buku teks Pendidikan Islam Tahun 3 Sekolah Kebangsaan (KPM, 2018). Markah terbaik disimpan dalam pelayar ini sahaja.</p>
+</main>
+<style>
+.unit{padding-block:16px 48px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 12px minmax(0,1.3fr);gap:4px;margin:4px 0 18px;background:var(--blue2);padding:5px;border-radius:22px}
+.tabs .tmap{grid-column:6;border:2px dashed var(--blue)!important;font-family:Kalam,"Baloo 2",cursive;font-size:17px!important}
+.tabs .tmap[aria-selected=true]{border-style:solid!important}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}.tabs button{font-size:13.5px;padding:10px 2px;white-space:nowrap}.tabs .tmap{grid-column:1/-1}}
+.tabs button[hidden]{display:none}
+.tabs button{font-size:15px;border:0;background:none;border-radius:999px;padding:10px;font-weight:800;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 4px 0 var(--line)}
+.q{font:700 21px/1.4 "Baloo 2",Nunito,"Noto Naskh Arabic",sans-serif;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:52px;font-weight:600}
+.opt span{flex:1;text-align:start}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);font-weight:800}
+.opt:not(:disabled):hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.opt.ok b{background:var(--grn);color:#fff}
+.opt.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}.opt.no b{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--blue2);font-size:15px}
+.fb strong{display:block;font-size:16px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue);color:#fff;flex:1}
+.btn.alt{background:var(--blue2);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{background:none;border:0;color:var(--blue);font-weight:800;padding:8px 0;margin-top:6px}
+:root[data-theme=dark] .hint{color:var(--yel)}
+.score{text-align:center}
+.score .big{font:800 clamp(56px,14vw,84px)/1 "Baloo 2",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .score .big{color:var(--yel)}
+.rev{text-align:left;margin-top:18px}
+.rev div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev em{color:var(--grn);font-style:normal;font-weight:800}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:0 4px 0 var(--line)}
+.flash .lab{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:10px}
+.flash .ans{font:800 24px/1.35 "Baloo 2","Noto Naskh Arabic",sans-serif;color:var(--blue);margin-bottom:10px}
+:root[data-theme=dark] .flash .ans{color:var(--yel)}
+.flash.back{background:var(--blue2)}
+.tip{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+</style>
+<style>
+.mmwrap{position:relative;border-radius:20px;padding:22px 16px 26px;border:1.5px solid var(--line);
+ --paper:light-dark(#ffffff,#11271b);--grid:light-dark(#dcefe2,#1f4230);--pen:light-dark(#1d2a22,#e8f2ec);
+ background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+ font-family:"Patrick Hand","Kalam","Noto Naskh Arabic",cursive;color:var(--pen)}
+.mmwrap svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mmc{position:relative;z-index:1;margin:0 auto 34px;width:fit-content;max-width:92%;text-align:center;padding:14px 26px;
+ background:var(--yel);color:#1d2540;border:3px solid #1d2540;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;
+ font:700 clamp(22px,5vw,30px)/1.15 Kalam,cursive;transform:rotate(-1.2deg);box-shadow:4px 5px 0 rgba(29,37,64,.25)}
+.mmc small{display:block;font:400 16px "Patrick Hand",cursive;margin-top:2px}
+.mmg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-left:34px}
+@media(min-width:700px){.mmg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;padding-left:0}}
+.br{--c:#0b6e45;background:var(--paper);border:2.5px solid var(--ct);padding:12px 16px 14px;
+ border-radius:255px 18px 225px 18px/18px 225px 18px 255px;transform:rotate(var(--r,0deg));box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.br{--ct:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.br h3{font:700 22px/1.15 Kalam,cursive;color:var(--ct);margin:0 0 6px;display:inline;
+ background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 22%,transparent) 58%)}
+.br ul{margin:8px 0 0;padding:0;list-style:none}
+.br li{position:relative;padding-left:20px;font-size:18.5px;line-height:1.35;margin:5px 0}
+.br li::before{content:"";position:absolute;left:3px;top:.5em;width:8px;height:8px;border:2px solid var(--ct);border-radius:50% 40% 55% 45%}
+.br li li{font-size:17px}.br li li::before{border-radius:0;height:2px;top:.65em;border-width:1px;background:var(--ct)}
+.br b{color:var(--ct);font-weight:400;text-decoration:underline wavy color-mix(in srgb,var(--c) 55%,transparent);text-underline-offset:3px}
+.dz{position:relative;z-index:1;margin:0 auto 30px;max-width:520px;background:var(--paper);border:2.5px dashed color-mix(in srgb,var(--pen) 30%,transparent);border-radius:18px;padding:12px 10px 6px;transform:rotate(.4deg)}
+.dz svg{display:block;width:100%;height:auto;overflow:visible}
+.dz figcaption{text-align:center;font:400 17px/1.3 "Patrick Hand",Kalam,cursive;color:var(--mute);margin-top:4px}
+.dzs{--d0:light-dark(#0b6e45,#5fd39a);--d1:light-dark(#c0392b,#ff8a7a);--d2:light-dark(#1c5fa6,#7fb6ff);--d3:light-dark(#b7791f,#f2c062);--d4:light-dark(#7b3fa0,#d29bf2);--d5:light-dark(#0f7c86,#6fd6df)}
+.dzs .hw{font-family:"Patrick Hand",Kalam,"Noto Naskh Arabic",cursive;fill:var(--pen)}
+.dzs .ar{font-family:"Noto Naskh Arabic",serif;fill:var(--pen)}
+.dzs .ink{stroke:var(--pen)}
+.dzs .s0{stroke:var(--d0)}.dzs .s1{stroke:var(--d1)}.dzs .s2{stroke:var(--d2)}.dzs .s3{stroke:var(--d3)}.dzs .s4{stroke:var(--d4)}.dzs .s5{stroke:var(--d5)}
+.dzs .f0{fill:color-mix(in srgb,var(--d0) 15%,var(--paper))}.dzs .f1{fill:color-mix(in srgb,var(--d1) 15%,var(--paper))}.dzs .f2{fill:color-mix(in srgb,var(--d2) 15%,var(--paper))}.dzs .f3{fill:color-mix(in srgb,var(--d3) 18%,var(--paper))}.dzs .f4{fill:color-mix(in srgb,var(--d4) 15%,var(--paper))}.dzs .f5{fill:color-mix(in srgb,var(--d5) 15%,var(--paper))}
+.dzs .t0{fill:var(--d0)}.dzs .t1{fill:var(--d1)}.dzs .t2{fill:var(--d2)}.dzs .t3{fill:var(--d3)}.dzs .t4{fill:var(--d4)}.dzs .t5{fill:var(--d5)}
+.br .bi{width:26px;height:26px;color:var(--ct);vertical-align:-5px;margin-right:7px;transform:rotate(-6deg)}
+.mmfoot{text-align:center;font:400 17px "Patrick Hand",cursive;color:var(--mute);margin-top:14px}
+</style>
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-weight:800;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#13204a}
+.lead{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:12px;border:2px dashed var(--line);border-radius:14px}
+.chip{border:1.5px solid var(--blue);background:var(--blue2);border-radius:10px;padding:7px 12px;min-height:40px;font-weight:700}
+.chip.used{opacity:.45}
+.sent{font-size:17.5px;line-height:2.2;margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.sent:first-of-type{border-top:0}
+.sent input{font:inherit;font-size:16px;font-weight:700;width:9.5em;max-width:60vw;border:0;border-bottom:2.5px dashed var(--blue);background:var(--blue2);border-radius:8px 8px 0 0;padding:3px 8px;color:var(--ink);text-align:center}
+.sent input:focus{outline:3px solid var(--yel)}
+.sent input.ok{border-bottom:2.5px solid var(--grn);background:light-dark(#e3f6ea,#123826)}
+.sent input.no{border-bottom:2.5px solid var(--red);background:light-dark(#fde8ea,#3d1520)}
+.fix{font-size:14px;color:var(--grn);font-weight:800;margin-left:6px}
+.ord h3,.kb h3{font-size:19px;margin-bottom:10px}
+.pool,.ans{display:flex;flex-direction:column;gap:8px;min-height:20px}
+.pool{margin-bottom:12px}
+.ans{counter-reset:n;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:6px}
+.ans:empty::before{content:"Ketik item di atas mengikut urutan yang betul";color:var(--mute);font-size:14px;padding:4px}
+.it{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:46px;font-weight:700;display:flex;gap:10px;align-items:center}
+.ans .it{counter-increment:n;background:var(--card)}
+.ans .it::before{content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
+.it.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.it.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}
+.ord+.ord{margin-top:16px}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mt .col{display:flex;flex-direction:column;gap:8px}
+.mt .it{font-size:15px;justify-content:center;text-align:center}
+.mt .it.sel{border-color:var(--blue);outline:3px solid var(--yel)}
+.mt .it:disabled{cursor:default}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.kb{margin-bottom:14px}
+.kb .no{font:800 13px Nunito,sans-serif;color:var(--mute);display:block;margin-bottom:4px}
+.kb textarea{width:100%;min-height:84px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.model{margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff6d6,#2b2a17);border:1.5px solid var(--yel)}
+.model strong{display:block;margin-bottom:4px}
+.model ul{margin:0;padding-left:20px}.model li{margin:3px 0}
+.model small{display:block;color:var(--mute);margin-top:8px}
+</style>
+<style>
+.arx{font-family:"Noto Naskh Arabic",serif;font-size:1.25em;line-height:1.7;unicode-bidi:isolate;direction:rtl;display:inline-block}
+.qr{font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:1.3em;line-height:2;unicode-bidi:isolate;direction:rtl;display:inline-block;font-weight:400}
+.mt .it .arx,.mt .it .qr{font-size:1.12em}
+.ayb{position:relative;z-index:1;margin:0 auto 30px;max-width:620px;background:var(--paper);border:2.5px solid var(--blue);border-radius:18px;padding:14px 16px 10px;box-shadow:3px 4px 0 color-mix(in srgb,var(--blue) 25%,transparent);font-family:Nunito,sans-serif}
+.ayb h3{font:700 20px/1.2 Kalam,cursive;color:var(--blue);margin:0 0 6px;text-align:center}
+:root[data-theme=dark] .ayb h3{color:var(--yel)}
+.ayb .bsm{text-align:center;font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:24px;direction:rtl;margin:4px 0 2px}
+.ayb .av{border-top:1px dashed var(--line);padding:8px 0}
+.ayb .av:first-of-type{border-top:0}
+.ayb .ar1{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:24px;line-height:1.9;color:var(--ink)}
+.ayb .ar1.q{font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:26px;line-height:2.2}
+.ayb .ar1 i{font-style:normal;font-family:"Noto Naskh Arabic",serif;font-size:16px;color:var(--blue);border:1.5px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;width:28px;height:28px;margin-right:6px;vertical-align:middle;line-height:1}
+.ayb .mk{font-size:15px;color:var(--mute);line-height:1.45}
+.ayb .src{text-align:center;font:400 16px "Patrick Hand",cursive;color:var(--mute);margin-top:4px}
+.phs{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:0 auto 30px}
+.ph{margin:0;background:#fff;padding:8px 8px 6px;box-shadow:0 3px 10px rgba(0,0,0,.18);transform:rotate(var(--pr,-1.5deg));position:relative;width:min(100%,300px)}
+.ph::before{content:"";position:absolute;top:-10px;left:50%;width:78px;height:20px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--yel) 70%,transparent);opacity:.85}
+.ph img{display:block;width:100%;height:190px;object-fit:cover;border-radius:2px;background:#eee}
+.ph figcaption{font:400 16px/1.25 "Patrick Hand",cursive;color:#1d2540;margin-top:6px}
+.ph sup{color:#56628a;font-family:Nunito,sans-serif;font-size:11px}
+.cred{position:relative;z-index:1;margin-top:18px;font:13px/1.45 Nunito,sans-serif;color:var(--mute)}
+.cred summary{cursor:pointer;font-weight:800;min-height:40px;display:flex;align-items:center}
+.cred ol{margin:4px 0 0;padding-left:22px}.cred li{margin:4px 0;overflow-wrap:anywhere}.cred a{color:inherit}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rgh"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+<main id="unit" class="unit wrap" hidden>
+<div class="tabs" role="tablist"><button role="tab" id="tQuiz" aria-selected="true">Kuiz</button><button role="tab" id="tFlash" aria-selected="false">Kad Imbas</button><button role="tab" id="tPrac" aria-selected="false">Latihan</button><button role="tab" id="tKbat" aria-selected="false">KBAT</button><button role="tab" id="tMap" aria-selected="false" class="tmap">Peta Minda</button></div>
+<div id="stage"></div>
+</main>
+<script>
+{
+const U=[],X=[],MM=[];
+// BIDANG AL-QURAN (units 1-6)
+U.push(
+{t:1,n:"Membaca Surah Al-Kafirun",q:[
+["Surah Al-Kafirun ialah surah yang ke-…",["109","103","112","1"],"Surah Al-Kafirun ialah surah ke-109 dalam al-Quran."],
+["Surah Al-Kafirun diturunkan di…",["Makkah","Madinah","Taif","Syam"],"Surah Al-Kafirun diturunkan di Makkah."],
+["Berapakah bilangan ayat Surah Al-Kafirun?",["6 ayat","3 ayat","7 ayat","5 ayat"],"Surah Al-Kafirun mengandungi 6 ayat."],
+["Surah Al-Kafirun menjelaskan tentang…",["Tawaran orang kafir supaya Nabi Muhammad meninggalkan ajaran Islam dan mengikut ajaran mereka","Kisah tentera bergajah","Kepentingan menghargai masa","Nikmat makanan dan minuman"],"Surah ini menjelaskan tawaran orang kafir kepada Nabi Muhammad supaya meninggalkan ajaran Islam dan mengikut ajaran mereka. Baginda menolaknya."],
+["Belajar al-Quran secara berdepan dengan guru sambil melihat sebutan mulut guru dipanggil…",["Talaqqi musyafahah","Tasmi'","Tikrar","Tadabbur"],"Talaqqi musyafahah ialah belajar secara berdepan dengan guru dan mengikut bacaan guru."],
+["Kita digalakkan membaca Surah Al-Kafirun sebagai salah satu…",["Pendinding daripada gangguan syaitan dan perbuatan sihir","Doa sebelum makan","Doa menaiki kenderaan","Zikir selepas azan"],"Rumusan unit: Surah Al-Kafirun dibaca sebagai salah satu pendinding daripada gangguan syaitan dan perbuatan sihir."],
+["Ketika membaca kalimah dalam Surah Al-Kafirun, kita perlu menjaga perbezaan bacaan…",["Panjang dan pendek (kadar mad)","Kuat dan perlahan","Cepat dan lambat","Tinggi dan rendah"],"Kita mesti membaca mengikut kadar mad yang betul: bacaan panjang dan pendek dibezakan."],
+["Yang manakah ayat pertama Surah Al-Kafirun?",["قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ","لَكُمْ دِينُكُمْ وَلِىَ دِينِ","وَٱلْعَصْرِ","ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"],"Ayat 1: Qul ya ayyuhal kafirun (Katakanlah: Wahai orang-orang kafir)."],
+["Yang manakah ayat terakhir (ayat 6) Surah Al-Kafirun?",["لَكُمْ دِينُكُمْ وَلِىَ دِينِ","لَآ أَعْبُدُ مَا تَعْبُدُونَ","قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ","إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ"],"Ayat 6: Lakum dinukum wa liya din."],
+["Maksud ayat لَكُمْ دِينُكُمْ وَلِىَ دِينِ ialah…",["Bagi kamu agama kamu dan bagiku agamaku","Aku tidak menyembah apa yang kamu sembah","Katakanlah: Wahai orang-orang kafir","Demi masa"],"Lakum dinukum wa liya din bermaksud: Bagi kamu agama kamu, dan bagiku agamaku."],
+["Kalimah لَآ أَعْبُدُ bermaksud…",["Aku tidak menyembah","Katakanlah","Bagi kamu","Orang-orang kafir"],"La a'budu bermaksud: Aku tidak (akan) menyembah."],
+["Sebelum mula membaca al-Quran, kita membaca…",["A'uzubillahi minasy syaitanir rajim","Sadaqallahul 'azim","Assalamualaikum","Subhanallah"],"Kita memulakan bacaan dengan isti'azah, kemudian basmalah."],
+["Sikap yang betul ketika belajar membaca al-Quran ialah…",["Sentiasa berusaha meningkatkan kualiti bacaan","Membaca secepat mungkin","Membaca tanpa guru","Berhenti apabila tersilap"],"Nilai unit ini: sentiasa berusaha meningkatkan kualiti bacaan."]]},
+{t:1,n:"Membaca Surah Al-'Asr",q:[
+["Surah Al-'Asr ialah surah yang ke-…",["103","109","101","1"],"Surah Al-'Asr ialah surah ke-103."],
+["Surah Al-'Asr diturunkan di…",["Makkah","Madinah","Taif","Yaman"],"Surah Al-'Asr diturunkan di Makkah."],
+["Berapakah bilangan ayat Surah Al-'Asr?",["3 ayat","6 ayat","7 ayat","4 ayat"],"Surah Al-'Asr ialah surah pendek yang mengandungi 3 ayat."],
+["Surah Al-'Asr menerangkan tentang…",["Kepentingan masa","Tawaran orang kafir","Hari kiamat","Kisah Nabi Musa"],"Surah Al-'Asr menerangkan tentang kepentingan masa."],
+["Bilakah kita digalakkan membaca Surah Al-'Asr?",["Apabila selesai sesuatu majlis","Sebelum makan sahaja","Ketika bersin","Ketika masuk tandas"],"Amalkan membaca Surah Al-'Asr apabila selesai sesuatu majlis."],
+["Kalimah وَٱلْعَصْرِ bermaksud…",["Demi masa","Kerugian","Kebenaran","Kesabaran"],"Wal-'asr bermaksud: Demi masa."],
+["Menurut Surah Al-'Asr, manusia berada dalam…",["Kerugian","Kekayaan","Kesenangan","Kemenangan"],"Ayat 2: Sesungguhnya manusia itu dalam kerugian."],
+["Siapakah yang TIDAK rugi menurut Surah Al-'Asr?",["Orang beriman, beramal soleh dan berpesan dengan kebenaran serta kesabaran","Orang yang paling kaya","Orang yang tidur awal","Orang yang banyak bermain"],"Ayat 3 menyebut orang yang beriman, beramal soleh, berpesan-pesan dengan kebenaran dan kesabaran."],
+["Pada kalimah وَٱلْعَصْرِ, huruf lam dibaca jelas. Bacaan ini dipanggil…",["Izhar qamari","Idgham syamsi","Iqlab","Ikhfa'"],"Lam yang dibaca jelas (ٱلْ) dipanggil izhar qamari."],
+["Pada kalimah ٱلصَّٰلِحَٰتِ, huruf lam tidak dibaca dan terus masuk ke huruf ص. Bacaan ini dipanggil…",["Idgham syamsi","Izhar qamari","Izhar halqi","Iqlab"],"Lam yang dimasukkan ke huruf selepasnya (bertasydid) dipanggil idgham syamsi."],
+["Yang manakah nilai daripada Surah Al-'Asr?",["Masa amat penting dalam kehidupan","Bermain sepanjang hari","Tidur selepas subuh","Menangguhkan kerja"],"Masa amat penting dalam kehidupan. Kita perlu mengisinya dengan perkara berfaedah."],
+["Penguasaan bacaan al-Quran dapat dicapai apabila kita…",["Membacanya pada setiap masa","Membacanya sekali setahun","Hanya mendengar orang lain","Membaca tanpa tajwid"],"Rumusan unit: penguasaan bacaan al-Quran dapat dicapai apabila kita membacanya pada setiap masa."]]},
+{t:1,n:"Menghafaz Surah Al-Kafirun",q:[
+["Langkah pertama menghafaz Surah Al-Kafirun ialah…",["Perhati dan baca ayat dengan teliti","Terus tasmi' tanpa membaca","Menulis surah sahaja","Membaca surah lain dahulu"],"Mula dengan perhati dan baca, kemudian baca dengan teliti, baca dan hafaz, dan akhirnya tasmi'."],
+["Apakah yang perlu dikenal pasti untuk mempercepat hafazan?",["Persamaan dan perbezaan ayat dan kalimah","Warna mushaf","Bilangan huruf alif","Nama penulis mushaf"],"Mengenal pasti persamaan dan perbezaan ayat dan kalimah mempercepat proses menghafaz."],
+["Ayat ke-3 dan ayat ke-5 Surah Al-Kafirun adalah…",["Sama: وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ","Berbeza sama sekali","Tiada dalam surah ini","Ayat yang paling panjang"],"Ayat 3 dan ayat 5 mempunyai bacaan yang sama. Inilah persamaan yang membantu hafazan."],
+["Kalimah لَآ dan أَعْبُدُ berulang dalam Surah Al-Kafirun. Ini menunjukkan…",["Persamaan kalimah yang memudahkan hafazan","Kesilapan dalam bacaan","Ayat yang dimansuhkan","Tanda waqaf"],"Kalimah yang berulang seperti لَآ, أَعْبُدُ dan عَٰبِدُونَ membantu kita menghafaz."],
+["Memperdengarkan hafazan kepada orang lain untuk disemak dipanggil…",["Tasmi'","Talaqqi","Tikrar","Tajwid"],"Tasmi' ialah memperdengarkan hafazan kepada guru, rakan atau ibu bapa."],
+["Dalam unit ini, Siti memperdengarkan hafazannya kepada…",["Ibu dan ayah di dalam kereta","Pemandu bas","Kawan di kantin","Jiran"],"Siti dan adiknya tasmi' hafazan Surah Al-Kafirun kepada ibu dan ayah."],
+["Di manakah kita boleh mengamalkan bacaan Surah Al-Kafirun?",["Dalam solat fardu, solat sunat dan sebelum tidur","Ketika bermain bola","Di dalam tandas","Ketika menonton televisyen"],"Jangan lupa amalkan bacaan Surah Al-Kafirun dalam solat fardu, solat sunat dan sebelum tidur."],
+["Ketika mengaji di masjid, tok guru meminta murid memerhatikan…",["Persamaan yang terdapat dalam surah","Gambar di dinding","Jam di masjid","Kasut rakan"],"Tok guru: Ketika menghafaz, perhatikan persamaan yang terdapat dalam surah ini."],
+["Yang manakah adab ketika membaca al-Quran?",["Berwuduk dan membaca dengan tertib","Membaca sambil berbaring dan bergurau","Meletakkan mushaf di lantai","Membaca sambil makan"],"Kita mesti menjaga adab ketika membaca al-Quran, seperti berwuduk dan membaca dengan tertib."],
+["Nilai daripada aktiviti 'Susunan Berkat' dalam unit ini ialah…",["Jauhi sengketa, hidup berkat","Menang dengan apa cara sekalipun","Bermain seorang diri","Bertengkar dengan kumpulan lain"],"Aktiviti berkumpulan mengajar kita bekerjasama. Jauhi sengketa, hidup berkat."]]},
+{t:1,n:"Menghafaz Surah Al-'Asr",q:[
+["Surah Al-'Asr mengandungi berapa ayat untuk dihafaz?",["3 ayat","6 ayat","7 ayat","5 ayat"],"Surah Al-'Asr mempunyai 3 ayat sahaja."],
+["Cara yang membantu kita mudah ingat hafazan ialah…",["Baca berulang kali","Baca sekali sahaja","Hafaz tanpa membaca","Membaca dengan sangat laju"],"Kita baca berulang kali supaya mudah ingat."],
+["Huruf manakah yang perlu disebut dengan betul dalam unit ini?",["ح، خ، ر dan ص","ب، ت dan ث sahaja","ا dan و sahaja","م dan ن sahaja"],"Guru menekankan sebutan huruf ح، خ، ر dan ص dengan betul."],
+["Kalimah خُسْرٍ dalam Surah Al-'Asr bermaksud…",["Kerugian","Kebenaran","Kesabaran","Masa"],"Lafi khusr: benar-benar dalam kerugian."],
+["Kalimah بِٱلصَّبْرِ bermaksud…",["Dengan kesabaran","Dengan kebenaran","Dengan masa","Dengan kerugian"],"Wa tawasau bis-sabr: dan berpesan-pesan dengan kesabaran."],
+["Kalimah بِٱلْحَقِّ bermaksud…",["Dengan kebenaran","Dengan kesabaran","Dengan amal soleh","Dengan masa"],"Wa tawasau bil-haq: dan berpesan-pesan dengan kebenaran."],
+["Tasmi' hafazan Surah Al-'Asr boleh dilakukan…",["Bersama-sama rakan dan guru","Seorang diri tanpa didengar","Hanya dalam peperiksaan","Hanya setahun sekali"],"Tasmi' dilakukan bersama-sama rakan dan bersama-sama guru."],
+["Mengapakah video tasmi' Surah Al-'Asr dirakam dalam aktiviti Pintar Teknologi?",["Untuk menggunakan teknologi dalam perkara kebaikan","Untuk bermain permainan","Untuk ditunjuk-tunjuk","Untuk menggantikan solat"],"Kita digalakkan menggunakan teknologi pada perkara kebaikan."],
+["Mengamalkan bacaan Surah Al-'Asr dapat mengingatkan kita kepada…",["Kepentingan memanfaatkan masa","Cara memasak","Nama-nama negeri","Permainan tradisional"],"Rumusan: Surah Al-'Asr mengingatkan kita kepada kepentingan memanfaatkan masa."],
+["Yang manakah nilai daripada unit ini?",["Menghargai masa, hidup berjaya","Membuang masa dengan bermain gajet","Tidur sepanjang hari","Menangguhkan kerja sekolah"],"Menghargai masa, hidup berjaya. Penuhi masa dengan perkara berfaedah."],
+["Murid yang telah menguasai hafazan Surah Al-'Asr digalakkan untuk…",["Membantu rakan yang belum menguasainya","Mengejek rakan yang lambat","Berhenti menghafaz","Menyembunyikan hafazannya"],"Murid yang sudah menguasai hafazan membantu rakan yang belum menguasainya."]]},
+{t:1,n:"Kefahaman Surah Al-Fatihah",q:[
+["Al-Fatihah bermaksud…",["Pembukaan","Penutup","Masa","Orang kafir"],"Surah ini dinamakan Al-Fatihah yang bermaksud pembukaan kerana ia surah pertama dalam al-Quran."],
+["Surah Al-Fatihah mengandungi…",["7 ayat","6 ayat","3 ayat","10 ayat"],"Surah Al-Fatihah ialah surah Makkiyyah yang mengandungi tujuh ayat."],
+["Surah Al-Fatihah juga dikenali sebagai…",["Ummul Kitab","Qalbul Quran","Ayatul Kursi","Surah Kiamat"],"Al-Fatihah juga dikenali sebagai Ummul Kitab (Ibu Kitab)."],
+["Surah Al-Fatihah ialah surah Makkiyyah, iaitu surah yang diturunkan…",["Sebelum hijrah Nabi Muhammad ke Madinah","Selepas hijrah ke Madinah","Di Taif","Selepas kewafatan Nabi"],"Surah Makkiyyah ialah surah yang diturunkan sebelum hijrah Nabi ke Madinah."],
+["Membaca Surah Al-Fatihah dalam solat hukumnya…",["Salah satu rukun solat","Sunat sahaja","Harus","Tidak perlu"],"Membaca Al-Fatihah ialah salah satu rukun solat."],
+["Sekurang-kurangnya berapa kali kita membaca Al-Fatihah dalam solat fardu sehari semalam?",["17 kali","5 kali","7 kali","10 kali"],"Solat fardu ada 17 rakaat sehari semalam, maka Al-Fatihah dibaca 17 kali."],
+["Maksud ayat ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ialah…",["Segala puji bagi Allah, Tuhan sekalian alam","Tunjukkanlah kami jalan yang lurus","Hanya Engkaulah yang kami sembah","Dengan nama Allah"],"Ayat 2: Segala puji bagi Allah, Tuhan sekalian alam."],
+["Ayat إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ mengandungi isi tentang…",["Ikrar mentauhidkan Allah","Kisah nabi terdahulu","Hukum puasa","Cara berwuduk"],"Hanya Engkaulah yang kami sembah dan hanya kepada Engkau kami memohon pertolongan: ikrar mentauhidkan Allah."],
+["Ayat ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ialah doa supaya…",["Ditunjukkan jalan yang lurus","Diberi harta yang banyak","Menang perlawanan","Cepat besar"],"Ayat 6: Tunjukkanlah kami jalan yang lurus."],
+["Yang manakah BUKAN isi kandungan Surah Al-Fatihah?",["Kisah tentera bergajah","Pujian kepada Allah dan membesarkan keagungan-Nya","Ikrar mentauhidkan Allah","Doa diberikan hidayah"],"Tiga isi kandungan: pujian kepada Allah, ikrar mentauhidkan Allah, dan doa diberikan hidayah serta berada di jalan yang diredai Allah."],
+["Pengajaran Surah Al-Fatihah: kita perlu memulakan sesuatu pekerjaan dengan…",["Basmalah","Bersiul","Bergurau","Mengeluh"],"Mulakan sesuatu pekerjaan dengan basmalah dan sering mengucapkan alhamdulillah."],
+["Ciri orang yang berada di jalan yang diredai Allah ialah…",["Menunaikan solat dan belajar agama","Meninggalkan solat","Berbohong kepada guru","Bergaduh dengan rakan"],"Antara cirinya: menunaikan solat, belajar agama, memohon pertolongan hanya kepada Allah dan bersahabat dengan rakan yang baik."],
+["Kepentingan mengamalkan pengajaran Surah Al-Fatihah ialah…",["Membentuk akidah yang kukuh","Supaya cepat kaya","Supaya dipuji orang","Supaya tidak perlu solat"],"Ia mengakui keagungan Allah, membentuk akidah yang kukuh, akhlak mulia diamalkan dan berusaha melipatgandakan amalan."]]},
+{t:1,n:"Hukum Nun Sakinah dan Tanwin",q:[
+["Nun sakinah ialah huruf nun yang…",["Bersukun (نْ)","Berbaris atas","Bertasydid","Berbaris bawah"],"Nun sakinah ialah nun yang bersukun (نْ). Tanwin pula ialah baris dua (ـً ـٍ ـٌ)."],
+["Apabila nun sakinah atau tanwin bertemu huruf halqi, hukumnya…",["Izhar halqi","Iqlab","Ikhfa' haqiqi","Idgham bila ghunnah"],"Izhar halqi: nun sakinah atau tanwin bertemu huruf halqi (ء ه ع ح غ خ)."],
+["Cara bacaan izhar halqi ialah…",["Dibaca terang dan jelas tanpa dengung","Dimasukkan dengan dengung","Ditukar kepada mim","Disamarkan dengan dengung"],"Izhar halqi: baca nun atau tanwin dengan terang dan jelas tanpa dengung."],
+["Berapakah bilangan huruf halqi?",["6 huruf","4 huruf","2 huruf","15 huruf"],"Huruf halqi ialah ء ه ع ح غ خ (6 huruf)."],
+["Huruf idgham ma'al ghunnah ialah…",["ي ن م و","ل ر","ب","ء ه ع ح غ خ"],"Idgham ma'al ghunnah: nun sakinah atau tanwin bertemu ي ن م و (يَنْمُو)."],
+["Cara bacaan idgham ma'al ghunnah ialah…",["Masukkan sebutan nun atau tanwin ke dalam huruf selepasnya dengan dengung","Baca jelas tanpa dengung","Tukar kepada mim","Masukkan tanpa dengung"],"Idgham ma'al ghunnah dibaca secara idgham (masuk) berserta dengung."],
+["Huruf idgham bila ghunnah ialah…",["ل dan ر","ي dan و","ب sahaja","م dan ن"],"Idgham bila ghunnah: nun sakinah atau tanwin bertemu huruf ل atau ر."],
+["Idgham bila ghunnah dibaca…",["Masuk ke huruf ل atau ر tanpa dengung","Dengan dengung panjang","Jelas tanpa masuk","Ditukar kepada mim"],"Masukkan sebutan nun atau tanwin ke dalam huruf ر atau ل tanpa dengung."],
+["Apabila nun sakinah atau tanwin bertemu huruf ب, hukumnya…",["Iqlab","Izhar halqi","Idgham ma'al ghunnah","Ikhfa' haqiqi"],"Iqlab: nun sakinah atau tanwin bertemu huruf ب."],
+["Cara bacaan iqlab ialah…",["Tukar nun kepada mim, disamarkan dengan dengung pada mim","Baca jelas tanpa dengung","Masukkan ke huruf ب tanpa dengung","Baca panjang 6 harakat"],"Iqlab: tukarkan nun kepada mim, ikhfa'kan mim dengan mengekalkan dengung."],
+["Ikhfa' haqiqi dibaca dengan cara…",["Antara izhar dengan idgham, berserta dengung","Jelas tanpa dengung","Tukar kepada mim","Masukkan tanpa dengung"],"Ikhfa' haqiqi: sebut nun dan tanwin dengan cara bacaan antara izhar dengan idgham (samar) berserta dengung."],
+["Yang manakah contoh huruf ikhfa' haqiqi?",["ك، ص، ز، ذ","ل، ر","ي، ن، م، و","ء، ه، ع"],"Huruf ikhfa' haqiqi ada 15, contohnya ك ص ز ذ ت ث ج د س ش ض ط ظ ف ق."],
+["Dalam rasm Uthmani, nun sakinah pada bacaan izhar halqi ditunjukkan dengan…",["Tanda sukun pada nun","Tiada sebarang tanda","Tanda mad","Tanda waqaf"],"Dalam rasm Uthmani, nun bagi bacaan izhar halqi ditunjukkan dengan tanda sukun."],
+["Surah manakah digunakan untuk latih tubi hukum nun sakinah dan tanwin dalam unit ini?",["Al-Humazah, Al-'Alaq dan Az-Zalzalah","Al-Baqarah dan Ali 'Imran","Yasin dan Ar-Rahman","Al-Kahfi dan Maryam"],"Murid membaca Surah Al-Humazah secara talaqqi, dan Surah Al-'Alaq serta Az-Zalzalah secara berkumpulan."]]}
+);
+X.push(
+{b:[["Surah Al-Kafirun ialah surah yang ke-___.","109"],["Surah Al-Kafirun mengandungi ___ ayat.","6|enam"],["Surah ini diturunkan di ___.","makkah|mekah"],["Belajar al-Quran berdepan dengan guru dipanggil talaqqi ___.","musyafahah"],["Surah Al-Kafirun menjadi pendinding daripada gangguan ___ dan sihir.","syaitan"]],
+o:[["Susun cara aktiviti stesen bacaan",["Murid bergerak dari stesen 1 hingga stesen 6","Murid mendengar bacaan ayat di setiap stesen","Murid menyemak dan membetulkan bacaan secara terus","Murid diuji bacaan keseluruhan surah di hadapan guru"]],["Susun ayat Surah Al-Kafirun mengikut urutan",["قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ","لَآ أَعْبُدُ مَا تَعْبُدُونَ","وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ","لَكُمْ دِينُكُمْ وَلِىَ دِينِ"]]],
+p:[["Al-Kafirun","Surah ke-109"],["Bilangan ayat","6 ayat"],["Talaqqi musyafahah","Belajar berdepan dengan guru"],["قُلْ","Katakanlah"],["لَكُمْ دِينُكُمْ","Bagi kamu agama kamu"],["Diturunkan di","Makkah"]],
+k:[["Mengapakah Nabi Muhammad menolak tawaran orang kafir dalam Surah Al-Kafirun?",["Islam tidak boleh dicampur dengan ajaran syirik","Baginda hanya menyembah Allah","Akidah mesti dipegang teguh walaupun diberi tawaran"]],["Mengapakah kita perlu belajar membaca al-Quran secara talaqqi musyafahah?",["Guru dapat membetulkan sebutan dan kadar mad","Kita dapat melihat cara sebutan mulut guru","Bacaan tepat dan makna tidak berubah"]],["Cadangkan cara untuk meningkatkan kualiti bacaan al-Quran anda.",["Membaca setiap hari selepas solat","Memperdengarkan bacaan kepada guru atau ibu bapa","Mendengar bacaan qari dan mengikutnya"]]]},
+{b:[["Surah Al-'Asr ialah surah yang ke-___.","103"],["Surah Al-'Asr mengandungi ___ ayat.","3|tiga"],["Surah Al-'Asr menerangkan tentang kepentingan ___.","masa"],["Lam yang dibaca jelas seperti وَٱلْعَصْرِ dipanggil izhar ___.","qamari"],["Amalkan membaca Surah Al-'Asr apabila selesai sesuatu ___.","majlis"]],
+o:[["Susun rutin harian Nabil (unit ini) mengikut masa",["5:30 pagi: bangun tidur","6:00 pagi: solat Subuh","1:30 petang: solat Zohor","5:30 petang: solat Asar","7:30 malam: solat Maghrib","10:00 malam: tidur"]]],
+p:[["وَٱلْعَصْرِ","Demi masa"],["خُسْرٍ","Kerugian"],["بِٱلْحَقِّ","Dengan kebenaran"],["بِٱلصَّبْرِ","Dengan kesabaran"],["Izhar qamari","Lam dibaca jelas"],["Idgham syamsi","Lam masuk ke huruf selepasnya"]],
+k:[["Mengapakah Allah bersumpah dengan masa dalam Surah Al-'Asr?",["Masa sangat berharga dan tidak akan kembali","Manusia sering lalai dan membuang masa","Supaya kita mengisi masa dengan amal soleh"]],["Bagaimanakah anda boleh mengisi masa lapang dengan perkara berfaedah?",["Membaca al-Quran dan buku","Membantu ibu bapa di rumah","Bersukan dan mengulang kaji pelajaran"]],["Apakah akibatnya jika seseorang murid selalu membuang masa?",["Ketinggalan dalam pelajaran","Kerja sekolah tidak siap","Rugi di dunia dan di akhirat"]]]},
+{b:[["Mengenal pasti ___ dan perbezaan kalimah mempercepat hafazan.","persamaan"],["Memperdengarkan hafazan kepada orang lain dipanggil ___.","tasmi"],["Ayat 3 dan ayat ___ Surah Al-Kafirun adalah sama.","5|lima"],["Amalkan bacaan Surah Al-Kafirun dalam solat fardu, solat sunat dan sebelum ___.","tidur"],["Jauhi sengketa, hidup ___.","berkat"]],
+o:[["Susun langkah menghafaz Surah Al-Kafirun",["Perhati dan baca","Baca dengan teliti","Baca dan hafaz","Tasmi' hafazan"]],["Susun aktiviti 'Susunan Berkat'",["Murid dibahagikan kepada beberapa kumpulan","Mata ahli ditutup dan setiap ahli dipakaikan kad ayat","Wisel ditiup: buka penutup mata dan susun ayat dengan betul","Kumpulan memperdengarkan hafazan kepada guru"]]],
+p:[["Tasmi'","Memperdengarkan hafazan"],["Ayat 3 dan 5","Bacaan yang sama"],["لَآ أَعْبُدُ","Kalimah yang berulang"],["Tok guru","Mengajar di masjid"],["Siti","Tasmi' kepada ibu dan ayah"],["Susunan Berkat","Aktiviti berkumpulan"]],
+k:[["Mengapakah mengenal pasti persamaan ayat memudahkan hafazan?",["Kita hanya perlu mengingati bahagian yang berbeza","Otak mudah mengingat pola yang berulang","Kurang tersilap antara ayat yang hampir sama"]],["Mengapakah tasmi' penting kepada penghafaz al-Quran?",["Kesilapan dapat dikesan dan dibetulkan","Hafazan menjadi lebih lancar dan kuat","Menambah keyakinan diri"]],["Bagaimanakah anda boleh menjaga hafazan supaya tidak lupa?",["Membacanya dalam solat setiap hari","Mengulang sebelum tidur","Tasmi' kepada keluarga setiap minggu"]]]},
+{b:[["Kita baca berulang ___ supaya mudah ingat.","kali"],["Kalimah خُسْرٍ bermaksud ___.","kerugian|rugi"],["Kalimah بِٱلصَّبْرِ bermaksud dengan ___.","kesabaran|sabar"],["Menghargai masa, hidup ___.","berjaya"],["Gunakan ___ pada perkara kebaikan, seperti merakam video tasmi'.","teknologi"]],
+o:[["Susun aktiviti Pintar Teknologi",["Baca Surah Al-'Asr berulang kali","Rakam video bacaan Surah Al-'Asr","Pertontonkan video dalam kumpulan untuk dinilai","Muat naik video ke kelas maya"]]],
+p:[["وَٱلْعَصْرِ","Demi masa"],["لَفِى خُسْرٍ","Dalam kerugian"],["وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ","Beramal soleh"],["بِٱلْحَقِّ","Dengan kebenaran"],["بِٱلصَّبْرِ","Dengan kesabaran"],["Tasmi'","Bersama rakan dan guru"]],
+k:[["Mengapakah Surah Al-'Asr dibaca di akhir majlis?",["Mengingatkan kita supaya tidak membuang masa","Berpesan-pesan dengan kebenaran dan kesabaran","Menutup majlis dengan perkara baik"]],["Bagaimanakah teknologi dapat membantu anda menghafaz al-Quran?",["Mendengar bacaan qari berulang kali","Merakam bacaan sendiri untuk disemak","Menggunakan aplikasi al-Quran"]],["Pada pendapat anda, apakah ciri murid yang menghargai masa?",["Menyiapkan kerja sekolah tepat pada masanya","Solat pada awal waktu","Tidak leka dengan gajet"]]]},
+{b:[["Al-Fatihah bermaksud ___.","pembukaan"],["Surah Al-Fatihah mengandungi ___ ayat.","7|tujuh"],["Al-Fatihah juga dikenali sebagai Ummul ___.","kitab"],["Membaca Al-Fatihah ialah salah satu ___ solat.","rukun"],["Kita membaca Al-Fatihah sekurang-kurangnya ___ kali sehari semalam dalam solat fardu.","17|tujuh belas"]],
+o:[["Susun maksud ayat Surah Al-Fatihah",["Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang","Segala puji bagi Allah, Tuhan sekalian alam","Yang menguasai hari pembalasan","Hanya Engkaulah yang kami sembah dan kepada-Mu kami memohon pertolongan","Tunjukkanlah kami jalan yang lurus"]]],
+p:[["Al-Fatihah","Pembukaan"],["Ummul Kitab","Nama lain Al-Fatihah"],["ٱلْحَمْدُ لِلَّهِ","Segala puji bagi Allah"],["مَٰلِكِ يَوْمِ ٱلدِّينِ","Yang menguasai hari pembalasan"],["إِيَّاكَ نَعْبُدُ","Hanya Engkau yang kami sembah"],["ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","Tunjukkanlah kami jalan yang lurus"]],
+k:[["Mengapakah kita perlu memahami maksud Al-Fatihah yang dibaca dalam solat?",["Solat menjadi lebih khusyuk","Kita menghayati doa yang dibaca","Kita sedar hanya Allah tempat memohon pertolongan"]],["Rakan anda tidak suka membaca al-Quran. Apakah nasihat anda kepadanya?",["Al-Quran pedoman hidup","Bacaan al-Quran memberi pahala dan ketenangan","Mulakan dengan surah pendek seperti Al-Fatihah"]],["Berikan contoh amalan harian yang menunjukkan anda menghayati Surah Al-Fatihah.",["Membaca basmalah sebelum memulakan kerja","Mengucapkan alhamdulillah selepas makan","Berkawan dengan rakan yang baik"]]]},
+{b:[["Huruf halqi ada ___ huruf.","6|enam"],["Izhar halqi dibaca jelas tanpa ___.","dengung"],["Nun sakinah bertemu huruf ب dipanggil ___.","iqlab"],["Idgham bila ghunnah berlaku apabila bertemu huruf lam dan ___.","ra"],["Ikhfa' haqiqi dibaca antara izhar dengan ___.","idgham"]],
+o:[["Susun hukum mengikut susunan dalam buku teks",["Izhar halqi","Idgham ma'al ghunnah","Idgham bila ghunnah","Iqlab","Ikhfa' haqiqi"]]],
+p:[["Izhar halqi","ء ه ع ح غ خ"],["Idgham ma'al ghunnah","ي ن م و"],["Idgham bila ghunnah","ل ر"],["Iqlab","ب"],["Ikhfa' haqiqi","15 huruf lain"],["Nun sakinah","نْ"]],
+k:[["Mengapakah kita perlu mempelajari hukum tajwid?",["Bacaan al-Quran menjadi betul","Makna ayat tidak berubah","Membaca al-Quran dengan tajwid ialah tuntutan agama"]],["Bagaimanakah anda membezakan bacaan izhar halqi dan ikhfa' haqiqi?",["Lihat huruf selepas nun sakinah atau tanwin","Izhar: huruf halqi, dibaca jelas","Ikhfa': 15 huruf, dibaca samar dengan dengung"]],["Cadangkan cara untuk mengingati huruf idgham ma'al ghunnah.",["Hafaz perkataan يَنْمُو","Tulis pada kad imbas","Cari contoh dalam surah yang dibaca setiap hari"]]]}
+);
+MM.push(
+[["Surah Al-Kafirun",["Surah ke-*109*","Diturunkan di *Makkah*","Mengandungi *6 ayat*"]],["Isi Surah",["Orang kafir *menawarkan* Nabi supaya tinggalkan Islam","Nabi *menolak*: Lakum dinukum wa liya din","*Bagi kamu agama kamu, bagiku agamaku*"]],["Cara Membaca",["Ikut guru secara *talaqqi musyafahah*","Sebut kalimah dengan betul",["Jaga *kadar mad*:",["bezakan bacaan *panjang* dan *pendek*"]]]],["Amalan",["Baca dengan lancar dan bertajwid","*Semak* bacaan rakan","Pendinding daripada *gangguan syaitan* dan *sihir*"]],["Nilai",["Sentiasa berusaha *meningkatkan kualiti* bacaan","Ikhlas dan bersungguh-sungguh"]]],
+[["Surah Al-'Asr",["Surah ke-*103*","Diturunkan di *Makkah*","Mengandungi *3 ayat*"]],["Isi Surah",["Menerangkan *kepentingan masa*","Manusia dalam *kerugian*",["kecuali yang:",["*beriman*, *beramal soleh*","berpesan dengan *kebenaran* dan *kesabaran*"]]]],["Cara Bacaan",["*Izhar qamari*: lam dibaca jelas (وَٱلْعَصْرِ)","*Idgham syamsi*: lam masuk ke huruf selepasnya (ٱلصَّٰلِحَٰتِ)","Kenal pasti *dengung*, *mad* dan *waqaf*"]],["Amalan",["Baca apabila *selesai sesuatu majlis*","Solat fardu pada *awal waktu*"]],["Nilai",["*Masa amat penting* dalam kehidupan","Baca al-Quran pada *setiap masa*"]]],
+[["Langkah Hafazan",["1. *Perhati* dan baca","2. Baca dengan *teliti*","3. Baca dan *hafaz*","4. *Tasmi'* hafazan"]],["Tip Menghafaz",["Kenal pasti *persamaan* dan *perbezaan* kalimah","Ayat *3* dan *5* sama bacaannya","Kalimah berulang: لَآ · أَعْبُدُ · عَٰبِدُونَ"]],["Tasmi'",["*Memperdengarkan* hafazan","Kepada *guru*, *rakan*, *ibu bapa*","Kesilapan *dibetulkan* terus"]],["Amalan",["Baca dalam *solat fardu* dan *solat sunat*","Baca *sebelum tidur*","Jaga *adab* membaca al-Quran"]],["Nilai",["*Jauhi sengketa, hidup berkat*","Bekerjasama dalam kumpulan"]]],
+[["Cara Menghafaz",["Baca *berulang kali*","Kenal pasti dan baca *mengikut urutan*","Sebut huruf *ح خ ر ص* dengan betul"]],["Maksud Kalimah",["وَٱلْعَصْرِ: *demi masa*","خُسْرٍ: *kerugian*","بِٱلْحَقِّ: dengan *kebenaran*","بِٱلصَّبْرِ: dengan *kesabaran*"]],["Tasmi'",["Bersama-sama *rakan*","Bersama-sama *guru*","Rakam *video* bacaan (Pintar Teknologi)"]],["Amalan",["Baca dalam *solat*","Baca di *akhir majlis* atau perjumpaan","Bantu rakan yang *belum menguasai*"]],["Nilai",["*Menghargai masa, hidup berjaya*","Isi masa dengan perkara *berfaedah*"]]],
+[["Tentang Surah",["*Al-Fatihah* = pembukaan","Surah *pertama* dalam al-Quran","Surah *Makkiyyah*, *7 ayat*","Nama lain: *Ummul Kitab*"]],["Isi Kandungan",["*Pujian* kepada Allah dan membesarkan keagungan-Nya","*Ikrar* mentauhidkan Allah","*Doa* diberi hidayah dan berada di jalan yang diredai Allah"]],["Dalam Solat",["Salah satu *rukun solat*","Dibaca *17 kali* sehari semalam (solat fardu)"]],["Pengajaran",["Mulakan kerja dengan *basmalah*","Sering ucap *alhamdulillah*","Berkasih sayang sesama makhluk","Mohon pertolongan *hanya kepada Allah*","Bersahabat dengan *rakan yang baik*"]],["Kepentingan",["Mengakui *keagungan* Allah","Membentuk *akidah yang kukuh*","Akhlak mulia diamalkan","Hayati supaya menjadi Muslim *dikasihi Allah*"]]],
+[["Izhar Halqi",["نْ / tanwin + *ء ه ع ح غ خ*","Dibaca *terang dan jelas*","*Tanpa dengung*"]],["Idgham Ma'al Ghunnah",["نْ / tanwin + *ي ن م و* (يَنْمُو)","Masuk ke huruf selepasnya","*Dengan dengung*"]],["Idgham Bila Ghunnah",["نْ / tanwin + *ل ر*","Masuk ke huruf selepasnya","*Tanpa dengung*"]],["Iqlab",["نْ / tanwin + *ب*","Nun *ditukar kepada mim*","Disamarkan *dengan dengung*"]],["Ikhfa' Haqiqi",["نْ / tanwin + *15 huruf* lain",["contoh:",["ك ص ز ذ ت ج د س ف ق"]],"Antara *izhar* dengan *idgham*, berdengung"]],["Latihan",["Surah *Al-Humazah*, *Al-'Alaq*, *Az-Zalzalah*","Nilai: *berusaha memperbaiki bacaan*"]]]
+);
+
+// BIDANG HADIS (unit 7) + JAWI (units 8-10)
+U.push(
+{t:2,n:"Yang Muda Dikasihi, Yang Tua Dihormati",q:[
+["Hadis ialah…",["Semua perkara yang disandarkan kepada Nabi Muhammad dari segi perkataan, perbuatan, pengakuan atau sifat baginda","Kitab yang diturunkan kepada Nabi Musa","Cerita rekaan tentang orang dahulu","Nama sebuah surah"],"Hadis ialah semua perkara yang disandarkan kepada Nabi Muhammad sama ada dari segi perkataan, perbuatan, pengakuan atau sifat baginda."],
+["Hadis ialah sumber hukum yang kedua selepas…",["Al-Quran","Kitab Taurat","Buku teks","Adat resam"],"Hadis penting kerana ia sumber hukum yang kedua selepas al-Quran."],
+["Salah satu peranan hadis ialah…",["Menjelaskan hukum dalam al-Quran secara terperinci","Menggantikan al-Quran","Menjadi lagu","Menentukan cuaca"],"Hadis berfungsi menjelaskan perkara-perkara dalam al-Quran secara terperinci."],
+["Hadis dalam unit ini diriwayatkan daripada…",["Ibnu Abbas","Abu Hurairah","Aisyah","Anas bin Malik"],"Hadis ini diriwayatkan daripada Ibnu Abbas."],
+["Hadis لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا… diriwayatkan oleh…",["Abu Daud dan at-Tirmizi","Al-Bukhari sahaja","Ibnu Majah","Muslim sahaja"],"Hadis ini riwayat Abu Daud dan at-Tirmizi."],
+["Maksud hadis: Bukan daripada golongan kami orang yang tidak mengasihi orang yang lebih muda dan tidak…",["Memuliakan orang yang lebih tua","Memberi hadiah kepada guru","Berpuasa sunat","Membaca al-Quran"],"Bukan daripada golongan kami orang yang tidak mengasihi orang yang lebih muda dan tidak memuliakan orang yang lebih tua."],
+["Kalimah يَرْحَمْ صَغِيرَنَا bermaksud…",["Mengasihi orang yang lebih muda","Memuliakan orang yang lebih tua","Memberi salam","Menolong jiran"],"Yarham saghirana: mengasihi orang yang lebih muda daripada kita."],
+["Yang manakah adab menghormati orang tua?",["Mendahulukan orang tua dalam semua hal","Memotong percakapan mereka","Meninggikan suara","Berjalan di hadapan mereka tanpa izin"],"Adab menghormati orang tua: dahulukan mereka, taat, bersopan santun dalam berbicara dan memanggil dengan panggilan terhormat."],
+["Yang manakah adab mengasihi orang muda?",["Menasihati dengan kata-kata yang baik","Memarahi tanpa sebab","Mengejek mereka","Tidak mempedulikan mereka"],"Adab mengasihi orang muda: menasihati dengan kata-kata yang baik, berbicara dengan nada mesra dan menunjukkan contoh teladan yang baik."],
+["Memanggil orang tua dengan panggilan yang terhormat ialah contoh…",["Menghormati orang tua","Mengasihi orang muda","Bermegah diri","Bersikap kasar"],"Kita memanggil orang tua dengan panggilan yang terhormat seperti pak cik, mak cik, datuk dan nenek."],
+["Apakah kesan jika orang muda dikasihi dan orang tua dihormati?",["Masyarakat hidup aman dan harmoni","Ramai orang bergaduh","Keluarga berpecah","Masyarakat bersikap pentingkan diri"],"Kesannya: keluarga hidup bahagia, masyarakat aman, kehidupan diberkati serta dikasihi Allah dan Rasul."],
+["Orang yang menderhaka kepada orang tua…",["Tidak berkat hidupnya","Pasti menjadi kaya","Disayangi semua orang","Tidak mendapat apa-apa kesan"],"Guru menerangkan bahawa orang yang menderhaka kepada orang tua tidak berkat hidupnya."],
+["Hormatilah orang tua agar hidup kita…",["Diredai Allah","Dipuji kawan","Menjadi terkenal","Tidak perlu belajar"],"Rumusan: hormatilah orang tua agar hidup kita diredai Allah, dan kasihilah orang muda seperti yang disarankan dalam hadis."]]},
+{t:3,n:"Indahnya Negaraku",q:[
+["Imbuhan yang ditambah di hadapan kata dasar dipanggil…",["Imbuhan awalan","Imbuhan akhiran","Imbuhan apitan","Kata ganda"],"Imbuhan awalan ialah imbuhan yang ditambah di hadapan kata dasar, contohnya بر، تر، مم، ڤڠ، د، س، ک."],
+["Ejaan Jawi yang betul bagi 'bersama' ialah…",["برسام","برسما","بارسام","برساما"],"بر + سام = برسام."],
+["Ejaan Jawi yang betul bagi 'bertolak' ialah…",["برتولق","برتولاک","بيرتولق","برتلق"],"بر + تولق = برتولق."],
+["Ejaan Jawi yang betul bagi 'tersenyum' ialah…",["ترسڽوم","ترسنيوم","تيرسڽوم","ترسڽم"],"تر + سڽوم = ترسڽوم."],
+["Ejaan Jawi yang betul bagi 'terlalu' ialah…",["ترلالو","ترلالا","تيرلالو","ترللو"],"تر + لالو = ترلالو."],
+["Apabila imbuhan مڠ atau ڤڠ bertemu kata dasar yang bermula dengan huruf ا, huruf ا itu…",["Digugurkan","Dikekalkan","Ditukar kepada و","Digandakan"],"Contoh: ايکوت → مڠيکوت dan ڤڠيکوت. Huruf ا digugurkan."],
+["Ejaan Jawi yang betul bagi 'mengikut' ialah…",["مڠيکوت","مڠايکوت","مڠکوت","منيکوت"],"مڠ + ايکوت = مڠيکوت (huruf ا digugurkan)."],
+["Apabila imbuhan م atau ڤ bertemu kata dasar yang bermula dengan ت atau س, huruf itu…",["Digugurkan","Digandakan","Dikekalkan","Ditukar kepada ا"],"Contoh: تولوڠ → منولوڠ, ساڤو → مڽاڤو. Huruf ت dan س digugurkan."],
+["Apabila imbuhan د، س atau ک bertemu kata yang bermula dengan huruf ا, kita tambah…",["Huruf hamzah di atas alif (أ)","Huruf و","Huruf ي","Tiada perubahan"],"Contoh: د + ايسي = دأيسي, س + اورڠ = سأورڠ, ک + اره = کأره."],
+["Ejaan Jawi yang betul bagi 'seorang' ialah…",["سأورڠ","ساورڠ","سورڠ","سءورڠ"],"س + اورڠ = سأورڠ (tambah hamzah di atas alif)."],
+["Ejaan Jawi yang betul bagi 'diisi' ialah…",["دأيسي","دايسي","ديسي","دءيسي"],"د + ايسي = دأيسي."],
+["Ejaan Jawi yang betul bagi 'ke arah' ialah…",["کأره","کاره","کءاره","کره"],"ک + اره = کأره."],
+["Ejaan Jawi bagi 'terjatuh' ialah…",["ترجاتوه","ترجتوه","برجاتوه","ترجاتو"],"تر + جاتوه = ترجاتوه."],
+["Banyakkan membaca teks Jawi supaya dapat…",["Mengenal imbuhan dan memantapkan kemahiran Jawi","Melupakan tulisan Rumi","Menulis lebih cepat sahaja","Tidak perlu belajar bahasa"],"Rumusan: banyakkan membaca teks Jawi untuk mengenal imbuhan awalan dan memantapkan kemahiran Jawi."]]},
+{t:3,n:"Jauh Perjalanan Luas Pemandangan",q:[
+["Imbuhan yang ditambah di belakang kata dasar dipanggil…",["Imbuhan akhiran","Imbuhan awalan","Imbuhan apitan","Kata majmuk"],"Imbuhan akhiran ditambah di akhir kata dasar, contohnya ان، ن، ءن، کن، ي."],
+["Ejaan Jawi yang betul bagi 'tujuan' ialah…",["توجوان","توجون","توجواءن","توجوءن"],"توجو + ان = توجوان."],
+["Ejaan Jawi yang betul bagi 'makanan' ialah…",["ماکنن","ماکانن","ماکنان","ماکنءن"],"ماکن + ن = ماکنن."],
+["Ejaan Jawi yang betul bagi 'ujian' ialah…",["اوجين","اوجيان","اوجيءن","اجين"],"اوجي + ن = اوجين."],
+["Ejaan Jawi yang betul bagi 'bacaan' ialah…",["باچاءن","باچن","باچان","باچءن"],"باچ + ءن = باچاءن. Kata dasar yang berakhir dengan bunyi 'a' menerima ءن."],
+["Ejaan Jawi yang betul bagi 'ciptaan' ialah…",["چيڤتاءن","چيڤتن","چيڤتان","چڤتاءن"],"چيڤتا + ءن = چيڤتاءن."],
+["Akhiran ءن digunakan apabila kata dasar berakhir dengan bunyi…",["'a', seperti باچ dan چيڤتا","'u', seperti توجو","'i', seperti اوجي","konsonan, seperti ماکن"],"Kata dasar berakhir bunyi 'a' menerima ءن: باچاءن، چيڤتاءن."],
+["Ejaan Jawi yang betul bagi 'lautan' ialah…",["لاوتن","لاوتان","لاوتءن","لوتن"],"لاوت + ن = لاوتن."],
+["Ejaan Jawi yang betul bagi 'mengikuti' ialah…",["مڠيکوتي","مڠايکوتي","مڠيکوتى","منيکوتي"],"مڠ + ايکوت + ي = مڠيکوتي."],
+["Konservasi bermaksud…",["Pemeliharaan","Percutian","Pertandingan","Perniagaan"],"Konservasi (کونسرۏاسي) bermaksud pemeliharaan, seperti Pusat Konservasi Penyu Rantau Abang."],
+["Pulau yang dilawati dalam bacaan unit ini ialah…",["Pulau Perhentian","Pulau Pinang","Pulau Langkawi","Pulau Tioman"],"Mereka meneruskan lawatan ke Pulau Perhentian dan bersnorkel di sana."],
+["Perkataan berimbuhan akhiran ada yang dikekalkan ejaan kata dasarnya, ada yang berubah dengan penambahan dan ada yang…",["Digugurkan","Diterbalikkan","Digandakan","Dipendekkan menjadi singkatan"],"Rumusan unit: ada ejaan yang dikekalkan, ada yang berubah dengan penambahan dan ada yang digugurkan."]]},
+{t:3,n:"Negeri Cantik Budaya Menarik",q:[
+["Imbuhan apitan ialah…",["Gabungan imbuhan awalan dan akhiran dalam satu perkataan","Imbuhan di hadapan sahaja","Imbuhan di belakang sahaja","Kata dasar tanpa imbuhan"],"Imbuhan apitan ialah gabungan bentuk imbuhan awalan dan akhiran dalam satu perkataan."],
+["Yang manakah perkataan berimbuhan apitan?",["دحاصيلکن","حاصيل","برحاصيل","ترحاصيل"],"د + حاصيل + کن = دحاصيلکن (ada awalan dan akhiran)."],
+["Ejaan Jawi yang betul bagi 'merupakan' ialah…",["مروڤاکن","مروڤکن","ميروڤاکن","مروڤاءن"],"م + روڤا + کن = مروڤاکن."],
+["Ejaan Jawi yang betul bagi 'penciptaan' ialah…",["ڤنچيڤتاءن","ڤنچيڤتن","ڤنچيڤتان","ڤچيڤتاءن"],"ڤن + چيڤتا + ءن = ڤنچيڤتاءن."],
+["Ejaan Jawi yang betul bagi 'perkembangan' ialah…",["ڤرکمبڠن","ڤرکمبڠان","ڤرکمباڠن","ڤکمبڠن"],"ڤر + کمبڠ + ن = ڤرکمبڠن."],
+["Ejaan Jawi yang betul bagi 'menggunakan' ialah…",["مڠڬوناکن","مڠڬونکن","مڠونکن","منڬوناکن"],"مڠ + ڬونا + کن = مڠڬوناکن."],
+["Ejaan Jawi yang betul bagi 'persekitaran' ialah…",["ڤرسکيترن","ڤرسکيتاران","ڤرسکيتران","ڤسکيترن"],"ڤر + سکيتر + ن = ڤرسکيترن."],
+["Ejaan Jawi yang betul bagi 'dipengaruhi' ialah…",["دڤڠاروهي","دڤڠروهي","دڤڠاروهى","ديڤڠاروهي"],"د + ڤڠاروه + ي = دڤڠاروهي."],
+["Ejaan Jawi yang betul bagi 'kehalusan' ialah…",["کهالوسن","کهالوسان","کهلوسن","کهالوسءن"],"ک + هالوس + ن = کهالوسن."],
+["Imbuhan apitan dalam perkataan ممڤاميرکن ialah…",["مم…کن","ڤا…ن","مم…ن","ڤامير…کن"],"مم + ڤامير + کن. Awalan مم dan akhiran کن."],
+["Menurut bacaan unit ini, perusahaan batik bermula di negeri…",["Kelantan dan Terengganu","Johor dan Melaka","Perlis dan Kedah","Sabah dan Sarawak"],"Sejarah perkembangan perusahaan batik di tanah air bermula di Kelantan dan Terengganu."],
+["Motif batik di Malaysia banyak dipengaruhi oleh…",["Alam sekitar","Kereta","Bangunan tinggi","Permainan video"],"Motif batik banyak dipengaruhi oleh alam sekitar, hasil kepekaan masyarakat terhadap persekitaran."],
+["Faedah melancong ialah…",["Mencintai budaya negara kita","Membazir wang","Melupakan keluarga","Tidak perlu belajar"],"Melancong meluaskan pengetahuan, mengenali budaya, memperkenalkan negara dan meningkatkan ekonomi negeri."]]}
+);
+X.push(
+{b:[["Hadis ialah sumber hukum yang ___ selepas al-Quran.","kedua"],["Hadis dalam unit ini diriwayatkan daripada Ibnu ___.","abbas"],["Kita perlu ___ orang yang lebih muda.","mengasihi|kasihi|sayangi|menyayangi"],["Kita perlu ___ orang yang lebih tua.","menghormati|memuliakan|hormati"],["Hormatilah orang tua agar hidup kita ___ Allah.","diredai|diredhai"]],
+o:[["Susun aktiviti 'Sepantun Tazkirah'",["Layari internet dan cari isi penting tentang tajuk","Catat dan susun isi-isi penting","Sampaikan tazkirah di hadapan kelas","Rakam dan muat naik ke kelas maya"]]],
+p:[["Hadis","Perkataan, perbuatan, pengakuan dan sifat Nabi"],["Ibnu Abbas","Perawi hadis unit ini"],["Abu Daud dan at-Tirmizi","Meriwayatkan hadis ini"],["يَرْحَمْ صَغِيرَنَا","Mengasihi yang lebih muda"],["يُوَقِّرْ كَبِيرَنَا","Memuliakan yang lebih tua"],["Menderhaka kepada orang tua","Hidup tidak berkat"]],
+k:[["Mengapakah orang muda perlu dikasihi dan orang tua perlu dihormati?",["Menunjukkan akhlak seorang Muslim","Mewujudkan masyarakat yang harmoni","Hidup diberkati dan diredai Allah"]],["Adik anda selalu mengganggu ketika anda belajar. Apakah tindakan anda yang sesuai dengan hadis ini?",["Menegur dengan lemah lembut","Memberi adik aktiviti lain","Tidak memarahi atau memukul adik"]],["Bagaimanakah anda menunjukkan hormat kepada datuk dan nenek?",["Memberi salam dan bersalaman","Bercakap dengan sopan","Membantu mereka dan mendengar nasihat"]]]},
+{b:[["Imbuhan yang ditambah di hadapan kata dasar ialah imbuhan ___.","awalan"],["Imbuhan مڠ bertemu kata dasar bermula ا: huruf ا ___.","digugurkan|gugur"],["Imbuhan د، س، ک bertemu huruf ا: tambah huruf ___.","hamzah"],["Bercuti ke Kuala ___ dengan kapal terbang.","terengganu"],["Banyakkan membaca teks ___ untuk mengenal imbuhan.","jawi"]],
+o:[["Susun perjalanan keluarga dalam bacaan 'Indahnya Negaraku'",["Terserempak dan bergambar dengan pemain badminton terkenal di lapangan terbang","Pramugari menyambut penumpang di kabin pesawat","Pesawat berlepas dan pramugari menghidangkan makanan","Penerbangan selama 45 minit tiba di Kuala Terengganu"]]],
+p:[["بر + سام","برسام"],["تر + سڽوم","ترسڽوم"],["مڠ + ايکوت","مڠيکوت"],["د + ايسي","دأيسي"],["س + اورڠ","سأورڠ"],["ک + اره","کأره"]],
+k:[["Mengapakah huruf hamzah perlu ditambah pada ejaan سأورڠ?",["Supaya awalan س dan kata dasar dapat dibezakan","Supaya bacaan tidak menjadi 'sorang'","Mengikut kaedah ejaan Jawi"]],["Mengapakah kita perlu menguasai tulisan Jawi?",["Jawi warisan bangsa dan agama","Memudahkan membaca kitab dan bahan agama","Melatih kemahiran membaca dan menulis"]],["Bina satu ayat tentang percutian anda menggunakan perkataan berimbuhan awalan.",["Contoh: Kami bertolak awal pagi (برتولق)","Contoh: Adik tersenyum gembira (ترسڽوم)","Gunakan sekurang-kurangnya satu imbuhan awalan"]]]},
+{b:[["Imbuhan yang ditambah di akhir kata dasar ialah imbuhan ___.","akhiran"],["توجو + ان menjadi ___ (tulis dalam Rumi).","tujuan"],["Konservasi bermaksud ___.","pemeliharaan"],["Penyu bertelur di pantai Rantau ___.","abang"],["Mereka bersnorkel di Pulau ___.","perhentian"]],
+o:[["Susun urutan lawatan dalam bacaan unit ini",["Lawatan ke lautan Rantau Abang","Melihat Pusat Konservasi Penyu","Menikmati bekalan di tepi pantai","Belayar ke Pulau Perhentian"]]],
+p:[["توجو + ان","توجوان"],["ماکن + ن","ماکنن"],["اوجي + ن","اوجين"],["باچ + ءن","باچاءن"],["چيڤتا + ءن","چيڤتاءن"],["لاوت + ن","لاوتن"]],
+k:[["Mengapakah ejaan باچاءن menggunakan ءن dan bukan ن sahaja?",["Kata dasar berakhir dengan bunyi 'a'","Supaya dua bunyi a dapat dibaca jelas","Mengikut kaedah ejaan Jawi"]],["Apakah faedah melawat Pusat Konservasi Penyu?",["Mengetahui cara memelihara penyu","Menghargai ciptaan Allah","Sedar tentang kepentingan menjaga alam"]],["Bagaimanakah kita boleh mencintai negara melalui pelancongan?",["Melawat tempat menarik dalam negara","Menjaga kebersihan tempat pelancongan","Memperkenalkan keindahan negara kepada orang lain"]]]},
+{b:[["Imbuhan apitan ialah gabungan imbuhan awalan dan ___.","akhiran"],["Batik merupakan kraf ___ yang unik.","tradisional"],["Perusahaan batik bermula di Kelantan dan ___.","terengganu"],["Motif batik banyak dipengaruhi oleh alam ___.","sekitar"],["Usai bermaksud sudah ___.","selesai"]],
+o:[["Susun aktiviti 'Uji Minda'",["Murid dibahagikan kepada beberapa kumpulan","Guru memaparkan satu kata dasar","Murid menyenaraikan perkataan berimbuhan awalan, akhiran dan apitan","Wakil kumpulan membaca perkataan dan membina ayat"]]],
+p:[["م + روڤا + کن","مروڤاکن"],["ڤن + چيڤتا + ءن","ڤنچيڤتاءن"],["ڤر + کمبڠ + ن","ڤرکمبڠن"],["د + حاصيل + کن","دحاصيلکن"],["مڠ + ڬونا + کن","مڠڬوناکن"],["د + ڤڠاروه + ي","دڤڠاروهي"]],
+k:[["Mengapakah batik perlu dipelihara?",["Warisan budaya bangsa","Menunjukkan kreativiti dan kehalusan seni","Menarik pelancong dan menjana ekonomi"]],["Daripada kata dasar ڬونا, bina tiga perkataan berimbuhan.",["برڬونا (awalan)","ڬوناکن (akhiran)","مڠڬوناکن atau ڤڠڬوناءن (apitan)"]],["Bagaimanakah kita boleh membuktikan cinta kepada budaya negara?",["Memakai pakaian batik","Mempelajari kraf tradisional","Melawat muzium dan tempat bersejarah"]]]}
+);
+MM.push(
+[["Pengertian Hadis",["Perkara yang *disandarkan kepada Nabi Muhammad*",["dari segi:",["*perkataan*, *perbuatan*","*pengakuan* atau *sifat* baginda"]]]],["Kepentingan Hadis",["Sumber hukum *kedua* selepas al-Quran","*Menjelaskan* hukum al-Quran secara terperinci"]],["Hadis Unit Ini",["Daripada *Ibnu Abbas*","Riwayat *Abu Daud* dan *at-Tirmizi*","Bukan golongan kami orang yang *tidak mengasihi yang muda* dan *tidak memuliakan yang tua*"]],["Adab Hormati Orang Tua",["*Dahulukan* mereka dalam semua hal","*Taat* dan minta nasihat","Panggil dengan *panggilan terhormat*","Bersopan santun ketika bercakap"]],["Adab Kasihi Orang Muda",["*Nasihati* dengan kata-kata baik","Bercakap dengan *nada mesra*","Tunjukkan *contoh teladan* yang baik","Ringan tulang membantu"]],["Kesan",["Keluarga *bahagia*, masyarakat *aman*","Hidup *diberkati*","*Dikasihi Allah* dan Rasul"]]],
+[["Imbuhan Awalan",["Ditambah di *hadapan* kata dasar","بر · تر · م/مم/مڠ · ڤ/ڤڠ · د · س · ک"]],["بر dan تر",["بر + سام = *برسام*","بر + تولق = *برتولق*","تر + سڽوم = *ترسڽوم*","تر + جاتوه = *ترجاتوه*"]],["مڠ / ڤڠ + huruf ا",["Huruf *ا digugurkan*","ايکوت → *مڠيکوت* / *ڤڠيکوت*"]],["م / ڤ + ت atau س",["Huruf ت / س *digugurkan*","تولوڠ → *منولوڠ*","ساڤو → *مڽاڤو*"]],["د / س / ک + huruf ا",["Tambah *hamzah* di atas alif (أ)","*دأيسي* · *سأورڠ* · *کأره*"]],["Rumusan",["Banyakkan *membaca teks Jawi*","Kuasai imbuhan dan *perbendaharaan kata*"]]],
+[["Imbuhan Akhiran",["Ditambah di *akhir* kata dasar","ان · ن · ءن · کن · ي"]],["Tambah ان",["توجو → *توجوان*","Kata dasar berakhir bunyi *u*"]],["Tambah ن",["ماکن → *ماکنن*","اوجي → *اوجين*","لاوت → *لاوتن* · بکل → *بکلن*"]],["Tambah ءن",["Kata dasar berakhir bunyi *a*","باچ → *باچاءن*","چيڤتا → *چيڤتاءن*"]],["Tambah کن / ي",["ساجي → *ساجيکن*","ايکوت → *ايکوتي*"]],["Rumusan",["Ejaan kata dasar ada yang *dikekalkan*","Ada yang *berubah* dengan penambahan","Ada yang *digugurkan*"]]],
+[["Imbuhan Apitan",["*Gabungan* imbuhan awalan dan akhiran","Dalam *satu perkataan*"]],["Contoh (1)",["م + روڤا + کن = *مروڤاکن*","ڤن + چيڤتا + ءن = *ڤنچيڤتاءن*","ڤر + کمبڠ + ن = *ڤرکمبڠن*"]],["Contoh (2)",["د + حاصيل + کن = *دحاصيلکن*","مڠ + ڬونا + کن = *مڠڬوناکن*","د + ڤڠاروه + ي = *دڤڠاروهي*"]],["Batik",["Kraf *tradisional* yang unik","Bermula di *Kelantan* dan *Terengganu*","Motif dipengaruhi *alam sekitar*"]],["Melancong",["Melihat dan *mempelajari* sesuatu tempat","Mengenali *budaya* dan adat","*Mencintai budaya* negara kita"]]]
+);
+
+// BIDANG AKIDAH (units 11-12) + IBADAH (units 13-15)
+U.push(
+{t:4,n:"Allah Al-'Alim dan Al-Hakim",q:[
+["Al-'Alim bermaksud…",["Maha Mengetahui","Maha Bijaksana","Maha Pemurah","Maha Agung"],"Al-'Alim bermaksud Maha Mengetahui."],
+["Al-Hakim bermaksud…",["Maha Bijaksana","Maha Mengetahui","Maha Terpuji","Maha Penyayang"],"Al-Hakim bermaksud Maha Bijaksana."],
+["Maksud nama Allah Al-'Alim ialah Allah Maha Mengetahui setiap sesuatu…",["Secara terperinci","Secara kasar sahaja","Yang besar sahaja","Yang berlaku hari ini sahaja"],"Allah Maha Mengetahui setiap sesuatu secara terperinci. Tiada suatu pun yang tersembunyi daripada pengetahuan Allah."],
+["Allah Maha Bijaksana mencipta dan mentadbir alam. Setiap ciptaan-Nya mengandungi…",["Hikmah, faedah dan tujuan","Kesilapan","Kekurangan","Perkara sia-sia"],"Setiap ciptaan Allah mengandungi hikmah, faedah dan tujuan."],
+["Dalil naqli nama Allah Al-'Alim dan Al-Hakim dalam unit ini ialah Surah…",["An-Nisa' ayat 26","Al-Fatihah ayat 2","Al-'Asr ayat 1","Al-Ikhlas ayat 1"],"Surah An-Nisa' (4:26): وَٱللَّهُ عَلِيمٌ حَكِيمٌ, Allah Maha Mengetahui lagi Maha Bijaksana."],
+["Dalil naqli ialah dalil yang diperoleh daripada…",["Nas al-Quran atau hadis","Akal fikiran sahaja","Buku cerita","Pendapat kawan"],"Dalil naqli: dalil yang diperoleh daripada nas al-Quran atau hadis."],
+["Ilmu dan kebijaksanaan Allah berbeza daripada manusia kerana…",["Ilmu Allah tidak terbatas, ilmu manusia terbatas","Ilmu manusia lebih luas","Allah perlu belajar","Ilmu Allah ada batasnya"],"Ilmu dan kebijaksanaan manusia terbatas, sedangkan ilmu dan kebijaksanaan Allah tidak terbatas."],
+["Gigi kacip berfungsi untuk…",["Menggigit dan memotong makanan","Menyiat makanan","Mengisar dan menghancurkan makanan","Merasa makanan"],"Kacip: menggigit dan memotong. Taring: menyiat. Geraham: mengisar dan menghancurkan makanan."],
+["Gigi geraham berfungsi untuk…",["Mengisar dan menghancurkan makanan","Menyiat makanan","Memotong makanan","Bercakap sahaja"],"Allah Maha Bijaksana menciptakan anggota badan manusia dengan tujuan tertentu."],
+["Aurora ialah fenomena cahaya yang dapat dilihat pada waktu…",["Malam","Tengah hari","Pagi","Petang di khatulistiwa"],"Aurora ialah fenomena cahaya berwarna merah, hijau atau ungu yang kelihatan pada waktu malam. Ia antara bukti kebijaksanaan Allah."],
+["Yang manakah kesan beriman dengan nama Allah Al-'Alim dan Al-Hakim?",["Menjauhi maksiat","Malas belajar","Membazir nikmat","Merosakkan alam"],"Kesannya: menjauhi maksiat, memelihara alam, melipatgandakan amalan dan menggunakan nikmat sebaik-baiknya."],
+["Salah satu tanda keimanan kepada Al-'Alim dan Al-Hakim ialah bersyukur dengan…",["Menjaga kesihatan anggota badan","Tidak memberus gigi","Makan berlebihan","Tidur lewat malam"],"Kita bersyukur kepada Allah yang mengurniakan anggota badan dengan menjaga kesihatannya."],
+["Kita hendaklah berhati-hati dalam setiap tindakan kerana…",["Allah Maha Mengetahui perkara yang manusia tidak ketahui","Takut dimarahi kawan","Mahu dipuji guru","Tiada sebab"],"Allah Maha Mengetahui segala perkara, termasuk yang tersembunyi."]]},
+{t:4,n:"Beriman kepada Kitab",q:[
+["Kitab Allah bermaksud…",["Kalam Allah yang diwahyukan kepada para nabi dan rasul-Nya","Buku cerita nabi","Buku sejarah dunia","Catatan para sahabat"],"Kitab Allah ialah kalam Allah yang diwahyukan kepada para nabi dan rasul-Nya. Ia mengandungi syariat, petunjuk dan pembimbing manusia."],
+["Hukum beriman kepada kitab-kitab Allah ialah…",["Wajib","Sunat","Harus","Makruh"],"Kita wajib beriman dengan kitab-kitab yang telah diturunkan Allah kepada para nabi dan rasul."],
+["Dalil naqli beriman kepada kitab dalam unit ini ialah Surah…",["An-Nisa' ayat 136","Al-Isra' ayat 23","Al-Ma'idah ayat 6","Ibrahim ayat 7"],"Surah An-Nisa' (4:136): Wahai orang yang beriman, tetaplah beriman kepada Allah, Rasul-Nya, kitab yang diturunkan kepada Rasul-Nya dan kitab sebelumnya."],
+["Kitab Zabur diturunkan kepada…",["Nabi Daud","Nabi Musa","Nabi Isa","Nabi Muhammad"],"Zabur: Nabi Daud. Taurat: Nabi Musa. Injil: Nabi Isa. Al-Quran: Nabi Muhammad."],
+["Kitab Taurat diturunkan kepada…",["Nabi Musa","Nabi Daud","Nabi Ibrahim","Nabi Isa"],"Taurat diturunkan kepada Nabi Musa."],
+["Kitab Injil diturunkan kepada…",["Nabi Isa","Nabi Musa","Nabi Daud","Nabi Nuh"],"Injil diturunkan kepada Nabi Isa."],
+["Selain kitab, terdapat juga lembaran yang mengandungi wahyu Allah yang dipanggil…",["Suhuf","Syariat","Syafaat","Mushaf"],"Suhuf ialah lembaran wahyu yang diturunkan kepada para nabi seperti Nabi Ibrahim dan Nabi Musa."],
+["Kitab Allah yang terakhir dan terpelihara daripada penyelewengan hingga hari kiamat ialah…",["Al-Quran","Zabur","Taurat","Injil"],"Al-Quran ialah kitab Allah yang terakhir dan satu-satunya kitab yang terpelihara hingga hari kiamat."],
+["Kitab Zabur, Taurat dan Injil yang ada pada masa kini…",["Telah diselewengkan daripada kitab asalnya","Masih asli sepenuhnya","Lebih lengkap daripada al-Quran","Tidak pernah wujud"],"Guru memberitahu bahawa kitab Zabur, Taurat dan Injil pada masa kini telah diselewengkan daripada kitab asalnya."],
+["Syariat bermaksud…",["Hukum dan peraturan Islam yang Allah beri kepada manusia","Pertolongan pada hari kiamat","Lembaran wahyu","Kitab terakhir"],"Syariat ialah hukum dan aturan Islam yang Allah beri kepada manusia dan mesti dipatuhi, seperti akidah, ibadah dan akhlak."],
+["Menurut hadis riwayat Muslim, pada hari kiamat al-Quran akan datang memberi … kepada pembacanya.",["Syafaat","Harta","Hukuman","Tanda"],"Bacalah al-Quran kerana pada hari kiamat al-Quran akan datang memberi syafaat (pertolongan) kepada pembacanya."],
+["Yang manakah kesan beriman kepada kitab-kitab Allah?",["Iman semakin bertambah","Malas beribadah","Hidup tidak teratur","Suka bergaduh"],"Kesannya: iman bertambah, mendapat syafaat al-Quran, hidup tenang dan teratur, masyarakat sejahtera dan dikasihi Allah."],
+["Tadabbur al-Quran bermaksud…",["Membaca, memahami, menghayati dan mengamalkannya dalam kehidupan","Membaca dengan laju sahaja","Menyimpan mushaf di almari","Menghafaz tanpa memahami"],"Tadabbur: membaca al-Quran, memahami, menghayati dan mengamalkannya dalam kehidupan."],
+["Contoh tindakan membuktikan keimanan kepada kitab Allah ialah…",["Menjaga kesucian al-Quran","Meletakkan al-Quran di lantai","Tidak menutup aurat","Bercakap bohong"],"Antaranya: menunaikan solat, bersifat amanah, tidak berbohong, menutup aurat, membaca al-Quran dan menjaga kesuciannya."]]},
+{t:5,n:"Bersuci daripada Hadas",q:[
+["Hadas ialah…",["Kekotoran maknawi pada diri seseorang yang menghalang sahnya ibadah yang disyaratkan bersuci","Kotoran yang boleh dilihat seperti lumpur","Najis anjing dan babi","Debu di lantai"],"Hadas ialah kekotoran yang tidak boleh dicapai oleh deria (maknawi) yang menghalang sahnya ibadah seperti solat, tawaf dan menyentuh al-Quran."],
+["Hadas dibahagikan kepada…",["Hadas kecil dan hadas besar","Hadas ringan dan hadas berat","Hadas zahir dan hadas batin","Hadas pagi dan hadas petang"],"Hadas terbahagi kepada hadas kecil dan hadas besar."],
+["Cara bersuci daripada hadas kecil ialah dengan…",["Berwuduk","Mandi wajib","Membasuh tangan sahaja","Bertayamum dengan debu sahaja"],"Hadas kecil disucikan dengan berwuduk."],
+["Cara bersuci daripada hadas besar ialah dengan…",["Mandi wajib","Berwuduk sahaja","Membasuh muka","Bersugi"],"Hadas besar disucikan dengan mandi wajib."],
+["Hukum bersuci daripada hadas ialah…",["Wajib","Sunat","Harus","Makruh"],"Hukum bersuci daripada hadas ialah wajib. Dalilnya Surah Al-Ma'idah ayat 6: Jika kamu berjunub, maka bersucilah."],
+["Darah yang keluar daripada rahim wanita yang sihat dan sudah baligh dipanggil…",["Haid","Nifas","Wiladah","Mani"],"Haid ialah darah yang keluar daripada rahim wanita yang sihat dan sudah baligh."],
+["Darah yang keluar selepas melahirkan anak dipanggil…",["Nifas","Haid","Wiladah","Istihadah"],"Nifas ialah darah yang keluar selepas melahirkan anak. Wiladah pula ialah melahirkan anak."],
+["Yang manakah BUKAN sebab berhadas besar?",["Tidur","Haid","Nifas","Keluar mani"],"Sebab hadas besar: wiladah, nifas, haid, bersetubuh, keluar mani dan mati. Tidur hanya membatalkan wuduk."],
+["Yang manakah perkara yang dilarang semasa berhadas besar?",["Menunaikan solat","Makan dan minum","Bercakap","Tidur"],"Dilarang: menunaikan solat, tawaf, membaca dan menyentuh al-Quran, serta berada di dalam masjid."],
+["Rukun mandi wajib ialah…",["Niat dan meratakan air ke seluruh badan","Berwuduk dan bersugi","Membaca doa dan bersabun","Membasuh kepala sahaja"],"Rukun mandi wajib: niat dan meratakan air ke seluruh badan. Perkara lain seperti berwuduk ialah amalan sunat."],
+["Lafaz niat mandi wajib ialah…",["نَوَيْتُ رَفْعَ الْحَدَثِ الْأَكْبَرِ لِلَّهِ تَعَالَى","بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","سُبْحَانَ اللَّهِ","الْحَمْدُ لِلَّهِ"],"Maksudnya: Sahaja aku mengangkat hadas besar kerana Allah Taala."],
+["Langkah pertama kaedah mandi wajib ialah…",["Menghilangkan najis terlebih dahulu","Menjirus air ke kepala","Membasuh kaki","Menggosok lipatan badan"],"Hilangkan najis dahulu, kemudian baca basmalah sambil berniat, basuh tangan, berwuduk, basuh kemaluan, jirus kepala dan seluruh badan."],
+["Ketika mandi wajib, kita menjirus air ke seluruh badan bermula dari sebelah…",["Kanan","Kiri","Belakang","Bawah"],"Jirus air ke seluruh badan bermula di sebelah kanan."],
+["Kepentingan mandi wajib ialah…",["Membolehkan solat, tawaf dan menyentuh al-Quran","Supaya tidak perlu berwuduk selama-lamanya","Supaya kenyang","Supaya tidak perlu solat"],"Mandi wajib membolehkan kita beribadah, menjadikan badan bersih dan segar, sihat, dan sebagai bukti ketaatan kepada Allah."]]},
+{t:5,n:"Solat yang Sempurna",q:[
+["Solat dikatakan sebagai…",["Tiang agama","Pakaian agama","Bumbung agama","Pintu agama"],"Solat ialah tiang agama. Amalan yang mula-mula dihisab ialah solat."],
+["Yang manakah perkara yang membatalkan solat?",["Bercakap-cakap dengan sengaja","Membaca doa iftitah","Melihat ke tempat sujud","Meletakkan tangan kanan atas tangan kiri"],"Bercakap-cakap dengan sengaja membatalkan solat."],
+["Makan atau minum ketika solat…",["Membatalkan solat","Tidak membatalkan solat","Sunat dilakukan","Dibolehkan jika lapar"],"Makan atau minum ialah perkara yang membatalkan solat."],
+["Ketawa sehingga terkeluar suara semasa solat…",["Membatalkan solat","Tidak mengapa","Menambah pahala","Hanya makruh"],"Tertawa terbahak-bahak sehingga terkeluar suara membatalkan solat."],
+["Menggerakkan anggota berulang-ulang dengan sengaja sebanyak … kali berturut-turut membatalkan solat.",["Tiga","Satu","Dua","Sepuluh"],"Menggerakkan anggota berulang-ulang dengan sengaja tiga kali berturut-turut atau lebih membatalkan solat."],
+["Berpaling dada dari arah kiblat semasa solat…",["Membatalkan solat","Tidak membatalkan solat","Dibolehkan","Sunat"],"Dada mesti menghadap kiblat. Berpaling dada dari arah kiblat membatalkan solat."],
+["Murtad bermaksud…",["Orang yang keluar daripada agama Islam","Orang yang baru masuk Islam","Orang yang lupa rakaat","Orang yang sakit"],"Murtad ialah orang yang keluar daripada agama Islam. Ia membatalkan solat."],
+["Berubah niat semasa solat, contohnya daripada Zohor kepada Asar…",["Membatalkan solat","Dibolehkan","Sunat","Tidak memberi kesan"],"Berubah niat (waktu atau jenis solat) membatalkan solat."],
+["Nabil sedang solat Asar lalu menggaru-garu perutnya dengan jari berkali-kali. Apakah hukum solatnya?",["Batal jika dilakukan berulang-ulang tiga kali berturut-turut dengan sengaja","Sah dan bertambah pahala","Wajib diulang sepuluh kali","Tidak memberi kesan langsung"],"Pergerakan berulang tiga kali berturut-turut atau lebih dengan sengaja membatalkan solat."],
+["Terkena najis pada badan, pakaian atau tempat solat…",["Membatalkan solat","Tidak membatalkan solat","Sunat","Menambah pahala"],"Terkena najis pada badan, pakaian atau tempat solat membatalkan solat."],
+["Hilang ingatan kerana gila atau pitam semasa solat…",["Membatalkan solat","Tidak membatalkan solat","Hanya makruh","Perlu sujud sahwi sahaja"],"Hilang ingatan kerana gila atau pitam membatalkan solat."],
+["Rukun solat terbahagi kepada tiga, iaitu…",["Rukun qalbi, fi'li dan qauli","Rukun pagi, petang dan malam","Rukun besar, sederhana dan kecil","Rukun wajib, sunat dan harus"],"Perlakuan solat hendaklah dijaga dengan sempurna sama ada rukun qalbi (hati), fi'li (perbuatan) atau qauli (perkataan)."],
+["Solat perlu dilaksanakan…",["Walau apa jua keadaan sekalipun","Hanya ketika sihat","Hanya ketika lapang","Hanya pada hari Jumaat"],"Solat perlu dilaksanakan walau apa jua keadaan sekalipun."]]},
+{t:5,n:"Sunat Ab'ad dan Hai'at",q:[
+["Sunat ab'ad ialah amalan sunat yang amat dituntut. Jika ditinggalkan…",["Diganti dengan sujud sahwi","Solat batal","Tidak perlu diganti","Mesti diulang solat"],"Sunat ab'ad: amalan sunat yang amat dituntut, jika ditinggalkan diganti dengan sujud sahwi."],
+["Sunat hai'at ialah amalan sunat yang dituntut. Jika ditinggalkan…",["Tidak perlu diganti dengan sujud sahwi","Mesti sujud sahwi","Solat batal","Mesti qada"],"Sunat hai'at: jika ditinggalkan, tidak perlu diganti dengan sujud sahwi."],
+["Membaca doa qunut dalam solat Subuh ialah sunat…",["Ab'ad","Hai'at","Muakkad di luar solat","Wajib"],"Membaca doa qunut ialah sunat ab'ad. Lukman tidak membaca qunut kerana tidak hafal, maka dia perlu sujud sahwi."],
+["Membaca doa iftitah ialah contoh sunat…",["Hai'at","Ab'ad","Rukun","Wajib"],"Doa iftitah ialah sunat hai'at."],
+["Yang manakah sunat ab'ad?",["Duduk tahiyat awal dan membaca tahiyat awal","Mengangkat tangan ketika takbiratul ihram","Membaca surah selepas Al-Fatihah","Melihat ke tempat sujud"],"Duduk dan membaca tahiyat awal ialah sunat ab'ad."],
+["Yang manakah sunat hai'at?",["Membaca tasbih ketika rukuk dan sujud","Membaca doa qunut","Selawat ke atas Nabi dalam tahiyat awal","Berdiri membaca doa qunut"],"Membaca tasbih ketika rukuk dan sujud ialah sunat hai'at."],
+["Lafaz bacaan sujud sahwi ialah…",["سُبْحَانَ مَنْ لَا يَنَامُ وَلَا يَسْهُو","سُبْحَانَ رَبِّيَ الْعَظِيمِ","سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ","رَبَّنَا لَكَ الْحَمْدُ"],"Maksudnya: Maha Suci Allah yang tidak tidur dan tidak lupa."],
+["Duduk iftirasy dilakukan ketika…",["Duduk antara dua sujud dan tahiyat awal","Tahiyat akhir","Berdiri membaca Al-Fatihah","Rukuk"],"Iftirasy: duduk dengan kaki kiri dilapik di bawah dan kaki kanan ditegakkan."],
+["Duduk tawarruk dilakukan ketika…",["Membaca tahiyat akhir","Duduk antara dua sujud","Tahiyat awal","Iktidal"],"Tawarruk: punggung di atas lantai, kaki kiri dilipat dengan hujungnya di bawah kaki kanan, kaki kanan ditegakkan."],
+["Takbir intiqalat ialah takbir yang dilakukan ketika…",["Berpindah dari satu rukun solat kepada rukun yang lain","Memulakan solat sahaja","Memberi salam","Membaca Al-Fatihah"],"Takbir intiqalat: takbir yang mengiringi setiap perpindahan perbuatan dalam solat."],
+["Menyaringkan suara bacaan Al-Fatihah dan surah pada rakaat pertama dan kedua dilakukan dalam solat…",["Subuh, Maghrib, Isyak dan Jumaat","Zohor dan Asar","Semua solat","Solat sunat sahaja"],"Menyaringkan suara ialah sunat hai'at ketika solat Subuh, Maghrib, Isyak dan Jumaat."],
+["Selawat Ibrahimiyyah dibaca ketika…",["Tahiyat akhir","Rukuk","Iktidal","Berdiri awal"],"Membaca selawat Ibrahimiyyah dalam tahiyat akhir ialah sunat hai'at."],
+["Solat yang sempurna akan menjamin…",["Ibadah diterima Allah","Kita menjadi terkenal","Solat menjadi singkat","Tidak perlu solat lagi"],"Rumusan: solat yang sempurna akan menjamin ibadah diterima Allah."]]}
+);
+X.push(
+{b:[["Al-'Alim bermaksud Maha ___.","mengetahui"],["Al-Hakim bermaksud Maha ___.","bijaksana"],["Dalil naqli unit ini ialah Surah An-Nisa' ayat ___.","26"],["Gigi ___ berfungsi menyiat makanan.","taring"],["Dalil naqli diperoleh daripada nas al-Quran atau ___.","hadis"]],
+o:[["Susun aktiviti 'Lengkapkan Dialog'",["Baca dalil naqli nama Allah Al-'Alim dan Al-Hakim","Soal jawab tentang maksud Al-'Alim dan Al-Hakim","Bincangkan kesan beriman berdasarkan gambar","Lengkapkan dialog Siti dan Nabil"]]],
+p:[["Al-'Alim","Maha Mengetahui"],["Al-Hakim","Maha Bijaksana"],["Gigi kacip","Menggigit dan memotong"],["Gigi taring","Menyiat makanan"],["Gigi geraham","Mengisar makanan"],["An-Nisa' 4:26","Dalil naqli"]],
+k:[["Mengapakah kita perlu berhati-hati dalam setiap tindakan walaupun tiada orang melihat?",["Allah Maha Mengetahui semua perkara","Tiada yang tersembunyi daripada Allah","Setiap perbuatan akan dibalas"]],["Berikan contoh kebijaksanaan Allah pada anggota badan manusia.",["Gigi dicipta berlainan bentuk untuk tugas berbeza","Mata untuk melihat, telinga untuk mendengar","Setiap anggota ada tujuan tertentu"]],["Bagaimanakah anda boleh menjaga nikmat anggota badan?",["Memberus gigi dan menjaga kebersihan","Bersenam dan makan makanan berkhasiat","Menggunakannya untuk perkara kebaikan"]]]},
+{b:[["Kitab Zabur diturunkan kepada Nabi ___.","daud"],["Kitab Taurat diturunkan kepada Nabi ___.","musa"],["Kitab Injil diturunkan kepada Nabi ___.","isa"],["Lembaran wahyu yang diturunkan kepada Nabi Ibrahim dipanggil ___.","suhuf"],["Syafaat bermaksud ___.","pertolongan"]],
+o:[["Susun kitab mengikut nabi yang menerimanya (dari yang paling awal)",["Taurat kepada Nabi Musa","Zabur kepada Nabi Daud","Injil kepada Nabi Isa","Al-Quran kepada Nabi Muhammad"]]],
+p:[["Zabur","Nabi Daud"],["Taurat","Nabi Musa"],["Injil","Nabi Isa"],["Al-Quran","Nabi Muhammad"],["Suhuf","Nabi Ibrahim dan Nabi Musa"],["Tadabbur","Membaca, memahami dan mengamalkan"]],
+k:[["Mengapakah al-Quran menjadi kitab panduan hidup kita?",["Kitab terakhir dan terpelihara","Mengandungi perintah dan larangan Allah","Wajib dipatuhi oleh umat Islam"]],["Apakah yang akan berlaku kepada manusia jika al-Quran tiada pada masa ini?",["Manusia tidak tahu perintah dan larangan Allah","Hidup tidak teratur","Mudah melakukan kejahatan"]],["Nyatakan tiga tindakan yang membuktikan anda beriman kepada kitab Allah.",["Membaca al-Quran setiap hari","Memelihara kesucian al-Quran","Mengamalkan akhlak mulia seperti tidak berbohong"]]]},
+{b:[["Hadas kecil disucikan dengan ___.","wuduk|berwuduk"],["Hadas besar disucikan dengan mandi ___.","wajib"],["Darah yang keluar selepas melahirkan anak dipanggil ___.","nifas"],["Rukun mandi wajib ialah niat dan meratakan ___ ke seluruh badan.","air"],["Dalil bersuci ialah Surah Al-Ma'idah ayat ___.","6|enam"]],
+o:[["Susun kaedah mandi wajib",["Hilangkan najis terlebih dahulu","Baca basmalah sambil berniat","Basuh tangan tiga kali","Ambil wuduk","Jirus air ke kepala dan seluruh badan bermula di sebelah kanan","Basuh kaki"]]],
+p:[["Hadas kecil","Berwuduk"],["Hadas besar","Mandi wajib"],["Haid","Darah daripada rahim wanita baligh"],["Nifas","Darah selepas melahirkan anak"],["Wiladah","Melahirkan anak"],["Al-Ma'idah 5:6","Dalil bersuci"]],
+k:[["Mengapakah kita perlu bersuci sebelum menunaikan solat?",["Bersuci ialah syarat sah solat","Ibadah diterima Allah","Badan bersih dan segar"]],["Aminah sudah habis haid. Apakah yang perlu dilakukannya sebelum solat?",["Mandi wajib dengan niat yang betul","Meratakan air ke seluruh badan","Kemudian menunaikan solat"]],["Apakah hikmah mandi wajib kepada kesihatan?",["Membersihkan diri daripada kuman","Tubuh badan sihat dan segar","Selesa berinteraksi dengan orang lain"]]]},
+{b:[["Solat ialah ___ agama.","tiang"],["Menggerakkan anggota ___ kali berturut-turut dengan sengaja membatalkan solat.","3|tiga"],["Berpaling dada dari arah ___ membatalkan solat.","kiblat"],["Orang yang keluar daripada agama Islam dipanggil ___.","murtad"],["Bercakap-cakap dengan ___ membatalkan solat.","sengaja"]],
+o:[["Susun aktiviti membuat brosur",["Bahagikan murid kepada beberapa kumpulan","Tulis maklumat perkara yang membatalkan solat","Masukkan gambar yang berkaitan","Cetak dan edarkan brosur"]]],
+p:[["Murtad","Keluar daripada Islam"],["Ketawa terkeluar suara","Membatalkan solat"],["Rukun qalbi","Rukun hati"],["Rukun fi'li","Rukun perbuatan"],["Rukun qauli","Rukun perkataan"],["Solat","Tiang agama"]],
+k:[["Nabilah menjawab salam tetamu ketika sedang solat Asar. Apakah hukum solatnya dan apa nasihat anda?",["Solatnya batal kerana bercakap dengan sengaja","Perlu mengulang solat","Jawab salam selepas selesai solat"]],["Mengapakah kita perlu menjaga perlakuan solat dengan sempurna?",["Solat yang sempurna diterima Allah","Solat amalan pertama dihisab","Solat tiang agama"]],["Bagaimanakah anda dapat mengelakkan perkara yang membatalkan solat?",["Pastikan pakaian dan tempat bersih","Fokus dan khusyuk","Ke tandas dan berwuduk sebelum solat"]]]},
+{b:[["Sunat ab'ad yang ditinggalkan diganti dengan sujud ___.","sahwi"],["Membaca doa ___ dalam solat Subuh ialah sunat ab'ad.","qunut"],["Membaca doa ___ ialah sunat hai'at.","iftitah"],["Duduk ___ dilakukan ketika tahiyat akhir.","tawarruk"],["Duduk ___ dilakukan ketika tahiyat awal.","iftirasy"]],
+o:[["Susun stesen aktiviti 'Jelajah Bijak Solat'",["Stesen 1: Membaca doa iftitah","Stesen 2: Membaca tahiyat awal","Stesen 3: Membaca tasbih dalam rukuk dan sujud","Stesen 4: Membaca doa qunut","Stesen 5: Membaca selawat Ibrahimiyyah","Stesen 6: Menunjuk cara sujud sahwi"]]],
+p:[["Doa qunut","Sunat ab'ad"],["Tahiyat awal","Sunat ab'ad"],["Doa iftitah","Sunat hai'at"],["Iftirasy","Duduk antara dua sujud"],["Tawarruk","Duduk tahiyat akhir"],["Sujud sahwi","Ganti sunat ab'ad"]],
+k:[["Apakah perbezaan antara sunat ab'ad dan sunat hai'at?",["Ab'ad amat dituntut, hai'at dituntut","Ab'ad ditinggalkan diganti sujud sahwi","Hai'at ditinggalkan tidak perlu sujud sahwi"]],["Lukman tidak membaca doa qunut kerana tidak hafal. Apakah nasihat anda?",["Lakukan sujud sahwi sebelum salam","Berusaha menghafal doa qunut","Minta bimbingan guru atau ibu bapa"]],["Mengapakah kita digalakkan melakukan amalan sunat dalam solat?",["Menyempurnakan solat","Menambah pahala","Mengikut cara solat Nabi Muhammad"]]]}
+);
+MM.push(
+[["Maksud Nama",["*Al-'Alim*: Maha Mengetahui","Allah tahu *setiap sesuatu* secara terperinci","*Al-Hakim*: Maha Bijaksana","Mencipta dan mentadbir alam; setiap ciptaan ada *hikmah, faedah dan tujuan*"]],["Dalil Naqli",["Surah *An-Nisa' 4:26*","وَٱللَّهُ عَلِيمٌ حَكِيمٌ","Dalil naqli = daripada *al-Quran* atau *hadis*"]],["Bukti Ciptaan",["*Aurora*, galaksi, gerhana, gunung berapi","Anggota badan:",["*kacip*: menggigit, memotong","*taring*: menyiat","*geraham*: mengisar"]]],["Ilmu Allah",["Ilmu manusia *terbatas*","Ilmu dan kebijaksanaan Allah *tidak terbatas*"]],["Kesan Beriman",["*Menjauhi maksiat*","*Memelihara alam*","*Melipatgandakan amalan*","Guna nikmat sebaik-baiknya; *sabar* dengan ujian; *reda* dengan ketentuan Allah"]]],
+[["Kitab Allah",["*Kalam Allah* yang diwahyukan kepada nabi dan rasul","Mengandungi *syariat*, *petunjuk* dan pembimbing ke jalan yang benar"]],["Dalil & Hukum",["*Wajib* beriman kepada kitab","Surah *An-Nisa' 4:136*"]],["Empat Kitab",["*Zabur*: Nabi Daud","*Taurat*: Nabi Musa","*Injil*: Nabi Isa","*Al-Quran*: Nabi Muhammad"]],["Suhuf & Al-Quran",["*Suhuf*: lembaran wahyu (Nabi Ibrahim, Nabi Musa)","Al-Quran kitab *terakhir*, *terpelihara* hingga kiamat","Zabur, Taurat, Injil kini telah *diselewengkan*"]],["Kesan Beriman",["*Iman* bertambah","Dapat *syafaat* al-Quran","Hidup *tenang* dan teratur","Masyarakat *sejahtera*"]],["Bukti Beriman",["Solat lima waktu, *amanah*, tidak berbohong","Menutup aurat, *tadabbur* al-Quran","Memelihara *kesucian* al-Quran"]]],
+[["Pengertian Hadas",["Kekotoran *maknawi* pada diri","*Menghalang sah* ibadah yang disyaratkan bersuci","cth: solat, tawaf, menyentuh al-Quran"]],["Pembahagian",["*Hadas kecil* → berwuduk","*Hadas besar* → *mandi wajib*","Hukum bersuci: *wajib* (Al-Ma'idah 5:6)"]],["Sebab Hadas Besar",["*Wiladah*: melahirkan anak","*Nifas*: darah selepas bersalin","*Haid*","Bersetubuh, *keluar mani*, *mati*"]],["Larangan Semasa Hadas Besar",["Menunaikan *solat*","*Tawaf*","Membaca dan *menyentuh al-Quran*","Berada di dalam *masjid*"]],["Kaedah Mandi Wajib",["Hilangkan *najis* dahulu","Baca basmalah sambil *berniat*","Basuh tangan, *ambil wuduk*","Jirus kepala dan seluruh badan *mula sebelah kanan*","Gosok lipatan, basuh kaki",["Rukun:",["*niat*","*ratakan air* ke seluruh badan"]]]],["Kepentingan",["Boleh *solat, tawaf*, sentuh al-Quran","Badan *bersih, segar, sihat*","Bukti *ketaatan* kepada Allah"]]],
+[["Solat Tiang Agama",["Amalan *pertama dihisab*","Tunaikan dengan *sempurna*","Laksanakan *walau apa jua keadaan*"]],["Membatalkan Solat (1)",["*Meninggalkan rukun*","*Makan* atau *minum*","*Berubah niat* (waktu atau jenis solat)","*Murtad*","Hilang ingatan: *gila* atau *pitam*"]],["Membatalkan Solat (2)",["*Terbuka aurat*","*Berpaling dada* dari kiblat","*Berhadas* kecil atau besar","*Ketawa* hingga terkeluar suara"]],["Membatalkan Solat (3)",["*Bercakap* dengan sengaja","Gerak anggota *3 kali berturut-turut* dengan sengaja","Terkena *najis* pada badan, pakaian atau tempat"]],["Rukun Solat",["*Qalbi*: hati (niat)","*Fi'li*: perbuatan","*Qauli*: perkataan"]]],
+[["Sunat Ab'ad",["Amalan sunat *amat dituntut*","Jika ditinggalkan → *sujud sahwi*"]],["Contoh Ab'ad",["Baca *doa qunut* (Subuh) dan berdiri untuknya","Selawat atas Nabi dan keluarga semasa qunut","*Duduk* dan *baca tahiyat awal*","Selawat atas Nabi dalam tahiyat awal","Selawat atas keluarga Nabi dalam tahiyat akhir"]],["Sunat Hai'at",["Amalan sunat *dituntut*","Ditinggalkan → *tidak perlu* sujud sahwi"]],["Contoh Hai'at",["*Doa iftitah*, isti'azah, *amin*","*Angkat tangan* ketika takbir, rukuk, iktidal","*Tasbih* rukuk dan sujud","*Takbir intiqalat*","Duduk *iftirasy* dan *tawarruk*","*Selawat Ibrahimiyyah*, salam kedua"]],["Sujud Sahwi",["Bacaan: سُبْحَانَ مَنْ لَا يَنَامُ وَلَا يَسْهُو","*Maha Suci Allah yang tidak tidur dan tidak lupa*","Solat sempurna → *ibadah diterima*"]]]
+);
+
+// BIDANG SIRAH (units 16-18) + ADAB (units 19-22)
+U.push(
+{t:6,n:"Wahyu Teragung",q:[
+["Wahyu ialah…",["Kalam Allah yang disampaikan kepada nabi dan rasul","Mimpi orang biasa","Cerita rakyat","Nasihat ibu bapa"],"Wahyu ialah kalam Allah yang disampaikan kepada nabi dan rasul."],
+["Di manakah Nabi Muhammad menerima wahyu pertama?",["Gua Hira'","Gua Thur","Masjidil Haram","Bukit Safa"],"Wahyu pertama diturunkan di Gua Hira' yang terletak di puncak Jabal an-Nur."],
+["Gua Hira' terletak di puncak…",["Jabal an-Nur","Jabal Uhud","Bukit Safa","Bukit Marwah"],"Jabal an-Nur (Bukit Cahaya) terletak kira-kira 3.2 km dari Makkah."],
+["Ketinggian Jabal an-Nur ialah kira-kira…",["640 meter","64 meter","6400 meter","100 meter"],"Ketinggian bukit ialah 640 meter. Untuk sampai ke Gua Hira', perlu mendaki kira-kira 600 anak tangga."],
+["Malaikat yang membawa wahyu kepada Nabi Muhammad ialah…",["Malaikat Jibril","Malaikat Mikail","Malaikat Israfil","Malaikat Izrail"],"Malaikat Jibril menyampaikan wahyu kepada Nabi Muhammad."],
+["Wahyu pertama ialah ayat 1 hingga 5 Surah…",["Al-'Alaq","Al-Fatihah","Al-'Asr","Al-Kafirun"],"Malaikat Jibril mengajar Nabi Muhammad membaca ayat 1 hingga 5 Surah Al-'Alaq."],
+["Kalimah pertama wahyu ialah 'Iqra'' yang bermaksud…",["Bacalah","Tulislah","Dengarlah","Lihatlah"],"Wahyu pertama ialah 'Iqra'', iaitu Bacalah."],
+["Berapakah kali Malaikat Jibril meminta Nabi Muhammad membaca?",["Tiga kali","Sekali","Dua kali","Lima kali"],"Selepas tiga kali, Jibril mengajar Nabi membaca ayat 1-5 Surah Al-'Alaq."],
+["Wahyu pertama diturunkan pada tarikh…",["17 Ramadan","1 Syawal","12 Rabiulawal","10 Zulhijah"],"Wahyu pertama diturunkan pada 17 Ramadan."],
+["Berapakah usia Nabi Muhammad ketika menerima wahyu pertama?",["40 tahun","25 tahun","63 tahun","12 tahun"],"Nabi Muhammad berusia 40 tahun ketika menerima wahyu pertama."],
+["Siapakah yang menenangkan Nabi Muhammad sewaktu baginda pulang dalam ketakutan?",["Isteri baginda, Khadijah","Abu Lahab","Abu Jahal","Waraqah bin Naufal"],"Khadijah menyelimutkan dan menenangkan baginda."],
+["Waraqah bin Naufal ialah…",["Sepupu Khadijah, seorang pendeta Nasrani","Bapa saudara Nabi","Sahabat pertama Nabi","Malaikat"],"Menurut Waraqah, baginda telah dilantik menjadi rasul seperti yang disebut dalam kitab terdahulu."],
+["Sam'iyyat bermaksud…",["Perkara yang hanya dapat diketahui melalui al-Quran dan hadis","Perkara yang boleh dilihat","Bunyi-bunyian","Pakaian Nabi"],"Sam'iyyat ialah sesuatu yang tidak dapat digambarkan dengan akal dan pancaindera, hanya diketahui melalui al-Quran dan hadis."],
+["Yang manakah kepentingan wahyu?",["Media mengetahui perintah dan larangan Allah","Untuk hiburan","Untuk menakutkan manusia","Untuk berdagang"],"Wahyu: petunjuk jalan, media mengetahui perintah dan larangan Allah, mematahkan hujah orang kafir dan menyelesaikan permasalahan manusia sepanjang zaman."],
+["Iktibar peristiwa wahyu pertama ialah kita mestilah…",["Menjadikan al-Quran panduan hidup","Malas membaca","Mengikut kawan yang tidak baik","Membuang masa"],"Kita mesti menjadikan al-Quran sebagai panduan hidup, berpendirian teguh dan tekun menuntut ilmu."]]},
+{t:6,n:"Meneladani Sifat Tabligh",q:[
+["Tabligh bermaksud…",["Menyampaikan","Benar","Amanah","Bijaksana"],"Tabligh bermaksud menyampaikan. Ia salah satu sifat wajib bagi para nabi."],
+["Para nabi bersifat tabligh kerana mereka…",["Menyampaikan wahyu daripada Allah kepada umat mereka","Menyembunyikan wahyu","Menyimpan wahyu untuk diri sendiri","Lupa tentang wahyu"],"Mereka menyampaikan wahyu yang diterima daripada Allah kepada umat mereka."],
+["Hadis بَلِّغُوا عَنِّي وَلَوْ آيَةً bermaksud…",["Sampaikan daripadaku walaupun sepotong ayat","Bacalah al-Quran setiap hari","Hormatilah orang tua","Menuntut ilmu itu wajib"],"Sampaikan daripadaku walaupun sepotong ayat (riwayat al-Bukhari)."],
+["Hadis 'Sampaikan daripadaku walaupun sepotong ayat' diriwayatkan oleh…",["Al-Bukhari","Abu Daud","Ibnu Majah","At-Tirmizi"],"Hadis ini riwayat al-Bukhari."],
+["Nabi Muhammad memulakan dakwah kepada…",["Orang yang rapat dengan baginda","Raja-raja negara luar","Penduduk Taif","Orang Rom"],"Baginda memulakan dakwah secara rahsia kepada orang yang rapat dengan baginda."],
+["Yang manakah antara orang terawal memeluk Islam?",["Khadijah binti Khuwailid","Abu Lahab","Abu Jahal","Abu Talib"],"Khadijah binti Khuwailid, Abu Bakar as-Siddiq, Ali bin Abi Talib dan Zaid bin Harithah antara yang terawal memeluk Islam."],
+["Di manakah Nabi Muhammad menyeru penduduk Makkah secara terbuka supaya beriman kepada Allah?",["Bukit Safa","Gua Hira'","Taif","Madinah"],"Nabi Muhammad naik ke Bukit Safa dan menyeru penduduk Makkah beriman kepada Allah."],
+["Bapa saudara Nabi yang sentiasa menyakiti baginda ialah…",["Abu Lahab","Abu Talib","Hamzah","Abbas"],"Abu Lahab, bapa saudara Nabi Muhammad, sentiasa menyakiti baginda."],
+["Apakah yang berlaku kepada Nabi Muhammad semasa berdakwah di Taif?",["Diejek, dihina dan dibaling batu hingga berdarah","Disambut dengan meriah","Dilantik menjadi raja","Diberi hadiah emas"],"Di Taif, baginda dicaci, dihina dan dibaling batu sehingga berdarah. Namun baginda sabar."],
+["Tindakan Nabi Muhammad selepas peristiwa Taif ialah…",["Bersabar dan tidak membalas","Membalas dendam","Berhenti berdakwah","Pindah ke Rom"],"Baginda tetap sabar, tenang dan mendoakan kebaikan untuk mereka."],
+["Nabi Muhammad juga berdakwah melalui penulisan, iaitu dengan…",["Mengutus surat kepada raja dan pemimpin negara","Menulis buku cerita","Menulis di dinding gua","Menulis puisi"],"Baginda mengutus surat kepada raja seperti raja Rom, Habsyah, Parsi dan Mesir."],
+["Siapakah bapa saudara Nabi yang tidak menerima dakwah baginda?",["Abu Talib","Hamzah","Ali","Zaid"],"Ada yang tidak menerima dakwah baginda, termasuk Abu Talib, bapa saudara Nabi Muhammad."],
+["Sebagai umat Nabi Muhammad, kita hendaklah…",["Meneruskan tugas dakwah","Menyembunyikan ilmu","Hanya belajar untuk diri sendiri","Mengejek orang lain"],"Rumusan: kita hendaklah meneruskan tugas dakwah agar ajaran Islam terus tersebar dan diamalkan."],
+["Contoh mengamalkan sifat tabligh bagi murid ialah…",["Berkongsi ilmu yang bermanfaat dengan rakan","Menyimpan nota sendiri","Tidak mahu menjawab soalan rakan","Bermegah dengan markah"],"Tabligh diamalkan, ilmu disebarkan. Contohnya menasihati rakan dan berkongsi ilmu."]]},
+{t:6,n:"Nabi Muhammad dan Masyarakat Makkah",q:[
+["Masyarakat Arab jahiliah hidup secara…",["Berpuak-puak dan berpecah-belah","Bersatu padu","Aman damai","Berilmu tinggi"],"Mereka hidup berpuak-puak dan berpecah-belah. Pergaduhan antara kabilah sering berlaku kerana merebut harta dan kuasa."],
+["Kepercayaan masyarakat Arab jahiliah ialah…",["Menyekutukan Allah dengan berhala","Menyembah Allah Yang Esa","Mengikut ajaran al-Quran","Tidak percaya apa-apa"],"Mereka menyekutukan Allah dengan berhala dan percaya kepada perkara khurafat."],
+["Khurafat bermaksud…",["Kepercayaan yang karut, dongeng dan tahyul","Ilmu yang bermanfaat","Ibadah sunat","Cara berniaga"],"Khurafat ialah kepercayaan yang karut, dongeng dan tahyul."],
+["Yang manakah cara hidup masyarakat Arab jahiliah?",["Minum arak dan berjudi","Menunaikan solat","Menghormati wanita","Bersedekah"],"Mereka suka minum arak, berjudi, berbohong, menilik nasib dan membunuh anak perempuan."],
+["Sebelum menjadi rasul, Nabi Muhammad dikenali dengan sifat…",["Amanah","Pemarah","Pemalas","Sombong"],"Baginda dikenali dengan sifat amanah sehingga diberi kepercayaan menguruskan perniagaan Khadijah."],
+["Nabi Muhammad diberi kepercayaan mengadili perbalahan antara kabilah ketika…",["Meletakkan Hajarul Aswad","Membina Masjid Nabawi","Berhijrah","Perang Badar"],"Sifat adil baginda menyebabkan baginda dipilih menyelesaikan perbalahan meletakkan Hajarul Aswad."],
+["Sejak kecil Nabi Muhammad rajin membantu ibu susuannya, iaitu…",["Halimah as-Sa'diyyah","Khadijah","Aminah","Aisyah"],"Baginda membantu Halimah as-Sa'diyyah mengembala kambing."],
+["Ketika kecil, Nabi Muhammad membantu ibu susuannya dengan…",["Mengembala kambing","Berniaga di pasar","Menjadi nelayan","Menenun kain"],"Baginda sangat rajin, contohnya membantu mengembala kambing."],
+["Nabi Muhammad tidak pernah berbohong dan tidak pilih kasih. Ini menunjukkan sifat…",["Benar dan adil","Penakut","Pemalas","Sombong"],"Sifat terpuji baginda menyebabkan baginda dipercayai."],
+["Siapakah yang menentang dakwah Nabi Muhammad bersama isterinya?",["Abu Lahab","Abu Talib","Abu Bakar","Waraqah"],"Abu Lahab, bapa saudara Nabi, dan isterinya menentang dakwah baginda."],
+["Apabila ditawarkan harta yang banyak jika berhenti berdakwah, Nabi Muhammad…",["Menolak dengan tegas dan meneruskan dakwah","Menerima tawaran itu","Berhenti berdakwah","Meminta lebih banyak harta"],"Baginda berpendirian teguh dan menolak tawaran itu dengan tegas."],
+["Ketika Abu Jahal dan sekutunya merancang membunuh baginda, Nabi diperintahkan Allah untuk…",["Berhijrah ke Madinah","Berperang","Bersembunyi selamanya di Makkah","Pergi ke Taif"],"Baginda berhijrah ke Madinah dan bijak merancang perjalanan."],
+["Nabi memilih jalan ke selatan walaupun Madinah terletak di utara Makkah untuk…",["Mengelirukan musuh","Melawat saudara","Mencari air","Berniaga"],"Ini menunjukkan baginda bijak merancang."],
+["Kita hendaklah meneladani akhlak Nabi Muhammad supaya…",["Hidup bahagia dan dikasihi Allah","Menjadi terkenal","Kaya raya","Dipuji orang"],"Rumusan: teladani akhlak Nabi Muhammad supaya hidup kita bahagia dan dikasihi Allah."]]},
+{t:7,n:"Jaga Adab Tidurmu",q:[
+["Yang manakah amalan sebelum tidur?",["Berwuduk","Bersugi selepas bangun","Mengemas tempat tidur","Membaca doa bangun tidur"],"Sebelum tidur: tidur awal, basuh tangan, berwuduk, kibas tempat tidur, tidur mengiring ke kanan, baca doa dan berzikir."],
+["Mengikut sunnah, kita tidur dengan mengiring ke sebelah…",["Kanan","Kiri","Meniarap","Telentang sahaja"],"Hadis: berwuduklah seperti wuduk untuk solat, kemudian berbaringlah mengiring di sebelah kananmu."],
+["Hadis tentang adab tidur dalam unit ini diriwayatkan oleh…",["Al-Bukhari dan Muslim","Abu Daud dan at-Tirmizi","Ibnu Majah","Malik"],"Hadis 'Apabila engkau hendak tidur, berwuduklah…' riwayat al-Bukhari dan Muslim."],
+["Nabi Muhammad tidak suka orang yang tidur tanpa menunaikan solat… terlebih dahulu.",["Isyak","Subuh","Zohor","Dhuha"],"Nabi Muhammad tidak suka kepada orang yang tidur tanpa menunaikan solat Isyak terlebih dahulu."],
+["Doa sebelum tidur بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوتُ bermaksud…",["Dengan nama-Mu ya Allah, aku hidup dan aku mati","Segala puji bagi Allah yang menghidupkan kami","Ya Allah, tambahkanlah ilmuku","Maha Suci Allah"],"Maksudnya: Dengan nama-Mu ya Allah, aku hidup dan aku mati."],
+["Doa bangun tidur dimulakan dengan…",["الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا","بِاسْمِكَ اللَّهُمَّ","سُبْحَانَ مَنْ لَا يَنَامُ","بِسْمِ اللَّهِ"],"Segala puji bagi Allah yang telah menghidupkan kami setelah mematikan kami dan kepada-Nya kami dibangkitkan."],
+["Yang manakah amalan selepas bangun tidur?",["Bersugi atau memberus gigi","Mengibas tempat tidur","Berwuduk untuk tidur","Membaca tiga Qul"],"Selepas bangun: baca doa bangun tidur, kemas tempat tidur, basuh muka, cuci hidung, bersugi dan basuh tangan."],
+["Surah yang dibaca sebelum tidur ialah…",["Tiga Qul","Al-Baqarah penuh","Al-Kahfi","Yasin sahaja"],"Kita digalakkan membaca tiga Qul (Al-Ikhlas, Al-Falaq, An-Nas) sebelum tidur."],
+["Qailulah ialah…",["Tidur sebentar beberapa minit sebelum masuk waktu Zohor","Tidur selepas Subuh","Tidur sepanjang malam","Tidak tidur langsung"],"Qailulah: tidur sebentar antara 10 hingga 30 minit sebelum masuk waktu Zohor."],
+["Berapa lamakah tempoh qailulah?",["10 hingga 30 minit","2 hingga 3 jam","5 jam","Sepanjang petang"],"Waktu qailulah antara 10 hingga 30 minit sebelum masuk waktu Zohor."],
+["Cara tidur yang dilarang ialah tidur secara…",["Meniarap","Mengiring ke kanan","Selepas berwuduk","Dengan pakaian menutup aurat"],"Nabil, elakkan tidur meniarap dan pakailah pakaian yang menutup aurat."],
+["Tidur yang berkualiti membantu dari segi mental, contohnya…",["Mengukuhkan ingatan","Menjadikan kita malas","Melemahkan otot","Menambah tekanan"],"Mental: mengukuhkan ingatan, menstabilkan emosi, menghilangkan tekanan dan meningkatkan kefahaman."],
+["Tidur yang berkualiti membantu dari segi fizikal, contohnya…",["Membantu pertumbuhan dan menguatkan otot","Melemahkan badan","Menyebabkan sakit","Mengurangkan tenaga"],"Fizikal: mengumpul tenaga, membantu pertumbuhan, otot kuat dan meningkatkan sistem pertahanan badan."],
+["Mengapakah mengamalkan adab tidur mengikut sunnah penting?",["Menjadi satu ibadah dan mendapat pahala","Supaya boleh tidur lewat","Supaya tidak perlu bangun Subuh","Supaya tidur lebih lama"],"Ia menjadi ibadah, menjaga kesihatan fizikal dan mental, melaksanakan sunnah Nabi, mendapat pahala dan menghindari gangguan syaitan."]]},
+{t:7,n:"Ilmu Dituntut, Adab Dipelihara",q:[
+["Ilmu fardu ain ialah ilmu yang wajib dikuasai oleh…",["Setiap umat Islam","Sebahagian umat Islam sahaja","Guru sahaja","Orang dewasa sahaja"],"Ilmu fardu ain wajib dikuasai oleh setiap umat Islam. Contohnya ilmu solat fardu."],
+["Ilmu fardu kifayah ialah ilmu yang wajib dikuasai oleh…",["Sebahagian umat Islam","Setiap umat Islam","Tiada sesiapa","Kanak-kanak sahaja"],"Ilmu fardu kifayah wajib dikuasai oleh sebahagian umat Islam. Contohnya ilmu solat jenazah."],
+["Contoh ilmu fardu ain ialah…",["Ilmu solat fardu","Ilmu solat jenazah","Ilmu perubatan","Ilmu kejuruteraan"],"Ilmu solat fardu ialah fardu ain kerana setiap Muslim wajib solat."],
+["Contoh ilmu fardu kifayah ialah…",["Ilmu solat jenazah","Ilmu solat fardu","Ilmu berwuduk","Ilmu puasa Ramadan"],"Solat jenazah memadai dilakukan oleh sebahagian umat Islam."],
+["Hadis طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ bermaksud…",["Menuntut ilmu adalah fardu bagi setiap orang Islam","Ilmu tanpa amal seperti pokok tidak berbuah","Sampaikan daripadaku walaupun sepotong ayat","Hormatilah gurumu"],"Daripada Anas bin Malik: Menuntut ilmu adalah fardu bagi setiap orang Islam (riwayat Ibnu Majah)."],
+["Hadis kewajipan menuntut ilmu dalam unit ini diriwayatkan oleh…",["Ibnu Majah","Al-Bukhari","Muslim","Abu Daud"],"Hadis ini daripada Anas bin Malik, riwayat Ibnu Majah."],
+["Kepentingan ilmu fardu ain ialah…",["Melaksanakan perintah Allah dengan sebaik-baiknya","Menjadi kaya","Menjadi terkenal","Mengalahkan orang lain"],"Ilmu fardu ain membantu kita melaksanakan perintah Allah, membentuk peribadi sempurna dan hidup bahagia."],
+["Kepentingan ilmu fardu kifayah ialah…",["Melahirkan tenaga pakar dalam pelbagai bidang","Supaya tidak perlu solat","Supaya boleh bermain","Supaya tidak perlu bekerja"],"Ilmu fardu kifayah mewujudkan masyarakat bekerjasama, melahirkan tenaga pakar, menegakkan syiar Islam dan meningkatkan ekonomi negara."],
+["Yang manakah adab menuntut ilmu?",["Menghormati guru","Bercakap ketika guru mengajar","Datang lewat ke kelas","Bermain gajet dalam kelas"],"Adab: ikhlas, sentiasa berdoa, sabar, menjaga masa, bersopan santun dan menghormati guru."],
+["Doa belajar dimulakan dengan…",["اللَّهُمَّ افْتَحْ عَلَيْنَا حِكْمَتَكَ","بِاسْمِكَ اللَّهُمَّ أَحْيَا","سُبْحَانَ مَنْ لَا يَنَامُ","رَبَّنَا آتِنَا"],"Ya Allah, bukakanlah kepada kami hikmah-Mu dan limpahkanlah rahmat-Mu…"],
+["Kepentingan mengamalkan adab menuntut ilmu ialah…",["Ilmu bertambah berkat","Cepat bosan","Dibenci guru","Mudah lupa"],"Kepentingannya: mudah faham, ilmu bertambah berkat, bermotivasi, disayangi guru dan rakan, serta diangkat darjat di sisi Allah."],
+["'Berilmu tanpa amal umpama…'",["Pokok tidak berbuah","Air dicincang tidak putus","Bagai aur dengan tebing","Melentur buluh biarlah dari rebungnya"],"Berilmu tanpa amal umpama pokok tidak berbuah. Ilmu mesti diamalkan."],
+["Syamim gagal dalam peperiksaan pertengahan tahun kerana…",["Leka dengan aplikasi permainan di gajet","Terlalu rajin belajar","Selalu bertanya guru","Tidur awal"],"Syamim selalu ponteng dan tidak menyiapkan kerja sekolah kerana leka bermain permainan di gajet."],
+["Adab menuntut ilmu dapat menjamin…",["Keberkatan hidup serta bermanfaat untuk diri dan masyarakat","Kemenangan dalam permainan","Banyak wang saku","Cuti lebih panjang"],"Rumusan: adab menuntut ilmu dapat menjamin keberkatan hidup serta bermanfaat untuk diri dan masyarakat."]]},
+{t:7,n:"Mari Bersyukur",q:[
+["Syukur bermaksud…",["Berterima kasih kepada Allah dengan mengakui nikmat-Nya melalui lidah dan hati serta menggunakan nikmat mengikut kehendak-Nya","Meminta lebih banyak harta","Menunjuk-nunjuk kekayaan","Bersedih dengan apa yang ada"],"Syukur: berterima kasih kepada Allah dengan mengakui nikmat-Nya melalui lidah dan hati, dan menggunakan segala nikmat mengikut kehendak-Nya."],
+["Syukur dengan hati bermaksud…",["Mengakui nikmat itu daripada Allah","Mengucap alhamdulillah sahaja","Bersedekah","Membersihkan rumah"],"Konsep syukur: hati mengakui nikmat Allah, lidah memuji Allah, anggota menggunakan nikmat mengikut kehendak Allah."],
+["Syukur dengan lidah ialah dengan…",["Mengucapkan pujian kepada Allah seperti alhamdulillah","Diam sahaja","Mengeluh","Mengumpat"],"Kita bersyukur dengan lidah melalui pujian kepada Allah, iaitu menyebut alhamdulillah."],
+["Dalil naqli bersyukur dalam unit ini ialah Surah…",["Ibrahim ayat 7","Al-Hasyr ayat 7","An-Nisa' ayat 26","Al-Isra' ayat 23"],"Surah Ibrahim (14:7): Jika kamu bersyukur, nescaya Aku akan tambah nikmat-Ku kepada kamu."],
+["Menurut Surah Ibrahim ayat 7, jika kita bersyukur Allah akan…",["Menambah nikmat-Nya","Mengurangkan nikmat","Menarik balik nikmat","Tidak memberi apa-apa"],"لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ: jika kamu bersyukur, nescaya Aku tambah nikmat-Ku kepada kamu."],
+["Contoh bersyukur kepada Allah ialah…",["Menunaikan solat fardu","Merosakkan harta awam","Membazir makanan","Tidur sepanjang hari"],"Bersyukur kepada Allah: solat fardu, bersedekah, sentiasa menyebut alhamdulillah dan membaca al-Quran."],
+["Contoh bersyukur kepada manusia ialah…",["Membantu orang yang memerlukan","Mengejek orang lain","Tidak berterima kasih","Mengambil barang orang"],"Bersyukur kepada manusia: membantu orang yang memerlukan dan menghargai orang lain."],
+["Contoh bersyukur kepada alam sekitar ialah…",["Menjaga kebersihan dan mengurangkan pencemaran","Membuang sampah ke sungai","Menebang pokok sesuka hati","Membakar sampah merata-rata"],"Bersyukur kepada alam: menjaga kebersihan, mengurangkan pencemaran dan melakukan pemuliharaan."],
+["Qanaah bermaksud…",["Sikap berpada-pada, iaitu berpuas hati dengan apa yang ada","Sikap tamak","Sikap boros","Sikap malas"],"Qanaah ialah sikap berpada-pada iaitu berpuas hati dengan apa yang ada."],
+["Yang manakah kepentingan bersifat syukur?",["Nikmat digandakan oleh Allah","Menjadi sombong","Suka membazir","Mudah berdengki"],"Kepentingannya: diberi kekuatan dan ketabahan, rajin beramal soleh, tidak lalai dengan kemewahan, diredai Allah, nikmat digandakan, elak dengki dan tidak membazir."],
+["Orang yang bersyukur tidak lalai dengan…",["Kemewahan","Solat","Ilmu","Keluarga"],"Orang yang bersyukur tidak lalai dengan kemewahan."],
+["Rezeki bukan hanya meliputi harta benda, tetapi juga…",["Kesihatan tubuh badan, ilmu dan keluarga","Hanya wang","Hanya makanan","Hanya rumah"],"Guru menjelaskan bahawa rezeki meliputi semua aspek, termasuk kesihatan, ilmu dan keluarga."],
+["Kita hendaklah sentiasa mengucapkan … sebagai bukti mensyukuri nikmat Allah.",["Alhamdulillah","Astaghfirullah","Innalillah","Masya-Allah"],"Rumusan: sentiasa mengucapkan alhamdulillah sebagai bukti mensyukuri nikmat kurniaan Allah."]]},
+{t:7,n:"Cintakan Sunnah Rasulullah",q:[
+["Sunnah Rasulullah ialah…",["Sesuatu yang bersumberkan daripada Nabi Muhammad dalam bentuk ucapan, perbuatan, sifat serta akhlak","Adat orang Arab","Pendapat ulama sahaja","Undang-undang negara"],"Sunnah: sesuatu yang bersumberkan daripada Nabi Muhammad dalam bentuk ucapan, perbuatan, sifat serta akhlak yang diberitakan oleh sahabat baginda."],
+["Dalil naqli tentang sunnah dalam unit ini ialah Surah…",["Al-Hasyr ayat 7","Ibrahim ayat 7","Al-Ma'idah ayat 6","An-Nisa' ayat 136"],"Surah Al-Hasyr (59:7): Apa yang diberikan Rasul kepadamu, maka terimalah, dan apa yang dilarangnya, maka tinggalkanlah."],
+["Sunnah perkataan ialah…",["Semua ucapan Nabi dalam bentuk suruhan, larangan serta galakan","Semua perbuatan Nabi","Pakaian Nabi","Rumah Nabi"],"Sunnah perkataan: semua ucapan Nabi Muhammad dalam bentuk suruhan, larangan serta galakan."],
+["Sunnah perbuatan ialah…",["Segala perbuatan Nabi yang disampaikan oleh para sahabat","Ucapan Nabi sahaja","Adat Arab jahiliah","Cerita dongeng"],"Sunnah perbuatan: segala perbuatan Nabi Muhammad yang disampaikan oleh para sahabat."],
+["Menurut Aisyah, Rasulullah suka memulakan dengan anggota kanan ketika…",["Memakai kasut dan bersuci","Tidur meniarap","Makan dengan tangan kiri","Masuk tandas"],"Rasulullah suka mendahulukan anggota kanan ketika memakai kasut dan bersuci (muttafaq 'alaih)."],
+["Apabila bangun daripada tidur, Rasulullah menggosok gigi menggunakan…",["Siwak atau kayu sugi","Arang","Garam sahaja","Tangan kiri"],"Daripada Huzaifah: baginda menggosok gigi dengan siwak apabila bangun tidur."],
+["Anas bin Malik menceritakan bahawa Rasulullah memberi salam terlebih dahulu kepada…",["Sesiapa yang dijumpai walaupun kanak-kanak","Orang kaya sahaja","Raja sahaja","Orang tua sahaja"],"Rasulullah sentiasa merendah diri dan memberi salam terlebih dahulu walaupun kepada kanak-kanak."],
+["Hadis tentang kelebihan membaca al-Quran ialah contoh sunnah…",["Perkataan","Perbuatan","Sifat fizikal","Pakaian"],"Ia ucapan Nabi yang menggalakkan kita membaca al-Quran, jadi ia sunnah perkataan."],
+["Mengutamakan anggota kanan ialah contoh sunnah…",["Perbuatan","Perkataan","Larangan","Hukum"],"Ia perbuatan Nabi yang diceritakan oleh Aisyah, jadi ia sunnah perbuatan."],
+["Nabi Muhammad melarang sifat…",["Sombong dan bangga diri","Rendah diri","Pemurah","Sabar"],"Rasulullah memberitahu ahli neraka ialah orang yang keras kepala, sombong dan kedekut."],
+["Yang manakah amalan sunnah dalam kehidupan?",["Menggunakan tangan kanan","Makan sambil berjalan","Bercakap kasar","Membazir air"],"Contoh: menggunakan tangan kanan, menutup aurat, menjaga kebersihan, membaca al-Quran, berbakti kepada ibu bapa."],
+["Kepentingan mengamalkan sunnah ialah…",["Bukti kecintaan kepada Rasulullah","Supaya dipuji orang","Supaya kaya","Supaya tidak perlu belajar"],"Kepentingannya: bukti cinta kepada Rasulullah, mendapat syafaat baginda di akhirat, terhindar perkara dimurkai, berperibadi mulia dan istiqamah dalam ibadah."],
+["Orang yang beramal dengan sunnah Rasulullah akan menjadi…",["Lebih berakhlak mulia","Lebih sombong","Lebih malas","Lebih pemarah"],"Rumusan: orang yang beramal dengan sunnah Rasulullah akan menjadikannya lebih berakhlak mulia."]]}
+);
+X.push(
+{b:[["Wahyu pertama diturunkan di Gua ___.","hira"],["Malaikat ___ membawa wahyu kepada Nabi Muhammad.","jibril"],["Wahyu pertama ialah 'Iqra'' yang bermaksud ___.","bacalah|baca"],["Nabi Muhammad berusia ___ tahun ketika menerima wahyu pertama.","40|empat puluh"],["Wahyu pertama ialah ayat 1-5 Surah Al-___.","alaq"]],
+o:[["Susun peristiwa penurunan wahyu pertama",["Nabi Muhammad mendaki Jabal an-Nur ke Gua Hira' untuk beribadah","Malaikat Jibril datang dan meminta baginda membaca","Jibril mengajar ayat 1-5 Surah Al-'Alaq","Baginda pulang dan ditenangkan oleh Khadijah","Khadijah membawa baginda bertemu Waraqah bin Naufal"]]],
+p:[["Gua Hira'","Tempat wahyu pertama"],["Jabal an-Nur","Bukit Cahaya, 640 meter"],["17 Ramadan","Tarikh wahyu pertama"],["Malaikat Jibril","Pembawa wahyu"],["Iqra'","Bacalah"],["Waraqah bin Naufal","Pendeta Nasrani, sepupu Khadijah"]],
+k:[["Mengapakah wahyu pertama ialah perintah 'Bacalah'?",["Membaca ialah kunci ilmu","Islam menggalakkan umatnya menuntut ilmu","Dengan membaca kita mengenal Allah"]],["Rakan anda tidak suka membaca. Apakah nasihat anda kepadanya?",["Wahyu pertama menyuruh kita membaca","Membaca menambah ilmu","Mulakan dengan buku yang diminati"]],["Apakah yang dapat dipelajari daripada tindakan Khadijah menenangkan Nabi Muhammad?",["Isteri yang menyokong suami","Menenangkan orang yang ketakutan","Merujuk orang yang lebih arif apabila menghadapi masalah"]]]},
+{b:[["Tabligh bermaksud ___.","menyampaikan|sampaikan"],["Hadis 'Sampaikan daripadaku walaupun sepotong ayat' riwayat al-___.","bukhari"],["Nabi Muhammad berdakwah secara terbuka di Bukit ___.","safa"],["Di ___, Nabi dibaling batu hingga berdarah.","taif"],["Abu ___ sentiasa menyakiti Nabi Muhammad.","lahab"]],
+o:[["Susun peringkat dakwah Nabi Muhammad",["Berdakwah secara rahsia kepada orang yang rapat","Menyeru penduduk Makkah di Bukit Safa","Berdakwah ke Taif","Mengutus surat kepada raja dan pemimpin negara"]]],
+p:[["Tabligh","Menyampaikan"],["Khadijah binti Khuwailid","Antara yang terawal memeluk Islam"],["Bukit Safa","Seruan dakwah terbuka"],["Taif","Dibaling batu"],["Surat kepada raja","Dakwah melalui penulisan"],["Abu Lahab","Menentang dakwah"]],
+k:[["Mengapakah Nabi Muhammad tidak membalas perbuatan penduduk Taif?",["Baginda bersifat sabar dan pemaaf","Tujuan dakwah ialah membawa kebaikan","Baginda mengharapkan mereka beriman kelak"]],["Bagaimanakah murid boleh mengamalkan sifat tabligh pada masa kini?",["Berkongsi ilmu dengan rakan","Menasihati rakan dengan baik","Menyebarkan perkara baik melalui media sosial"]],["Haikal sedang menconteng dinding. Apakah tindakan anda?",["Menasihatinya dengan cara yang baik","Menerangkan kesalahan menconteng","Melaporkan kepada guru jika dia tidak berhenti"]]]},
+{b:[["Masyarakat Arab jahiliah menyekutukan Allah dengan ___.","berhala"],["Khurafat ialah kepercayaan yang karut, dongeng dan ___.","tahyul"],["Nabi Muhammad menguruskan perniagaan ___.","khadijah"],["Nabi membantu ibu susuannya, Halimah as-Sa'diyyah, mengembala ___.","kambing"],["Nabi diberi kepercayaan meletakkan Hajarul ___.","aswad"]],
+o:[["Susun peristiwa hidup Nabi Muhammad",["Mengembala kambing bersama keluarga Halimah as-Sa'diyyah","Menguruskan perniagaan Khadijah","Mengadili perbalahan meletakkan Hajarul Aswad","Berdakwah dan menghadapi tentangan Abu Lahab","Berhijrah ke Madinah"]]],
+p:[["Amanah","Urus perniagaan Khadijah"],["Adil","Hajarul Aswad"],["Rajin","Mengembala kambing"],["Berpendirian teguh","Tolak tawaran harta"],["Bijak merancang","Jalan ke selatan ketika hijrah"],["Khurafat","Kepercayaan karut dan tahyul"]],
+k:[["Bandingkan kehidupan masyarakat Arab jahiliah dengan masyarakat Islam.",["Jahiliah menyembah berhala; Islam menyembah Allah","Jahiliah berpecah; Islam bersatu dan bersaudara","Jahiliah minum arak dan berjudi; Islam melarangnya"]],["Mengapakah Nabi Muhammad dipercayai oleh masyarakat Makkah walaupun sebelum menjadi rasul?",["Baginda amanah dan tidak pernah berbohong","Baginda adil dan tidak pilih kasih","Baginda berakhlak mulia"]],["Jiran baharu berpindah ke kawasan rumah anda. Apakah akhlak Nabi yang boleh anda contohi?",["Bermanis muka dan memberi salam","Membantu mereka mengangkat barang","Menghulurkan makanan"]]]},
+{b:[["Tidur mengiring ke sebelah ___.","kanan"],["Sebelum tidur, sunat ___ seperti untuk solat.","berwuduk|wuduk"],["Tidur sebentar sebelum waktu Zohor dipanggil ___.","qailulah"],["Qailulah mengambil masa 10 hingga ___ minit.","30|tiga puluh"],["Elakkan tidur ___.","meniarap"]],
+o:[["Susun amalan sebelum tidur",["Basuh tangan","Berwuduk","Kibas tempat tidur","Baca basmalah dan doa sebelum tidur","Tidur mengiring ke sebelah kanan"]],["Susun amalan selepas bangun tidur",["Baca doa bangun tidur","Kemas tempat tidur","Basuh muka dan cuci hidung","Bersugi atau memberus gigi"]]],
+p:[["Sebelum tidur","Berwuduk"],["Selepas bangun","Bersugi"],["Qailulah","Tidur sebelum Zohor"],["Tiga Qul","Dibaca sebelum tidur"],["Mengiring kanan","Cara tidur sunnah"],["Meniarap","Cara tidur dilarang"]],
+k:[["Mengapakah kita digalakkan tidur awal?",["Mudah bangun untuk solat Subuh","Badan cukup rehat","Lebih segar dan fokus di sekolah"]],["Ahmad berwuduk sebelum tidur tetapi tidur dengan pakaian yang tidak sopan. Apakah nasihat anda?",["Pakai pakaian yang menutup aurat","Amalkan adab tidur yang sempurna","Elakkan tidur meniarap"]],["Bagaimanakah adab tidur boleh menjadi ibadah?",["Diniatkan kerana Allah","Mengikut sunnah Nabi","Supaya bertenaga untuk beribadah"]]]},
+{b:[["Ilmu yang wajib dikuasai oleh setiap Muslim ialah ilmu fardu ___.","ain"],["Ilmu yang wajib dikuasai oleh sebahagian Muslim ialah ilmu fardu ___.","kifayah"],["Ilmu solat jenazah ialah contoh fardu ___.","kifayah"],["Hadis menuntut ilmu diriwayatkan oleh Ibnu ___.","majah"],["Berilmu tanpa amal umpama pokok tidak ___.","berbuah"]],
+o:[["Susun rahsia kejayaan murid cemerlang dalam unit ini",["Ikhlas","Sentiasa berdoa","Sabar","Menjaga masa"]]],
+p:[["Fardu ain","Wajib bagi setiap Muslim"],["Fardu kifayah","Wajib bagi sebahagian Muslim"],["Solat fardu","Contoh ilmu fardu ain"],["Solat jenazah","Contoh ilmu fardu kifayah"],["Anas bin Malik","Perawi hadis menuntut ilmu"],["Doa belajar","Allahummaftah 'alaina hikmatak"]],
+k:[["Mengapakah setiap Muslim wajib menuntut ilmu?",["Supaya ibadah dilakukan dengan betul","Supaya dapat membezakan baik dan buruk","Untuk kejayaan dunia dan akhirat"]],["Syamim gagal dalam peperiksaan kerana leka dengan gajet. Apakah nasihat anda?",["Hadkan masa menggunakan gajet","Siapkan kerja sekolah dahulu","Belajar bersungguh-sungguh dan hormati guru"]],["Mengapakah umat Islam perlu menguasai ilmu fardu kifayah seperti perubatan?",["Masyarakat memerlukan tenaga pakar","Meningkatkan ekonomi negara","Umat Islam menjadi maju"]]]},
+{b:[["Dalil syukur ialah Surah Ibrahim ayat ___.","7|tujuh"],["Jika kita bersyukur, Allah akan ___ nikmat-Nya.","tambah|menambah"],["Sikap berpuas hati dengan apa yang ada dipanggil ___.","qanaah"],["Sentiasa mengucapkan ___ tanda bersyukur.","alhamdulillah"],["Syukur kepada alam: mengurangkan ___.","pencemaran"]],
+o:[["Susun konsep syukur (hati, lidah, anggota)",["Hati mengakui nikmat itu daripada Allah","Lidah mengucapkan alhamdulillah","Anggota menggunakan nikmat mengikut kehendak Allah"]]],
+p:[["Syukur kepada Allah","Solat fardu"],["Syukur kepada manusia","Membantu orang yang memerlukan"],["Syukur kepada alam","Menjaga kebersihan"],["Qanaah","Berpada-pada"],["Ibrahim 14:7","Dalil syukur"],["Lidah","Mengucap alhamdulillah"]],
+k:[["Mengapakah orang yang bersyukur tidak suka membazir?",["Sedar nikmat daripada Allah","Menggunakan nikmat mengikut kehendak Allah","Qanaah: berpuas hati dengan yang ada"]],["Senaraikan tiga nikmat Allah kepada anda dan cara mensyukurinya.",["Nikmat sihat: bersenam dan solat","Nikmat ilmu: belajar bersungguh-sungguh","Nikmat keluarga: membantu ibu bapa"]],["Bagaimanakah murid boleh bersyukur kepada alam sekitar?",["Tidak membuang sampah merata-rata","Menjimatkan air dan elektrik","Menanam pokok dan kitar semula"]]]},
+{b:[["Dalil sunnah ialah Surah Al-Hasyr ayat ___.","7|tujuh"],["Sunnah perkataan ialah ucapan Nabi dalam bentuk suruhan, larangan dan ___.","galakan"],["Rasulullah mengutamakan anggota ___.","kanan"],["Nabi menggosok gigi dengan ___ apabila bangun tidur.","siwak|kayu sugi"],["Beramal dengan sunnah menjadikan kita lebih berakhlak ___.","mulia"]],
+o:[["Susun aktiviti 'Kembara Sunnah'",["Bahagikan murid kepada beberapa kumpulan di stesen","Setiap kumpulan berbincang tentang satu tugasan","Seorang ahli menunggu di stesen, ahli lain bergerak ke stesen lain","Kembali ke stesen asal dan catat isi penting"]]],
+p:[["Sunnah perkataan","Galakan membaca al-Quran"],["Sunnah perbuatan","Mengutamakan anggota kanan"],["Aisyah","Hadis anggota kanan"],["Huzaifah","Hadis bersugi"],["Anas bin Malik","Memberi salam kepada kanak-kanak"],["Al-Hasyr 59:7","Dalil sunnah"]],
+k:[["Mengapakah mengamalkan sunnah menjadi bukti cinta kepada Rasulullah?",["Kita mengikut cara hidup baginda","Kita mentaati perintah Allah dalam Al-Hasyr 59:7","Kita berharap mendapat syafaat baginda"]],["Berikan tiga amalan sunnah yang boleh anda lakukan di sekolah.",["Memberi salam kepada guru dan rakan","Makan dengan tangan kanan","Menjaga kebersihan"]],["Apakah perbezaan antara sunnah perkataan dan sunnah perbuatan?",["Perkataan: ucapan Nabi (suruhan, larangan, galakan)","Perbuatan: tindakan Nabi yang dilihat sahabat","Kedua-duanya diriwayatkan oleh para sahabat"]]]}
+);
+MM.push(
+[["Pengertian Wahyu",["*Kalam Allah* kepada nabi dan rasul","Al-Quran ialah wahyu kepada *Nabi Muhammad*"]],["Gua Hira'",["Di puncak *Jabal an-Nur* (Bukit Cahaya)","*3.2 km* dari Makkah","Tinggi *640 m*, kira-kira *600 anak tangga*"]],["Peristiwa Wahyu Pertama",["*17 Ramadan*, Nabi berusia *40 tahun*","*Malaikat Jibril* meminta baginda membaca *3 kali*","Diajar *ayat 1-5 Surah Al-'Alaq*: *Iqra'* (Bacalah)"]],["Selepas Wahyu",["Pulang dalam ketakutan","*Khadijah* menyelimut dan menenangkan","Bertemu *Waraqah bin Naufal*, pendeta Nasrani","Baginda dilantik menjadi *rasul*"]],["Kepentingan Wahyu",["*Petunjuk* jalan","Tahu *perintah dan larangan* Allah","Patahkan *hujah* orang kafir","Jelaskan perkara *sam'iyyat*"]],["Iktibar",["Jadikan *al-Quran panduan hidup*","Berpendirian *teguh*","Contohi *kesungguhan* Nabi beribadah","Tekun *menuntut ilmu* dan *membaca*"]]],
+[["Sifat Tabligh",["Tabligh = *menyampaikan*","*Sifat wajib* bagi para nabi","Menyampaikan *wahyu* kepada umat"]],["Hadis",["*Sampaikan daripadaku walaupun sepotong ayat*","Riwayat *al-Bukhari*"]],["Dakwah Nabi",["*Rahsia*: orang rapat",["Khadijah, Abu Bakar, Ali, Zaid bin Harithah"],"*Terbuka*: di *Bukit Safa*","*Penulisan*: surat kepada raja Rom, Habsyah, Parsi, Mesir"]],["Cabaran",["*Abu Lahab* sentiasa menyakiti","Di *Taif*: diejek, dihina, *dibaling batu*","*Abu Talib* tidak menerima Islam"]],["Akhlak Nabi",["*Sabar* dan tidak membalas","*Bertanggungjawab*, *amanah*, berani kerana benar"]],["Amalan Kita",["*Tabligh diamalkan, ilmu disebarkan*","Kongsi ilmu, *nasihati* rakan dengan baik","*Teruskan dakwah* agar Islam tersebar"]]],
+[["Arab Jahiliah",["Hidup *berpuak-puak*, berpecah-belah","*Perang* antara kabilah: rebut harta dan kuasa"]],["Kepercayaan & Cara Hidup",["*Sembah berhala*, percaya *khurafat*","Minum *arak*, *berjudi*, berbohong","*Menilik nasib*, *membunuh anak perempuan*"]],["Sebelum Menjadi Rasul",["*Amanah*: urus perniagaan Khadijah","*Benar*, tidak pilih kasih","*Adil*: letak *Hajarul Aswad*","*Rajin*: bantu Halimah *mengembala kambing*","Tidak suka *membuang masa*"]],["Menghadapi Tentangan",["*Sabar dan tabah*: tidak membalas","*Pendirian teguh*: tolak tawaran harta","*Bijak merancang*: hijrah ikut jalan *selatan*","*Bermanis muka*, lemah lembut, *pemaaf*"]],["Rumusan",["*Teladani akhlak Nabi*","Hidup *bahagia* dan *dikasihi Allah*"]]],
+[["Sebelum Tidur",["*Tidur awal*; solat Isyak dahulu","Basuh tangan, *berwuduk*","*Kibas* tempat tidur","Baca *basmalah*, doa, zikir, *tiga Qul*","Tidur *mengiring ke kanan*"]],["Selepas Bangun",["Baca *doa bangun tidur*","*Kemas* tempat tidur","Basuh muka, cuci hidung","*Bersugi*, basuh tangan"]],["Dalil",["Berwuduk seperti untuk solat, kemudian *baring di sebelah kanan*","Riwayat *al-Bukhari* dan *Muslim*"]],["Qailulah",["Tidur sebentar *sebelum Zohor*","*10 hingga 30 minit*","Bantu bangun *qiamullail*"]],["Tidur Berkualiti",["*Fizikal*: tenaga, pertumbuhan, otot kuat, daya tahan badan","*Mental*: ingatan kukuh, emosi stabil, kurang tekanan"]],["Kepentingan",["Menjadi *ibadah*, dapat *pahala*","Laksana *sunnah Nabi*","Elak *gangguan syaitan*","Elak tidur *meniarap*; tutup *aurat*"]]],
+[["Fardu Ain",["Wajib bagi *setiap* Muslim","cth: ilmu *solat fardu*",["Kepentingan:",["laksana *perintah Allah*","*peribadi sempurna*","hidup *bahagia*"]]]],["Fardu Kifayah",["Wajib bagi *sebahagian* Muslim","cth: ilmu *solat jenazah*",["Kepentingan:",["masyarakat *bekerjasama*","*tenaga pakar*","*syiar Islam*, ekonomi negara"]]]],["Dalil",["*Menuntut ilmu fardu bagi setiap Muslim*","Daripada *Anas bin Malik*, riwayat *Ibnu Majah*"]],["Adab Menuntut Ilmu",["*Ikhlas*, sentiasa *berdoa*, *sabar*","*Jaga masa*, bersopan santun","*Hormati guru*, jauhi dosa"]],["Kepentingan Adab",["Mudah *faham*","Ilmu *berkat*","*Disayangi* guru dan rakan","*Diangkat darjat* di sisi Allah"]],["Ingat!",["*Berilmu tanpa amal umpama pokok tidak berbuah*","Baca *doa belajar* sebelum belajar"]]],
+[["Pengertian Syukur",["*Berterima kasih* kepada Allah","Akui nikmat melalui *hati* dan *lidah*","Guna nikmat *mengikut kehendak-Nya*"]],["Konsep Syukur",["*Hati*: akui nikmat daripada Allah","*Lidah*: ucap *alhamdulillah*","*Anggota*: guna nikmat dengan betul"]],["Dalil",["Surah *Ibrahim 14:7*","Jika bersyukur, Allah *tambah nikmat*"]],["Cara Bersyukur",["*Allah*: solat fardu, sedekah, baca al-Quran","*Manusia*: bantu yang memerlukan, menghargai","*Alam*: jaga kebersihan, kurangkan *pencemaran*, pemuliharaan"]],["Kepentingan",["Diberi *kekuatan* dan *ketabahan*","Rajin *amal soleh*","Tidak lalai dengan *kemewahan*","Nikmat *digandakan*; elak *dengki*","*Qanaah*; tidak *membazir*"]]],
+[["Pengertian Sunnah",["Bersumberkan daripada *Nabi Muhammad*","*Ucapan*, *perbuatan*, *sifat* dan *akhlak*","Diberitakan oleh para *sahabat*"]],["Dalil",["Surah *Al-Hasyr 59:7*","*Apa yang diberi Rasul, terimalah; yang dilarang, tinggalkanlah*"]],["Sunnah Perkataan",["Ucapan Nabi: *suruhan, larangan, galakan*","cth: kelebihan *membaca al-Quran*","cth: jauhi sifat *sombong*"]],["Sunnah Perbuatan",["Perbuatan Nabi yang dilihat *sahabat*","*Utamakan anggota kanan* (Aisyah)","*Bersugi* apabila bangun (Huzaifah)","*Beri salam dahulu*, rendah diri (Anas)"]],["Kepentingan",["Bukti *cinta* kepada Rasulullah","Dapat *syafaat* baginda","Terhindar perkara *dimurkai*","*Peribadi mulia*, *istiqamah*"]]]
+);
+
+const AY={"1": {"t": "Surah Al-Kafirun (109)", "q": 1, "h": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "v": [["قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ", "Katakanlah (wahai Muhammad): Wahai orang-orang kafir!"], ["لَآ أَعْبُدُ مَا تَعْبُدُونَ", "Aku tidak akan menyembah apa yang kamu sembah."], ["وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ", "Dan kamu tidak mahu menyembah (Allah) yang aku sembah."], ["وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ", "Dan aku tidak akan beribadat secara kamu beribadat."], ["وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ", "Dan kamu pula tidak mahu beribadat secara aku beribadat."], ["لَكُمْ دِينُكُمْ وَلِىَ دِينِ", "Bagi kamu agama kamu, dan bagiku agamaku."]], "s": "Maksud ringkas setiap ayat"}, "2": {"t": "Surah Al-'Asr (103)", "q": 1, "h": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "v": [["وَٱلْعَصْرِ", "Demi masa!"], ["إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ", "Sesungguhnya manusia itu dalam kerugian,"], ["إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ", "Kecuali orang yang beriman dan beramal soleh, dan berpesan-pesan dengan kebenaran serta berpesan-pesan dengan kesabaran."]], "s": "Maksud ringkas setiap ayat"}, "3": {"t": "Hafaz: Surah Al-Kafirun", "q": 1, "h": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "v": [["قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ", "Katakanlah (wahai Muhammad): Wahai orang-orang kafir!"], ["لَآ أَعْبُدُ مَا تَعْبُدُونَ", "Aku tidak akan menyembah apa yang kamu sembah."], ["وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ", "Dan kamu tidak mahu menyembah (Allah) yang aku sembah."], ["وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ", "Dan aku tidak akan beribadat secara kamu beribadat."], ["وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ", "Dan kamu pula tidak mahu beribadat secara aku beribadat."], ["لَكُمْ دِينُكُمْ وَلِىَ دِينِ", "Bagi kamu agama kamu, dan bagiku agamaku."]], "s": "Perhatikan: ayat 3 dan ayat 5 sama bacaannya"}, "4": {"t": "Hafaz: Surah Al-'Asr", "q": 1, "h": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "v": [["وَٱلْعَصْرِ", "Demi masa!"], ["إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ", "Sesungguhnya manusia itu dalam kerugian,"], ["إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ", "Kecuali orang yang beriman dan beramal soleh, dan berpesan-pesan dengan kebenaran serta berpesan-pesan dengan kesabaran."]], "s": "Baca berulang kali supaya mudah ingat"}, "5": {"t": "Surah Al-Fatihah (1) dan maksudnya", "q": 1, "v": [["بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang."], ["ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", "Segala puji bagi Allah, Tuhan sekalian alam."], ["ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "Yang Maha Pemurah lagi Maha Penyayang."], ["مَٰلِكِ يَوْمِ ٱلدِّينِ", "Yang menguasai pemerintahan hari pembalasan (hari akhirat)."], ["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "Hanya Engkaulah yang kami sembah dan kepada Engkaulah sahaja kami memohon pertolongan."], ["ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", "Tunjukkanlah kami jalan yang lurus."], ["صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ", "Iaitu jalan orang-orang yang Engkau telah kurniakan nikmat kepada mereka, bukan jalan orang-orang yang Engkau murkai dan bukan pula jalan orang-orang yang sesat."]], "s": "Maksud mengikut buku teks"}, "6": {"t": "Contoh dalam Surah Az-Zalzalah dan Al-Humazah", "q": 1, "v": [["فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًۭا يَرَهُۥ", "Izhar halqi: ذَرَّةٍ خَيْرًا (tanwin + خ) · Az-Zalzalah 7"], ["ٱلَّذِى جَمَعَ مَالًۭا وَعَدَّدَهُۥ", "Idgham ma'al ghunnah: مَالًا وَعَدَّدَهُ (tanwin + و) · Al-Humazah 2"], ["وَيْلٌۭ لِّكُلِّ هُمَزَةٍۢ لُّمَزَةٍ", "Idgham bila ghunnah: وَيْلٌ لِّكُلِّ (tanwin + ل) · Al-Humazah 1"], ["كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ", "Iqlab: لَيُنۢبَذَنَّ (نْ + ب) · Al-Humazah 4"], ["يَوْمَئِذٍۢ تُحَدِّثُ أَخْبَارَهَا", "Ikhfa' haqiqi: يَوْمَئِذٍ تُحَدِّثُ (tanwin + ت) · Az-Zalzalah 4"]], "s": "Cari hukum nun sakinah dan tanwin"}, "7": {"t": "Hadis", "q": 0, "v": [["عَنِ ابْنِ عَبَّاسٍ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا وَيُوَقِّرْ كَبِيرَنَا", "Daripada Ibnu Abbas, Rasulullah bersabda: Bukan daripada golongan kami orang yang tidak mengasihi orang yang lebih muda dan tidak memuliakan orang yang lebih tua."]], "s": "Riwayat Abu Daud dan at-Tirmizi"}, "11": {"t": "Dalil naqli", "q": 1, "v": [["وَٱللَّهُ عَلِيمٌ حَكِيمٌۭ", "…dan (ingatlah) Allah Maha Mengetahui lagi Maha Bijaksana."]], "s": "Surah An-Nisa' (4:26)"}, "12": {"t": "Dalil naqli dan hadis", "q": 1, "v": [["يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ ءَامِنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ وَٱلْكِتَٰبِ ٱلَّذِى نَزَّلَ عَلَىٰ رَسُولِهِۦ وَٱلْكِتَٰبِ ٱلَّذِىٓ أَنزَلَ مِن قَبْلُ", "Wahai orang-orang yang beriman, tetaplah beriman kepada Allah dan Rasul-Nya, dan kepada kitab yang Allah turunkan kepada Rasul-Nya, serta kitab yang Allah turunkan sebelumnya. (An-Nisa' 4:136)"], ["اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ", "Bacalah al-Quran kerana pada hari kiamat al-Quran akan datang memberi syafaat kepada pembacanya. (Riwayat Muslim)"], ["وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا", "Dan Tuhanmu telah perintahkan supaya engkau tidak menyembah melainkan kepada-Nya semata-mata, dan hendaklah engkau berbuat baik kepada ibu bapa. (Al-Isra' 17:23, aktiviti tadabbur)"]], "s": ""}, "13": {"t": "Dalil dan lafaz niat", "q": 1, "v": [["وَإِن كُنتُمْ جُنُبًۭا فَٱطَّهَّرُوا۟", "Dan jika kamu berjunub (berhadas besar), maka bersucilah. (Al-Ma'idah 5:6)"], ["نَوَيْتُ رَفْعَ الْحَدَثِ الْأَكْبَرِ لِلَّهِ تَعَالَى", "Niat mandi wajib: Sahaja aku mengangkat hadas besar kerana Allah Taala."]], "s": ""}, "15": {"t": "Bacaan sujud sahwi", "q": 0, "v": [["سُبْحَانَ مَنْ لَا يَنَامُ وَلَا يَسْهُو", "Maha Suci Allah yang tidak tidur dan tidak lupa."]], "s": "Sujud sahwi menggantikan sunat ab'ad yang tertinggal"}, "16": {"t": "Wahyu pertama: Surah Al-'Alaq ayat 1-5", "q": 1, "v": [["ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ", "Bacalah dengan nama Tuhanmu yang menciptakan,"], ["خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ", "Dia menciptakan manusia daripada segumpal darah."], ["ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ", "Bacalah, dan Tuhanmu Yang Maha Pemurah,"], ["ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ", "Yang mengajar manusia melalui pena dan tulisan,"], ["عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ", "Dia mengajarkan manusia apa yang tidak diketahuinya."]], "s": "Diturunkan di Gua Hira', 17 Ramadan"}, "17": {"t": "Hadis", "q": 0, "v": [["بَلِّغُوا عَنِّي وَلَوْ آيَةً", "Sampaikan daripadaku walaupun sepotong ayat."]], "s": "Riwayat al-Bukhari"}, "19": {"t": "Hadis dan doa tidur", "q": 0, "v": [["إِذَا أَتَيْتَ مَضْجَعَكَ فَتَوَضَّأْ وُضُوءَكَ لِلصَّلَاةِ، ثُمَّ اضْطَجِعْ عَلَى شِقِّكَ الْأَيْمَنِ", "Apabila engkau hendak tidur, berwuduklah sebagaimana wuduk untuk solat, kemudian berbaringlah mengiring di sebelah kananmu. (Riwayat al-Bukhari dan Muslim)"], ["بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوتُ", "Doa sebelum tidur: Dengan nama-Mu ya Allah, aku hidup dan aku mati."], ["الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "Doa bangun tidur: Segala puji bagi Allah yang telah menghidupkan kami setelah mematikan kami dan kepada-Nya kami dibangkitkan."]], "s": ""}, "20": {"t": "Hadis dan doa belajar", "q": 0, "v": [["طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ", "Daripada Anas bin Malik: Menuntut ilmu adalah fardu bagi setiap orang Islam. (Riwayat Ibnu Majah)"], ["اللَّهُمَّ افْتَحْ عَلَيْنَا حِكْمَتَكَ وَانْشُرْ عَلَيْنَا مِنْ خَزَائِنِ رَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ", "Doa belajar: Ya Allah, bukakanlah kepada kami hikmah-Mu dan limpahkanlah kepada kami khazanah rahmat-Mu, wahai Yang Maha Pengasih."]], "s": ""}, "21": {"t": "Dalil naqli", "q": 1, "v": [["وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", "Dan ingatlah ketika Allah memberitahu: Demi sesungguhnya, jika kamu bersyukur, nescaya Aku akan tambah nikmat-Ku kepada kamu. (Ibrahim 14:7)"]], "s": ""}, "22": {"t": "Dalil naqli", "q": 1, "v": [["وَمَآ ءَاتَىٰكُمُ ٱلرَّسُولُ فَخُذُوهُ وَمَا نَهَىٰكُمْ عَنْهُ فَٱنتَهُوا۟", "Apa yang diberikan Rasul kepadamu, maka terimalah, dan apa yang dilarangnya, maka tinggalkanlah. (Al-Hasyr 59:7)"]], "s": ""}};
+const PH={"2": [["sunrise", "Matahari terbit: masa terus berjalan dan tidak akan kembali"]], "8": [["mosque", "Masjid Putra, Putrajaya"], ["farm", "Ladang teh, Cameron Highlands"]], "9": [["island", "Pulau Perhentian Kecil, Terengganu"]], "11": [["earth", "Bumi: ciptaan Allah Yang Maha Mengetahui lagi Maha Bijaksana"]], "21": [["forest", "Hutan hujan Taman Negara: jaga alam tanda bersyukur"]]};
+const CR={"mosque": ["Putra Mosque being reflected in the lake (crop)", "https://commons.wikimedia.org/wiki/File:Putra_Mosque_being_reflected_in_the_lake_(crop).jpg", "CC BY-SA 4.0", "Azuladnan"], "farm": ["Cameron Bharat Tea Plantation, Cameron Highlands, Malaysia", "https://commons.wikimedia.org/wiki/File:Cameron_Bharat_Tea_Plantation,_Cameron_Highlands,_Malaysia,_20250829_1535_4120.jpg", "CC BY 4.0", "Jakub Hałun"], "island": ["Perhentian Kecil Island, Malaysia, Tropical lagoon", "https://commons.wikimedia.org/wiki/File:Perhentian_Kecil_Island,_Malaysia,_Tropical_lagoon.jpg", "CC BY 4.0", "Vyacheslav Argenberg"], "earth": ["Earth Eastern Hemisphere", "https://commons.wikimedia.org/wiki/File:Earth_Eastern_Hemisphere.jpg", "Domain awam", "NASA"], "forest": ["Taman Negara, Malaysia, Tropical rainforest", "https://commons.wikimedia.org/wiki/File:Taman_Negara,_Malaysia,_Tropical_rainforest.jpg", "CC BY 4.0", "Vyacheslav Argenberg"], "sunrise": ["Sunrise at Viru bog", "https://commons.wikimedia.org/wiki/File:Sunrise_at_viru_bog.jpg", "CC BY-SA 3.0", "Abrget47j"]};
+
+// ---------- DOODLE LIBRARY ----------
+const ae=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IC={
+book:'<path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/>',
+mosque:'<path d="M5 20v-7a7 7 0 0 1 14 0v7z M12 6V3 M2 20h20 M10 20v-4a2 2 0 0 1 4 0v4"/>',
+moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
+bulb:'<path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c1 1 1.5 2 1.5 3.5h5c0-1.5.5-2.5 1.5-3.5A6 6 0 0 0 12 3z"/>',
+scale:'<path d="M12 3v17 M7 21h10 M4 7h16 M4 7l-2.5 6a2.5 2.5 0 0 0 5 0z M20 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+list:'<path d="M9 6h11 M9 12h11 M9 18h11 M4 6h.01 M4 12h.01 M4 18h.01"/>',
+flag:'<path d="M5 21V4 M5 4h12l-2 4 2 4H5"/>',
+scroll:'<path d="M7 4h11a2 2 0 0 1 2 2v1h-4 M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7 M9 10h6 M9 14h6"/>',
+search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+warn:'<path d="M12 3l10 18H2z M12 10v4 M12 17h.01"/>',
+person:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+people:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0 M14 20a4.5 4.5 0 0 1 8 0"/>',
+hand:'<path d="M7 12V6a1.5 1.5 0 0 1 3 0v4 M10 10V4.5a1.5 1.5 0 0 1 3 0V10 M13 10V5.5a1.5 1.5 0 0 1 3 0V12 M16 12V8.5a1.5 1.5 0 0 1 3 0V14c0 4-3 7-7 7s-6-2-7-5l-2-4a1.5 1.5 0 0 1 2.5-1.5L7 13"/>',
+shapes:'<circle cx="7" cy="7" r="4"/><rect x="13" y="13" width="8" height="8" rx="1"/><path d="M17 3l4 7h-8z M3 21l4-7 4 7z"/>',
+drop:'<path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+speech:'<path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12h5"/>',
+check:'<path d="M4 12l5 5L20 6"/>',
+house:'<path d="M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-5h4v5"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/>',
+pencil:'<path d="M4 20l4-1L19 8l-3-3L5 16z M14 7l3 3"/>',
+ear:'<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0 M10 9a2 2 0 0 1 4 0"/>',
+kaaba:'<path d="M4 8l8-4 8 4v10l-8 4-8-4z M4 8l8 4 8-4 M12 12v10 M4 11l8 4 8-4"/>',
+bow:'<path d="M6 3c8 4 8 14 0 18 M6 3v18 M3 12h18 M18 9l3 3-3 3"/>',
+wave:'<path d="M2 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0 M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+horse:'<path d="M6 20V11a6 6 0 0 1 12 0v9 M4 20h4 M16 20h4 M8 12h.01 M16 12h.01"/>',
+board:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4 M7 8h6 M7 11h9"/>',
+mega:'<path d="M3 10v4h4l8 5V5L7 10z M18 9a4 4 0 0 1 0 6"/>',
+plate:'<path d="M3 15h18 M5 15a7 7 0 0 1 14 0 M12 8V6 M10 19h4"/>',
+coin:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>',
+lips:'<path d="M3 12c4-5 14-5 18 0-4 5-14 5-18 0z M3 12h18"/>',
+shake:'<path d="M2 11l5-4 4 3 M22 11l-5-4-4 3 M8 13l3 3 M13 13l2 2 M11 6l1 3-1 2"/>',
+box:'<path d="M3 8l9-4 9 4v9l-9 4-9-4z M3 8l9 4 9-4 M12 12v9"/>',
+repeat:'<path d="M17 2l3 3-3 3 M4 11V9a4 4 0 0 1 4-4h12 M7 22l-3-3 3-3 M20 13v2a4 4 0 0 1-4 4H4"/>',
+chair:'<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3 M2 11h20v6H2z M4 17v3 M20 17v3"/>',
+note:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6 M9 12h6 M9 16l2 2 4-4"/>',
+telescope:'<path d="M3 12l14-6 2 4-14 6z M10 13l-3 8 M12 13l3 8 M17 6l2-1 2 4-2 1"/>',
+tamar:'<ellipse cx="12" cy="13" rx="5" ry="8" transform="rotate(25 12 13)"/><path d="M14 5c1-2 3-2 4-1"/>',
+gift:'<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18 M12 9v11 M12 9c-2-4-6-3-5 0 M12 9c2-4 6-3 5 0"/>'
+};
+const ic=(n,x,y,s=1,c=0)=>`<g transform="translate(${x} ${y}) scale(${s})" class="s${c}" fill="none" stroke-width="${(2/s+1)/2*1.2}" stroke-linecap="round" stroke-linejoin="round">${IC[n]||IC.pencil}</g>`;
+const T=(x,y,s,o={})=>{const ls=String(s).split("|"),sz=o.s||15,dy=sz*1.2;return `<text x="${x}" y="${y}" class="${o.ar?"ar":"hw"}${o.c!=null?" t"+o.c:""}" font-size="${sz}" text-anchor="${o.a||"middle"}"${o.w?' font-weight="700"':""}${o.ar?' direction="rtl"':""}>${ls.map((l,i)=>`<tspan x="${x}" dy="${i?dy:0}">${ae(l)}</tspan>`).join("")}</text>`};
+const R=(x,y,w,h,c=0,rx=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="s${c} f${c}" stroke-width="2.2" filter="url(#rgh)"/>`;
+const CI=(x,y,r,c=0)=>`<circle cx="${x}" cy="${y}" r="${r}" class="s${c} f${c}" stroke-width="2.2" filter="url(#rgh)"/>`;
+const AR=(x1,y1,x2,y2,c="k")=>{const a=Math.atan2(y2-y1,x2-x1),h=9,p=(d)=>`${x2-h*Math.cos(a+d)} ${y2-h*Math.sin(a+d)}`;return `<path d="M${x1} ${y1} L${x2} ${y2} M${p(.5)} L${x2} ${y2} L${p(-.5)}" class="${c==="k"?"ink":"s"+c}" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`};
+const SV=(h,b,lab)=>`<svg viewBox="0 0 360 ${h}" class="dzs" role="img" aria-label="${ae(lab)}">${b}</svg>`;
+function chips(arr,y,c=1,o={}){const n=arr.length,g=8,w=(344-g*(n-1))/n;return arr.map((t,i)=>{const x=8+i*(w+g);return R(x,y,w,o.h||32,(o.cyc?i:c)%6,16)+T(x+w/2,y+(o.h||32)/2+5,t,{s:o.s||13.5,ar:o.ar,w:1})}).join("")}
+function banner(y,t,icn,c=3,h=38){return R(10,y,340,h,c,18)+(icn?ic(icn,22,y+h/2-11,1,c):"")+T(icn?196:180,y+h/2+5,t,{s:14.5,w:1})}
+function qcard(ar,b3,lab,ch,ch2){const book=`<path d="M18 36 Q52 22 88 36 V116 Q52 102 18 116 Z" class="s0 f0" stroke-width="2.4" filter="url(#rgh)"/><path d="M92 36 Q128 22 162 36 V116 Q128 102 92 116 Z" class="s0 f0" stroke-width="2.4" filter="url(#rgh)"/><path d="M90 36v82" class="ink" stroke-width="2"/>`+T(53,82,"سورة",{ar:1,s:22})+T(127,82,ar,{ar:1,s:20,w:1});
+  const bs=b3.map((t,i)=>R(180,24+i*36,166,30,[1,2,3][i])+T(263,44+i*36,t,{s:14.5,w:1})).join("");
+  return SV(ch2?226:184,book+bs+T(180,148,lab,{s:14})+chips(ch,156,4,{cyc:0})+(ch2||""),"Info surah")}
+function flow(items,lab){const pos=[60,180,300],rows=Math.ceil(items.length/3);let b="";
+  items.forEach((it,i)=>{const r=Math.floor(i/3),k=i%3,cx=r%2?pos[2-k]:pos[k],cy=40+r*128;
+    b+=CI(cx,cy,27,i)+ic(it[0],cx-16,cy-16,1.35,i)+T(cx,cy+46,it[1],{s:15,w:1})+T(cx,cy+63,it[2]||"",{s:12.5});
+    if(i<items.length-1){const r2=Math.floor((i+1)/3),k2=(i+1)%3,nx=r2%2?pos[2-k2]:pos[k2],ny=40+r2*128;
+      b+=r2===r?AR(cx+(nx>cx?32:-32),cy,nx+(nx>cx?-34:34),ny):AR(cx,cy+74,nx,ny-32)}});
+  return SV(rows*128+12,b,lab)}
+function tl(items,lab){let b=`<path d="M48 20 V${items.length*62}" class="ink" stroke-width="2.6" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+  items.forEach((it,i)=>{const y=34+i*62;b+=CI(48,y,21,i)+T(48,y+5,it[0],{s:it[0].length>3?11.5:15,w:1})+R(80,y-24,268,50,i,14)+T(92,y-4,it[1],{a:"start",s:14,w:0})});
+  return SV(items.length*62+14,b,lab)}
+function cards(items,cols,lab,extra="",eh=0){const g=10,w=(340-g*(cols-1))/cols,h=items[0].h||104,rows=Math.ceil(items.length/cols);let b="";
+  items.forEach((it,i)=>{const x=10+(i%cols)*(w+g),y=8+Math.floor(i/cols)*(h+g),c=it.c??i;b+=R(x,y,w,h,c%6,14);
+    if(it.ic)b+=ic(it.ic,x+w/2-17,y+10,1.45,c%6);else b+=T(x+w/2,y+(it.gy||46),it.g,{ar:!it.lat,s:it.gs||34,c:c%6,w:1});
+    b+=T(x+w/2,y+(it.ty||70),it.t,{s:it.ts||14.5,w:1});if(it.s)b+=T(x+w/2,y+(it.sy||90),it.s,{s:it.ss||13,ar:it.sa})});
+  const H=8+rows*(h+g);return SV(H+eh,b+(typeof extra==="function"?extra(H):extra),lab)}
+function cmp(L,Rt,ban,lab){const box=(o,x,c)=>{const h=58+o.l.length*19;return R(x,8,165,h,c,14)+ic(o.ic,x+14,18,1.2,c)+T(x+96,38,o.t,{s:17,w:1,c})+T(x+82.5,70,o.l.join("|"),{s:14})};
+  const h=66+Math.max(L.l.length,Rt.l.length)*19;return SV(h+(ban?56:6),box(L,10,L.c??0)+box(Rt,185,Rt.c??1)+(ban?banner(h+8,ban[0],ban[1],ban[2]??3):""),lab)}
+function person(cx,top,s=1,c=5){return `<g class="s${c}" fill="none" stroke-width="2.2" stroke-linecap="round" transform="translate(${cx} ${top}) scale(${s})"><circle cx="0" cy="10" r="9"/><path d="M0 19v26 M-14 30l14-6 14 6 M0 45l-10 18 M0 45l10 18"/></g>`}
+
+const ART=[
+// 1 Al-Kafirun
+()=>({cap:"Surah Al-Kafirun sekali imbas",svg:qcard("الكافرون",["Surah ke-109","Makkiyyah (Makkah)","6 ayat"],"Cara membaca dengan betul",["Talaqqi","Kadar mad","Lancar","Bertajwid"])}),
+// 2 Al-'Asr
+()=>({cap:"Siapakah yang tidak rugi?",svg:qcard("العصر",["Surah ke-103","Makkiyyah (Makkah)","3 ayat"],"Manusia rugi, KECUALI yang…",["Beriman","Amal soleh","Kebenaran","Kesabaran"])}),
+// 3 Hafazan Al-Kafirun
+()=>({cap:"Langkah menghafaz Surah Al-Kafirun",svg:flow([["search","Perhati","dan baca"],["book","Baca","dengan teliti"],["repeat","Hafaz","cari persamaan"],["ear","Tasmi'","guru & keluarga"],["moon","Amalkan","solat & sebelum tidur"]],"Langkah hafazan")}),
+// 4 Hafazan Al-'Asr
+()=>({cap:"Hafaz, ulang, amalkan!",svg:flow([["repeat","Ulang","baca berulang kali"],["lips","Sebut","ح خ ر ص"],["people","Tasmi'","rakan & guru"],["note","Rakam","video bacaan"],["clock","Amalkan","akhir majlis"]],"Langkah hafazan")}),
+// 5 Al-Fatihah
+()=>({cap:"Tiga isi kandungan Surah Al-Fatihah",svg:cards([{ic:"star",t:"Pujian",s:"kepada Allah"},{ic:"heart",t:"Ikrar tauhid",s:"hanya Allah disembah"},{ic:"flag",t:"Doa hidayah",s:"jalan yang lurus"}],3,"Isi kandungan",H=>banner(H+4,"Rukun solat · dibaca 17 kali sehari semalam","moon",3),50)}),
+// 6 Nun sakinah
+()=>({cap:"Nun sakinah (نْ) atau tanwin bertemu huruf…",svg:cards([{g:"ء ه ع ح غ خ",gs:22,t:"Izhar halqi",s:"jelas, tiada dengung"},{g:"ي ن م و",gs:26,t:"Idgham ma'al ghunnah",s:"masuk + dengung"},{g:"ل ر",gs:28,t:"Idgham bila ghunnah",s:"masuk, tiada dengung"},{g:"ب",gs:30,t:"Iqlab",s:"nun jadi mim + dengung"},{g:"15 huruf",lat:1,gs:20,t:"Ikhfa' haqiqi",s:"samar + dengung"},{g:"نْ  ـٌ ـٍ ـً",gs:24,t:"Nun sakinah",s:"dan tanwin"}],2,"Hukum nun sakinah dan tanwin")}),
+// 7 Hadis
+()=>({cap:"Kasih yang muda, hormat yang tua",svg:cmp({ic:"heart",t:"Yang muda",l:["dikasihi","nasihat dengan baik","nada yang mesra","beri contoh teladan"]},{ic:"person",t:"Yang tua",c:2,l:["dihormati","dahulukan mereka","taat & minta nasihat","panggilan terhormat"]},["Hidup berkat & diredai Allah","star",3],"Adab")}),
+// 8 Awalan
+()=>({cap:"Imbuhan awalan dalam tulisan Jawi",svg:cards([{g:"برسام",t:"ber + sama",s:"tambah بر"},{g:"ترسڽوم",t:"ter + senyum",s:"tambah تر"},{g:"مڠيکوت",t:"meng + ikut",s:"ا digugurkan"},{g:"منولوڠ",t:"me + tolong",s:"ت digugurkan"},{g:"سأورڠ",t:"se + orang",s:"tambah hamzah"},{g:"دأيسي",t:"di + isi",s:"tambah hamzah"}],3,"Imbuhan awalan")}),
+// 9 Akhiran
+()=>({cap:"Imbuhan akhiran: ان · ن · ءن",svg:cards([{g:"توجوان",t:"tujuan",s:"توجو + ان",sa:1},{g:"ماکنن",t:"makanan",s:"ماکن + ن",sa:1},{g:"اوجين",t:"ujian",s:"اوجي + ن",sa:1},{g:"باچاءن",t:"bacaan",s:"باچ + ءن",sa:1},{g:"چيڤتاءن",t:"ciptaan",s:"چيڤتا + ءن",sa:1},{g:"لاوتن",t:"lautan",s:"لاوت + ن",sa:1}],3,"Imbuhan akhiran")}),
+// 10 Apitan
+()=>{const rows=[["مڠ","ڬونا","کن","مڠڬوناکن"],["ڤن","چيڤتا","ءن","ڤنچيڤتاءن"],["د","ڤڠاروه","ي","دڤڠاروهي"]];let b=T(180,20,"awalan + kata dasar + akhiran = apitan",{s:15,w:1});
+  rows.forEach((r,i)=>{const y=34+i*50;b+=R(286,y,62,38,0,12)+T(317,y+26,r[0],{ar:1,s:20,w:1,c:0})+T(276,y+25,"+",{s:20,w:1})+R(170,y,96,38,2,12)+T(218,y+26,r[1],{ar:1,s:20,w:1,c:2})+T(160,y+25,"+",{s:20,w:1})+R(96,y,54,38,1,12)+T(123,y+26,r[2],{ar:1,s:20,w:1,c:1})+T(84,y+25,"=",{s:20,w:1})+T(42,y+26,r[3],{ar:1,s:15,w:1})});
+  b+=banner(190,"Gabungan awalan + akhiran dalam satu perkataan","pencil",3);
+  return {cap:"Imbuhan apitan: gabungan awalan dan akhiran (baca dari kanan)",svg:SV(236,b,"Imbuhan apitan")}},
+// 11 Al-'Alim Al-Hakim
+()=>({cap:"Bukti kebijaksanaan Allah pada gigi kita",svg:cards([{g:"العليم",gs:30,t:"Al-'Alim",s:"Maha Mengetahui"},{g:"الحكيم",gs:30,t:"Al-Hakim",s:"Maha Bijaksana"}],2,"Nama Allah",H=>chips(["Kacip: memotong","Taring: menyiat","Geraham: mengisar"],H+4,4,{cyc:1,s:12.5,h:34}),44)}),
+// 12 Kitab
+()=>({cap:"Empat kitab Allah dan rasul yang menerimanya",svg:tl([["1","Taurat: Nabi Musa"],["2","Zabur: Nabi Daud"],["3","Injil: Nabi Isa"],["4","Al-Quran: Nabi Muhammad (terakhir)"],["✦","Suhuf: Nabi Ibrahim & Nabi Musa"]],"Kitab Allah")}),
+// 13 Hadas
+()=>({cap:"Dua jenis hadas dan cara bersuci",svg:cmp({ic:"drop",t:"Hadas kecil",l:["cara bersuci:","berwuduk","cth: tidur, buang air"]},{ic:"drop",t:"Hadas besar",c:2,l:["cara bersuci:","mandi wajib","cth: haid, nifas"]},["Rukun mandi: niat + ratakan air","check",3],"Hadas")}),
+// 14 Solat
+()=>({cap:"Antara perkara yang membatalkan solat",svg:cards([{ic:"plate",t:"Makan, minum"},{ic:"speech",t:"Bercakap",s:"dengan sengaja"},{ic:"repeat",t:"Gerak 3 kali",s:"berturut-turut"},{ic:"kaaba",t:"Berpaling dada",s:"dari kiblat"},{ic:"drop",t:"Berhadas",s:"atau kena najis"},{ic:"shield",t:"Terbuka aurat"}],3,"Membatalkan solat")}),
+// 15 Ab'ad hai'at
+()=>({cap:"Sunat ab'ad lawan sunat hai'at",svg:cmp({ic:"star",t:"Ab'ad",l:["amat dituntut","tinggal: sujud sahwi","cth: doa qunut,","tahiyat awal"]},{ic:"list",t:"Hai'at",c:2,l:["dituntut","tinggal: tiada sujud","cth: doa iftitah,","tasbih rukuk"]},["Solat sempurna, ibadah diterima","bow",3],"Sunat dalam solat")}),
+// 16 Wahyu
+()=>({cap:"Peristiwa wahyu pertama",svg:tl([["1","17 Ramadan, Nabi berusia 40 tahun"],["2","Gua Hira' di Jabal an-Nur (640 m)"],["3","Jibril: Iqra'! (Bacalah) 3 kali"],["4","Diajar Surah Al-'Alaq ayat 1-5"],["5","Khadijah menenangkan baginda"]],"Wahyu pertama")}),
+// 17 Tabligh
+()=>({cap:"Cara Nabi Muhammad berdakwah",svg:flow([["people","Rahsia","orang yang rapat"],["mega","Bukit Safa","seruan terbuka"],["warn","Taif","dibaling batu, sabar"],["scroll","Surat","kepada raja-raja"]],"Dakwah Nabi")}),
+// 18 Makkah
+()=>({cap:"Masyarakat jahiliah lawan akhlak Nabi",svg:cmp({ic:"warn",t:"Jahiliah",c:1,l:["sembah berhala","khurafat","arak & judi","berpuak, bergaduh"]},{ic:"star",t:"Akhlak Nabi",c:0,l:["amanah & benar","adil (Hajarul Aswad)","sabar & tabah","bijak merancang"]},["Teladani akhlak Nabi","heart",3],"Masyarakat Makkah")}),
+// 19 Tidur
+()=>({cap:"Adab sebelum tidur dan selepas bangun",svg:cmp({ic:"moon",t:"Sebelum",c:4,l:["berwuduk","kibas tempat tidur","baca doa & 3 Qul","mengiring ke kanan"]},{ic:"sun",t:"Bangun",c:3,l:["baca doa bangun","kemas tempat tidur","basuh muka","bersugi"]},["Qailulah: 10-30 minit sebelum Zohor","clock",5],"Adab tidur")}),
+// 20 Ilmu
+()=>({cap:"Fardu ain lawan fardu kifayah",svg:cmp({ic:"person",t:"Fardu ain",l:["wajib setiap Muslim","cth: ilmu","solat fardu"]},{ic:"people",t:"Fardu kifayah",c:2,l:["wajib sebahagian","cth: ilmu","solat jenazah"]},["Ilmu tanpa amal: pokok tak berbuah","book",3],"Ilmu")}),
+// 21 Syukur
+()=>({cap:"Tiga cara bersyukur",svg:cards([{ic:"heart",t:"Hati",s:"akui nikmat Allah"},{ic:"speech",t:"Lidah",s:"alhamdulillah"},{ic:"hand",t:"Anggota",s:"guna nikmat betul"}],3,"Konsep syukur",H=>banner(H+4,"Bersyukur, Allah tambah nikmat (14:7)","gift",3),50)}),
+// 22 Sunnah
+()=>({cap:"Dua bentuk sunnah",svg:cmp({ic:"speech",t:"Perkataan",l:["ucapan Nabi","suruhan, larangan,","galakan","cth: baca al-Quran"]},{ic:"hand",t:"Perbuatan",c:2,l:["perbuatan Nabi","dilihat sahabat","cth: utamakan","anggota kanan"]},["Amal sunnah, akhlak mulia","heart",3],"Sunnah")})
+];
+
+const BIC=[["ayat","book"],["surah","book"],["hafaz","repeat"],["tasmi","ear"],["tip","bulb"],["izhar","lips"],["idgham","lips"],["iqlab","lips"],["ikhfa","lips"],["imbuhan","pencil"],["awalan","pencil"],["akhiran","pencil"],["apitan","pencil"],["contoh","flag"],["tambah","pencil"],["batik","star"],["melancong","flag"],["nama","star"],["bukti","search"],["ilmu allah","bulb"],["kitab","book"],["suhuf","scroll"],["pembahagian","shapes"],["sebab","search"],["larangan","warn"],["membatalkan","warn"],["rukun","list"],["ab'ad","star"],["hai'at","list"],["sahwi","bow"],["gua","search"],["peristiwa","scroll"],["selepas wahyu","people"],["tabligh","mega"],["dakwah","mega"],["cabaran","warn"],["jahiliah","warn"],["kepercayaan","warn"],["sebelum menjadi","person"],["tentangan","shield"],["sebelum tidur","moon"],["selepas bangun","sun"],["qailulah","clock"],["berkualiti","heart"],["fardu ain","person"],["fardu kifayah","people"],["ingat","bulb"],["konsep","shapes"],["syukur","heart"],["sunnah","heart"],["perkataan","speech"],["perbuatan","hand"],["kesan","check"],["rumusan","check"],["dalil","book"],["hukum","scale"],["kepentingan","heart"],["kelebihan","heart"],["nilai","star"],["pengertian","bulb"],["maksud","bulb"],["cara","list"],["langkah","list"],["kaedah","repeat"],["contoh","flag"],["tanda","flag"],["kisah","scroll"],["sejarah","scroll"],["latar","scroll"],["isi","scroll"],["sebab","search"],["faktor","search"],["kesan","warn"],["membatal","warn"],["tentangan","warn"],["teladan","person"],["iktibar","person"],["akhlak","person"],["adab","hand"],["jenis","shapes"],["sunat","moon"],["surah","book"],["tip","bulb"],["amalan","check"],["rekod","note"],["tindakan","shield"],["bukti","check"],["hak","house"],["jiran","house"],["tetamu","house"],["jawapan","speech"],["azan","mosque"],["iqamah","mosque"],["ingat","bulb"],["rukun","list"],["syarat","list"],["aqabah","people"],["peranan","mega"],["guru","board"],["riadah","star"],["tasmi","ear"],["huruf","pencil"],["hamzah","pencil"],["tradisi","pencil"],["ejaan","pencil"],["haji","kaaba"],["ibadah","kaaba"],["kompleks","telescope"],["muzium","search"],["dakwah","mega"],["usahawan","coin"],["nabi","person"],["rasul","mega"],["kufur","warn"],["nifaq","warn"],["munafik","warn"],["najis","drop"],["mukhaffafah","drop"],["mutawassitah","drop"],["mughallazah","drop"],["bersuci","drop"],["puasa","moon"],["aurat","shield"],["berpakaian","hand"],["fatanah","bulb"],["hijrah","flag"],["qalqalah","wave"],["sughra","wave"],["kubra","wave"],["mim","lips"],["ikhfa","lips"],["idgham","lips"],["izhar","lips"],["suruh","flag"],["pilihan","flag"],["fungsi","bulb"],["al-'azim","star"],["al-hamid","star"],["qarun","scroll"],["program","note"],["usaha","star"]];
+const bic=t=>{const s=t.toLowerCase();const m=BIC.find(([k])=>s.includes(k));return m?m[1]:"pencil"};
+const icoSvg=n=>`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const TJ={1:"Bidang 1: Al-Quran",2:"Bidang 2: Hadis",3:"Bidang 3: Jawi",4:"Bidang 4: Akidah",5:"Bidang 5: Ibadah",6:"Bidang 6: Sirah",7:"Bidang 7: Adab"};
+const fx=t=>{const s=String(t);if(/[\u0670\u0671\u06D6-\u06ED]/.test(s)&&/^[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\s۞ۖۗۚ،:()0-9]+$/.test(s))return `<span class="qr">${esc(s)}</span>`;return esc(s).replace(/([\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF][\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\u064B-\u0670\s،+…]*[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\u064B-\u0670]|[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF])/g,'<span class="arx">$1</span>')};
+const MMC=["#0b6e45","#c0392b","#1c5fa6","#b7791f","#7b3fa0","#0f7c86"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return JSON.parse(localStorage.getItem("pi3:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("pi3:"+k,k==="theme"?v:JSON.stringify(v))}catch(e){}}};
+const GOOD=["Tepat sekali!","Betul!","Hebat!","Bagus!","Pandai!","Masya-Allah, betul!"],BAD=["Belum tepat.","Hampir!","Cuba ingat semula.","Tidak mengapa, teruskan!"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const thm=$("thm");
+function setTheme(t){document.documentElement.dataset.theme=t;thm.textContent=t==="dark"?"Mod cerah":"Mod gelap";store.set("theme",t);if(mode==="map"&&!$("unit").hidden)drawLines()}
+thm.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+try{thm.textContent=document.documentElement.dataset.theme==="dark"?"Mod cerah":"Mod gelap"}catch(e){}
+function home(){
+  $("home").hidden=false;$("unit").hidden=true;$("homeBtn").hidden=true;
+  $("hTitle").textContent="Ulang Kaji Pendidikan Islam Tahun 3";$("hSub").textContent="Kuiz, kad imbas, latihan dan peta minda bagi setiap unit buku teks";
+  let h="",last=0;
+  U.forEach((u,i)=>{
+    if(u.t!==last){if(last)h+="</div>";h+=`<h2 class="tj">${TJ[u.t]}</h2><div class="grid">`;last=u.t}
+    const b=store.get("best"+(i+1));
+    h+=`<button class="u" data-u="${i+1}"><div class="num">${i+1}</div><div><h3>${esc(u.n)}</h3><small>${u.q.length} soalan${b!=null?` · <span class="best">Terbaik ${b}/${u.q.length}</span>`:""}</small></div></button>`;
+  });
+  $("units").innerHTML=h+"</div>";
+  window.scrollTo(0,0);
+}
+$("units").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(b)location.hash="unit-"+b.dataset.u});
+$("homeBtn").addEventListener("click",()=>{location.hash=""; if(!location.hash)route()});
+$("mixBtn").addEventListener("click",()=>{location.hash="campuran"});
+
+let S=null,mode="quiz";
+function openSet(key){
+  let qs,title,sub;
+  if(key==="mix"){qs=shuf(U.flatMap((u,i)=>u.q.map(q=>({q,u:i+1})))).slice(0,20);title="Kuiz Campuran";sub="20 soalan rawak daripada Unit 1 hingga "+U.length}
+  else{const u=U[key-1];qs=u.q.map(q=>({q,u:key}));title=`Unit ${key}: ${u.n}`;sub=TJ[u.t]}
+  S={key,all:qs};
+  $("home").hidden=true;$("unit").hidden=false;$("homeBtn").hidden=false;
+  $("hTitle").textContent=title;$("hSub").textContent=sub;
+  ["tMap","tPrac","tKbat"].forEach(t=>$(t).hidden=key==="mix");if(key==="mix"&&!["quiz","flash"].includes(mode))mode="quiz";
+  setMode(mode);window.scrollTo(0,0);
+}
+function setMode(m){
+  mode=m;$("tQuiz").setAttribute("aria-selected",m==="quiz");$("tFlash").setAttribute("aria-selected",m==="flash");$("tMap").setAttribute("aria-selected",m==="map");$("tPrac").setAttribute("aria-selected",m==="prac");$("tKbat").setAttribute("aria-selected",m==="kbat");
+  if(ro){ro.disconnect();ro=null}
+  ({quiz:startQuiz,flash:startFlash,map:drawMap,prac:()=>drawPrac(),kbat:drawKbat})[m]();
+}
+$("tQuiz").addEventListener("click",()=>setMode("quiz"));
+$("tFlash").addEventListener("click",()=>setMode("flash"));
+$("tMap").addEventListener("click",()=>setMode("map"));
+$("tPrac").addEventListener("click",()=>setMode("prac"));
+$("tKbat").addEventListener("click",()=>setMode("kbat"));
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+let PS="b";
+function drawPrac(sub){
+  if(sub)PS=sub;
+  const lab={b:"Isi tempat kosong",o:"Susun mengikut urutan",p:"Padankan"};
+  $("stage").innerHTML=`<div class="seg">${Object.keys(lab).map(k=>`<button data-s="${k}" aria-pressed="${k===PS}">${lab[k]}</button>`).join("")}</div><div id="ps"></div>`;
+  $("stage").querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)drawPrac(b.dataset.s)});
+  ({b:drawBlanks,o:drawOrder,p:drawMatch})[PS]();
+}
+function drawBlanks(){
+  const d=shuf(X[S.key-1].b),bank=shuf(d.map(x=>x[1].split("|")[0]));let last=null;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Taip jawapan, atau ketik ruang kosong kemudian ketik perkataan dalam bank kata.</p>
+  <div class="bank">${bank.map(w=>`<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+  ${d.map((x,i)=>{const [a,b]=x[0].split("___");return `<p class="sent">${fx(a)}<input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jawapan ${i+1}">${fx(b)}</p>`}).join("")}
+  <div id="bres"></div><div class="row"><button class="btn" id="bchk">Semak jawapan</button><button class="btn alt" id="bnew">Ulang</button></div></div>`;
+  const ins=[...$("ps").querySelectorAll(".sent input")];
+  ins.forEach(n=>n.addEventListener("focus",()=>last=n));
+  $("ps").querySelector(".bank").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;
+    const t=last&&!last.disabled?last:ins.find(n=>!n.value&&!n.disabled);if(!t)return;t.value=c.dataset.w;c.classList.add("used");
+    const nx=ins.find(n=>!n.value&&!n.disabled);last=nx||t;if(nx)nx.focus({preventScroll:true})});
+  $("bchk").addEventListener("click",()=>{let ok=0;ins.forEach(n=>{const x=d[+n.dataset.i],v=norm(n.value),good=!!v&&x[1].split("|").map(norm).includes(v);
+    n.classList.toggle("ok",good);n.classList.toggle("no",!good);n.nextElementSibling?.classList.contains("fix")&&n.nextElementSibling.remove();
+    if(good)ok++;else n.insertAdjacentHTML("afterend",`<span class="fix">✓ ${esc(x[1].split("|")[0])}</span>`)});
+    $("bres").innerHTML=`<div class="fb"><strong>${ok}/${d.length} betul</strong>${ok===d.length?"Cemerlang! Semua tepat.":"Lihat jawapan hijau di sebelah ruang yang salah, kemudian tekan Ulang."}</div>`});
+  $("bnew").addEventListener("click",drawBlanks);
+}
+function drawOrder(){
+  const sets=X[S.key-1].o;
+  $("ps").innerHTML=sets.map((s,i)=>`<div class="card ord" data-o="${i}"><h3>${esc(s[0])}</h3><div class="pool">${shuf(s[1].map((t,j)=>({t,j}))).map(x=>`<button class="it" data-j="${x.j}"><span>${fx(x.t)}</span></button>`).join("")}</div><div class="ans"></div><div class="res"></div><div class="row"><button class="btn chk" disabled>Semak</button><button class="btn alt rst">Ulang</button></div></div>`).join("");
+  $("ps").querySelectorAll(".ord").forEach(c=>{
+    const pool=c.querySelector(".pool"),ans=c.querySelector(".ans"),chk=c.querySelector(".chk"),items=sets[+c.dataset.o][1];let done=false;
+    const upd=()=>{chk.disabled=pool.children.length>0||done};
+    pool.addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||done)return;ans.appendChild(b);upd()});
+    ans.addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||done)return;pool.appendChild(b);upd()});
+    chk.addEventListener("click",()=>{done=true;let ok=0;[...ans.children].forEach((b,k)=>{const g=+b.dataset.j===k;b.classList.add(g?"ok":"no");if(g)ok++});upd();
+      c.querySelector(".res").innerHTML=`<div class="fb"><strong>${ok===items.length?"Tepat sekali! Urutan betul.":ok+"/"+items.length+" di tempat yang betul"}</strong>${ok===items.length?"":"Urutan betul: "+items.map((t,k)=>(k+1)+". "+fx(t)).join(" → ")}</div>`});
+    c.querySelector(".rst").addEventListener("click",drawOrder);
+  });
+}
+function drawMatch(){
+  const d=X[S.key-1].p,L=shuf(d.map((x,i)=>i)),Rr=shuf(d.map((x,i)=>i));let sel=null,miss=0,got=0;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Ketik satu item di kiri, kemudian padankan dengan item di kanan.</p><div class="mt"><div class="col" id="ml">${L.map(i=>`<button class="it" data-i="${i}"><span>${fx(d[i][0])}</span></button>`).join("")}</div><div class="col" id="mr">${Rr.map(i=>`<button class="it" data-i="${i}"><span>${fx(d[i][1])}</span></button>`).join("")}</div></div><div id="mres"></div><div class="row"><button class="btn alt" id="mnew">Ulang</button></div></div>`;
+  $("ml").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;$("ml").querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b});
+  $("mr").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;
+    if(!sel){b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);return}
+    if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok");x.disabled=true});sel=null;got++;
+      if(got===d.length)$("mres").innerHTML=`<div class="fb"><strong>${miss===0?"Hebat! Semua dipadankan tanpa silap.":"Selesai!"}</strong>${miss?"Anda tersilap "+miss+" kali. Cuba lagi untuk sifar silap.":""}</div>`}
+    else{miss++;b.classList.add("no","shake");setTimeout(()=>b.classList.remove("no","shake"),500)}});
+  $("mnew").addEventListener("click",drawMatch);
+}
+function drawKbat(){
+  const d=X[S.key-1].k;
+  $("stage").innerHTML=`<p class="lead">Soalan Kemahiran Berfikir Aras Tinggi. Fikir dan tulis jawapan anda dahulu, kemudian bandingkan dengan jawapan contoh.</p>`+d.map((x,i)=>`<div class="card kb"><span class="no">SOALAN ${i+1}</span><h3>${fx(x[0])}</h3><textarea aria-label="Jawapan soalan ${i+1}" placeholder="Tulis jawapan anda di sini…"></textarea><button class="hint" data-k="${i}">Lihat jawapan contoh</button><div class="mdl"></div></div>`).join("");
+}
+$("stage").addEventListener("click",e=>kbClick(e));
+function kbClick(e){const b=e.target.closest("[data-k]");if(!b||mode!=="kbat")return;const x=X[S.key-1].k[+b.dataset.k],m=b.nextElementSibling;
+  if(m.innerHTML){m.innerHTML="";b.textContent="Lihat jawapan contoh";return}
+  m.innerHTML=`<div class="model"><strong>Jawapan contoh</strong><ul>${x[1].map(t=>`<li>${fx(t)}</li>`).join("")}</ul><small>Jawapan anda baik jika mengandungi sekurang-kurangnya 2–3 isi seperti di atas, walaupun ayatnya berbeza.</small></div>`;b.textContent="Sembunyikan jawapan contoh"}
+let ro=null;
+const AN=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"],an=n=>String(n).split("").map(d=>AN[+d]).join("");
+function ayHtml(k){const a=AY[k];if(!a)return "";const num=a.q&&a.h!==undefined||/^(Surah|Hafaz)/.test(a.t);
+  return `<section class="ayb"><h3>${esc(a.t)}</h3>${a.h?`<div class="bsm">${esc(a.h)}</div>`:""}${a.v.map((x,i)=>`<div class="av"><div class="ar1${a.q?" q":""}">${esc(x[0])}${num?` <i>${an(i+1)}</i>`:""}</div><div class="mk">${fx(x[1])}</div></div>`).join("")}${a.s?`<div class="src">${esc(a.s)}</div>`:""}</section>`}
+function phHtml(k){const p=PH[k];if(!p)return "";return `<div class="phs">${p.map((x,i)=>`<figure class="ph" style="--pr:${i%2?1.6:-1.4}deg"><img src="img/${x[0]}.jpg" alt="${esc(x[1])}" loading="lazy"><figcaption>${esc(x[1])}<sup> ${i+1}</sup></figcaption></figure>`).join("")}</div>`}
+
+const fmt=t=>fx(t).replace(/\*([^*]+)\*/g,"<b>$1</b>");
+const li=x=>typeof x==="string"?`<li>${fmt(x)}</li>`:`<li>${fmt(x[0])}${x[1]&&x[1].length?`<ul>${x[1].map(li).join("")}</ul>`:""}</li>`;
+function drawMap(){
+  const u=U[S.key-1],br=MM[S.key-1];
+  $("stage").innerHTML=`<div class="mmwrap" id="mmw"><svg class="lines" id="mml" aria-hidden="true"></svg>
+  <div class="mmc" id="mmc">${esc(u.n)}<small>Unit ${S.key} · ${esc(TJ[u.t].split(": ")[1])}</small></div>
+  ${(()=>{try{const a=ART[S.key-1]();return `<figure class="dz">${a.svg}<figcaption>${esc(a.cap)}</figcaption></figure>`}catch(e){return ""}})()}
+  ${ayHtml(S.key)}${phHtml(S.key)}
+  <div class="mmg">${br.map((b,i)=>`<section class="br" style="--c:${MMC[i%MMC.length]};--r:${(i%2?0.6:-0.5)*(i%3?1:0.6)}deg">${icoSvg(bic(b[0]))}<h3>${fmt(b[0])}</h3><ul>${b[1].map(li).join("")}</ul></section>`).join("")}</div>
+  ${PH[S.key]?`<details class="cred"><summary>Kredit gambar</summary><ol>${PH[S.key].map(p=>{const c=CR[p[0]];return `<li>${esc(c[0])}, oleh ${esc(c[3])}, ${esc(c[2])}, <a href="${c[1]}" target="_blank" rel="noopener">Wikimedia Commons</a></li>`}).join("")}</ol></details>`:""}</div>
+  <p class="mmfoot">Lukisan dan peta minda ini merangkumi isi penting Unit ${S.key} dalam buku teks.</p>`;
+  ro=new ResizeObserver(drawLines);ro.observe($("mmw"));
+}
+function drawLines(){
+  const w=$("mmw"),svg=$("mml");if(!w||!svg)return;
+  const W=w.getBoundingClientRect(),c=$("mmc").getBoundingClientRect(),bs=[...w.querySelectorAll(".br")];
+  const one=window.innerWidth<700,tx=one?17:W.width/2,ty=c.bottom-W.top-4;
+  const ink=getComputedStyle(w).getPropertyValue("--pen").trim()||"#1d2540";
+  let maxY=ty,paths="";
+  bs.forEach((b,i)=>{const r=b.getBoundingClientRect(),y=r.top-W.top+24,L=r.left-W.left,Rr=r.right-W.left;
+    const ex=L>=tx-2?L:Rr,col=`light-dark(${MMC[i%MMC.length]},color-mix(in srgb,${MMC[i%MMC.length]} 45%,#fff))`,mx=tx+(ex-tx)*.55;maxY=Math.max(maxY,y-14);
+    paths+=`<path d="M${tx} ${y-16} C${tx} ${y+2} ${mx} ${y-3} ${ex} ${y}" style="stroke:${col}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${tx+1.5} ${y-15} C${tx+1} ${y+4} ${mx} ${y-1} ${ex} ${y+1.5}" style="stroke:${col}" stroke-width="1.2" fill="none" opacity=".45"/><circle cx="${ex}" cy="${y}" r="3.5" style="fill:${col}"/>`});
+  svg.innerHTML=`<path d="M${tx} ${ty} Q${tx-4} ${(ty+maxY)/2} ${tx} ${maxY}" style="stroke:${ink}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${tx+2} ${ty+2} Q${tx+5} ${(ty+maxY)/2} ${tx+1.5} ${maxY-2}" style="stroke:${ink}" stroke-width="1.2" fill="none" opacity=".4"/>`+paths;
+}
+
+let Q=null;
+function startQuiz(list){
+  const items=shuf(list||S.all).map(x=>({...x,opts:shuf(x.q[1].map((t,i)=>({t,ok:i===0})))}));
+  Q={items,i:0,score:0,wrong:[],done:false};drawQ();
+}
+function drawQ(){
+  const it=Q.items[Q.i],n=Q.items.length,L="ABCD";
+  $("stage").innerHTML=`<div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
+  <div class="meta"><span>Soalan ${Q.i+1} / ${n}</span><span>Markah: ${Q.score}</span></div>
+  <div class="card"><div class="q">${fx(it.q[0])}</div>${S.key==="mix"?`<div class="meta" style="margin:-8px 0 12px">Unit ${it.u}</div>`:""}
+  <div class="opts">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${fx(o.t)}</span></button>`).join("")}</div>
+  <div id="fb"></div></div>`;
+  $("stage").querySelector(".opts").addEventListener("click",answer);
+}
+function answer(e){
+  const b=e.target.closest(".opt");if(!b||Q.done)return;Q.done=true;
+  const it=Q.items[Q.i],k=+b.dataset.k,ok=it.opts[k].ok;
+  document.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(it.opts[j].ok)x.classList.add("ok")});
+  if(!ok){b.classList.add("no");Q.wrong.push(it)}else Q.score++;
+  const last=Q.i===Q.items.length-1;
+  $("fb").innerHTML=`<div class="fb"><strong>${ok?pick(GOOD):pick(BAD)}</strong>${fx(it.q[2])}</div>
+  <div class="row"><button class="btn" id="nx">${last?"Lihat keputusan":"Soalan seterusnya →"}</button></div>`;
+  $("nx").addEventListener("click",()=>{if(last)result();else{Q.i++;Q.done=false;drawQ();window.scrollTo({top:0})}});
+  $("nx").focus({preventScroll:true});
+}
+function result(){
+  const n=Q.items.length,p=Math.round(Q.score/n*100);
+  if(S.key!=="mix"&&n===S.all.length){const k="best"+S.key,b=store.get(k);if(b==null||Q.score>b)store.set(k,Q.score)}
+  const msg=p===100?"Cemerlang! Semua betul.":p>=80?"Syabas! Hampir sempurna.":p>=50?"Bagus, teruskan berusaha!":"Ulang kaji kad imbas dan cuba lagi.";
+  $("stage").innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="card score">
+  <div class="big">${Q.score}/${n}</div><h2 style="margin:8px 0 4px">${msg}</h2><div class="meta" style="justify-content:center">${p}% betul</div>
+  <div class="row"><button class="btn" id="again">Cuba lagi</button>${Q.wrong.length?`<button class="btn alt" id="redo">Ulang ${Q.wrong.length} soalan salah</button>`:""}</div>
+  ${Q.wrong.length?`<div class="rev"><h3>Semak jawapan yang salah</h3>${Q.wrong.map(w=>`<div><span>${fx(w.q[0])}</span><br><em>✓ ${fx(w.q[1][0])}</em></div>`).join("")}</div>`:""}</div>`;
+  $("again").addEventListener("click",()=>startQuiz());
+  const r=$("redo");if(r){const w=Q.wrong;r.addEventListener("click",()=>startQuiz(w))}
+  window.scrollTo({top:0});
+}
+
+let F=null;
+function startFlash(){F={items:S.all.slice(),i:0,back:false};drawF()}
+function drawF(){
+  const it=F.items[F.i],n=F.items.length;
+  $("stage").innerHTML=`<div class="bar"><i style="width:${(F.i+1)/n*100}%"></i></div>
+  <div class="meta"><span>Kad ${F.i+1} / ${n}</span><button class="hint" id="sh" style="margin:0;padding:0">Kocok kad</button></div>
+  <button class="flash${F.back?" back":""}" id="fc" aria-live="polite">${F.back?
+   `<div class="lab">JAWAPAN</div><div class="ans">${fx(it.q[1][0])}</div><div>${fx(it.q[2])}</div>`:
+   `<div class="lab">SOALAN${S.key==="mix"?" · UNIT "+it.u:""}</div><div class="q" style="margin:0">${fx(it.q[0])}</div>`}</button>
+  <p class="tip">Ketik kad untuk ${F.back?"lihat soalan":"lihat jawapan"} · guna anak panah ← → pada papan kekunci</p>
+  <div class="row"><button class="btn alt" id="pv" ${F.i===0?"disabled":""}>← Sebelum</button><button class="btn" id="nv">${F.i===n-1?"Mula semula":"Seterusnya →"}</button></div>`;
+  $("fc").addEventListener("click",()=>{F.back=!F.back;drawF();$("fc").focus()});
+  $("pv").addEventListener("click",()=>move(-1));$("nv").addEventListener("click",()=>move(1));
+  $("sh").addEventListener("click",()=>{F.items=shuf(F.items);F.i=0;F.back=false;drawF()});
+}
+function move(d){const n=F.items.length;F.i=d>0&&F.i===n-1?0:Math.max(0,F.i+d);F.back=false;drawF()}
+document.addEventListener("keydown",e=>{if($("unit").hidden||mode!=="flash"||!F)return;if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1)});
+
+function route(){
+  const h=location.hash.slice(1),m=h.match(/^unit-(\d+)$/);
+  if(m&&+m[1]>=1&&+m[1]<=U.length)openSet(+m[1]);else if(h==="campuran")openSet("mix");else home();
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script><script>try{localStorage.setItem("moh:last:pi3",Date.now());localStorage.setItem("moh:lastApp","pi3")}catch(e){}</script><script src="../../assets/moh-loader.js"></script></body></html>

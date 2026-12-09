@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision Maths Year 3</title>
+<meta name="claude:search" content="A revision study app for Year 3 Mathematics (Dual Language Programme, textbook Part 1): numbers up to 10 000, the four operations, fractions, decimals and percentages. Pupils pick a topic and practise with fresh questions in column, fraction and remainder layouts, take quizzes, flip flashcards, try challenge questions and read hand-drawn style notes. Includes a mixed test and a 60-second times table sprint. Looks like a squared maths exercise book in indigo and amber.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: cheerful maths coach for a Year 3 DLP pupil
+   IDEA: a squared maths exercise book; units grouped by chapter; practice that never runs out
+   COLOUR/TYPE: indigo field, sunny amber accent, green right / red wrong; Baloo 2 + Nunito, hand fonts for notes */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4fb,#0b0f24);--card:light-dark(#fff,#151a36);--ink:light-dark(#171c3d,#eceefb);--mute:light-dark(#545a80,#a5aad0);--blue:#3b4cc0;--blue2:light-dark(#e3e6fa,#232a55);--yel:#ffb703;--red:#d62839;--grn:#178a4c;--line:light-dark(#d5d9f0,#2d3566)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--blue);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top h1{font-size:clamp(28px,6vw,42px)}
+.top p{margin:6px 0 0;opacity:.9;font-size:15px}
+.sq{position:absolute;right:-10px;top:-10px;bottom:-10px;width:clamp(90px,26vw,260px);opacity:.22;color:#fff;font:700 26px Kalam,cursive;line-height:1.3;white-space:pre;-webkit-mask:linear-gradient(90deg,transparent,#000 55%);mask:linear-gradient(90deg,transparent,#000 55%);
+ background:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px) 0 0/22px 22px}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.thm{margin-left:auto;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;min-height:40px}
+.home-btn{background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:8px 14px;color:#fff;font-weight:700;min-height:40px}
+/* home */
+.home{padding-block:20px 40px}
+.hero2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:8px}
+.mix{display:flex;gap:12px;align-items:center;background:var(--yel);color:#13204a;border:0;border-radius:18px;padding:16px 18px;width:100%;text-align:left;font-weight:800;box-shadow:0 3px 0 #c98a00}
+.mix.b{background:var(--card);color:var(--ink);border:2px solid var(--blue);box-shadow:0 3px 0 var(--line)}
+.mix span{font-weight:600;display:block;font-size:14px}
+.mix .ico{flex:none;font:800 26px "Baloo 2",sans-serif;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.55)}
+.mix.b .ico{background:var(--blue2)}
+.tj{margin:24px 0 10px;font-size:15px;color:var(--mute);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.u{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;display:flex;gap:14px;align-items:center;min-height:84px}
+.u:hover{border-color:var(--blue)}
+.num{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif}
+.u h3{font-size:18px}
+.u small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.best{color:var(--grn);font-weight:800}
+:root[data-theme=dark] .best{color:#5fd39a}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+/* unit */
+.unit{padding-block:16px 48px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 12px minmax(0,1.1fr);gap:4px;margin:4px 0 18px;background:var(--blue2);padding:5px;border-radius:22px}
+.tabs .tmap{grid-column:6;border:2px dashed var(--blue)!important;font-family:Kalam,"Baloo 2",cursive;font-size:17px!important}
+:root[data-theme=dark] .tabs .tmap{border-color:var(--yel)!important}
+.tabs .tmap[aria-selected=true]{border-style:solid!important}
+@media(max-width:600px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}.tabs button{font-size:13.5px;padding:10px 2px;white-space:nowrap}.tabs .tmap{grid-column:1/-1}}
+.tabs button{font-size:15px;border:0;background:none;border-radius:999px;padding:10px;font-weight:800;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:12px;flex-wrap:wrap}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 4px 0 var(--line)}
+.q{font:700 20px/1.45 "Baloo 2",Nunito,sans-serif;margin-bottom:16px}
+.q .big{font-size:clamp(24px,6vw,32px);margin-top:8px;letter-spacing:.3px}
+.q .big2{font-size:1.15em}
+.bx{display:inline-block;min-width:1.6em;padding:0 .25em;border:2.5px dashed var(--blue);border-radius:8px;text-align:center;color:var(--blue);line-height:1.2}
+:root[data-theme=dark] .bx{border-color:var(--yel);color:var(--yel)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .12em;font-weight:800}
+.fr i{font-style:normal;padding:0 .2em}.fr i:first-child{border-bottom:2.5px solid currentColor}
+.fr .bx{font-size:.8em;min-width:1.2em;padding:0 .1em;margin:1px 0}
+b.w{font-size:1.15em;margin-right:.05em}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:52px;font-weight:700;font-size:17px}
+.opt span{flex:1;text-align:start}
+.opt b.k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);font-weight:800;font-size:15px}
+.opt:not(:disabled):hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.opt.ok b.k{background:var(--grn);color:#fff}
+.opt.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}.opt.no b.k{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--blue2);font-size:15.5px}
+.fb strong{display:block;font-size:16.5px}
+.fb.good{background:light-dark(#e3f6ea,#123826)}.fb.bad{background:light-dark(#fde8ea,#3d1520)}
+.steps{margin:8px 0 0;padding-left:22px}.steps li{margin:4px 0}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue);color:#fff;flex:1}
+.btn.alt{background:var(--blue2);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{background:none;border:0;color:var(--blue);font-weight:800;padding:8px 0;margin-top:6px}
+:root[data-theme=dark] .hint{color:var(--yel)}
+.hintbox{margin-top:8px;padding:10px 12px;border-radius:12px;background:light-dark(#fff6d6,#2b2a17);border:1.5px dashed var(--yel);font-size:15px}
+.score{text-align:center}
+.score .big{font:800 clamp(56px,14vw,84px)/1 "Baloo 2",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .score .big{color:var(--yel)}
+.rev{text-align:left;margin-top:18px}
+.rev div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev em{color:var(--grn);font-style:normal;font-weight:800}
+:root[data-theme=dark] .rev em{color:#5fd39a}
+.flash{min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:0 4px 0 var(--line)}
+.flash .lab{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:10px}
+.flash .face{font:800 25px/1.4 "Baloo 2",sans-serif}
+.flash.back{background:var(--blue2)}.flash.back .face{color:var(--blue)}
+:root[data-theme=dark] .flash.back .face{color:var(--yel)}
+.tip{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+/* practice */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;min-height:40px;font-weight:800;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#13204a}
+.seg.lv button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg small{font-weight:700;opacity:.75;margin-left:4px}
+.lab2{font-size:13px;font-weight:800;color:var(--mute);margin:4px 0 6px}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.pill{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.pill.fire{border-color:var(--yel)}
+.ansin{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ni{font:800 24px "Baloo 2",Nunito,sans-serif;width:min(220px,100%);padding:8px 14px;border:2.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:center}
+.ni.sm{width:90px}
+.ni:focus{border-color:var(--blue);outline:none}
+.ni.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.ni.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}
+.unitlab{font-weight:800;font-size:20px}
+.fin{display:inline-flex;align-items:center;gap:8px}
+.fin .stack{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.fin .stack i{display:block;width:80px;height:3px;background:var(--ink);border-radius:2px}
+.fin .ni{width:80px;padding:6px 4px;font-size:22px}
+.fin .ni.wh{width:66px;font-size:26px}
+/* column widget */
+.colw{display:inline-grid;grid-template-columns:34px repeat(var(--w),46px);gap:4px 4px;font:800 30px/1 "Baloo 2",Nunito,sans-serif;margin:4px 0 2px;padding:12px 14px;border-radius:16px;
+ background-color:light-dark(#fff,#10152e);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:50px 50px;background-position:12px 10px;border:1.5px solid var(--line)}
+.colw .c{height:46px;display:grid;place-items:center}
+.colw .opc{color:var(--blue)}:root[data-theme=dark] .colw .opc{color:var(--yel)}
+.colw .hd{font:800 11px Nunito,sans-serif;color:var(--mute);height:16px;text-transform:uppercase}
+.colw .cin{width:30px;height:26px;margin-top:14px;font:800 15px Nunito,sans-serif;text-align:center;border:1.5px dashed var(--mute);border-radius:7px;background:transparent;color:var(--red);padding:0}
+.colw .ln{grid-column:1/-1;height:3px;background:var(--ink);border-radius:2px;margin:2px 0}
+.colw .din{width:42px;height:46px;font:800 28px "Baloo 2",Nunito,sans-serif;text-align:center;border:2.5px solid var(--blue);border-radius:10px;background:var(--card);color:var(--ink);padding:0}
+.colw .din.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.colw .din.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}
+.colw .cr{font-size:15px;color:var(--red);align-self:end;height:22px}
+.colhelp{font-size:13px;color:var(--mute);margin-top:4px}
+.pic{margin:4px 0 14px}.pic svg{max-width:100%;height:auto;display:block}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* challenge */
+.mc{margin-bottom:16px}
+.mc .no{font:800 13px Nunito,sans-serif;color:var(--mute);display:block;margin-bottom:4px}
+.mc .qq{font-weight:700;font-size:17px;margin-bottom:10px}
+.model{margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff6d6,#2b2a17);border:1.5px solid var(--yel)}
+.model strong{display:block;margin-bottom:4px}
+.model ol{margin:0;padding-left:20px}.model li{margin:3px 0}
+/* sprint */
+.sp{text-align:center}
+.sp .timer{font:800 22px "Baloo 2",sans-serif;color:var(--mute)}
+.sp .fact{font:800 clamp(40px,11vw,64px)/1.1 "Baloo 2",sans-serif;margin:14px 0}
+.sp .ni{font-size:32px;width:160px}
+.sp .last{min-height:24px;font-weight:800;margin-top:10px}
+.oknote{color:var(--grn)}:root[data-theme=dark] .oknote{color:#5fd39a}.badnote{color:var(--red)}
+/* notes */
+.mmwrap{position:relative;border-radius:20px;padding:22px 16px 26px;border:1.5px solid var(--line);
+ --paper:light-dark(#ffffff,#121733);--grid:light-dark(#dfe3f6,#222a52);--pen:light-dark(#1c2142,#e8eaf8);
+ background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+ font-family:"Patrick Hand","Kalam",cursive;color:var(--pen)}
+.mmc{position:relative;margin:0 auto 28px;width:fit-content;max-width:92%;text-align:center;padding:14px 26px;
+ background:var(--yel);color:#1d2540;border:3px solid #1d2540;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;
+ font:700 clamp(22px,5vw,30px)/1.15 Kalam,cursive;transform:rotate(-1.2deg);box-shadow:4px 5px 0 rgba(29,37,64,.25)}
+.mmc small{display:block;font:400 16px "Patrick Hand",cursive;margin-top:2px}
+.mmg{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:700px){.mmg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:34px}}
+.br{--c:#3b4cc0;--ct:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff));background:var(--paper);border:2.5px solid var(--ct);padding:12px 16px 14px;
+ border-radius:255px 18px 225px 18px/18px 225px 18px 255px;transform:rotate(var(--r,0deg));box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.br h3{font:700 22px/1.15 Kalam,cursive;color:var(--ct);margin:0 0 6px;display:inline;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 22%,transparent) 58%)}
+.br ul{margin:8px 0 0;padding:0;list-style:none}
+.br li{position:relative;padding-left:20px;font-size:19px;line-height:1.4;margin:5px 0}
+.br li::before{content:"";position:absolute;left:3px;top:.55em;width:8px;height:8px;border:2px solid var(--ct);border-radius:50% 40% 55% 45%}
+.br b{color:var(--ct);font-weight:400;text-decoration:underline wavy color-mix(in srgb,var(--c) 55%,transparent);text-underline-offset:3px}
+.br .fr{font-family:Nunito,sans-serif;font-size:.8em}
+.dz{margin:0 auto 26px;max-width:560px;background:var(--paper);border:2.5px dashed color-mix(in srgb,var(--pen) 30%,transparent);border-radius:18px;padding:12px 10px 6px;transform:rotate(.4deg)}
+.dz svg{display:block;width:100%;height:auto;overflow:visible}
+.dz figcaption{text-align:center;font:400 17px/1.3 "Patrick Hand",Kalam,cursive;color:var(--mute);margin-top:4px}
+.dzs{--d0:light-dark(#178a4c,#5fd39a);--d1:light-dark(#c0392b,#ff8a7a);--d2:light-dark(#3b4cc0,#9aa6ff);--d3:light-dark(#b7791f,#f2c062);--d4:light-dark(#7b3fa0,#d29bf2)}
+.dzs text{font-family:"Patrick Hand",Kalam,cursive;fill:var(--pen)}
+.dzs .ink{stroke:var(--pen)}
+.dzs .t0{fill:var(--d0)}.dzs .t1{fill:var(--d1)}.dzs .t2{fill:var(--d2)}.dzs .t3{fill:var(--d3)}.dzs .t4{fill:var(--d4)}
+.dzs .s0{stroke:var(--d0)}.dzs .s1{stroke:var(--d1)}.dzs .s2{stroke:var(--d2)}.dzs .s3{stroke:var(--d3)}
+.dzs .f0{fill:color-mix(in srgb,var(--d0) 22%,var(--paper))}.dzs .f1{fill:color-mix(in srgb,var(--d1) 22%,var(--paper))}.dzs .f2{fill:color-mix(in srgb,var(--d2) 22%,var(--paper))}.dzs .f3{fill:color-mix(in srgb,var(--d3) 30%,var(--paper))}
+.dzs .F2{fill:var(--d2)}.dzs .F3{fill:var(--d3)}.dzs .F0{fill:var(--d0)}
+.pics .shp{fill:color-mix(in srgb,var(--blue) 70%,#fff)}.pics .emp{fill:var(--card)}.pics .edge{stroke:var(--ink);stroke-width:2;fill:none}
+.wex{margin-top:24px;background:var(--paper);border:2.5px solid var(--yel);border-radius:16px 30px 18px 26px/26px 16px 30px 18px;padding:12px 16px;transform:rotate(-.3deg)}
+.wex h3{font:700 21px Kalam,cursive;margin-bottom:2px}
+.wex .wq{font-size:20px;margin-bottom:6px}
+.wex ol{margin:0;padding-left:24px;font-size:19px}
+.wex .fr{font-family:Nunito,sans-serif;font-size:.8em}
+.mmfoot{text-align:center;font:400 17px "Patrick Hand",cursive;color:var(--mute);margin-top:14px}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mt3p1:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>.tbar{flex-wrap:wrap}.mohHome{margin-right:auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:#ffc93c;color:#1b1f4b;font:800 15px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.2)}.mohHome:focus-visible{outline:3px solid #fff;outline-offset:2px}</style><style id="mohScroll">html{overflow-y:scroll;scrollbar-gutter:stable}::-webkit-scrollbar{width:14px;height:14px;-webkit-appearance:none}::-webkit-scrollbar-track{background:#e9e6f5}::-webkit-scrollbar-thumb{background:#1b1f4b;border:3px solid #e9e6f5;border-radius:0;min-height:40px}::-webkit-scrollbar-thumb:hover{background:#3b4cc0}@media (prefers-color-scheme:dark){::-webkit-scrollbar-track{background:#14122a}::-webkit-scrollbar-thumb{background:#ffc93c;border-color:#14122a}}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:auto;scrollbar-color:#1b1f4b #e9e6f5}}</style></head>
+<body>
+<header class="top"><div class="sq" aria-hidden="true"> 3×4=12
+ ½ + ¼
+ 9 999
+ 0.45</div><div class="wrap">
+<div class="tbar"><a class="mohHome moh-go" href="../../index.html" aria-label="Kembali ke laman utama Moh Studi!">🏠 Moh Studi!</a><button class="home-btn" id="homeBtn" hidden>← All topics</button><button class="thm" id="thm" aria-label="Switch light or dark mode">Dark mode</button></div>
+<h1 id="hTitle">Maths Revision · Year 3</h1>
+<p id="hSub">DLP Textbook Part 1 · practice, quizzes, flashcards and notes for every topic</p>
+</div></header>
+<main id="home" class="home wrap">
+<div class="hero2">
+<button class="mix" id="mixBtn"><span class="ico">20</span><div>Mixed Test<span>20 questions from every topic</span></div></button>
+<button class="mix b" id="sprintBtn"><span class="ico">×÷</span><div>Times Table Sprint<span>How many facts in 60 seconds?</span></div></button>
+</div>
+<div id="units"></div>
+<p class="note">Based on the KSSR Mathematics Year 3 DLP Textbook Part 1 (KPM, 2018). Practice questions are made fresh every time, so you can keep going. Scores are saved in this browser only.</p>
+</main>
+<main id="unit" class="unit wrap" hidden>
+<div class="tabs" role="tablist"><button role="tab" data-t="prac">Practice</button><button role="tab" data-t="quiz">Quiz</button><button role="tab" data-t="flash">Flashcards</button><button role="tab" data-t="mc">Challenge</button><button role="tab" data-t="notes" class="tmap">Notes ✎</button></div>
+<div id="stage"></div>
+</main>
+<main id="solo" class="unit wrap" hidden><div id="solostage"></div></main>
+<script>
+/* ===== Question generators (pure, no DOM) ===== */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const F=n=>{if(typeof n==='string')return n;const neg=n<0;n=Math.abs(n);let s=String(n);let [i,d]=s.split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (neg?'−':'')+i+(d!==undefined?'.'+d:'')};
+const BOX='<span class="bx">?</span>';
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const w99=n=>n<20?ONES[n]:TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'');
+function words(n){if(n===0)return'zero';if(n===10000)return'ten thousand';const th=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;const p=[];if(th)p.push(ONES[th]+' thousand');if(h)p.push(ONES[h]+' hundred');let s=p.join(' ');if(r)s+=(s?' and ':'')+w99(r);return s}
+const PLACES=['ones','tens','hundreds','thousands'];
+const NUMW=['','ones','twos','threes','fours','fives','sixes','sevens','eights','nines','tens'];
+const stepName=s=>s<=10?NUMW[s]:s===100?'hundreds':s===1000?'thousands':s+'s';
+const digits=n=>String(n).split('').reverse().map(Number); // ones first
+const fr=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const mx=(w,n,d)=>(w?`<b class="w">${w}</b>`:'')+(n?fr(n,d):'');
+// decimals stored as hundredths
+const D=h=>{const s=(h/100).toFixed(2);return h%10===0?(h/100).toFixed(1):s};
+const NAMES=['Aisyah','Arif','Mei Ling','Ravi','Siti','Daniel','Nurul','Kumar','Hana','Jason','Farah','Amir','Devi','Wei Jie','Iman','Haziq','Priya','Adam'];
+
+// distinct-ish wrong numbers for MCQ
+function nearWrong(a,extra){const out=new Set((extra||[]).filter(x=>x!==a&&x>=0&&Number.isFinite(x)));
+ const m=a>=1000?[1000,100,10,1]:a>=100?[100,10,1]:a>=10?[10,1,2]:[1,2,3];
+ let g=0;while(out.size<6&&g++<60){const k=pick(m)*pick([1,-1,2,-2]);const v=a+k;if(v>=0&&v!==a)out.add(v)}
+ return [...out]}
+function swapWrong(n){const s=String(n).split('');const o=new Set();for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){if(s[i]===s[j])continue;const t=s.slice();[t[i],t[j]]=[t[j],t[i]];if(t[0]!=='0')o.add(+t.join(''))}
+ if(s.includes('0')){const t=s.slice();t.splice(s.indexOf('0'),1);o.add(+t.join(''))}o.delete(n);return [...o]}
+
+/* ---------- column helpers ---------- */
+function addSteps(nums){const ds=nums.map(digits);const L=Math.max(...ds.map(x=>x.length));let c=0;const st=[];
+ for(let i=0;i<L;i++){const parts=ds.map(d=>d[i]||0);const s=parts.reduce((a,b)=>a+b,0)+c;
+  const expr=parts.join(' + ')+(c?` + <b>${c}</b> (carried)`:'');
+  if(s>=10){st.push(`<b>${PLACES[i]}</b>: ${expr} = ${s}. Write <b>${s%10}</b>, carry <b>${Math.floor(s/10)}</b> to the ${PLACES[i+1]||'next'}.`)}
+  else st.push(`<b>${PLACES[i]}</b>: ${expr} = <b>${s}</b>.`);c=Math.floor(s/10)}
+ if(c)st.push(`Write the carried <b>${c}</b> in the ${PLACES[L]} place.`);return st}
+function subSteps(a,b){const t=digits(a),bd=digits(b);const st=[];
+ for(let i=0;i<t.length;i++){const bb=bd[i]||0;
+  if(t[i]<bb){let j=i+1;while(t[j]===0)j++;
+   let msg=`<b>${PLACES[i]}</b>: ${t[i]} is smaller than ${bb}. `;
+   if(j>i+1)msg+=`The ${PLACES.slice(i+1,j).join(' and ')} ${j>i+2?'are':'is'} 0, so regroup from the <b>${PLACES[j]}</b>: ${t[j]} → ${t[j]-1}${PLACES.slice(i+1,j).map(()=>', 0 → 9').join('')}, and ${t[i]} → ${t[i]+10}. `;
+   else msg+=`Regroup 1 from the ${PLACES[j]} (${t[j]} → ${t[j]-1}), so ${t[i]} becomes ${t[i]+10}. `;
+   t[j]--;for(let k=i+1;k<j;k++)t[k]=9;t[i]+=10;msg+=`${t[i]} − ${bb} = <b>${t[i]-bb}</b>.`;st.push(msg)}
+  else st.push(`<b>${PLACES[i]}</b>: ${t[i]} − ${bb} = <b>${t[i]-bb}</b>.`)}
+ st.push(`Check by adding: ${F(a-b)} + ${F(b)} = ${F(a)} ✓`);return st}
+function mulSteps(a,m){const d=digits(a);let c=0;const st=[];
+ for(let i=0;i<d.length;i++){const p=d[i]*m+c;const ex=`${m} × ${d[i]} ${PLACES[i]}`+(c?` = ${d[i]*m}, + ${c} carried`:'');
+  if(p>=10&&i<d.length-1)st.push(`<b>${PLACES[i]}</b>: ${ex} = ${p}. Write <b>${p%10}</b>, carry <b>${Math.floor(p/10)}</b>.`);
+  else st.push(`<b>${PLACES[i]}</b>: ${ex} = <b>${p}</b>.`+(p>=10?` Write ${p}.`:''));c=Math.floor(p/10)}
+ const est=Math.round(a/Math.pow(10,String(a).length-1))*Math.pow(10,String(a).length-1);
+ st.push(`Estimate to check: ${F(est)} × ${m} = ${F(est*m)}, close to ${F(a*m)} ✓`);return st}
+function divSteps(n,d){const s=String(n);const st=[];let r=0,started=false,q='';
+ for(let i=0;i<s.length;i++){const cur=r*10+(+s[i]);const place=PLACES[s.length-1-i];const qd=Math.floor(cur/d);
+  if(!started&&qd===0&&i<s.length-1){r=cur;st.push(`${s[i]} ${place} ÷ ${d}: too small. Change ${cur} ${place} into ${cur*10} ${PLACES[s.length-2-i]}.`);continue}
+  started=true;q+=qd;const rr=cur-qd*d;
+  st.push(`<b>${place}</b>: ${cur} ÷ ${d} = <b>${qd}</b>`+(rr?` remainder ${rr}`:'')+(rr&&i<s.length-1?`. Change ${rr} ${place} into ${rr*10} ${PLACES[s.length-2-i]}.`:'.'));r=rr}
+ const Q=Math.floor(n/d),Rm=n%d;
+ st.push(`Check: ${F(Q)} × ${d}`+(Rm?` + ${Rm}`:'')+` = ${F(n)} ✓`);return st}
+
+/* ---------- builders ---------- */
+function noCarryPair(L1,L2){let a='',b='';for(let i=0;i<Math.max(L1,L2);i++){const top=i===L1-1,bt=i===L2-1;const x=i<L1?R(top?1:0,8):0;const y=i<L2?R(bt?1:0,9-x):0;a=x+a;b=(i<L2?y:'')+b}return[+a,+b]}
+function colQ(nums,op,ans,extra){const steps=op==='+'?addSteps(nums):op==='−'?subSteps(nums[0],nums[1]):mulSteps(nums[0],nums[1]);
+ return Object.assign({type:'col',col:{nums,op},a:ans,steps},extra||{})}
+
+/* ---------- word problem pieces ---------- */
+const THINGS=[['stickers','sticker'],['marbles','marble'],['stamps','stamp'],['beads','bead'],['books','book'],['durians','durian'],['oranges','orange'],['buttons','button'],['postcards','postcard'],['pencils','pencil']];
+
+/* ================= SKILLS ================= */
+const G={};
+
+/* U1 Read & write */
+G.w2n=l=>{const n=l===1?R(1,9)*1000+R(1,9)*100+R(1,9)*10+R(1,9):l===2?R(1000,9999):pick([R(1,9)*1000+R(1,9),R(1,9)*1000+R(1,9)*10,R(1,9)*1000+R(1,9)*100+R(1,9),R(1,9)*1000+R(10,99),R(1,9)*1000+R(1,9)*100+R(1,9)*10]);
+ const th=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;
+ const st=[`thousands: <b>${ONES[th]} thousand</b> → ${F(th*1000)}`];if(h)st.push(`hundreds: <b>${ONES[h]} hundred</b> → ${h*100}`);else st.push('no hundreds → write <b>0</b> in the hundreds place');
+ if(r)st.push(`the rest: <b>${w99(r)}</b> → ${r}`);else st.push('no tens and ones → write <b>00</b>');
+ st.push(`So the number is <b>${F(n)}</b>.`);
+ return{q:`Write in numerals:<div class="big">${words(n)}</div>`,type:'num',a:n,steps:st,hint:'Fill each place: thousands, hundreds, tens, ones. Use 0 for an empty place.',wrong:swapWrong(n)}};
+G.n2w=l=>{let n=l===1?R(1000,9999):pick([R(1,9)*1000+R(1,99),R(1,9)*1000+R(1,9)*100+R(0,9),R(1000,9999)]);
+ const ws=shuf([...new Set(swapWrong(n).filter(x=>x>=1000))]).slice(0,3);while(ws.length<3){const x=n+pick([1,10,100,-1,-10]);if(x!==n&&!ws.includes(x)&&x>=1000&&x<10000)ws.push(x)}
+ const ch=shuf([n,...ws]);return{q:`Which words match <div class="big">${F(n)}</div>`,type:'choice',choices:ch.map(words),a:ch.indexOf(n),steps:[`${F(n)} = ${partDigit(n)}`,`In words: <b>${words(n)}</b>.`,'Remember: a 0 in the middle is not said aloud, e.g. 3 006 → three thousand and six.']}};
+function partDigit(n){return digits(n).map((d,i)=>d*Math.pow(10,i)).reverse().filter(x=>x).map(F).join(' + ')}
+
+/* U2 Place value */
+G.pv=l=>{let n;do{n=R(1000,9999)}while(new Set(String(n)).size<4);const i=R(0,3);const d=digits(n)[i];
+ return{q:`In <b class="big2">${F(n)}</b>, what is the <b>place value</b> of the digit <u>${d}</u>?`,type:'choice',choices:['ones','tens','hundreds','thousands'],a:i,steps:[`Read from the right: ones, tens, hundreds, thousands.`,`${d} is in the <b>${PLACES[i]}</b> place.`]}};
+G.dv=l=>{let n;do{n=R(1000,9999)}while(new Set(String(n)).size<4);const i=l===1?R(2,3):R(0,3);const d=digits(n)[i];const v=d*Math.pow(10,i);
+ return{q:`What is the <b>digit value</b> of <u>${d}</u> in <b class="big2">${F(n)}</b>?`,type:'num',a:v,steps:[`${d} is in the ${PLACES[i]} place.`,`Digit value = ${d} × ${F(Math.pow(10,i))} = <b>${F(v)}</b>.`],hint:'Digit value = the digit × its place (1, 10, 100 or 1 000).',wrong:[d,d*10,d*100,d*1000].filter(x=>x!==v)}};
+G.part=l=>{const n=l===1?R(1000,9999):pick([R(1,9)*1000+R(0,9)*100+R(0,9)*10+R(0,9)]);const ds=digits(n);
+ const form=l===1?0:l===2?pick([0,1]):pick([1,2]);
+ if(form===0){const vals=ds.map((d,i)=>d*Math.pow(10,i)).reverse();const nz=vals.map((v,i)=>[v,i]).filter(x=>x[0]);const k=pick(nz);
+  const q=vals.map((v,i)=>i===k[1]?BOX:F(v)).filter((s,i)=>vals[i]||i===k[1]).join(' + ');
+  return{q:`Complete: <div class="big">${F(n)} = ${q}</div>`,type:'num',a:k[0],steps:[`Partition by digit value: ${F(n)} = ${partDigit(n)}.`,`The missing part is <b>${F(k[0])}</b>.`],wrong:[k[0]/Math.pow(10,3-k[1])].filter(x=>x!==k[0])}}
+ if(form===1){const parts=shuf(ds.map((d,i)=>[d,i]).filter(x=>x[0]));const q=parts.map(([d,i])=>`${d} ${PLACES[i]}`).join(' + ');
+  return{q:`What number is this?<div class="big">${q}</div>`,type:'num',a:n,steps:['Put each digit in its own place:',...[3,2,1,0].map(i=>`${PLACES[i]}: <b>${ds[i]||0}</b>`),`The number is <b>${F(n)}</b>.`],hint:'Place the thousands first, then hundreds, tens, ones. Use 0 if a place is missing.',wrong:swapWrong(n)}}
+ const i=R(0,3);const q=[3,2,1,0].map(j=>j===i?`${BOX} ${PLACES[j]}`:`${ds[j]||0} ${PLACES[j]}`).join(' + ');
+ return{q:`Complete: <div class="big">${F(n)} = ${q}</div>`,type:'num',a:ds[i]||0,steps:[`Partition by place value: ${[3,2,1,0].map(j=>(ds[j]||0)+' '+PLACES[j]).join(' + ')}.`,`The missing digit is <b>${ds[i]||0}</b>.`]}};
+
+/* U3 Compare, order, count */
+G.cmp=l=>{const a=R(1000,9999);let b;if(l===1)b=R(100,9999);else if(l===2)b=Math.floor(a/1000)*1000+R(0,999);else b=Math.floor(a/10)*10+R(0,9);if(R(1,8)===1)b=a;
+ const ans=a>b?0:a<b?1:2;const da=String(a),db=String(b);let why;
+ if(da.length!==db.length)why=`${F(a)} has ${da.length} digits and ${F(b)} has ${db.length} digits. More digits means larger.`;
+ else if(a===b)why='Both numbers are the same.';
+ else{let k=0;while(da[k]===db[k])k++;why=`Compare from the left. The ${PLACES[da.length-1-k]} digits differ: ${da[k]} and ${db[k]}. ${Math.max(da[k],db[k])} is larger.`}
+ return{q:`Choose the correct sign:<div class="big">${F(a)} ${BOX} ${F(b)}</div>`,type:'choice',choices:['&gt; (larger than)','&lt; (smaller than)','= (equal to)'],a:ans,steps:[why,`So ${F(a)} <b>${['&gt;','&lt;','='][ans]}</b> ${F(b)}.`]}};
+G.order=l=>{const base=R(1,8)*1000+R(0,9)*100;const sp=l===1?100:l===2?10:1;let ns=new Set();while(ns.size<4)ns.add(base+R(0,(l===1?20:l===2?30:40))*sp);ns=[...ns];const asc=R(0,1)===1;const sorted=ns.slice().sort((a,b)=>asc?a-b:b-a);
+ if(R(0,1)){const t=asc?'smallest':'largest';return{q:`Which number is the <b>${t}</b>?<div class="big">${shuf(ns).map(F).join(', ')}</div>`,type:'choice',choices:ns.map(F),a:ns.indexOf(sorted[0]),steps:['Compare thousands, then hundreds, then tens, then ones.',`In ${asc?'ascending':'descending'} order: ${sorted.map(F).join(', ')}.`,`The ${t} is <b>${F(sorted[0])}</b>.`]}}
+ const opts=[sorted];let g=0;while(opts.length<4&&g++<50){const s=shuf(ns);if(!opts.some(o=>o.join()===s.join()))opts.push(s)}const ch=shuf(opts);
+ return{q:`Which list is in <b>${asc?'ascending order (smallest → largest)':'descending order (largest → smallest)'}</b>?`,type:'choice',choices:ch.map(o=>o.map(F).join(', ')),a:ch.indexOf(sorted),steps:['Compare the digits from the left.',`${asc?'Ascending':'Descending'}: <b>${sorted.map(F).join(', ')}</b>.`]}};
+G.count=l=>{const step=l===1?pick([1,10,100,1000]):l===2?pick([2,5,10,100]):pick([3,4,6,7,8,9]);const dir=R(0,1)?1:-1;let s=dir>0?R(1000,9999-4*step):R(1000+4*step,9999);if(step>=100)s=Math.floor(s/10)*10;
+ const seq=[0,1,2,3,4].map(i=>s+dir*i*step);const k=R(1,4);
+ return{q:`Count ${dir>0?'on':'back'} in ${stepName(step)}. Fill in the box.<div class="big">${seq.map((x,i)=>i===k?BOX:F(x)).join(', ')}</div>`,type:'num',a:seq[k],steps:[`Each number is ${step} ${dir>0?'more':'less'} than the one before (${dir>0?'+':'−'}${step}).`,`${F(seq[k-1])} ${dir>0?'+':'−'} ${step} = <b>${F(seq[k])}</b>.`],wrong:[seq[k]+step,seq[k]-step,seq[k-1]+dir]}};
+G.near=l=>{const n=l===1?R(1001,9998):pick([R(1,9)*1000,R(1,9)*1000+R(1,9)*100,R(1000,9989)]);const k=pick(l===1?[1]:[1,10,100]);const dir=R(0,1)?1:-1;const a=n+dir*k;
+ if(a<1000||a>9999)return G.near(l);
+ const q=k===1?`What number comes just <b>${dir>0?'after':'before'}</b> ${F(n)}?`:`What is <b>${k} ${dir>0?'more':'less'}</b> than ${F(n)}?`;
+ return{q,type:'num',a,steps:[`${F(n)} ${dir>0?'+':'−'} ${k} = <b>${F(a)}</b>`,k>1?`Only the ${PLACES[String(k).length-1]} digit changes (unless it crosses 0 or 9).`:''].filter(Boolean),wrong:[n-dir*k,n+dir*k*10,n]}};
+
+/* U4 Rounding & estimation */
+function roundTo(n,p){return Math.round(n/p)*p} // .5 rounds up for positives
+G.round=l=>{const p=l===1?pick([10,100]):l===2?pick([10,100,1000]):1000;let n=R(1000,9499);if(R(1,4)===1)n=Math.floor(n/p)*p+p/2;const r=roundTo(n,p);
+ const dd=Math.floor(n%p/(p/10));const pl=PLACES[String(p).length-1],nx=PLACES[String(p).length-2];
+ return{q:`Round off <b>${F(n)}</b> to the nearest <b>${p===10?'ten':p===100?'hundred':'thousand'}</b>.`,type:'num',a:r,steps:[`Look at the ${nx} digit: <b>${dd}</b>.`,dd>=5?`It is 5, 6, 7, 8 or 9 → add 1 to the ${pl} digit.`:`It is 0, 1, 2, 3 or 4 → keep the ${pl} digit.`,`Change the digits on its right to 0. ${F(n)} → <b>${F(r)}</b>.`,`On a number line, ${F(n)} is between ${F(Math.floor(n/p)*p)} and ${F(Math.floor(n/p)*p+p)}${n%p===p/2?' — exactly in the middle, so we round up':''}.`],hint:`Look at the digit one place to the right of the ${pl}.`,wrong:[Math.floor(n/p)*p===r?Math.floor(n/p)*p+p:Math.floor(n/p)*p,roundTo(n,p===10?100:10)]}};
+G.rrev=l=>{const p=pick(l===1?[1000]:[100,1000,10]);const t=R(2,8)*1000+(p<1000?R(1,9)*p:0)+(p===10?R(1,9)*100:0);const nm=p===10?'ten':p===100?'hundred':'thousand';
+ const good=t+pick([-1,1])*R(1,p/2-1);const g2=t-p/2;const bad=[t-p/2-R(1,p/2-1),t+p/2+R(1,p/2-1),t+p/2];
+ const ok=pick([good,g2]);const ch=shuf([ok,...bad.slice(0,3)]);
+ return{q:`Which number becomes <b>${F(t)}</b> when rounded off to the nearest ${nm}?`,type:'choice',choices:ch.map(F),a:ch.indexOf(ok),steps:[`Numbers from ${F(t-p/2)} to ${F(t+p/2-1)} round off to ${F(t)}.`,`<b>${F(ok)}</b> is in that range.`,`(${F(t+p/2)} rounds up to ${F(t+p)}.)`]}};
+G.est=l=>{const a=R(110,4400),b=R(110,4400);const op=l===3?pick(['+','−']):'+';const x=Math.max(a,b),y=Math.min(a,b);const p=l===1?100:pick([100,1000]);
+ const ra=roundTo(op==='+'?a:x,p),rb=roundTo(op==='+'?b:y,p);const e=op==='+'?ra+rb:ra-rb;const A=op==='+'?a:x,B=op==='+'?b:y;
+ return{q:`Estimate by rounding each number to the nearest ${p===100?'hundred':'thousand'} first:<div class="big">${F(A)} ${op} ${F(B)}</div>`,type:'num',a:e,steps:[`${F(A)} → ${F(ra)}`,`${F(B)} → ${F(rb)}`,`${F(ra)} ${op} ${F(rb)} = <b>${F(e)}</b>`,`(The exact answer is ${F(op==='+'?A+B:A-B)}, which is close.)`],wrong:[op==='+'?A+B:A-B,e+p,e-p]}};
+G.rrange=l=>{const t=R(10,99)*100+R(1,9)*10;const sm=R(0,1);const a=sm?t-5:t+4;
+ return{q:`A number becomes <b>${F(t)}</b> when rounded off to the nearest ten. What is the <b>${sm?'smallest':'largest'}</b> possible number?`,type:'num',a,steps:[`Numbers from ${F(t-5)} to ${F(t+4)} round off to ${F(t)}.`,`${F(t+5)} would round up to ${F(t+10)}.`,`The ${sm?'smallest':'largest'} is <b>${F(a)}</b>.`],wrong:[sm?t-4:t+5,sm?t-10:t+9,t]}};
+
+/* U5 Patterns */
+G.pat=l=>{const step=l===1?pick([1,2,5,10]):l===2?pick([3,4,6,100,1000]):pick([7,8,9,100,1000]);const dir=R(0,1)?1:-1;const s=dir>0?R(1000,9999-5*step):R(1000+5*step,9999);const seq=[0,1,2,3,4,5].map(i=>s+dir*i*step);
+ const k=l===3?R(0,5):R(1,5);let ki=0;while(ki===k||ki+1===k)ki++;
+ return{q:`Complete the number pattern:<div class="big">${seq.map((x,i)=>i===k?BOX:F(x)).join(', ')}</div>`,type:'num',a:seq[k],steps:[`Find the difference: ${F(seq[ki])} → ${F(seq[ki+1])} is ${dir>0?'+':'−'}${step}. The pattern is <b>${dir>0?'increasing':'decreasing'} in ${stepName(step)}</b>.`,k===0?`Go back one step: ${F(seq[1])} ${dir>0?'−':'+'} ${step} = <b>${F(seq[0])}</b>.`:`${F(seq[k-1])} ${dir>0?'+':'−'} ${step} = <b>${F(seq[k])}</b>.`],wrong:[seq[k]+step,seq[k]-step]}};
+G.rule=l=>{const step=pick(l===1?[2,5,10,100]:[3,4,6,7,8,9,100,1000]);const dir=R(0,1)?1:-1;const s=dir>0?R(1000,9999-3*step):R(1000+3*step,9999);const seq=[0,1,2,3].map(i=>F(s+dir*i*step));
+ const right=`${dir>0?'increasing':'decreasing'} in ${stepName(step)}`;const alts=new Set([right,`${dir>0?'decreasing':'increasing'} in ${stepName(step)}`]);
+ while(alts.size<4){alts.add(`${pick(['increasing','decreasing'])} in ${stepName(pick([1,2,3,4,5,6,7,8,9,10,100,1000].filter(x=>x!==step)))}`)}const ch=shuf([...alts]);
+ return{q:`Describe the number pattern:<div class="big">${seq.join(', ')}</div>`,type:'choice',choices:ch,a:ch.indexOf(right),steps:[`${seq[0]} → ${seq[1]}: ${dir>0?'+':'−'}${step}.`,`The pattern is <b>${right}</b>.`]}};
+
+/* U6 Addition */
+G.colAdd=l=>{let nums;
+ if(l===1){const L=pick([[4,1],[4,2],[4,3],[4,4],[3,4]]);nums=noCarryPair(L[0],L[1])}
+ else if(l===2){let a,b;do{a=R(1000,8999);b=pick([R(2,9),R(12,99),R(102,999),R(1001,4999)])}while(a+b>9999||!carries([a,b]));nums=shuf([a,b])}
+ else{let a,b,c;do{a=R(1000,5999);b=R(100,2999);c=R(5,999)}while(a+b+c>9999);nums=[a,b,c]}
+ const s=nums.reduce((x,y)=>x+y,0);return colQ(nums,'+',s,{q:`Add in columns. ${nums.length===3?'(three numbers)':''}`,hint:'Start from the ones. If a column adds up to 10 or more, carry 1 to the next place.',wrong:[noCarrySum(nums),s+10,s-10,s+100]})};
+function carries(nums){const ds=nums.map(digits);for(let i=0;i<4;i++){if(ds.reduce((a,d)=>a+(d[i]||0),0)>=10)return true}return false}
+function noCarrySum(nums){const ds=nums.map(digits);let r='';for(let i=0;i<4;i++){const s=ds.reduce((a,d)=>a+(d[i]||0),0);r=(s%10)+r}return +r}
+G.missAdd=l=>{const s=l===1?R(20,99)*100:R(2000,9999);const b=l===1?R(1,s/100-1)*100:R(100,s-1000);const a=s-b;const first=R(0,1);
+ return{q:`Find the missing number:<div class="big">${first?BOX+' + '+F(b):F(a)+' + '+BOX} = ${F(s)}</div>`,type:'num',a:first?a:b,steps:['Missing part of an addition → <b>subtract</b>.',`${F(s)} − ${F(first?b:a)} = <b>${F(first?a:b)}</b>.`,`Check: ${F(a)} + ${F(b)} = ${F(s)} ✓`],hint:'Total − the part you know = the missing part.',wrong:[s+(first?b:a)]}};
+G.wpAdd=l=>{const [p,s1]=pick(THINGS);const n1=pick(NAMES),n2=pick(NAMES.filter(x=>x!==n1));let a=R(1000,5999),b=R(l===1?10:100,l===3?3999:999);if(a+b>9999)b=9999-a-R(0,500);
+ const t=pick([0,1,2]);let q;
+ if(t===0)q=`${n1} has ${F(a)} ${p}. ${n2} has ${F(b)} ${p}. How many ${p} do they have <b>altogether</b>?`;
+ else if(t===1)q=`A shop sold ${F(a)} ${p} on Monday and ${F(b)} ${p} on Tuesday. What is the <b>total</b> number of ${p} sold?`;
+ else{q=`${n1} has ${F(b)} ${p}. ${n2} has ${F(a)} <b>more</b> ${p} than ${n1}. How many ${p} does ${n2} have?`}
+ return{q,type:'num',a:a+b,steps:['Key word: '+(t===0?'"altogether"':t===1?'"total"':'"more than" (find the bigger amount)')+' → <b>add</b>.',`${F(t===2?b:a)} + ${F(t===2?a:b)} = <b>${F(a+b)}</b>`,`Answer: ${F(a+b)} ${p}.`],wrong:[Math.abs(a-b),noCarrySum([a,b])]}};
+
+/* U7 Subtraction */
+G.colSub=l=>{let a,b;
+ if(l===1){const L=pick([1,2,3,4]);let s='',t='';for(let i=0;i<4;i++){const x=R(i===3?2:0,9);const y=i<L?R(i===L-1&&L>1?1:0,i===3?x-1:x):0;s=x+s;t=(i<L?y:'')+t}a=+s;b=+t;if(b===0||b>=a)return G.colSub(1)}
+ else if(l===2){do{a=R(1000,9999);b=pick([R(2,9),R(11,99),R(101,999),R(1001,a)])}while(b>=a||!borrows(a,b))}
+ else{a=pick([R(1,9)*1000,R(1,9)*1000+R(1,9)*100,R(1,9)*1000+R(1,9),R(1,9)*1000+R(1,9)*10]);do{b=R(11,a-1)}while(!borrows(a,b))}
+ return colQ([a,b],'−',a-b,{q:'Subtract in columns.',hint:'Start from the ones. If the top digit is smaller, regroup 1 from the next place.',wrong:[bigMinusSmall(a,b),a-b+10,a-b-100]})};
+function borrows(a,b){const x=digits(a),y=digits(b);return y.some((d,i)=>d>x[i])}
+function bigMinusSmall(a,b){const x=digits(a),y=digits(b);let r='';for(let i=0;i<x.length;i++)r=Math.abs(x[i]-(y[i]||0))+r;return +r}
+G.missSub=l=>{const a=R(2000,9999),b=R(l===1?100:1000,a-500);const d=a-b;const t=R(0,1);
+ if(t===0)return{q:`Find the missing number:<div class="big">${F(a)} − ${BOX} = ${F(d)}</div>`,type:'num',a:b,steps:['Number taken away = start − answer.',`${F(a)} − ${F(d)} = <b>${F(b)}</b>`,`Check: ${F(a)} − ${F(b)} = ${F(d)} ✓`],hint:'Start number − answer = the missing number.',wrong:[a+d]};
+ return{q:`Find the missing number:<div class="big">${BOX} − ${F(b)} = ${F(d)}</div>`,type:'num',a:a,steps:['The missing number is the start. Use <b>addition</b>:',`${F(d)} + ${F(b)} = <b>${F(a)}</b>`,`Check: ${F(a)} − ${F(b)} = ${F(d)} ✓`],hint:'Answer + number taken away = the start number.',wrong:[Math.abs(d-b)]}};
+G.succ=l=>{const a=l===3?R(3,9)*1000:R(2000,9999);const b=R(10,999),c=R(10,l===1?99:2000);if(b+c>=a)return G.succ(l);const r=a-b-c;
+ return{q:`Subtract successively:<div class="big">${F(a)} − ${F(b)} − ${F(c)} = ${BOX}</div>`,type:'num',a:r,steps:[`Step 1: ${F(a)} − ${F(b)} = ${F(a-b)}`,`Step 2: ${F(a-b)} − ${F(c)} = <b>${F(r)}</b>`,`Another way: add first, ${F(b)} + ${F(c)} = ${F(b+c)}, then ${F(a)} − ${F(b+c)} = ${F(r)}.`],hint:'Work from left to right, one subtraction at a time.',wrong:[a-b+c,a-b,r+10]}};
+G.wpSub=l=>{const [p]=pick(THINGS);const n1=pick(NAMES),n2=pick(NAMES.filter(x=>x!==n1));const a=l===3?R(2,9)*1000:R(1500,9999),b=R(100,a-100);const t=pick([0,1,2]);let q;
+ if(t===0)q=`A factory made ${F(a)} ${p}. ${F(b)} ${p} were sold. How many ${p} are <b>left</b>?`;
+ else if(t===1)q=`${n1} has ${F(a)} ${p}. ${n2} has ${F(b)} ${p}. What is the <b>difference</b> between their ${p}?`;
+ else q=`${n1} has ${F(a)} ${p}. ${n2} has ${F(b)} <b>fewer</b> ${p} than ${n1}. How many ${p} does ${n2} have?`;
+ return{q,type:'num',a:a-b,steps:[`Key word: ${['"left"','"difference"','"fewer than"'][t]} → <b>subtract</b>.`,`${F(a)} − ${F(b)} = <b>${F(a-b)}</b>`,`Check: ${F(a-b)} + ${F(b)} = ${F(a)} ✓`],wrong:[a+b,bigMinusSmall(a,b)]}};
+
+/* U8 Mixed add/sub */
+G.addsub=l=>{let a,b,c,r,expr;const t=R(0,1);
+ if(l===1){a=R(10,99);b=R(10,99);c=R(1,a+b-1)}else{a=R(1000,6000);b=R(100,2999);c=R(50,a)}
+ if(t===0){r=a+b-c;expr=`${F(a)} + ${F(b)} − ${F(c)}`}else{if(c>=a)c=R(1,a-1);[b,c]=[c,b];r=a-b+c;if(a-b<0)return G.addsub(l);expr=`${F(a)} − ${F(b)} + ${F(c)}`}
+ if(r>9999||r<0)return G.addsub(l);
+ return{q:`Solve:<div class="big">${expr} = ${BOX}</div>`,type:'num',a:r,steps:['Work from <b>left to right</b>.',t===0?`${F(a)} + ${F(b)} = ${F(a+b)}`:`${F(a)} − ${F(b)} = ${F(a-b)}`,t===0?`${F(a+b)} − ${F(c)} = <b>${F(r)}</b>`:`${F(a-b)} + ${F(c)} = <b>${F(r)}</b>`],wrong:t===0?[a+b+c,a-b-c]:[a-(b+c),a+b+c]}};
+G.ops=l=>{const a=R(1000,6000),b=R(100,999),c=R(10,99);const pairs=[['+','+'],['+','−'],['−','+'],['−','−']];const k=R(0,3);const [o1,o2]=pairs[k];
+ const ev=(x,o,y)=>o==='+'?x+y:x-y;const r=ev(ev(a,o1,b),o2,c);
+ return{q:`Which signs make this true?<div class="big">${F(a)} ${BOX} ${F(b)} ${BOX} ${F(c)} = ${F(r)}</div>`,type:'choice',choices:pairs.map(p=>p.join(' , ')),a:k,steps:[`Try ${o1} then ${o2}: ${F(a)} ${o1} ${F(b)} = ${F(ev(a,o1,b))}, then ${o2} ${F(c)} = ${F(r)} ✓`,`Tip: the answer is ${r>a?'bigger':'smaller'} than ${F(a)}, so the first sign is probably ${r>a?'+':'−'}.`]}};
+G.wpMix=l=>{const [p]=pick(THINGS);const n=pick(NAMES);const a=R(1000,5000),b=R(100,999),c=R(100,a);const t=R(0,1);
+ if(t===0){const r=a+b-c;return{q:`${n} had ${F(a)} ${p}. She bought ${F(b)} more. Then she gave away ${F(c)}. How many ${p} does she have now?`,type:'num',a:r,steps:['Bought more → add. Gave away → subtract.',`${F(a)} + ${F(b)} = ${F(a+b)}`,`${F(a+b)} − ${F(c)} = <b>${F(r)}</b>`],wrong:[a+b+c,a-b-c]}}
+ const c2=R(100,a-100),r=a-c2+b;return{q:`A train had ${F(a)} passengers. At a station ${F(c2)} passengers got off and ${F(b)} got on. How many passengers are on the train now?`,type:'num',a:r,steps:['Got off → subtract. Got on → add.',`${F(a)} − ${F(c2)} = ${F(a-c2)}`,`${F(a-c2)} + ${F(b)} = <b>${F(r)}</b>`],wrong:[a-c2-b,a+c2+b]}};
+
+/* U9 Multiplication */
+G.facts=l=>{const tb=l===1?pick([2,3,4,5,10]):pick([2,3,4,5,6,7,8,9,10]);const m=R(l===1?1:2,10);const x=R(0,1);
+ if(l===3&&R(0,1)){return{q:`Find the missing number:<div class="big">${tb} × ${BOX} = ${tb*m}</div>`,type:'num',a:m,steps:[`Count in ${NUMW[tb]} until you reach ${tb*m}: ${Array.from({length:m},(_,i)=>tb*(i+1)).join(', ')}.`,`That is <b>${m}</b> steps, so ${tb} × ${m} = ${tb*m}.`,`Or divide: ${tb*m} ÷ ${tb} = ${m}.`],wrong:[m+1,m-1]}}
+ return{q:`<div class="big">${x?tb:m} × ${x?m:tb} = ${BOX}</div>`,type:'num',a:tb*m,steps:[`Count in ${NUMW[tb]}: ${Array.from({length:m},(_,i)=>tb*(i+1)).join(', ')}.`,`${tb} × ${m} = <b>${tb*m}</b> (and ${m} × ${tb} is the same).`],wrong:[tb*(m+1),tb*(m-1),tb+m]}};
+G.colMul=l=>{let a,m;
+ if(l===1){m=R(2,4);a=+(R(1,9/m|0)+''+R(0,9/m|0)+(R(0,1)?R(0,9/m|0):''));if(a<10)a+=10}
+ else if(l===2){m=R(2,9);do{a=R(12,999)}while(a*m>9999||!mulCarry(a,m))}
+ else{m=R(2,9);do{a=R(1001,4999)}while(a*m>9999)}
+ return colQ([a,m],'×',a*m,{q:'Multiply in columns.',hint:'Multiply the ones first. Carry the tens to the next column and add them after multiplying.',wrong:[mulNoCarry(a,m),a*m+m,a+m]})};
+function mulCarry(a,m){return digits(a).some(d=>d*m>=10)}
+function mulNoCarry(a,m){return +digits(a).map(d=>d*m%10).reverse().join('')}
+G.x10=l=>{const p=pick([10,100,1000]);const t=R(0,l===1?0:2);let n=p===1000?R(1,9):p===100?R(2,99):R(12,999);
+ if(t===0)return{q:`<div class="big">${F(n)} × ${F(p)} = ${BOX}</div>`,type:'num',a:n*p,steps:[`× ${F(p)} → write <b>${String(p).length-1}</b> zero${p>10?'s':''} after the number.`,`${F(n)} × ${F(p)} = <b>${F(n*p)}</b>`],wrong:[n*p*10,n*p/10].filter(x=>x>=1)};
+ if(t===1)return{q:`Find the missing number:<div class="big">${n} × ${BOX} = ${F(n*p)}</div>`,type:'num',a:p,steps:[`${F(n*p)} has ${String(p).length-1} more zero${p>10?'s':''} than ${n}.`,`So it is ${n} × <b>${F(p)}</b>.`],wrong:[10,100,1000].filter(x=>x!==p)};
+ return{q:`Find the missing number:<div class="big">${BOX} × ${F(p)} = ${F(n*p)}</div>`,type:'num',a:n,steps:[`Remove ${String(p).length-1} zero${p>10?'s':''} from ${F(n*p)}.`,`<b>${F(n)}</b> × ${F(p)} = ${F(n*p)}`],wrong:[n*10,Math.max(1,Math.floor(n/10))]}};
+G.wpMul=l=>{const n=pick(NAMES);const t=pick([0,1,2]);let a,m,q;
+ if(t===0){m=R(2,9);a=R(12,l===1?50:400);q=`There are ${m} boxes. Each box has ${a} oranges. How many oranges are there <b>altogether</b>?`}
+ else if(t===1){m=R(3,9);a=R(20,60);q=`A bus carries ${a} pupils. How many pupils can ${m} buses carry?`}
+ else{a=R(500,1999);m=R(2,5);if(a*m>9999)a=1000;q=`${n}'s father has ${F(a)} cocoa trees. Uncle Lim has ${m} <b>times</b> as many trees. How many trees does Uncle Lim have?`}
+ return{q,type:'num',a:a*m,steps:[`Equal groups / "times" → <b>multiply</b>.`,`${F(a)} × ${m} = <b>${F(a*m)}</b>`,`Check with repeated addition: ${Array(Math.min(m,4)).fill(F(a)).join(' + ')}${m>4?' + …':''}.`],wrong:[a+m,a*(m+1)]}};
+
+/* U10 Division */
+G.dfacts=l=>{const d=l===1?pick([2,3,4,5,10]):R(2,9);const q=R(2,10);
+ return{q:`<div class="big">${d*q} ÷ ${d} = ${BOX}</div>`,type:'num',a:q,steps:[`Think: ${d} × ? = ${d*q}.`,`${d} × ${q} = ${d*q}, so ${d*q} ÷ ${d} = <b>${q}</b>.`],wrong:[q+1,q-1,d*q-d]}};
+G.longdiv=l=>{const d=R(2,9);const q=l===1?R(11,49):l===2?R(101,999):R(1001,Math.floor(9999/d));if(q*d>9999)return G.longdiv(l);const n=q*d;
+ return{q:`Divide (long division):<div class="big">${F(n)} ÷ ${d} = ${BOX}</div>`,type:'num',a:q,steps:divSteps(n,d),hint:'Divide from the left (biggest place first). Bring the remainder down to the next place.',wrong:[q+1,q*10,Math.floor(q/10)]}};
+G.divrem=l=>{const d=R(2,9);const q=l===1?R(3,30):l===2?R(31,400):R(401,Math.floor(9998/d));const r=R(1,d-1);const n=q*d+r;if(n>9999)return G.divrem(l);
+ return{q:`Divide. Give the remainder.<div class="big">${F(n)} ÷ ${d}</div>`,type:'rem',a:{q,r},steps:divSteps(n,d),hint:'The remainder must be smaller than the number you divide by.',wrong:[[q,r+1],[q+1,r],[q-1,r+d]].filter(x=>x[0]>0)}};
+G.d10=l=>{const p=pick([10,100,1000]);const rem=l>1&&R(0,1);let n=R(p===1000?1:2,p===1000?9:p===100?99:999)*p;let r=0;if(rem){r=R(1,p-1);if(p===1000&&r<100)r*=10}n+=r;if(n>9999)return G.d10(l);const q=Math.floor(n/p);
+ return{q:`<div class="big">${F(n)} ÷ ${F(p)}</div>`+(rem?'Give the remainder.':''),type:rem?'rem':'num',a:rem?{q,r}:q,steps:[`÷ ${F(p)}: the last ${String(p).length-1} digit${p>10?'s':''} (${String(n).slice(-(String(p).length-1))}) ${rem?'are the remainder':'are zeros, so remove them'}.`,rem?`${F(n)} ÷ ${F(p)} = <b>${q} remainder ${r}</b>`:`${F(n)} ÷ ${F(p)} = <b>${F(q)}</b>`,`Check: ${F(q)} × ${F(p)}${r?' + '+r:''} = ${F(n)} ✓`],wrong:rem?[[q,r*10%p||1],[q*10,0]]:[q*10,Math.max(1,Math.floor(q/10))]}};
+G.wpDiv=l=>{const t=pick([0,1,2]);const d=R(2,9);let q,r=0,s;
+ if(t===0){q=R(12,l===1?40:400);s=`${F(q*d)} storybooks are shared <b>equally</b> among ${d} classes. How many books does each class get?`}
+ else if(t===1){q=R(10,300);s=`${F(q*d)} doughnuts are packed in packets of ${d}. How many packets are there?`}
+ else{q=R(50,999);r=R(1,d-1);s=`A factory has ${F(q*d+r)} bottles of juice. ${d} bottles go into each box. How many <b>full boxes</b> are there, and how many bottles are left over?`}
+ const n=q*d+r;return{q:s,type:t===2?'rem':'num',a:t===2?{q,r}:q,steps:['"Shared equally" / "packed in groups of" → <b>divide</b>.',...divSteps(n,d)],wrong:t===2?[[q+1,r],[q,r+1]]:[q+1,n-d]}};
+
+/* U11 Unknowns */
+G.box=l=>{const lim=l===1?50:l===2?1000:9999;const t=R(0,7);let a,b,c,q,ans,st;
+ switch(t){
+ case 0:a=R(2,lim/2|0);c=R(a+1,lim);q=`${F(a)} + ${BOX} = ${F(c)}`;ans=c-a;st=[`Missing part of + → subtract: ${F(c)} − ${F(a)} = <b>${F(ans)}</b>`];break;
+ case 1:b=R(2,lim/2|0);c=R(b+1,lim);q=`${BOX} + ${F(b)} = ${F(c)}`;ans=c-b;st=[`${F(c)} − ${F(b)} = <b>${F(ans)}</b>`];break;
+ case 2:a=R(10,lim);c=R(1,a-1);q=`${F(a)} − ${BOX} = ${F(c)}`;ans=a-c;st=[`${F(a)} − ${F(c)} = <b>${F(ans)}</b>`];break;
+ case 3:b=R(1,lim/2|0);c=R(1,lim/2|0);q=`${BOX} − ${F(b)} = ${F(c)}`;ans=b+c;st=[`The missing number is the start: ${F(c)} + ${F(b)} = <b>${F(ans)}</b>`];break;
+ case 4:a=R(2,9);ans=R(2,l===1?10:l===2?100:1000);q=`${a} × ${BOX} = ${F(a*ans)}`;st=[`Missing factor → divide: ${F(a*ans)} ÷ ${a} = <b>${F(ans)}</b>`];break;
+ case 5:b=R(2,9);ans=R(2,l===1?10:l===2?100:1000);q=`${BOX} × ${b} = ${F(ans*b)}`;st=[`${F(ans*b)} ÷ ${b} = <b>${F(ans)}</b>`];break;
+ case 6:ans=R(2,9);c=R(2,l===1?10:100);q=`${F(ans*c)} ÷ ${BOX} = ${c}`;st=[`${F(ans*c)} ÷ ${c} = <b>${ans}</b>`,`Check: ${F(ans*c)} ÷ ${ans} = ${c} ✓`];break;
+ default:b=R(2,9);c=R(2,l===1?10:500);ans=b*c;q=`${BOX} ÷ ${b} = ${F(c)}`;st=[`The missing number is the start → multiply: ${F(c)} × ${b} = <b>${F(ans)}</b>`]}
+ return{q:`Find the unknown:<div class="big">${q}</div>`,type:'num',a:ans,steps:st,hint:'Use the opposite operation: + ↔ −, × ↔ ÷.',wrong:[ans+1,ans*2,Math.max(1,ans-1)]}};
+G.sentence=l=>{const t=R(0,3);let story,opts,k;
+ if(t===0){const a=R(3,20),c=a+R(2,20);story=`There are ${a} fish in an aquarium. Father adds some fish. Now there are ${c} fish.`;opts=[`${a} + □ = ${c}`,`${a} − □ = ${c}`,`□ − ${a} = ${c}`,`${a} × □ = ${c}`]}
+ else if(t===1){const a=R(10,30),c=R(2,a-1);story=`There were ${a} cupcakes. Some were eaten. ${c} cupcakes are left.`;opts=[`${a} − □ = ${c}`,`${a} + □ = ${c}`,`□ − ${c} = ${a}`,`${a} ÷ □ = ${c}`]}
+ else if(t===2){const e=R(2,9),c=R(2,10);story=`Each comic has the same number of pages. ${e} comics have ${e*c} pages altogether.`;opts=[`${e} × □ = ${e*c}`,`${e} + □ = ${e*c}`,`${e*c} × □ = ${e}`,`□ − ${e} = ${e*c}`]}
+ else{const g=R(2,9),c=R(2,20);story=`${g*c} pieces of paper are shared equally among some pupils. Each pupil gets ${g}.`;opts=[`${g*c} ÷ □ = ${g}`,`${g*c} × □ = ${g}`,`${g} ÷ □ = ${g*c}`,`${g*c} + □ = ${g}`]}
+ const right=opts[0];const ch=shuf(opts);return{q:`${story}<br>Which number sentence matches? (□ is the unknown)`,type:'choice',choices:ch,a:ch.indexOf(right),steps:['Find the quantity that is not given — that is the unknown □.',`The matching sentence is <b>${right}</b>.`]}};
+G.wp2=l=>{const t=R(0,2);let q,a,st;
+ if(t===0){const y=R(1200,4000),d=R(100,900);a=y+(y-d);q=`Yap has ${F(y)} marbles. Rina has ${F(d)} marbles <b>fewer</b> than Yap. How many marbles do they have <b>altogether</b>?`;st=[`Rina: ${F(y)} − ${F(d)} = ${F(y-d)}`,`Altogether: ${F(y)} + ${F(y-d)} = <b>${F(a)}</b>`]}
+ else if(t===1){const d=R(100,1800),m=R(2,5);a=d;q=`Rani has ${F(d*m)} stamps. That is ${m} times the number of stamps Dayang has. How many stamps does Dayang have?`;st=[`Rani's stamps = ${m} × Dayang's stamps`,`Dayang: ${F(d*m)} ÷ ${m} = <b>${F(d)}</b>`]}
+ else{const b=R(4,9),n=R(12,99),k=R(10,b*n-1);a=b*n-k;q=`There are ${b} boxes with ${n} pencils in each box. ${k} pencils are given away. How many pencils are left?`;st=[`Total: ${b} × ${n} = ${F(b*n)}`,`Left: ${F(b*n)} − ${k} = <b>${F(a)}</b>`]}
+ return{q,type:'num',a,steps:['This needs <b>two steps</b>.',...st],wrong:[a+R(1,9)*10,a-R(1,9)]}};
+
+/* U12 Fractions basics */
+const FRDEN=[2,3,4,5,6,8,10];
+G.fname=l=>{const d=l===1?pick([2,3,4,5]):R(2,10);const n=R(1,d-1);const sh=pick(['pie','bar']);
+ return{q:`What fraction is shaded?`,pic:{k:sh,n,d},type:'frac',a:{w:0,n,d,simp:false},steps:[`The whole is cut into <b>${d}</b> equal parts → denominator ${d}.`,`<b>${n}</b> parts are shaded → numerator ${n}.`,`The fraction is ${fr(n,d)}.`],wrong:[[0,d-n,d],[0,n,d+1]]}};
+G.equiv=l=>{const d=pick(FRDEN.filter(x=>x<=5));const n=R(1,d-1);const k=R(2,l===1?2:(10/d|0)>=2?(10/d|0):2);const D2=d*k;if(D2>10&&l<3)return G.equiv(l);
+ const t=R(0,1);return{q:`Complete the equivalent fractions:<div class="big">${fr(n,d)} = ${t?fr(BOX,D2):fr(n*k,BOX)}</div>`,type:'num',a:t?n*k:D2,steps:[`${d} × <b>${k}</b> = ${D2}${t?'':''}, ${n} × <b>${k}</b> = ${n*k}.`,`Multiply the numerator and denominator by the <b>same</b> number.`,`${fr(n,d)} = ${fr(n*k,D2)}`],wrong:t?[n+k,n*k+1]:[d+k,D2+1]}};
+G.simp=l=>{let d,n;do{d=pick([4,6,8,9,10]);n=R(2,d-1)}while(gcd(n,d)===1);const g=gcd(n,d);
+ return{q:`Write in the <b>simplest form</b>:<div class="big">${fr(n,d)}</div>`,type:'frac',a:{w:0,n:n/g,d:d/g,simp:true},steps:[`Find a number that divides both ${n} and ${d}: <b>${g}</b>.`,`${n} ÷ ${g} = ${n/g}, ${d} ÷ ${g} = ${d/g}.`,`Simplest form: ${fr(n/g,d/g)}`],hint:'Divide the numerator and the denominator by the same number until you cannot any more.',wrong:[[0,n/2|0,d/2|0],[0,1,d/g+1]]}};
+G.mixed=l=>{const d=R(2,l===1?4:10);const w=R(1,3);const n=R(1,d-1);const imp=w*d+n;const t=l===1?0:R(0,1);
+ if(t===0)return{q:`Write as a <b>mixed number</b>:<div class="big">${fr(imp,d)}</div>`,pic:l===1?{k:'pies',w,n,d}:null,type:'frac',a:{w,n,d,simp:false,mixed:true},steps:[`How many whole ${d}s are in ${imp}? ${imp} ÷ ${d} = <b>${w}</b> remainder <b>${n}</b>.`,`${w} wholes and ${n} parts of ${d} left over.`,`${fr(imp,d)} = ${mx(w,n,d)}`],hint:`Divide the numerator by the denominator. The remainder is the new numerator.`,wrong:[[w,n+1,d],[w+1,n,d]]};
+ return{q:`Write as an <b>improper fraction</b>:<div class="big">${mx(w,n,d)}</div>`,type:'frac',a:{w:0,n:imp,d,simp:false,improper:true},steps:[`Each whole has ${d} parts: ${w} × ${d} = ${w*d}.`,`Add the ${n} extra parts: ${w*d} + ${n} = <b>${imp}</b>.`,`${mx(w,n,d)} = ${fr(imp,d)}`],wrong:[[0,w+n,d],[0,w*n+d,d]]}};
+G.kind=l=>{const t=R(0,2);const names=['proper fraction','improper fraction','mixed number'];const d=R(2,9);
+ const mk=k=>k===0?fr(R(1,d-1),d):k===1?fr(d+R(0,d-1),d):mx(R(1,3),R(1,d-1),d);
+ const others=[0,1,2].filter(x=>x!==t);let ch;do{ch=[mk(t),mk(others[0]),mk(others[1]),mk(others[R(0,1)])]}while(new Set(ch).size<4);const sh=shuf(ch);
+ return{q:`Which one is a <b>${names[t]}</b>?`,type:'choice',choices:sh,a:sh.indexOf(ch[0]),steps:['<b>Proper</b>: numerator smaller than denominator (less than 1).','<b>Improper</b>: numerator equal to or bigger than denominator.','<b>Mixed number</b>: a whole number and a proper fraction.',`Answer: ${ch[0]}`]}};
+
+/* U13 Fraction add/sub */
+const PAIRS=[[2,4],[2,6],[2,8],[2,10],[3,6],[3,9],[4,8],[5,10]];
+function fracAns(n,d,extra){const g=gcd(n,d);return{w:0,n:n/g,d:d/g,simp:true}}
+function simpStep(n,d){const g=gcd(n,d);return g>1?[`Simplify: ${fr(n,d)} = ${fr(n/g,d/g)} (÷ ${g})`]:[]}
+G.fAddS=l=>{const d=R(3,10);let a,b;do{a=R(1,d-2);b=R(1,d-1-a)}while(l>1&&gcd(a+b,d)===1&&R(0,2)>0);
+ return{q:`<div class="big">${fr(a,d)} + ${fr(b,d)} = ${BOX}</div>Give the answer in simplest form.`,type:'frac',a:fracAns(a+b,d),steps:['Same denominator → just add the numerators.',`${a} + ${b} = ${a+b}, so ${fr(a+b,d)}.`,...simpStep(a+b,d)],wrong:[[0,a+b,d+d],[0,a+b+1,d]]}};
+G.fSubS=l=>{const d=R(3,10);const a=R(2,d);const b=R(1,a-1);
+ return{q:`<div class="big">${fr(a,d)} − ${fr(b,d)} = ${BOX}</div>Give the answer in simplest form.`,type:'frac',a:fracAns(a-b,d),steps:['Same denominator → just subtract the numerators.',`${a} − ${b} = ${a-b}, so ${fr(a-b,d)}.`,...simpStep(a-b,d)],wrong:[[0,a+b,d],[0,a-b+1,d]]}};
+G.fAddD=l=>{const [s,b]=pick(PAIRS);const k=b/s;let x,y;do{x=R(1,s-1);y=R(1,b-1)}while(x*k+y>=b);const n=x*k+y;const big=R(0,1);
+ return{q:`<div class="big">${big?fr(y,b)+' + '+fr(x,s):fr(x,s)+' + '+fr(y,b)} = ${BOX}</div>Give the answer in simplest form.`,type:'frac',a:fracAns(n,b),steps:[`Different denominators. Change ${fr(x,s)} to ${b}ths: × ${k} → ${fr(x*k,b)}.`,`${fr(x*k,b)} + ${fr(y,b)} = ${fr(n,b)}`,...simpStep(n,b)],hint:`Make the denominators the same first: ${s} × ${k} = ${b}.`,wrong:[[0,x+y,s+b],[0,x+y,b]]}};
+G.fSubD=l=>{const [s,b]=pick(PAIRS);const k=b/s;let x,y,big;do{x=R(1,s-1);y=R(1,b-1);big=R(0,1)}while(big?y<=x*k:x*k<=y);const n=big?y-x*k:x*k-y;
+ return{q:`<div class="big">${big?fr(y,b)+' − '+fr(x,s):fr(x,s)+' − '+fr(y,b)} = ${BOX}</div>Give the answer in simplest form.`,type:'frac',a:fracAns(n,b),steps:[`Change ${fr(x,s)} to ${b}ths: × ${k} → ${fr(x*k,b)}.`,big?`${fr(y,b)} − ${fr(x*k,b)} = ${fr(n,b)}`:`${fr(x*k,b)} − ${fr(y,b)} = ${fr(n,b)}`,...simpStep(n,b)],hint:'Make the denominators the same first.',wrong:[[0,Math.abs(x-y)||1,b],[0,n+1,b]]}};
+G.fMiss=l=>{const d=R(4,10);const a=R(1,d-2),c=R(a+1,d);const t=R(0,1);
+ return{q:`Find the missing numerator:<div class="big">${t?fr(a,d)+' + '+fr(BOX,d)+' = '+fr(c,d):fr(c,d)+' − '+fr(BOX,d)+' = '+fr(a,d)}</div>`,type:'num',a:c-a,steps:[`Same denominator, so work with the numerators only.`,t?`${a} + ? = ${c} → ? = ${c} − ${a} = <b>${c-a}</b>`:`${c} − ? = ${a} → ? = ${c} − ${a} = <b>${c-a}</b>`],wrong:[c+a,c]}};
+G.wpFrac=l=>{const [s,b]=pick(PAIRS);const k=b/s;const x=R(1,s-1);let y;do{y=R(1,b-1)}while(x*k+y>=b);const n=pick(NAMES);const t=R(0,1);
+ if(t===0){const N=x*k+y;return{q:`${n} uses ${fr(x,s)} kg of flour and ${fr(y,b)} kg of sugar. What is the total mass?`,unit:'kg',type:'frac',a:fracAns(N,b),steps:['"Total" → add.',`${fr(x,s)} = ${fr(x*k,b)}`,`${fr(x*k,b)} + ${fr(y,b)} = ${fr(N,b)}`,...simpStep(N,b)],wrong:[[0,x+y,s+b]]}}
+ const big=Math.max(x*k,y),sm=Math.min(x*k,y);if(big===sm)return G.wpFrac(l);const has=big===x*k?fr(x,s):fr(y,b),use=sm===y?fr(y,b):fr(x,s);
+ return{q:`${n} has ${has} m of ribbon. She uses ${use} m. How much ribbon is left?`,unit:'m',type:'frac',a:fracAns(big-sm,b),steps:['"Left" → subtract.',`Write both in ${b}ths: ${fr(big,b)} − ${fr(sm,b)} = ${fr(big-sm,b)}`,...simpStep(big-sm,b)],wrong:[[0,big+sm,b]]}};
+
+/* U14 Decimals */
+G.hund=l=>{const h=l===1?R(11,99):R(1,99);const t=R(0,2);
+ if(t===0)return{q:`Write as a decimal:<div class="big">${fr(h,100)}</div>`,type:'num',a:h/100,dec:true,steps:[`${h} hundredths → ones . tenths hundredths`,`= <b>${(h/100).toFixed(2)}</b>`,h<10?'Hundredths smaller than 10 need a 0 in the tenths place.':''].filter(Boolean),wrong:[h/10,h/1000*10]};
+ if(t===1)return{q:`Complete:<div class="big">${(h/100).toFixed(2)} = ${fr(BOX,100)}</div>`,type:'num',a:h,steps:[`${(h/100).toFixed(2)} is <b>${h}</b> hundredths.`],wrong:[h*10,Math.floor(h/10)||1]};
+ return{q:`What decimal is shaded?`,pic:{k:'grid',n:h},type:'num',a:h/100,dec:true,steps:[`${h} out of 100 squares are shaded = ${fr(h,100)}`,`= <b>${(h/100).toFixed(2)}</b>`],wrong:[h,h/10]}};
+G.dcmp=l=>{const pairs=[()=>{const a=R(1,9),b=R(10,99);return[a*10,b]},()=>{const a=R(1,9);return[a,a*10]},()=>{const a=R(1,9);return[a*10,a*10]},()=>[R(1,99),R(1,99)]];
+ const [x,y]=pick(pairs)();const sx=R(0,1)?(x%10===0?(x/100).toFixed(1):(x/100).toFixed(2)):(x/100).toFixed(2),sy=y%10===0&&R(0,1)?(y/100).toFixed(1):(y/100).toFixed(2);const ans=x>y?0:x<y?1:2;
+ return{q:`Choose the correct sign:<div class="big">${sx} ${BOX} ${sy}</div>`,type:'choice',choices:['&gt;','&lt;','='],a:ans,steps:[`Write both with 2 decimal places: ${(x/100).toFixed(2)} and ${(y/100).toFixed(2)}.`,`Compare tenths first, then hundredths.`,`${sx} <b>${['&gt;','&lt;','='][ans]}</b> ${sy}`]}};
+G.dadd=l=>{let a,b;if(l===1){a=R(1,8)*10;b=R(1,9-a/10)*10}else if(l===2){do{a=R(1,90);b=R(1,99-a)}while((a%10)+(b%10)>=10)}else{do{a=R(5,90);b=R(5,99-a)}while((a%10)+(b%10)<10&&R(0,3))}
+ const s=a+b;return{q:`<div class="big">${D(a)} + ${D(b)} = ${BOX}</div>`,type:'num',a:s/100,dec:true,steps:['Line up the decimal points (write 0.4 as 0.40 if needed).',`${(a/100).toFixed(2)} + ${(b/100).toFixed(2)}: hundredths ${a%10} + ${b%10}${(a%10)+(b%10)>=10?' = '+((a%10)+(b%10))+', write '+((a%10+b%10)%10)+' carry 1':' = '+((a%10)+(b%10))}`,`Answer: <b>${D(s)}</b>`],hint:'Line up the decimal points, then add like whole numbers.',wrong:[(s+10)/100,(s-10)/100,(s+1)/100]}};
+G.dsub=l=>{let a,b;if(l===1){a=R(2,9)*10;b=R(1,a/10-1)*10}else if(l===2){do{a=R(20,99);b=R(1,a-1)}while(b%10>a%10)}else{do{a=pick([R(2,9)*10,R(20,99)]);b=R(1,a-1)}while(b%10<=a%10)}
+ const r=a-b;return{q:`<div class="big">${D(a)} − ${D(b)} = ${BOX}</div>`,type:'num',a:r/100,dec:true,steps:['Line up the decimal points. Write 0.6 as 0.60.',`${(a/100).toFixed(2)} − ${(b/100).toFixed(2)}`+(b%10>a%10?`: ${a%10} hundredths is too small, regroup 1 tenth → ${a%10+10} hundredths.`:''),`Answer: <b>${D(r)}</b>`,`Check: ${D(r)} + ${D(b)} = ${D(a)} ✓`],hint:'If the top hundredths digit is smaller, regroup from the tenths.',wrong:[Math.abs(bigMinusSmall(a,b))/100,(a+b)/100]}};
+G.dmiss=l=>{const s=R(20,99),a=R(1,s-1);const t=R(0,1);
+ return{q:`Find the missing decimal:<div class="big">${t?D(a)+' + '+BOX+' = '+D(s):D(s)+' − '+BOX+' = '+D(a)}</div>`,type:'num',a:(s-a)/100,dec:true,steps:[`Subtract: ${D(s)} − ${D(a)} = <b>${D(s-a)}</b>`],wrong:[(s+a)/100]}};
+
+/* U15 Percentages */
+G.pgrid=l=>{const h=R(1,99);return{q:`What percentage of the grid is shaded?`,pic:{k:'grid',n:h},type:'num',a:h,unit:'%',steps:[`${h} out of 100 squares = ${fr(h,100)}`,`${fr(h,100)} = <b>${h}%</b>`],wrong:[100-h,h/100]}};
+G.pconv=l=>{const h=R(1,99);const t=R(0,3);
+ if(t===0)return{q:`Write as a decimal:<div class="big">${h}%</div>`,type:'num',a:h/100,dec:true,steps:[`${h}% = ${fr(h,100)}`,`= <b>${(h/100).toFixed(2)}</b>`],wrong:[h/10,h]};
+ if(t===1)return{q:`Write as a percentage:<div class="big">${(h/100).toFixed(2)}</div>`,type:'num',a:h,unit:'%',steps:[`${(h/100).toFixed(2)} = ${fr(h,100)}`,`= <b>${h}%</b>`],wrong:[h/100,h*10]};
+ if(t===2)return{q:`Complete:<div class="big">${h}% = ${fr(BOX,100)}</div>`,type:'num',a:h,steps:['Percent means "out of 100".',`${h}% = ${fr(h,100)}`],wrong:[h*10]};
+ return{q:`Write as a percentage:<div class="big">${fr(h,100)}</div>`,type:'num',a:h,unit:'%',steps:[`${fr(h,100)} = <b>${h}%</b>`],wrong:[100-h]}};
+G.pwp=l=>{const a=R(5,95);const t=R(0,2);let q,ans,st;
+ if(t===0){q=`There are 100 pupils in a club. ${a} are girls. What percentage are <b>boys</b>?`;ans=100-a;st=[`Boys: 100 − ${a} = ${100-a}`,`${100-a} out of 100 = <b>${100-a}%</b>`]}
+ else if(t===1){q=`${pick(NAMES)} scored ${a} out of 100 in a test. What is the score as a percentage?`;ans=a;st=[`${fr(a,100)} = <b>${a}%</b>`]}
+ else{q=`${a}% of a garden is grass. What percentage is <b>not</b> grass?`;ans=100-a;st=[`The whole garden is 100%.`,`100% − ${a}% = <b>${100-a}%</b>`]}
+ return{q,type:'num',a:ans,unit:'%',steps:st,wrong:[t===1?100-a:a]}};
+G.psame=l=>{let h;do{h=R(1,9)*10+(R(0,1)?0:R(1,9))}while(h===50);const pct=h;const good=[(h/100).toFixed(2),fr(h,100)];const bad=[(h/1000).toFixed(3),fr(100-h,100),(h/10).toFixed(1)];
+ const right=pick(good);const ch=shuf([right,...bad]);
+ return{q:`Which one has the same value as <b>${pct}%</b>?`,type:'choice',choices:ch,a:ch.indexOf(right),steps:[`${pct}% = ${fr(pct,100)} = ${(pct/100).toFixed(2)}`,`Answer: ${right}`]}};
+
+
+/* ===== Unit content from the textbook ===== */
+const CHAPTERS=['Chapter 1 · Numbers up to 10 000','Chapter 2 · Addition, Subtraction, Multiplication and Division','Chapter 3 · Fractions, Decimals and Percentages'];
+const f=fr;
+const UNITS=[
+/* ---------------- CHAPTER 1 ---------------- */
+{id:'read',ch:0,t:'Read & Write Numbers',s:'Words ↔ numerals up to 10 000',pg:'pp. 2–4',
+ skills:[['w2n','Words → numerals'],['n2w','Numerals → words']],
+ notes:{dz:'pv',br:[
+  ['Say it in parts',['Read the <b>thousands</b>, then <b>hundreds</b>, then the rest','2 780 → two thousand seven hundred and eighty','1 130 → one thousand one hundred and thirty']],
+  ['The hidden zero',['A <b>0</b> in the middle is <b>not</b> said','3 006 → three thousand <b>and</b> six','7 009 → seven thousand and nine','4 060 → four thousand and sixty']],
+  ['Writing numerals',['Fill <b>every</b> place: thousands, hundreds, tens, ones','Empty place → write <b>0</b>','eight thousand and fourteen → 8 014','Leave a small space: 8 014']],
+  ['Ten thousand',['9 999 + 1 = <b>10 000</b>','10 hundreds = 1 thousand','10 thousands = 10 000']]],
+  ex:['Worked example','four thousand and sixty → ?',['thousands: 4','hundreds: none → 0','sixty → tens 6, ones 0','Answer: <b>4 060</b> (not 460 or 4 600!)']]},
+ quiz:[
+  {q:'How do we say 3 006?',c:['three thousand and six','three thousand six','three hundred and six','three thousand and sixty'],a:0,e:'The zeros in the middle are not said: three thousand and six.'},
+  {q:'"Nine thousand and twenty-seven" in numerals is…',c:['9 027','9 270','9 207','927'],a:0,e:'9 thousands, 0 hundreds, 2 tens, 7 ones → 9 027.'},
+  {q:'Which number is "two thousand and fifty-one"?',c:['2 051','2 510','2 501','251'],a:0,e:'2 thousands, 0 hundreds, 5 tens, 1 one.'},
+  {q:'What number comes after 9 999?',c:['10 000','9 000','1 000','99 999'],a:0,e:'9 999 + 1 = 10 000 (ten thousand).'},
+  {q:'How many hundreds make 1 thousand?',c:['10','100','1 000','5'],a:0,e:'10 hundreds = 1 000.'}],
+ cards:[['3 006','three thousand and six'],['8 014','eight thousand and fourteen'],['two thousand and ninety','2 090'],['10 hundreds','1 thousand'],['9 999 + 1','10 000 (ten thousand)'],['In words, do we say the 0?','No. 7 009 = seven thousand and nine']],
+ mc:[
+  {q:'Using the cards <b>0, 3, 6, 0</b>, how many different four-digit numbers can you make? (A number cannot start with 0.)',type:'num',a:6,hint:'The first digit must be 3 or 6. List them carefully.',sol:['Start with 3: 3 006, 3 060, 3 600','Start with 6: 6 003, 6 030, 6 300','Total: <b>6</b> numbers']},
+  {q:'I am a four-digit number. My thousands digit is 5, I have no hundreds, my tens digit is 4 and my ones digit is 9. Write me in numerals.',type:'num',a:5049,hint:'No hundreds → 0 in the hundreds place.',sol:['5 thousands, 0 hundreds, 4 tens, 9 ones','= <b>5 049</b>','In words: five thousand and forty-nine']},
+  {q:'Ahmad wrote "four thousand and sixty" as 4 600. What is the correct numeral?',type:'num',a:4060,hint:'Sixty = 6 tens, not 6 hundreds.',sol:['four thousand → 4 000','sixty → 60','4 000 + 60 = <b>4 060</b>','4 600 would be "four thousand six hundred".']}]},
+
+{id:'place',ch:0,t:'Place Value & Partition',s:'Place value, digit value, partitioning',pg:'pp. 5–8',
+ skills:[['pv','Place value'],['dv','Digit value'],['part','Partition']],
+ notes:{dz:'pv',br:[
+  ['Place value',['The <b>name</b> of the place','ones · tens · hundreds · thousands','In 1 247, the 2 is in the <b>hundreds</b> place']],
+  ['Digit value',['The digit\'s <b>worth</b>','digit × its place','In 1 247: 1 000, 200, 40, 7']],
+  ['Partition by place value',['6 035 = 6 thousands + 0 hundreds + 3 tens + 5 ones']],
+  ['Partition by digit value',['6 035 = 6 000 + 30 + 5','A 0 digit can be left out']]],
+  ex:['Worked example','What is the digit value of 9 in 2 917?',['9 is in the hundreds place','9 × 100 = <b>900</b>']]},
+ quiz:[
+  {q:'In 4 650, the digit 6 is in the…',c:['hundreds place','tens place','thousands place','ones place'],a:0,e:'4 thousands, 6 hundreds, 5 tens, 0 ones.'},
+  {q:'What is the digit value of 7 in 7 812?',c:['7 000','700','70','7'],a:0,e:'7 is in the thousands place: 7 × 1 000 = 7 000.'},
+  {q:'1 836 = 1 000 + ? + 30 + 6',c:['800','80','8','8 000'],a:0,e:'The 8 is in the hundreds place → 800.'},
+  {q:'7 thousands + 1 ten + 8 hundreds + 2 ones = ?',c:['7 812','7 182','7 821','7 128'],a:0,e:'Put each digit in its place: 7 thousands, 8 hundreds, 1 ten, 2 ones → 7 812.'},
+  {q:'Which shows 9 019 partitioned by digit value?',c:['9 000 + 10 + 9','9 000 + 100 + 9','900 + 10 + 9','9 + 0 + 1 + 9'],a:0,e:'9 019 = 9 000 + 0 + 10 + 9.'}],
+ cards:[['Place value','The name of the place (ones, tens, hundreds, thousands)'],['Digit value','Digit × place, e.g. 4 in 2 345 is worth 40'],['Digit value of 2 in 2 917','2 000'],['6 035 by digit value','6 000 + 30 + 5'],['4 507 by place value','4 thousands + 5 hundreds + 0 tens + 7 ones'],['The 0 in 3 096','Shows there are no hundreds']],
+ mc:[
+  {q:'On an abacus, the number is 7 812. If you push up <b>one more bead on every rod</b>, what is the new number?',type:'num',a:8923,hint:'One more bead on each rod adds 1 thousand, 1 hundred, 1 ten and 1 one.',sol:['7 812 + 1 000 + 100 + 10 + 1','= <b>8 923</b>']},
+  {q:'I am a number between 4 000 and 5 000. My hundreds digit is 3 more than my thousands digit. My tens digit is 0 and my ones digit is double my thousands digit. What am I?',type:'num',a:4708,hint:'Thousands digit must be 4.',sol:['Thousands = 4','Hundreds = 4 + 3 = 7','Tens = 0','Ones = 2 × 4 = 8','Answer: <b>4 708</b>']},
+  {q:'What is the <b>difference</b> between the digit values of the two 5s in 5 352?',type:'num',a:4950,hint:'Find each digit value first.',sol:['First 5 (thousands) = 5 000','Second 5 (tens) = 50','5 000 − 50 = <b>4 950</b>']}]},
+
+{id:'compare',ch:0,t:'Compare, Order & Count',s:'>, <, ascending, descending, counting on/back',pg:'pp. 9–14',
+ skills:[['cmp','Compare'],['order','Order'],['count','Count on / back'],['near','Before, after, more, less']],
+ notes:{dz:'cmp',br:[
+  ['Compare',['More digits → larger number','Same digits → compare from the <b>left</b>: thousands, hundreds, tens, ones','&gt; larger than · &lt; smaller than']],
+  ['Number line',['Further <b>right</b> = larger','2 858 is to the right of 2 855, so 2 858 &gt; 2 855']],
+  ['Ascending ↗',['Smallest → largest','2 800, 2 900, 3 000, 3 100']],
+  ['Descending ↘',['Largest → smallest','3 100, 3 000, 2 900, 2 800']],
+  ['Counting',['Count on = add each time','Count back = subtract each time','In ones, twos … tens, hundreds, thousands']]],
+  ex:['Worked example','Which is larger, 1 249 or 1 217?',['Thousands: 1 = 1','Hundreds: 2 = 2','Tens: 4 &gt; 1','So <b>1 249 &gt; 1 217</b>']]},
+ quiz:[
+  {q:'Which number is the largest?',c:['3 100','3 000','2 900','2 800'],a:0,e:'All have 4 digits. Compare thousands, then hundreds: 3 100 is the largest.'},
+  {q:'Which is smaller: 5 670 or 6 712?',c:['5 670','6 712','They are equal','Cannot tell'],a:0,e:'5 thousands is fewer than 6 thousands.'},
+  {q:'Count back in fives: 5 840, 5 835, 5 830, ?',c:['5 825','5 820','5 835','5 815'],a:0,e:'5 830 − 5 = 5 825.'},
+  {q:'Arrange in ascending order: 1 009, 1 005, 1 017, 1 013',c:['1 005, 1 009, 1 013, 1 017','1 017, 1 013, 1 009, 1 005','1 009, 1 005, 1 013, 1 017','1 005, 1 013, 1 009, 1 017'],a:0,e:'Ascending = smallest first.'},
+  {q:'Count on in hundreds: 5 730, 5 830, ?, 6 030',c:['5 930','5 840','6 830','5 900'],a:0,e:'5 830 + 100 = 5 930.'}],
+ cards:[['Ascending order','Smallest → largest'],['Descending order','Largest → smallest'],['&gt;','larger than'],['&lt;','smaller than'],['How to compare 4-digit numbers','Start from the left: thousands, hundreds, tens, then ones'],['On a number line, larger numbers are…','further to the right']],
+ mc:[
+  {q:'Use each of the digits <b>4, 0, 8, 5</b> once. Make the <b>largest</b> four-digit number.',type:'num',a:8540,hint:'Put the biggest digit in the thousands place.',sol:['Order the digits from biggest: 8, 5, 4, 0','Largest: <b>8 540</b>']},
+  {q:'Use each of the digits <b>4, 0, 8, 5</b> once. Make the <b>smallest</b> four-digit number.',type:'num',a:4058,hint:'The first digit cannot be 0.',sol:['Smallest non-zero digit first: 4','Then 0, 5, 8','Smallest: <b>4 058</b>']},
+  {q:'Chalets are numbered by counting on in twos. The 1st chalet is 1 302. What is the number of the <b>6th</b> chalet?',type:'num',a:1312,hint:'From the 1st to the 6th chalet is 5 jumps.',sol:['1 302, 1 304, 1 306, 1 308, 1 310, 1 312','The 6th chalet is <b>1 312</b>']}]},
+
+{id:'round',ch:0,t:'Estimate & Round Off',s:'Nearest ten, hundred, thousand',pg:'pp. 15–19',
+ skills:[['round','Round off'],['rrev','Which rounds to…?'],['est','Estimate'],['rrange','Smallest / largest']],
+ notes:{dz:'line',br:[
+  ['Estimate',['Words: <b>more than</b>, <b>less than</b>, <b>more or less</b>','Compare with a quantity you know']],
+  ['Round off: the rule',['Look at the digit just to the <b>right</b> of the place','0, 1, 2, 3, 4 → keep the digit','5, 6, 7, 8, 9 → add 1','Digits after it become 0']],
+  ['Examples',['1 362 → nearest ten → <b>1 360</b>','1 350 → nearest hundred → <b>1 400</b> (middle goes up)','5 820 → nearest thousand → <b>6 000</b>','4 095 → nearest thousand → <b>4 000</b>']],
+  ['Checking answers',['Round both numbers, then add','1 382 + 104 ≈ 1 400 + 100 = 1 500','Real answer 1 486 is close ✓']]],
+  ex:['Worked example','Round off 8 519 to the nearest hundred.',['Hundreds digit: 5','Look right → tens digit is <b>1</b>','1 is less than 5 → keep 5','Answer: <b>8 500</b>']]},
+ quiz:[
+  {q:'Round off 1 362 to the nearest ten.',c:['1 360','1 370','1 300','1 400'],a:0,e:'Ones digit 2 → keep the tens: 1 360.'},
+  {q:'Round off 1 350 to the nearest hundred.',c:['1 400','1 300','1 350','1 000'],a:0,e:'Tens digit 5 → round up: 1 400.'},
+  {q:'Round off 4 095 m (Mount Kinabalu) to the nearest thousand.',c:['4 000','5 000','4 100','4 090'],a:0,e:'Hundreds digit is 0 → keep 4 thousands.'},
+  {q:'Which number becomes 2 000 when rounded off to the nearest thousand?',c:['1 901','1 499','2 500','2 650'],a:0,e:'1 500 to 2 499 round to 2 000. 1 901 is in that range.'},
+  {q:'4 □83 becomes 4 000 when rounded off to the nearest thousand. Which digit can □ be?',c:['3','5','7','9'],a:0,e:'The hundreds digit must be 0–4. Only 3 works here.'}],
+ cards:[['Round up when the next digit is…','5, 6, 7, 8 or 9'],['Keep the digit when the next digit is…','0, 1, 2, 3 or 4'],['1 350 → nearest hundred','1 400 (the middle rounds up)'],['5 820 → nearest thousand','6 000'],['Numbers that round to 1 500 (nearest ten)','1 495 to 1 504'],['"More or less"','Means about / approximately']],
+ mc:[
+  {q:'A drop of ink hides the hundreds digit in <b>4 □83</b>. The number becomes 4 000 when rounded off to the nearest thousand. How many digits could be hidden?',type:'num',a:5,hint:'Which hundreds digits keep the thousands digit at 4?',sol:['Hundreds digit 0, 1, 2, 3 or 4 → rounds to 4 000','5 to 9 would round to 5 000','So there are <b>5</b> possible digits']},
+  {q:'The number of audience, rounded off to the nearest ten, is 1 500. What is the <b>largest</b> possible number of audience?',type:'num',a:1504,hint:'1 505 would round to 1 510.',sol:['1 495 … 1 504 round to 1 500','Largest = <b>1 504</b>']},
+  {q:'Both 2 605 and 2 719 become 3 000 when rounded off to the nearest… (type 10, 100 or 1000)',type:'num',a:1000,hint:'Try each one.',sol:['Nearest hundred: 2 600 and 2 700 ✗','Nearest thousand: 3 000 and 3 000 ✓','Answer: nearest <b>1 000</b>']}]},
+
+{id:'pattern',ch:0,t:'Number Patterns',s:'Increasing and decreasing patterns',pg:'pp. 20–25',
+ skills:[['pat','Complete the pattern'],['rule','Describe the pattern']],
+ notes:{dz:'hops',br:[
+  ['Find the rule',['Subtract two numbers next to each other','1 205 − 1 200 = 5 → "increasing in fives"']],
+  ['Increasing',['Numbers get <b>bigger</b>','1 200, 1 205, 1 210 (+5)']],
+  ['Decreasing',['Numbers get <b>smaller</b>','3 076, 3 070, 3 064 (−6)']],
+  ['Missing number',['Use the rule from the left','Or work backwards from the right']]],
+  ex:['Worked example','8 500, ?, ?, 8 200, 8 100',['8 200 → 8 100 is −100','Decreasing in hundreds','Missing: <b>8 400, 8 300</b>']]},
+ quiz:[
+  {q:'1 200, 1 205, 1 210, 1 215. The pattern is…',c:['increasing in fives','decreasing in fives','increasing in tens','increasing in ones'],a:0,e:'+5 each time.'},
+  {q:'6 269, 6 260, ?, 6 242',c:['6 251','6 250','6 252','6 241'],a:0,e:'Decreasing in nines: 6 260 − 9 = 6 251.'},
+  {q:'4 070, 5 070, 6 070, ?, 8 070',c:['7 070','6 170','7 000','7 080'],a:0,e:'Increasing in thousands.'},
+  {q:'7 328, 7 228, ?',c:['7 128','7 218','7 028','7 138'],a:0,e:'Decreasing in hundreds.'},
+  {q:'Which pattern is decreasing in sixes?',c:['3 076, 3 070, 3 064','3 064, 3 070, 3 076','3 076, 3 066, 3 056','3 070, 3 064, 3 060'],a:0,e:'−6 each time.'}],
+ cards:[['Increasing pattern','Numbers get bigger'],['Decreasing pattern','Numbers get smaller'],['How to find the rule','Subtract two numbers next to each other'],['1 726, 1 732, 1 738','increasing in sixes'],['6 945, 6 938, 6 931','decreasing in sevens'],['3 140, 4 140, 5 140','increasing in thousands']],
+ mc:[
+  {q:'A pattern increases in fours: 2 012, 2 016, 2 020, … What is the <b>10th</b> number?',type:'num',a:2048,hint:'From the 1st to the 10th number there are 9 jumps.',sol:['9 jumps × 4 = 36','2 012 + 36 = <b>2 048</b>']},
+  {q:'Pots A, B, C, D, E are in a row. Pot A is 3 015. Count back in threes. What number is pot E?',type:'num',a:3003,hint:'A to E is 4 jumps back.',sol:['3 015, 3 012, 3 009, 3 006, 3 003','Pot E = <b>3 003</b>']},
+  {q:'Count on in sevens from 4 900. Which number in the pattern comes first after 5 000?',type:'num',a:5005,hint:'Keep adding 7 until you pass 5 000.',sol:['4 900 + 7 × 14 = 4 998','4 998 + 7 = <b>5 005</b>']}]},
+
+/* ---------------- CHAPTER 2 ---------------- */
+{id:'add',ch:1,t:'Addition',s:'Two or three numbers, totals up to 10 000',pg:'pp. 28–38',
+ skills:[['colAdd','Column addition'],['missAdd','Missing number'],['wpAdd','Word problems']],
+ notes:{dz:'coladd',br:[
+  ['Line up!',['Write digits in the correct place','ones under ones, tens under tens']],
+  ['Start from the ones',['ones → tens → hundreds → thousands','10 or more? Write the ones digit and <b>carry 1</b>']],
+  ['Three numbers',['Add two first, then the third','Or add in columns all at once','Tip: make 10 first (6 + 4)']],
+  ['Missing number',['6 075 + □ = 8 098','□ = 8 098 − 6 075 = 2 023']],
+  ['Check',['Estimate: 3 215 + 1 997 ≈ 3 200 + 2 000','Smart way: 1 997 + 3 = 2 000, so 3 212 + 2 000 = 5 212']]],
+  ex:['Worked example','3 215 + 1 997',['ones: 5 + 7 = 12 → write 2, carry 1','tens: 1 + 9 + 1 = 11 → write 1, carry 1','hundreds: 2 + 9 + 1 = 12 → write 2, carry 1','thousands: 3 + 1 + 1 = 5','Answer: <b>5 212</b>']]},
+ quiz:[
+  {q:'Rayner says 6 073 + 3 910 = 9 983. Liza says 9 980. Who is correct?',c:['Rayner','Liza','Both','Neither'],a:0,e:'ones 3 + 0 = 3, tens 7 + 1 = 8, hundreds 0 + 9 = 9, thousands 6 + 3 = 9 → 9 983. Liza made a mistake in the ones.'},
+  {q:'When do we carry in addition?',c:['When a column adds up to 10 or more','When the top digit is smaller','Always','Never'],a:0,e:'10 or more in a column → carry 1 to the next place.'},
+  {q:'5 602 + ? = 5 648',c:['46','64','4','146'],a:0,e:'5 648 − 5 602 = 46.'},
+  {q:'8 + 542 + 3 420 = ?',c:['3 970','3 960','4 070','3 870'],a:0,e:'8 + 542 = 550; 550 + 3 420 = 3 970.'},
+  {q:'Which is the best estimate of 104 + 1 382?',c:['1 500','1 400','2 400','1 000'],a:0,e:'100 + 1 400 = 1 500.'}],
+ cards:[['Addition starts from…','the ones'],['Carry when…','a column adds up to 10 or more'],['Key words for +','altogether, total, sum, more than'],['3 215 + 1 997 (smart way)','3 212 + 2 000 = 5 212'],['Missing addend','Total − known part'],['Check addition by…','subtracting, or estimating']],
+ mc:[
+  {q:'Add <b>two</b> of these numbers to get a total as close as possible to 10 000: <b>8 768, 3 402, 6 593, 1 230</b>. What is that total?',type:'num',a:9998,hint:'Try pairing a big number with a small one.',sol:['8 768 + 1 230 = 9 998','3 402 + 6 593 = 9 995','8 768 + 3 402 = 12 170 (too big)','Closest: <b>9 998</b>']},
+  {q:'750 + □68 must give a four-digit number. What is the <b>smallest</b> digit that □ can be?',type:'num',a:2,hint:'The total must be at least 1 000.',sol:['750 + 168 = 918 ✗','750 + 268 = 1 018 ✓','Smallest digit: <b>2</b>']},
+  {q:'Lim\'s three scores add up to 1 680. Two scores are 542 and 1 130. What is the third score?',type:'num',a:8,hint:'Add the two scores, then find what is missing.',sol:['542 + 1 130 = 1 672','1 680 − 1 672 = <b>8</b>']}]},
+
+{id:'sub',ch:1,t:'Subtraction',s:'Regrouping and subtracting successively',pg:'pp. 39–50',
+ skills:[['colSub','Column subtraction'],['missSub','Missing number'],['succ','Subtract successively'],['wpSub','Word problems']],
+ notes:{dz:'colsub',br:[
+  ['Start from the ones',['Big number on top','Line up the places']],
+  ['Regroup (borrow)',['Top digit too small? Take <b>1</b> from the next place','1 ten = 10 ones, 1 hundred = 10 tens']],
+  ['Zeros on top',['8 000 − 1 203: borrow across the zeros','8 000 → 7 thousands, 9 hundreds, 9 tens, 10 ones','Smart way: 7 999 − 1 202 = 6 797']],
+  ['Subtract successively',['2 458 − 103 − 12','Left to right: 2 355 − 12 = 2 343','Or add first: 103 + 12 = 115, then 2 458 − 115']],
+  ['Check',['Add the answer to the number taken away','5 031 + 3 441 = 8 472 ✓']]],
+  ex:['Worked example','1 283 − 790',['ones: 3 − 0 = 3','tens: 8 &lt; 9 → regroup 1 hundred: 18 − 9 = 9','hundreds: 1 &lt; 7 → regroup 1 thousand: 11 − 7 = 4','Answer: <b>493</b>']]},
+ quiz:[
+  {q:'4 910 − 1 362 = ?',c:['3 548','3 652','3 558','3 648'],a:0,e:'Check: 3 548 + 1 362 = 4 910.'},
+  {q:'8 000 − 1 203 = ?',c:['6 797','7 203','6 807','7 797'],a:0,e:'Smart way: 7 999 − 1 202 = 6 797.'},
+  {q:'How do you check a subtraction answer?',c:['Add the answer and the number taken away','Subtract again','Multiply','Round off'],a:0,e:'Answer + number taken away = starting number.'},
+  {q:'□ − 6 014 = 3 573',c:['9 587','2 441','9 577','3 559'],a:0,e:'3 573 + 6 014 = 9 587.'},
+  {q:'2 458 − 103 − 12 = ?',c:['2 343','2 573','2 353','2 333'],a:0,e:'2 458 − 103 = 2 355; 2 355 − 12 = 2 343.'}],
+ cards:[['Regrouping','Change 1 of a bigger place into 10 of the smaller place'],['Key words for −','left, balance, difference, how many more, fewer'],['8 000 − 1 203 (smart way)','7 999 − 1 202 = 6 797'],['□ − b = d','□ = d + b'],['a − □ = d','□ = a − d'],['Subtract successively','Work left to right, one step at a time']],
+ mc:[
+  {q:'Form two four-digit numbers using the digits <b>1, 2, 4, 5, 6</b> (you may use only four digits in each). What is the <b>largest</b> possible difference?',type:'num',a:5297,hint:'Make the biggest number and the smallest number.',sol:['Largest: 6 542','Smallest: 1 245','6 542 − 1 245 = <b>5 297</b>']},
+  {q:'2 400 − □ = 1 970',type:'num',a:430,hint:'Count up from 1 970 to 2 400.',sol:['1 970 → 2 000 is 30','2 000 → 2 400 is 400','30 + 400 = <b>430</b>']},
+  {q:'□ − 891 = 1 305',type:'num',a:2196,hint:'Add to find the start number.',sol:['1 305 + 891 = <b>2 196</b>','Check: 2 196 − 891 = 1 305 ✓']}]},
+
+{id:'mixed',ch:1,t:'Addition & Subtraction',s:'Mixed operations and stories',pg:'pp. 51–56',
+ skills:[['addsub','Mixed + and −'],['ops','Find the signs'],['wpMix','Two-step stories']],
+ notes:{dz:'mix',br:[
+  ['Order',['+ and − together → work <b>left to right</b>','8 728 − 524 + 39 = 8 204 + 39 = 8 243']],
+  ['Careful!',['9 007 − 215 + 640','Correct: 8 792 + 640 = 9 432','Wrong: 9 007 − (215 + 640)']],
+  ['Solve the problem',['<b>Given</b>: what you know','<b>Find</b>: what is asked','<b>Method</b>: draw a bar model','<b>Check</b> your answer']],
+  ['Key words',['got on, bought, received → +','got off, gave away, sold → −']]],
+  ex:['Worked example','1 340 bottles. PTA gives 960 more. 1 550 given to guests. How many left?',['1 340 + 960 = 2 300','2 300 − 1 550 = 750','Answer: <b>750</b> bottles']]},
+ quiz:[
+  {q:'15 + 20 − 3 = ?',c:['32','38','8','2'],a:0,e:'15 + 20 = 35; 35 − 3 = 32.'},
+  {q:'9 007 − 215 + 640 = ?',c:['9 432','8 152','8 792','9 862'],a:0,e:'Left to right: 8 792 + 640 = 9 432.'},
+  {q:'3 625 ○ 574 ○ 89 = 3 140. The signs are…',c:['−, +','+, −','−, −','+, +'],a:0,e:'3 625 − 574 = 3 051; 3 051 + 89 = 3 140 ✓'},
+  {q:'With + and − together, we work…',c:['from left to right','subtraction first','addition first','from right to left'],a:0,e:'Left to right.'},
+  {q:'6 412 ○ 1 302 ○ 247 = 7 467. The signs are…',c:['+, −','−, +','+, +','−, −'],a:0,e:'6 412 + 1 302 = 7 714; 7 714 − 247 = 7 467.'}],
+ cards:[['+ and − in one sentence','Work left to right'],['"Got on" / "bought"','add'],['"Got off" / "gave away"','subtract'],['4 steps of problem solving','Given → Find → Method → Check'],['Bar model','A drawing of the parts and the whole'],['1 050 − 148 + 59','961']],
+ mc:[
+  {q:'1 050 people are on a train from Johor Bahru. In Kuala Lumpur, 148 people get off and 59 get on. How many people are on the train after Kuala Lumpur?',type:'num',a:961,hint:'Off → subtract, on → add.',sol:['1 050 − 148 = 902','902 + 59 = <b>961</b>']},
+  {q:'Airil\'s father has 4 095 D24 durians and 720 Musang King durians. He sends 1 846 durians to the market. How many durians are left?',type:'num',a:2969,hint:'Find the total first.',sol:['4 095 + 720 = 4 815','4 815 − 1 846 = <b>2 969</b>']},
+  {q:'20 − 3 + 15 = ? Explain your steps to a friend, then type the answer.',type:'num',a:32,hint:'Left to right.',sol:['20 − 3 = 17','17 + 15 = <b>32</b>']}]},
+
+{id:'mul',ch:1,t:'Multiplication',s:'Up to 4 digits × 1 digit, × 10, 100, 1 000',pg:'pp. 60–65',
+ skills:[['facts','Times tables'],['colMul','Column multiplication'],['x10','× 10, 100, 1 000'],['wpMul','Word problems']],
+ notes:{dz:'array',br:[
+  ['Meaning',['3 × 12 = 12 + 12 + 12','Equal groups','3 × 12 = 12 × 3 (order can swap)']],
+  ['Column method',['Multiply the <b>ones</b> first','Carry the tens, add them <b>after</b> multiplying the next digit','15 × 3: 3 × 5 = 15 → write 5, carry 1; 3 × 1 + 1 = 4 → 45']],
+  ['× 10, 100, 1 000',['× 10 → add one 0: 596 × 10 = 5 960','× 100 → add two 0s: 78 × 100 = 7 800','× 1 000 → add three 0s: 9 × 1 000 = 9 000']],
+  ['Other ways',['Partition: 576 × 8 = 4 000 + 560 + 48 = 4 608','Lattice method','Estimate to check: 2 000 × 2 ≈ 2 013 × 2']]],
+  ex:['Worked example','6 × 44',['ones: 6 × 4 = 24 → write 4, carry 2','tens: 6 × 4 = 24, + 2 = 26','Answer: <b>264</b>']]},
+ quiz:[
+  {q:'17 × 5 = 535. What went wrong?',c:['The carried 3 was not added to the tens','The ones are wrong','Nothing, it is correct','It should be 17 + 5'],a:0,e:'5 × 7 = 35 → write 5, carry 3. 5 × 1 = 5, + 3 = 8. Answer 85.'},
+  {q:'1 032 × 5 = ?',c:['5 160','6 000','5 150','5 060'],a:0,e:'5 × 2 = 10 (0 carry 1), 5 × 3 + 1 = 16 (6 carry 1), 5 × 0 + 1 = 1, 5 × 1 = 5 → 5 160.'},
+  {q:'78 × 100 = ?',c:['7 800','780','78 000','7 080'],a:0,e:'Add two zeros.'},
+  {q:'10 × 1 000 = ?',c:['10 000','1 000','100 000','1 010'],a:0,e:'10 × 1 000 = 10 000.'},
+  {q:'Is 3 × 12 the same as 12 × 3?',c:['Yes','No','Only sometimes','Only with even numbers'],a:0,e:'Changing the order does not change the product.'}],
+ cards:[['3 × 12 = 12 × 3?','Yes — order does not matter'],['× 10','write one 0 at the end'],['× 100','write two 0s at the end'],['× 1 000','write three 0s at the end'],['Key words for ×','each, times, equal groups'],['In column ×, carry is added…','after multiplying the next digit']],
+ mc:[
+  {q:'<b>□12 × 4</b> must give a four-digit answer. What is the <b>smallest</b> digit that can go in □?',type:'num',a:3,hint:'Try 112 × 4, 212 × 4, 312 × 4…',sol:['212 × 4 = 848 ✗','312 × 4 = 1 248 ✓','Smallest digit: <b>3</b>']},
+  {q:'Each bus carries 44 people. How many people can 6 buses carry?',type:'num',a:264,hint:'6 × 44',sol:['6 × 44 = <b>264</b>']},
+  {q:'Asin says 1 032 × 5 = 6 000. Adila says 5 160. Kaswini uses the lattice method and gets 5 160. How much bigger is Asin\'s wrong answer?',type:'num',a:840,hint:'6 000 − 5 160',sol:['Correct answer: 5 160','6 000 − 5 160 = <b>840</b>']}]},
+
+{id:'div',ch:1,t:'Division',s:'Long division, remainders, ÷ 10, 100, 1 000',pg:'pp. 66–76',
+ skills:[['dfacts','Division facts'],['longdiv','Long division'],['divrem','With remainders'],['d10','÷ 10, 100, 1 000'],['wpDiv','Word problems']],
+ notes:{dz:'share',br:[
+  ['Meaning',['Share <b>equally</b> or make equal groups','24 ÷ 2 = 12','Use times tables: 7 × 300 = 2 100 → 2 100 ÷ 7 = 300']],
+  ['Long division',['Start from the <b>left</b> (biggest place)','Divide → write → subtract → bring down','If too small, write 0 and bring down']],
+  ['Remainder',['What is left over','29 ÷ 3 = 9 remainder 2','Remainder is always <b>smaller</b> than the divisor']],
+  ['÷ 10, 100, 1 000',['690 ÷ 10 = 69','682 ÷ 10 = 68 rem 2','7 090 ÷ 100 = 70 rem 90','8 400 ÷ 1 000 = 8 rem 400']],
+  ['Check',['quotient × divisor + remainder = number','62 × 6 + 4 = 376 ✓']]],
+  ex:['Worked example','628 ÷ 4',['hundreds: 6 ÷ 4 = 1 rem 2 → 22 tens','tens: 22 ÷ 4 = 5 rem 2 → 28 ones','ones: 28 ÷ 4 = 7','Answer: <b>157</b>']]},
+ quiz:[
+  {q:'8 721 ÷ 8: Blue card says 920, Green card says 902. What is 7 216 ÷ 8?',c:['902','920','92','9 020'],a:0,e:'72 ÷ 8 = 9, 1 ÷ 8 = 0 (write 0!), 16 ÷ 8 = 2 → 902.'},
+  {q:'47 ÷ 4 = ?',c:['11 remainder 3','12 remainder 1','11 remainder 4','10 remainder 7'],a:0,e:'4 × 11 = 44, 47 − 44 = 3.'},
+  {q:'7 000 ÷ 1 000 = ?',c:['7','70','700','7 000'],a:0,e:'Remove three zeros.'},
+  {q:'9 768 ÷ 1 000 = ?',c:['9 remainder 768','97 remainder 68','976 remainder 8','9 remainder 76'],a:0,e:'9 thousands, and 768 left over.'},
+  {q:'Which remainder is impossible when dividing by 5?',c:['5','4','3','1'],a:0,e:'The remainder must be smaller than 5.'}],
+ cards:[['Divide from…','the left (biggest place)'],['Remainder','The amount left over; smaller than the divisor'],['Check division by…','multiplying: quotient × divisor + remainder'],['Key words for ÷','share equally, each gets, groups of, packed in'],['2 040 ÷ 10','204'],['5 230 ÷ 1 000','5 remainder 230']],
+ mc:[
+  {q:'A number divided by 5 gives 723 remainder 1. What is the number?',type:'num',a:3616,hint:'723 × 5 + 1',sol:['723 × 5 = 3 615','3 615 + 1 = <b>3 616</b>']},
+  {q:'A factory makes 9 507 bottles of juice. 8 bottles go in each box. How many bottles are left over?',type:'num',a:3,hint:'9 507 ÷ 8',sol:['9 507 ÷ 8 = 1 188 remainder 3','<b>3</b> bottles left over']},
+  {q:'There are 2 008 packets of batteries. Each box holds 100 packets. How many packets are <b>not</b> in a full box?',type:'num',a:8,hint:'2 008 ÷ 100',sol:['2 008 ÷ 100 = 20 remainder 8','<b>8</b> packets are left']}]},
+
+{id:'unknown',ch:1,t:'Unknowns & Problem Solving',s:'□, number sentences, two-step problems',pg:'pp. 57–59, 73–79',
+ skills:[['box','Find the unknown'],['sentence','Write the number sentence'],['wp2','Two-step problems']],
+ notes:{dz:'balance',br:[
+  ['Unknown',['A quantity that is not given','Shown as □, ▲, ★ or r']],
+  ['Use the opposite',['□ + 5 = 16 → 16 − 5','12 − □ = 9 → 12 − 9','3 × □ = 150 → 150 ÷ 3','□ ÷ 4 = 30 → 30 × 4']],
+  ['Number sentence',['Read the story','Find what is missing → □','"Some fish are added" → 7 + □ = 10']],
+  ['Create stories',['3 × 24 = 72: 3 leaders each get 24 bags. 72 bags altogether.']]],
+  ex:['Worked example','Some food packs shared equally to 4 classes. Each class gets 30.',['Unknown: total food packs','□ ÷ 4 = 30','□ = 30 × 4 = <b>120</b>']]},
+ quiz:[
+  {q:'There are several chicks. 5 eggs hatch. There are 16 chicks altogether. Number sentence?',c:['□ + 5 = 16','5 − □ = 16','16 + 5 = □','□ × 5 = 16'],a:0,e:'Some chicks plus 5 make 16.'},
+  {q:'Jamit keeps 20 certificates in each file. There are 40 certificates. Number sentence?',c:['□ × 20 = 40','20 + □ = 40','40 × 20 = □','□ − 20 = 40'],a:0,e:'Several files × 20 = 40.'},
+  {q:'15 storks. A few fly away. 12 are left. The unknown is…',c:['3','27','12','15'],a:0,e:'15 − □ = 12 → □ = 3.'},
+  {q:'□ ÷ 4 = 30. □ = ?',c:['120','34','26','7'],a:0,e:'30 × 4 = 120.'},
+  {q:'35 schools send the same number of pupils. 3 500 pupils in total. Each school sends…',c:['100','3 465','3 535','10'],a:0,e:'3 500 ÷ 35 = 100.'}],
+ cards:[['Unknown','A quantity that is not given (□)'],['□ + b = c','□ = c − b'],['a − □ = c','□ = a − c'],['a × □ = c','□ = c ÷ a'],['□ ÷ b = c','□ = c × b'],['Two-step problem','Solve one part, then use the answer for the next part']],
+ mc:[
+  {q:'Several identical cakes have a total mass of 4 000 g. Each cake is 500 g. How many cakes are there?',type:'num',a:8,hint:'□ × 500 = 4 000',sol:['□ × 500 = 4 000','□ = 4 000 ÷ 500 = <b>8</b>']},
+  {q:'Rani has 1 430 stamps. That is 5 times as many as Dayang. How many stamps does Dayang have?',type:'num',a:286,hint:'1 430 ÷ 5',sol:['5 × □ = 1 430','□ = 1 430 ÷ 5 = <b>286</b>']},
+  {q:'Yap has 1 860 marbles. Rina has 247 fewer than Yap. How many marbles do they have altogether?',type:'num',a:3473,hint:'Find Rina\'s marbles first.',sol:['Rina: 1 860 − 247 = 1 613','Altogether: 1 860 + 1 613 = <b>3 473</b>']}]},
+
+/* ---------------- CHAPTER 3 ---------------- */
+{id:'frac',ch:2,t:'Fractions',s:'Proper, equivalent, simplest form, mixed numbers',pg:'pp. 82–89',
+ skills:[['fname','Name the fraction'],['equiv','Equivalent fractions'],['simp','Simplest form'],['mixed','Mixed ↔ improper'],['kind','Proper / improper / mixed']],
+ notes:{dz:'frac',br:[
+  ['Parts of a fraction',[`${f(3,4)} → 3 is the <b>numerator</b>`,'4 is the <b>denominator</b> (equal parts)',`Proper fraction: numerator &lt; denominator, less than 1`]],
+  ['Equivalent',['Same value, different look',`${f(1,2)} = ${f(2,4)} = ${f(3,6)} = ${f(4,8)} = ${f(5,10)}`,'Multiply or divide top and bottom by the <b>same</b> number']],
+  ['Simplest form',['Divide top and bottom until you cannot',`${f(4,8)} ÷ 4 → ${f(1,2)}`,`${f(3,9)} ÷ 3 → ${f(1,3)}`]],
+  ['Improper & mixed',[`Improper: ${f(11,6)} (top ≥ bottom)`,`Mixed: 2${f(1,4)} = whole + fraction`,`2${f(2,9)} = ${f(20,9)} (2 × 9 + 2)`]]],
+  ex:['Worked example',`Write ${f(9,4)} as a mixed number.`,['9 ÷ 4 = 2 remainder 1',`→ 2 wholes and ${f(1,4)}`,`Answer: <b>2${f(1,4)}</b>`]]},
+ quiz:[
+  {q:`In ${f(3,4)}, the number 4 is the…`,c:['denominator','numerator','whole number','remainder'],a:0,e:'The bottom number is the denominator.'},
+  {q:`Which fraction is equivalent to ${f(1,2)}?`,c:[f(4,8),f(2,3),f(1,4),f(3,8)],a:0,e:`1 × 4 = 4, 2 × 4 = 8.`},
+  {q:`${f(6,10)} in simplest form is…`,c:[f(3,5),f(6,10),f(1,2),f(2,5)],a:0,e:'Divide both by 2.'},
+  {q:`${f(11,6)} as a mixed number is…`,c:[`1${f(5,6)}`,`1${f(1,6)}`,`2${f(1,6)}`,`5${f(1,6)}`],a:0,e:'11 ÷ 6 = 1 rem 5.'},
+  {q:`Is ${f(6,6)} an improper fraction?`,c:['Yes, the numerator equals the denominator','No, it is proper','No, it is a mixed number','It is not a fraction'],a:0,e:'Improper: numerator ≥ denominator.'}],
+ cards:[['Numerator','The top number: parts we take'],['Denominator','The bottom number: equal parts in the whole'],['Equivalent fractions','Different fractions with the same value'],['Simplest form of '+f(4,10),f(2,5)],['Improper fraction','Numerator ≥ denominator, e.g. '+f(9,4)],['Mixed number','Whole number + proper fraction, e.g. 2'+f(1,4)]],
+ mc:[
+  {q:`Dina's strip has 3 out of 4 parts coloured. Ailee's strip has 8 equal parts. How many parts must Ailee colour so that her fraction is equal to Dina's?`,type:'num',a:6,hint:`${f(3,4)} = ${f('?',8)}`,sol:[`${f(3,4)} = ${f(6,8)} (× 2)`,'Ailee colours <b>6</b> parts']},
+  {q:`How many <b>eighths</b> are in 2${f(3,8)}?`,type:'num',a:19,hint:'Each whole has 8 eighths.',sol:['2 × 8 = 16','16 + 3 = <b>19</b>',`2${f(3,8)} = ${f(19,8)}`]},
+  {q:`10 hula hoops: 4 red and 6 green. The fraction of red hoops in simplest form is ${f(2,'?')}. What is ?`,type:'num',a:5,hint:`${f(4,10)} ÷ 2`,sol:[`${f(4,10)} = ${f(2,5)}`,'Answer: <b>5</b>']}]},
+
+{id:'fracop',ch:2,t:'Add & Subtract Fractions',s:'Same and different denominators',pg:'pp. 90–95, 110–111',
+ skills:[['fAddS','Add (same denominator)'],['fSubS','Subtract (same denominator)'],['fAddD','Add (different denominators)'],['fSubD','Subtract (different denominators)'],['fMiss','Missing numerator'],['wpFrac','Word problems']],
+ notes:{dz:'fracadd',br:[
+  ['Same denominator',['Add or subtract the <b>numerators</b> only',`${f(1,5)} + ${f(2,5)} = ${f(3,5)}`,'The denominator stays the same']],
+  ['Different denominators',['Make them the <b>same</b> first',`${f(1,2)} + ${f(1,4)} → ${f(2,4)} + ${f(1,4)} = ${f(3,4)}`,'Use the fraction chart or times tables']],
+  ['Always simplify',[`${f(1,4)} + ${f(1,4)} = ${f(2,4)} = ${f(1,2)}`,`${f(7,8)} − ${f(3,8)} = ${f(4,8)} = ${f(1,2)}`]],
+  ['Never do this',[`${f(1,2)} + ${f(1,4)} ≠ ${f(2,6)}`,'Do not add the denominators!']]],
+  ex:['Worked example',`${f(5,6)} − ${f(1,3)}`,[`${f(1,3)} = ${f(2,6)}`,`${f(5,6)} − ${f(2,6)} = ${f(3,6)}`,`Simplest form: <b>${f(1,2)}</b>`]]},
+ quiz:[
+  {q:`${f(1,4)} + ${f(1,4)} = ?`,c:[f(1,2),f(2,8),f(1,8),f(1,4)],a:0,e:`${f(2,4)} = ${f(1,2)} in simplest form.`},
+  {q:`${f(1,2)} + ${f(1,6)} = ?`,c:[f(2,3),f(2,8),f(1,4),f(3,8)],a:0,e:`${f(3,6)} + ${f(1,6)} = ${f(4,6)} = ${f(2,3)}.`},
+  {q:`${f(7,10)} − ${f(1,2)} = ?`,c:[f(1,5),f(6,8),f(2,8),f(3,5)],a:0,e:`${f(7,10)} − ${f(5,10)} = ${f(2,10)} = ${f(1,5)}.`},
+  {q:`Which step is first for ${f(2,3)} + ${f(2,9)}?`,c:[`Change ${f(2,3)} to ${f(6,9)}`,'Add 3 + 9','Add 2 + 2 only','Multiply 3 × 9'],a:0,e:'Make the denominators the same.'},
+  {q:`${f(3,8)} + ${f('?',8)} = ${f(7,8)}`,c:['4','10','3','7'],a:0,e:'7 − 3 = 4.'}],
+ cards:[['Same denominators','Add/subtract numerators only'],['Different denominators','Change to equivalent fractions first'],[`${f(1,2)} + ${f(1,4)}`,f(3,4)],[`${f(5,6)} − ${f(1,3)}`,f(1,2)],['Last step','Write the answer in simplest form'],['Common mistake','Adding the denominators']],
+ mc:[
+  {q:`${f(3,8)} + ${f('?',8)} = ${f(7,8)}. Show your working: what is ?`,type:'num',a:4,hint:'Subtract the numerators.',sol:['7 − 3 = <b>4</b>']},
+  {q:`In a garden, ${f(1,4)} is flowering plants and ${f(3,8)} is non-flowering plants. What fraction of the garden is <b>not</b> covered with plants? (Type the numerator; the denominator is 8.)`,type:'num',a:3,hint:`First add ${f(1,4)} + ${f(3,8)}.`,sol:[`${f(1,4)} + ${f(3,8)} = ${f(2,8)} + ${f(3,8)} = ${f(5,8)}`,`Not covered: ${f(8,8)} − ${f(5,8)} = ${f(3,8)}`,'Answer: <b>3</b>']},
+  {q:`Eli has ${f(2,5)} m of cloth. She needs ${f(9,10)} m. How much more does she need? (Type the denominator of the answer in simplest form.)`,type:'num',a:2,hint:`${f(2,5)} = ${f(4,10)}`,sol:[`${f(9,10)} − ${f(4,10)} = ${f(5,10)} = ${f(1,2)}`,'Denominator: <b>2</b>']}]},
+
+{id:'dec',ch:2,t:'Decimals',s:'Hundredths, compare, add, subtract',pg:'pp. 96–103',
+ skills:[['hund','Fractions ↔ decimals'],['dcmp','Compare decimals'],['dadd','Add decimals'],['dsub','Subtract decimals'],['dmiss','Missing decimal']],
+ notes:{dz:'grid',br:[
+  ['Hundredths',[`${f(16,100)} = 0.16 (zero point one six)`,`${f(4,100)} = 0.04 (zero point zero four)`,'ones . tenths hundredths']],
+  ['Compare',['Compare <b>tenths</b> first, then hundredths','0.45 &gt; 0.2 (4 tenths &gt; 2 tenths)','0.8 = 0.80']],
+  ['Add & subtract',['Line up the <b>decimal points</b>','0.4 = 0.40 to fill the gap','Then work like whole numbers']],
+  ['Regroup',['0.60 − 0.13: 0 hundredths &lt; 3','Take 1 tenth = 10 hundredths','= 0.47']]],
+  ex:['Worked example','0.45 + 0.36',['hundredths: 5 + 6 = 11 → 1, carry 1','tenths: 4 + 3 + 1 = 8','Answer: <b>0.81</b>']]},
+ quiz:[
+  {q:'Which is larger: 0.45 or 0.2?',c:['0.45','0.2','Equal','Cannot tell'],a:0,e:'4 tenths is more than 2 tenths.'},
+  {q:`${f(8,100)} as a decimal is…`,c:['0.08','0.8','8.0','0.80'],a:0,e:'8 hundredths = 0.08.'},
+  {q:'0.25 + 0.4 = ?',c:['0.65','0.29','0.92','0.61'],a:0,e:'0.25 + 0.40 = 0.65.'},
+  {q:'0.6 − 0.13 = ?',c:['0.47','0.53','0.13','0.57'],a:0,e:'0.60 − 0.13 = 0.47.'},
+  {q:'Which is correct?',c:['0.58 = 58/100','0.45 = 45/10','10/100 = 1.0','0.6 = 6/100'],a:0,e:'0.58 is 58 hundredths.'}],
+ cards:[['0.16','sixteen hundredths, '+f(16,100)],['0.04','four hundredths, '+f(4,100)],['Compare decimals','tenths first, then hundredths'],['0.8 vs 0.80','They are equal'],['Add/subtract decimals','Line up the decimal points'],[f(10,100)+' as a decimal','0.10 (= 0.1)']],
+ mc:[
+  {q:'A grid shows 0.9. How many of the 100 small squares should be coloured?',type:'num',a:90,hint:'0.9 = 0.90',sol:['0.9 = 0.90 = 90 hundredths','Colour <b>90</b> squares']},
+  {q:'A bracelet is 0.17 m. A necklace is 0.38 m longer. How long is the necklace (in m)?',type:'num',a:0.55,dec:true,hint:'0.17 + 0.38',sol:['0.17 + 0.38 = <b>0.55</b> m']},
+  {q:'The green ribbon is 0.5 cm longer than the red one. The blue ribbon is 0.4 cm longer than the green one. How much longer is blue than red (cm)?',type:'num',a:0.9,dec:true,hint:'Add the two differences.',sol:['0.5 + 0.4 = <b>0.9</b> cm']}]},
+
+{id:'pct',ch:2,t:'Percentages',s:'Percent, hundredths, decimals',pg:'pp. 104–107, 113',
+ skills:[['pgrid','Shaded grid → %'],['pconv','% ↔ fraction ↔ decimal'],['psame','Same value'],['pwp','Word problems']],
+ notes:{dz:'pct',br:[
+  ['Percent %',['"out of 100"','26 out of 100 = 26% (twenty-six percent)']],
+  ['Three ways',[`${f(42,100)} = 42% = 0.42`,`8% = ${f(8,100)} = 0.08`,'0.69 = 69%']],
+  ['The whole',['The whole = 100%','45% girls → 55% boys']],
+  ['Equal values',['0.4 = 0.40 = 40%','0.04 = 4% (not 40%)']]],
+  ex:['Worked example','100 pupils, 45 are girls. Percentage of boys?',['100 − 45 = 55 boys','55 out of 100 = <b>55%</b>']]},
+ quiz:[
+  {q:'26 out of 100 squares are coloured. The percentage is…',c:['26%','74%','2.6%','0.26%'],a:0,e:'26 out of 100 = 26%.'},
+  {q:'8% as a decimal is…',c:['0.08','0.8','8.0','0.008'],a:0,e:'8% = 8/100 = 0.08.'},
+  {q:'0.69 as a percentage is…',c:['69%','6.9%','0.69%','690%'],a:0,e:'69 hundredths = 69%.'},
+  {q:'Which decimals have the same value as 40%?',c:['0.4 and 0.40','0.04 and 0.4','0.04 and 0.40','only 0.04'],a:0,e:'40% = 0.40 = 0.4.'},
+  {q:'A cup of milk has 30% calcium. 30% as a decimal is…',c:['0.30','0.03','3.0','30.0'],a:0,e:'30% = 30/100 = 0.30.'}],
+ cards:[['Percent (%)','out of 100'],['42%',f(42,100)+' = 0.42'],['8%','0.08'],['The whole','100%'],['0.4 = ?%','40%'],['95% in a test','95 out of 100 marks']],
+ mc:[
+  {q:'Which decimals have the same percentage value: 0.4, 0.04, 0.40? Type the percentage they share.',type:'num',a:40,hint:'0.4 = 0.40',sol:['0.4 = 0.40 = <b>40%</b>','0.04 = 4% (different)']},
+  {q:'Jason gets 95% in a test. How many marks did he lose out of 100?',type:'num',a:5,hint:'100 − 95',sol:['100 − 95 = <b>5</b> marks']},
+  {q:'In a class, 64% of the squares on a chart are coloured blue and 15% are red. What percentage is <b>not</b> coloured?',type:'num',a:21,hint:'The whole chart is 100%.',sol:['64% + 15% = 79%','100% − 79% = <b>21%</b>']}]}
+];
+/* ===== App ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s);
+const store={get(k,d){try{const v=localStorage.getItem('mt3p1:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mt3p1:'+k,JSON.stringify(v))}catch(e){}}};
+const COLORS=['#3b4cc0','#178a4c','#c0392b','#b7791f','#7b3fa0','#0f7c86'];
+
+/* ---------- pictures ---------- */
+function pieSVG(n,d,size=120,x=0){const r=size/2-4,cx=x+size/2,cy=size/2;let s='';
+ for(let i=0;i<d;i++){const a0=-Math.PI/2+i*2*Math.PI/d,a1=a0+2*Math.PI/d;const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+  s+=d===1?`<circle cx="${cx}" cy="${cy}" r="${r}" class="${i<n?'shp':'emp'}"/>`:`<path d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" class="${i<n?'shp':'emp'}" stroke="currentColor" stroke-width="2"/>`}
+ return s+`<circle cx="${cx}" cy="${cy}" r="${r}" class="edge"/>`}
+function barSVG(n,d,w=300,h=56){const cw=(w-4)/d;let s='';for(let i=0;i<d;i++)s+=`<rect x="${2+i*cw}" y="2" width="${cw}" height="${h-4}" class="${i<n?'shp':'emp'}" stroke="currentColor" stroke-width="2"/>`;return s}
+function gridSVG(n,c=14){let s='';for(let i=0;i<100;i++){const r=Math.floor(i/10),k=i%10;s+=`<rect x="${2+k*c}" y="${2+r*c}" width="${c}" height="${c}" class="${i<n?'shp':'emp'}" stroke="currentColor" stroke-width="1"/>`}return s}
+function picHTML(p){if(!p)return'';let w,h,inner;
+ if(p.k==='pie'){w=h=130;inner=pieSVG(p.n,p.d,130)}
+ else if(p.k==='bar'){w=310;h=60;inner=barSVG(p.n,p.d,310,60)}
+ else if(p.k==='grid'){w=h=144;inner=gridSVG(p.n)}
+ else if(p.k==='pies'){const tot=p.w+(p.n?1:0);w=tot*112;h=106;inner='';for(let i=0;i<p.w;i++)inner+=pieSVG(p.d,p.d,104,i*112);if(p.n)inner+=pieSVG(p.n,p.d,104,p.w*112)}
+ return`<div class="pic pics" style="color:var(--ink)"><svg viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="picture">${inner}</svg></div>`}
+
+/* ---------- doodles for notes ---------- */
+const T=(x,y,t,c='',sz=20,a='middle')=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="${a}" class="${c}">${t}</text>`;
+const DZ={
+ pv:()=>{let s='';const h=['Th','H','T','O'],dg=['3','4','1','6'],v=['3 000','400','10','6'];for(let i=0;i<4;i++){const x=40+i*110;s+=`<rect x="${x}" y="10" width="96" height="34" rx="8" class="f${i} s${i}" stroke-width="2.5"/>`+T(x+48,34,h[i],'t'+i,20)+`<rect x="${x}" y="48" width="96" height="56" rx="8" fill="none" class="ink" stroke-width="2"/>`+T(x+48,90,dg[i],'',40)+`<path d="M${x+48} 108 l0 24" class="s${i}" stroke-width="2.5" marker-end="url(#ah)"/>`+T(x+48,160,v[i],'t'+i,22)}
+  return[`<svg viewBox="0 0 480 175" class="dzs"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${s}</svg>`,'3 416 = 3 000 + 400 + 10 + 6']},
+ cmp:()=>[`<svg viewBox="0 0 420 150" class="dzs">${T(120,50,'1 2 <tspan class="t1">4</tspan> 9','',40)}${T(120,110,'1 2 <tspan class="t2">1</tspan> 7','',40)}<ellipse cx="135" cy="80" rx="18" ry="50" fill="none" class="s3" stroke-width="2.5" stroke-dasharray="5 4"/>${T(300,95,'1 249 &gt; 1 217','t0',30)}${T(300,125,'4 tens &gt; 1 ten','',20)}</svg>`,'Same thousands and hundreds → look at the tens'],
+ line:()=>{let s=`<path d="M20 80H460" class="ink" stroke-width="3"/>`;for(let i=0;i<=10;i++){const x=30+i*42;s+=`<path d="M${x} 70V90" class="ink" stroke-width="${i%10?2:3}"/>`}s+=T(30,115,'1 360','t0',20)+T(450,115,'1 370','',20)+T(114,115,'1 362','t1',20)+`<circle cx="114" cy="80" r="7" class="F2"/>`+`<path d="M110 60 Q70 30 34 60" fill="none" class="s0" stroke-width="3" marker-end="url(#ah2)"/>`+T(240,40,'nearer to 1 360','t0',22)+T(240,145,'1 362 → 1 360','',24);
+  return[`<svg viewBox="0 0 480 160" class="dzs"><defs><marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="F0"/></marker></defs>${s}</svg>`,'Round off to the nearest ten']},
+ hops:()=>{let s=`<path d="M20 100H460" class="ink" stroke-width="3"/>`;const v=['1 200','1 205','1 210','1 215','1 220'];for(let i=0;i<5;i++){const x=40+i*100;s+=`<path d="M${x} 92V108" class="ink" stroke-width="3"/>`+T(x,132,v[i],'',20);if(i<4)s+=`<path d="M${x+5} 90 Q${x+50} 30 ${x+95} 90" fill="none" class="s${i}" stroke-width="3"/>`+T(x+50,48,'+5','t'+i,22)}
+  return[`<svg viewBox="0 0 480 145" class="dzs">${s}</svg>`,'Increasing in fives']},
+ coladd:()=>[`<svg viewBox="0 0 300 200" class="dzs">${T(130,30,'1 1 1','t1',20)}${T(200,70,'3 2 1 5','',40,'end')}${T(200,120,'1 9 9 7','',40,'end')}${T(60,120,'+','t2',40)}<path d="M50 135H215" class="ink" stroke-width="3"/>${T(200,180,'5 2 1 2','t0',40,'end')}${T(255,60,'carry','t1',18)}<path d="M240 45 Q220 25 190 25" fill="none" class="s1" stroke-width="2"/></svg>`,'Start from the ones. Carry the 1s!'],
+ colsub:()=>[`<svg viewBox="0 0 320 200" class="dzs">${T(78,30,'0','t1',20)}${T(118,30,'11','t1',20)}${T(152,30,'18','t1',20)}<path d="M68 62L92 40M108 62L132 40M146 62L170 40" class="s1" stroke-width="2.5"/>${T(200,70,'1 2 8 3','',40,'end')}${T(200,120,'7 9 0','',40,'end')}${T(50,120,'−','t2',40)}<path d="M40 135H215" class="ink" stroke-width="3"/>${T(200,180,'4 9 3','t0',40,'end')}${T(270,95,'regroup','t1',20)}</svg>`,'Top digit too small? Regroup from the next place'],
+ mix:()=>[`<svg viewBox="0 0 460 170" class="dzs"><rect x="20" y="30" width="250" height="44" rx="6" class="f2 s2" stroke-width="2.5"/><rect x="270" y="30" width="170" height="44" rx="6" class="f3 s3" stroke-width="2.5"/>${T(145,60,'1 340','',22)}${T(355,60,'+ 960','',22)}<path d="M20 90H440" class="ink" stroke-width="2"/>${T(230,112,'total 2 300','',22)}<rect x="20" y="124" width="300" height="34" rx="6" class="f1 s1" stroke-width="2.5"/><rect x="320" y="124" width="120" height="34" rx="6" class="f0 s0" stroke-width="2.5"/>${T(170,148,'given 1 550','',20)}${T(380,148,'left ?','t0',20)}</svg>`,'Bar model: add first, then subtract'],
+ array:()=>{let s='';for(let r=0;r<3;r++)for(let c=0;c<4;c++)s+=`<circle cx="${50+c*46}" cy="${36+r*46}" r="15" class="f${r} s${r}" stroke-width="2.5"/>`;s+=T(330,70,'3 × 4 = 12','',32)+T(330,110,'4 × 3 = 12','t2',26);return[`<svg viewBox="0 0 440 160" class="dzs">${s}</svg>`,'3 rows of 4 · order does not matter']},
+ share:()=>{let s='';for(let g=0;g<3;g++){const cx=80+g*140;s+=`<ellipse cx="${cx}" cy="80" rx="58" ry="52" fill="none" class="s${g}" stroke-width="2.5"/>`;for(let i=0;i<4;i++)s+=`<circle cx="${cx-18+(i%2)*36}" cy="${62+Math.floor(i/2)*36}" r="12" class="f${g}"/>`}s+=T(220,160,'12 ÷ 3 = 4','',28);return[`<svg viewBox="0 0 440 170" class="dzs">${s}</svg>`,'Share 12 equally into 3 groups']},
+ balance:()=>[`<svg viewBox="0 0 420 170" class="dzs"><path d="M210 40V150M150 150H270" class="ink" stroke-width="4"/><path d="M60 50H360" class="ink" stroke-width="4"/><path d="M60 50L30 100H90Z M360 50L330 100H390Z" fill="none" class="ink" stroke-width="2"/>${T(60,92,'□ + 5','t2',26)}${T(360,92,'16','t0',30)}${T(210,30,'=','',30)}${T(210,168,'□ = 16 − 5 = 11','t1',22)}</svg>`,'Use the opposite operation'],
+ frac:()=>[`<svg viewBox="0 0 460 150" class="dzs pics" style="color:var(--pen)"><g>${pieSVG(3,4,120)}</g>${T(60,142,'3/4','',22)}<g transform="translate(160,20)">${barSVG(1,2,280,40)}</g><g transform="translate(160,70)">${barSVG(2,4,280,40)}</g>${T(300,135,'1/2 = 2/4','t2',24)}</svg>`,'Numerator / denominator · equivalent fractions'],
+ fracadd:()=>[`<svg viewBox="0 0 460 140" class="dzs pics" style="color:var(--pen)"><g transform="translate(10,20)">${barSVG(1,4,130,40)}</g>${T(160,50,'+','',30)}<g transform="translate(180,20)">${barSVG(2,4,130,40)}</g>${T(330,50,'=','',30)}<g transform="translate(350,20)">${barSVG(3,4,100,40)}</g>${T(230,110,'1/4 + 2/4 = 3/4','t2',26)}</svg>`,'Same denominator: add the numerators'],
+ grid:()=>[`<svg viewBox="0 0 400 150" class="dzs pics" style="color:var(--pen)"><g>${gridSVG(16)}</g>${T(270,60,'16/100','t2',30)}${T(270,105,'= 0.16','t0',34)}</svg>`,'16 hundredths = zero point one six'],
+ pct:()=>[`<svg viewBox="0 0 400 150" class="dzs pics" style="color:var(--pen)"><g>${gridSVG(26)}</g>${T(270,60,'26 out of 100','',24)}${T(270,105,'= 26%','t1',36)}</svg>`,'Percent means out of 100']
+};
+
+/* ---------- formatting & checking ---------- */
+const parseNum=s=>{s=String(s).replace(/[\s, %]/g,'').replace('−','-');if(s===''||isNaN(+s))return null;return +s};
+const fmtVal=(q,v)=>q.dec?String(Math.round(v*100)/100):(F(v)+(q.unit==='%'?'%':''));
+function ansText(q){if(q.type==='choice')return q.choices[q.a];if(q.type==='rem')return`${F(q.a.q)} remainder ${q.a.r}`;if(q.type==='frac')return mx(q.a.w,q.a.n,q.a.d)+(q.unit?' '+q.unit:'');return fmtVal(q,q.a)+(q.unit&&q.unit!=='%'?' '+q.unit:'')}
+function fracCheck(q,w,n,d){const A=q.a;if(!d||d<=0)return{ok:false,msg:'Fill in the denominator.'};w=w||0;const val=w+n/d,tv=A.w+A.n/A.d;
+ if(Math.abs(val-tv)>1e-9)return{ok:false};
+ if(A.mixed&&!(w===A.w&&n<d))return{ok:false,msg:'Right value! Now write it as a mixed number (whole number + proper fraction).'};
+ if(A.improper&&w)return{ok:false,msg:'Right value! Now write it as an improper fraction (no whole number).'};
+ if(A.simp&&gcd(n,d)!==1)return{ok:false,msg:'Right value, but it is not in the simplest form yet. Divide the top and bottom again!'};
+ return{ok:true}}
+
+/* ---------- input widgets ---------- */
+function colHTML(q){const{nums,op}=q.col;const ans=String(q.a);const L=Math.max(...nums.map(n=>String(n).length));const W=op==='−'?L:Math.max(Math.min(4,L+1),ans.length);
+ const cell=(c,cls='')=>`<div class="c ${cls}">${c}</div>`;let h=`<div class="colw" style="--w:${W}" data-w="${W}">`;
+ h+=cell('','hd');for(let i=W-1;i>=0;i--)h+=cell(['O','T','H','Th','TTh'][i],'hd');
+ if(op!=='−'){h+=cell('');for(let i=0;i<W;i++)h+=`<div class="c">${i===W-1?'':`<input class="cin" maxlength="1" inputmode="numeric" aria-label="carry">`}</div>`}
+ nums.forEach((n,k)=>{const s=String(n).padStart(W,' ');h+=cell(k===nums.length-1?op:'','opc');for(const ch of s)h+=cell(ch===' '?'':ch)});
+ h+=`<div class="ln"></div>`+cell('');for(let i=0;i<W;i++)h+=`<div class="c"><input class="din" maxlength="1" inputmode="numeric" aria-label="answer digit ${W-i}"></div>`;
+ return h+`</div><div class="colhelp">Type from the <b>right</b> (ones first). The cursor moves left by itself.${op!=='−'?' Small dashed boxes are for your carries.':''}</div>`}
+function colStatic(q){const{nums,op}=q.col;const W=Math.max(...nums.map(n=>String(n).length))+1;let h=`<div class="colw" style="--w:${W}">`;
+ nums.forEach((n,k)=>{h+=`<div class="c opc">${k===nums.length-1?op:''}</div>`;for(const ch of String(n).padStart(W,' '))h+=`<div class="c">${ch===' '?'':ch}</div>`});return h+`<div class="ln"></div></div>`}
+function wireCol(root){const ds=[...root.querySelectorAll('.din')];ds.forEach((el,i)=>{
+ el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&i>0)ds[i-1].focus()});
+ el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&i<ds.length-1){e.preventDefault();ds[i+1].value='';ds[i+1].focus()}else if(e.key==='ArrowLeft'&&i>0)ds[i-1].focus();else if(e.key==='ArrowRight'&&i<ds.length-1)ds[i+1].focus()})});
+ root.querySelectorAll('.cin').forEach(el=>el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1)}));
+ setTimeout(()=>ds[ds.length-1]&&ds[ds.length-1].focus({preventScroll:true}),30)}
+function inputHTML(q){
+ if(q.type==='col')return colHTML(q);
+ if(q.type==='rem')return`<div class="ansin"><input class="ni" style="width:140px" id="aQ" inputmode="numeric" aria-label="answer" placeholder="?"><span class="unitlab">remainder</span><input class="ni sm" id="aR" inputmode="numeric" aria-label="remainder" placeholder="?"></div>`;
+ if(q.type==='frac'){const wh=q.a.mixed;return`<div class="ansin"><span class="fin">${wh?'<input class="ni wh" id="aW" inputmode="numeric" aria-label="whole number" placeholder="?">':''}<span class="stack"><input class="ni" id="aN" inputmode="numeric" aria-label="numerator" placeholder="?"><i></i><input class="ni" id="aD" inputmode="numeric" aria-label="denominator" placeholder="?"></span></span>${q.unit?`<span class="unitlab">${q.unit}</span>`:''}</div>`}
+ return`<div class="ansin"><input class="ni" id="aV" inputmode="decimal" autocomplete="off" aria-label="answer" placeholder="?">${q.unit?`<span class="unitlab">${q.unit}</span>`:''}</div>`}
+function readAndCheck(q,root){
+ if(q.type==='col'){const ds=[...root.querySelectorAll('.din')];const vals=ds.map(d=>d.value);const first=vals.findIndex(v=>v!=='');if(first<0)return{empty:true};
+  if(vals.slice(first).some(v=>v===''))return{msg:'Fill every box from the first digit to the ones.',empty:true};const v=+vals.slice(first).join('');
+  const exp=String(q.a).padStart(ds.length,' ');ds.forEach((d,i)=>{d.classList.remove('ok','no');if(d.value===''&&exp[i]===' ')return;d.classList.add(d.value===exp[i]?'ok':'no')});return{ok:v===q.a}}
+ if(q.type==='rem'){const a=parseNum(root.querySelector('#aQ').value),b=parseNum(root.querySelector('#aR').value);if(a==null)return{empty:true};const ok=a===q.a.q&&(b||0)===q.a.r;
+  return{ok,msg:!ok&&a===q.a.q?'The answer is right, now check the remainder.':undefined}}
+ if(q.type==='frac'){const w=root.querySelector('#aW')?parseNum(root.querySelector('#aW').value):0,n=parseNum(root.querySelector('#aN').value),d=parseNum(root.querySelector('#aD').value);if(n==null||d==null)return{empty:true,msg:'Fill in the numerator and denominator.'};return fracCheck(q,w,n,d)}
+ const v=parseNum(root.querySelector('#aV').value);if(v==null)return{empty:true};return{ok:Math.abs(v-q.a)<1e-9}}
+function markInputs(root,ok){root.querySelectorAll('.ni').forEach(el=>{el.classList.remove('ok','no');el.classList.add(ok?'ok':'no')})}
+function fillAnswer(q,root){if(q.type==='col'){const ds=[...root.querySelectorAll('.din')];const s=String(q.a).padStart(ds.length,' ');ds.forEach((d,i)=>{d.value=s[i].trim();d.classList.remove('no');if(d.value)d.classList.add('ok')})}}
+
+/* ---------- MCQ conversion ---------- */
+function toMCQ(q){if(q.type==='choice')return{q:q.q,pic:q.pic,c:q.choices,a:q.a,e:q.steps.join(' ')};
+ let right,wr=[];const qq=q.type==='col'?`${q.col.op==='+'?'Add':q.col.op==='−'?'Subtract':'Multiply'}:`+colStatic(q):q.q;
+ if(q.type==='rem'){right=`${F(q.a.q)} remainder ${q.a.r}`;wr=(q.wrong||[]).map(([a,b])=>`${F(a)} remainder ${b}`);let k=1;while(wr.length<5){wr.push(`${F(q.a.q+k)} remainder ${q.a.r}`,`${F(q.a.q)} remainder ${(q.a.r+k)}`);k++}}
+ else if(q.type==='frac'){const A=q.a;right=mx(A.w,A.n,A.d);wr=(q.wrong||[]).filter(x=>x[2]>0&&x[1]>0).map(x=>mx(x[0],x[1],x[2]));const alts=[[A.w,A.n+1,A.d],[A.w,A.n,A.d+1],[A.w,Math.max(1,A.n-1),A.d],[A.w+1,A.n,A.d],[0,A.d,A.n||1]];for(const x of alts)if(x[1]>0)wr.push(mx(x[0],x[1],x[2]))}
+ else{right=fmtVal(q,q.a);const base=q.dec?[...(q.wrong||[]),q.a+0.1,q.a-0.01,q.a+0.01,q.a*10].filter(x=>x>0).map(x=>Math.round(x*100)/100):nearWrong(q.a,(q.wrong||[]).filter(x=>Number.isInteger(x)));wr=base.map(v=>fmtVal(q,v))}
+ wr=[...new Set(wr)].filter(x=>x!==right);const ch=shuf([right,...shuf(wr).slice(0,3)]);
+ return{q:qq,t:q.type==='col'?q.col.nums.map(F).join(` ${q.col.op} `):null,pic:q.pic,c:ch,a:ch.indexOf(right),e:q.steps.join(' ')}}
+function genMCQ(unit,l=2){const sk=pick(unit.skills)[0];return toMCQ(G[sk](l))}
+
+/* ---------- navigation ---------- */
+let cur=null,tab='prac';
+const thm=$('#thm');function setThm(){const d=document.documentElement.dataset.theme==='dark';thm.textContent=d?'Light mode':'Dark mode'}
+thm.onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';store.set('theme',r.dataset.theme);setThm()};setThm();
+$('#homeBtn').onclick=()=>showHome();
+function showHome(){cur=null;$('#home').hidden=false;$('#unit').hidden=true;$('#solo').hidden=true;$('#homeBtn').hidden=true;$('#hTitle').textContent='Maths Revision · Year 3';$('#hSub').textContent='DLP Textbook Part 1 · practice, quizzes, flashcards and notes for every topic';renderHome();window.scrollTo(0,0)}
+function renderHome(){const best=store.get('best',{}),ps=store.get('pstat',{});let h='';
+ CHAPTERS.forEach((c,ci)=>{h+=`<h2 class="tj">${c}</h2><div class="grid">`;UNITS.forEach((u,i)=>{if(u.ch!==ci)return;const done=u.skills.reduce((a,[k])=>a+((ps[k]||{}).c||0),0);
+  h+=`<button class="u" data-u="${i}"><span class="num">${i+1}</span><div><h3>${u.t}</h3><small>${u.s}</small><small>${best[u.id]!=null?`<span class="best">Quiz best ${best[u.id]}/10</span> · `:''}${done?`${done} practised`:'Not started'}</small></div></button>`});h+='</div>'});
+ $('#units').innerHTML=h;$('#units').querySelectorAll('.u').forEach(b=>b.onclick=()=>openUnit(+b.dataset.u))}
+function openUnit(i,t){cur=UNITS[i];$('#home').hidden=true;$('#solo').hidden=true;$('#unit').hidden=false;$('#homeBtn').hidden=false;$('#hTitle').textContent=`${i+1}. ${cur.t}`;$('#hSub').textContent=`${CHAPTERS[cur.ch].split(' · ')[0]} · Textbook ${cur.pg}`;setTab(t||'prac');window.scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({prac:renderPrac,quiz:startQuiz,flash:renderFlash,mc:renderMC,notes:renderNotes})[t]()}
+
+/* ---------- PRACTICE ---------- */
+const LV=['Easy','Medium','Hard'];
+let P={};
+function renderPrac(){const u=cur;const pref=store.get('lvl',{});P={sk:'mix',lv:pref[u.id]||1,ok:0,n:0,streak:0,q:null,tries:0};drawPracShell();nextPrac()}
+function drawPracShell(){const u=cur,ps=store.get('pstat',{});
+ $('#stage').innerHTML=`<div class="lab2">Choose a skill</div><div class="seg" id="skS"><button data-k="mix" aria-pressed="${P.sk==='mix'}">Mix of all</button>${u.skills.map(([k,n])=>`<button data-k="${k}" aria-pressed="${P.sk===k}">${n}${(ps[k]||{}).c?`<small>✓${ps[k].c}</small>`:''}</button>`).join('')}</div>
+ <div class="lab2">Level</div><div class="seg lv" id="lvS">${LV.map((n,i)=>`<button data-l="${i+1}" aria-pressed="${P.lv===i+1}">${n}</button>`).join('')}</div>
+ <div class="stat"><span class="pill">✔ ${P.ok} / ${P.n}</span><span class="pill fire">Streak ${P.streak}</span></div><div id="pq"></div>`;
+ $('#skS').querySelectorAll('button').forEach(b=>b.onclick=()=>{P.sk=b.dataset.k;drawPracShell();nextPrac()});
+ $('#lvS').querySelectorAll('button').forEach(b=>b.onclick=()=>{P.lv=+b.dataset.l;const p=store.get('lvl',{});p[cur.id]=P.lv;store.set('lvl',p);drawPracShell();nextPrac()})}
+function updStat(){const s=$('#stage .stat');if(s)s.innerHTML=`<span class="pill">✔ ${P.ok} / ${P.n}</span><span class="pill fire">Streak ${P.streak}</span>`}
+function nextPrac(){const k=P.sk==='mix'?pick(cur.skills)[0]:P.sk;P.k=k;P.q=G[k](P.lv);P.tries=0;P.done=false;drawQ($('#pq'),P.q,{onResult:pracResult,label:cur.skills.find(s=>s[0]===k)[1]})}
+function pracResult(ok,first){if(ok||!first){P.n++;if(ok&&first){P.ok++;P.streak++}else P.streak=0;
+  const ps=store.get('pstat',{});const s=ps[P.k]||{c:0,t:0};s.t++;if(ok&&first)s.c++;ps[P.k]=s;store.set('pstat',ps);updStat();
+  if(P.streak>0&&P.streak%5===0){const m=$('#pq .fb');if(m)m.insertAdjacentHTML('beforeend',P.lv<3?`<p style="margin:8px 0 0"><b>${P.streak} in a row!</b> Ready to try <b>${LV[P.lv]}</b>? Tap the level above.</p>`:`<p style="margin:8px 0 0"><b>${P.streak} in a row on Hard!</b> Excellent work.</p>`)}}}
+
+/* generic typed question renderer with 2 tries */
+function drawQ(box,q,opt){opt=opt||{};let tries=0,finished=false;
+ if(q.type==='choice'){box.innerHTML=`<div class="card"><div class="meta"><span>${opt.label||''}</span><span>${LV[(P.lv||2)-1]||''}</span></div><div class="q">${q.q}</div>${picHTML(q.pic)}<div class="opts">${q.choices.map((c,i)=>`<button class="opt" data-i="${i}"><b class="k">${'ABCD'[i]}</b><span>${c}</span></button>`).join('')}</div><div id="fbx"></div><div class="row" id="nx"></div></div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(finished)return;const i=+b.dataset.i;tries++;const ok=i===q.a;
+   if(ok||tries>=2){finished=true;box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');showFb(box,q,ok,tries===1);opt.onResult&&opt.onResult(ok,tries===1)}
+   else{b.classList.add('no','shake');b.disabled=true;box.querySelector('#fbx').innerHTML=`<div class="fb bad"><strong>Not quite — try once more.</strong>${q.hint?q.hint:'Read the question again carefully.'}</div>`}});return}
+ box.innerHTML=`<div class="card"><div class="meta"><span>${opt.label||''}</span><span>${LV[(P.lv||2)-1]||''}</span></div><div class="q">${q.q||''}</div>${picHTML(q.pic)}<form id="af" autocomplete="off">${inputHTML(q)}<div class="row"><button class="btn" type="submit" id="chk">Check</button>${q.hint?`<button class="btn alt" type="button" id="hb">Hint</button>`:''}</div></form><div id="hbx"></div><div id="fbx"></div><div class="row" id="nx"></div></div>`;
+ if(q.type==='col')wireCol(box);else setTimeout(()=>{const f=box.querySelector('.ni');f&&f.focus({preventScroll:true})},30);
+ const hb=box.querySelector('#hb');if(hb)hb.onclick=()=>{box.querySelector('#hbx').innerHTML=`<div class="hintbox">💡 ${q.hint}</div>`;hb.disabled=true};
+ box.querySelector('#af').onsubmit=e=>{e.preventDefault();if(finished){opt.next?opt.next():nextPrac();return}const r=readAndCheck(q,box);
+  if(r.empty){box.querySelector('#fbx').innerHTML=`<div class="fb">${r.msg||'Type your answer first.'}</div>`;return}
+  tries++;if(q.type!=='col')markInputs(box,r.ok);
+  if(r.ok||tries>=2){finished=true;if(!r.ok)fillAnswer(q,box);showFb(box,q,r.ok,tries===1,r.msg);box.querySelector('#chk').textContent=opt.nextLabel||'Next question →';box.querySelector('#chk').focus({preventScroll:true});opt.onResult&&opt.onResult(r.ok,tries===1)}
+  else{box.querySelector('#fbx').innerHTML=`<div class="fb bad"><strong>${r.msg?'Almost!':'Not quite — try once more.'}</strong>${r.msg||(q.type==='col'?'Red boxes are wrong. Check those columns again.':(q.hint||'Check your working.'))}</div>`;const c=box.querySelector('.card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}}}
+function showFb(box,q,ok,first,msg){box.querySelector('#fbx').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${ok?(first?pick(['Correct! ✓','Well done! ✓','Great job! ✓','Excellent! ✓']):'Correct on the second try ✓'):'The answer is '+ansText(q)}</strong>${ok&&first?'<details><summary style="cursor:pointer;font-weight:700">See the steps</summary>':''}<ol class="steps">${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${ok&&first?'</details>':''}</div>`;
+ if(q.type==='choice'){box.querySelector('#nx').innerHTML=`<button class="btn" id="nb">Next question →</button>`;box.querySelector('#nb').onclick=()=>P._next?P._next():nextPrac()}}
+
+/* ---------- QUIZ ---------- */
+let Z={};
+function startQuiz(){const u=cur;const au=shuf(u.quiz).slice(0,5);const gq=[];let g=0;while(gq.length<5&&g++<50){const m=genMCQ(u,2);if(!gq.some(x=>x.q===m.q))gq.push(m)}
+ Z={list:shuf([...au,...gq]),i:0,score:0,log:[],id:u.id,solo:false};drawQuiz()}
+function startMixed(){const list=[];for(let i=0;i<20;i++){const u=UNITS[i%UNITS.length];list.push(R(0,2)?genMCQ(u,2):pick(u.quiz))}
+ Z={list:shuf(list),i:0,score:0,log:[],id:'_mix',solo:true};showSolo('Mixed Test','20 questions from all 15 topics');drawQuiz()}
+function stageEl(){return Z.solo?$('#solostage'):$('#stage')}
+function drawQuiz(){const st=stageEl();const n=Z.list.length;if(Z.i>=n)return quizEnd();const it=Z.list[Z.i];
+ st.innerHTML=`<div class="bar"><i style="width:${Z.i/n*100}%"></i></div><div class="meta"><span>Question ${Z.i+1} / ${n}</span><span>Score ${Z.score}</span></div><div class="card"><div class="q">${it.q}</div>${picHTML(it.pic)}<div class="opts">${it.c.map((c,i)=>`<button class="opt" data-i="${i}"><b class="k">${'ABCD'[i]}</b><span>${c}</span></button>`).join('')}</div><div id="zf"></div></div>`;
+ st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===it.a;if(ok)Z.score++;Z.log.push({q:it.t||it.q,ok,ans:it.c[it.a]});
+  st.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+  st.querySelector('#zf').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${ok?'Correct!':'Not quite.'}</strong>${it.e}</div><div class="row"><button class="btn" id="zn">${Z.i+1<n?'Next →':'See my score'}</button></div>`;st.querySelector('#zn').onclick=()=>{Z.i++;drawQuiz()};st.querySelector('#zn').focus({preventScroll:true})})}
+function quizEnd(){const st=stageEl();const n=Z.list.length;const best=store.get('best',{});const prev=best[Z.id];const sc=Z.id==='_mix'?Z.score:Z.score;if(prev==null||sc>prev){best[Z.id]=sc;store.set('best',best)}
+ const pct=Z.score/n;st.innerHTML=`<div class="card score"><div class="big">${Z.score}/${n}</div><p><b>${pct===1?'Perfect score!':pct>=.8?'Excellent!':pct>=.5?'Good effort — practise the ones you missed.':'Keep practising — try the Practice tab first.'}</b></p><p class="tip">${prev!=null?`Previous best: ${prev}/${n}`:''}</p><div class="row"><button class="btn" id="again">Try a new quiz</button>${Z.solo?'':'<button class="btn alt" id="toP">Go to Practice</button>'}</div>
+ <div class="rev">${Z.log.filter(l=>!l.ok).map(l=>`<div>${l.q.replace(/<span class="fr"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g,'$1/$2').replace(/<[^>]+>/g,' ')}<br><em>Answer: ${l.ans}</em></div>`).join('')}</div></div>`;
+ st.querySelector('#again').onclick=()=>Z.solo?startMixed():startQuiz();const tp=st.querySelector('#toP');if(tp)tp.onclick=()=>setTab('prac')}
+
+/* ---------- FLASHCARDS ---------- */
+let FC={};
+function renderFlash(){FC={list:cur.cards.slice(),i:0,back:false};drawFlash()}
+function drawFlash(){const c=FC.list[FC.i],n=FC.list.length;$('#stage').innerHTML=`<div class="meta"><span>Card ${FC.i+1} / ${n}</span><span>Tap the card to flip</span></div><button class="flash ${FC.back?'back':''}" id="fl"><span class="lab">${FC.back?'ANSWER':'QUESTION'}</span><span class="face">${FC.back?c[1]:c[0]}</span></button><div class="row"><button class="btn alt" id="fp" ${FC.i?'':'disabled'}>← Back</button><button class="btn alt" id="fs">Shuffle</button><button class="btn" id="fn">${FC.i<n-1?'Next →':'Start again'}</button></div>`;
+ $('#fl').onclick=()=>{FC.back=!FC.back;drawFlash()};$('#fp').onclick=()=>{FC.i--;FC.back=false;drawFlash()};$('#fn').onclick=()=>{FC.i=(FC.i+1)%n;FC.back=false;drawFlash()};$('#fs').onclick=()=>{FC.list=shuf(FC.list);FC.i=0;FC.back=false;drawFlash()}}
+
+/* ---------- MIND CHALLENGE ---------- */
+function renderMC(){const u=cur;$('#stage').innerHTML=`<p class="tip" style="text-align:left;margin:0 0 12px">Higher-order (KBAT) questions like the textbook's <b>Mind Challenge</b>. Think first, use a hint if you need it, then check.</p>`+u.mc.map((m,i)=>`<div class="card mc" data-i="${i}"><span class="no">CHALLENGE ${i+1}</span><div class="qq">${m.q}</div><form autocomplete="off"><div class="ansin"><input class="ni" inputmode="decimal" aria-label="answer" placeholder="?"><button class="btn" style="flex:0 1 auto">Check</button></div></form><button class="hint" type="button">💡 Hint</button><div class="out"></div></div>`).join('');
+ $('#stage').querySelectorAll('.mc').forEach(el=>{const m=u.mc[+el.dataset.i];let tries=0;const inp=el.querySelector('.ni');
+  el.querySelector('.hint').onclick=e=>{e.target.outerHTML=`<div class="hintbox">💡 ${m.hint}</div>`};
+  el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=parseNum(inp.value);if(v==null)return;tries++;const ok=Math.abs(v-m.a)<1e-9;inp.classList.remove('ok','no');inp.classList.add(ok?'ok':'no');
+   const out=el.querySelector('.out');if(ok||tries>=2)out.innerHTML=`<div class="model"><strong>${ok?'Correct! ✓ Here is the working:':'Here is how to solve it:'}</strong><ol>${m.sol.map(s=>`<li>${s}</li>`).join('')}</ol></div>`;else out.innerHTML=`<div class="fb bad"><strong>Not yet — try again.</strong>Use the hint if you are stuck.</div>`}})}
+
+/* ---------- NOTES ---------- */
+function renderNotes(){const u=cur,n=u.notes;const d=DZ[n.dz]();
+ $('#stage').innerHTML=`<div class="mmwrap"><div class="mmc">${u.t}<small>${u.s}</small></div><figure class="dz">${d[0]}<figcaption>${d[1]}</figcaption></figure><div class="mmg">${n.br.map((b,i)=>`<div class="br" style="--c:${COLORS[i%COLORS.length]};--r:${[-.6,.5,-.3,.7,-.5][i%5]}deg"><h3>${b[0]}</h3><ul>${b[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+ <div class="wex"><h3>✎ ${n.ex[0]}</h3><div class="wq">${n.ex[1]}</div><ol>${n.ex[2].map(x=>`<li>${x}</li>`).join('')}</ol></div><p class="mmfoot">Read the notes, then go to <b>Practice</b> ✏️</p></div>`}
+
+/* ---------- SPRINT ---------- */
+let S={};
+function showSolo(t,s){$('#home').hidden=true;$('#unit').hidden=true;$('#solo').hidden=false;$('#homeBtn').hidden=false;$('#hTitle').textContent=t;$('#hSub').textContent=s;window.scrollTo(0,0)}
+function sprintSetup(){showSolo('Times Table Sprint','Answer as many as you can in 60 seconds');const sel=store.get('sprintT',[2,3,4,5,10]);const mode=store.get('sprintM','both');
+ $('#solostage').innerHTML=`<div class="card"><div class="lab2">Times tables</div><div class="seg" id="tbS">${[2,3,4,5,6,7,8,9,10].map(t=>`<button data-t="${t}" aria-pressed="${sel.includes(t)}">${t}</button>`).join('')}</div><div class="lab2">Questions</div><div class="seg lv" id="mdS">${[['mul','× only'],['div','÷ only'],['both','× and ÷']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${mode===k}">${n}</button>`).join('')}</div><p class="tip" style="text-align:left">Best score: <b>${store.get('sprintBest',0)}</b></p><div class="row"><button class="btn" id="go">Start! ⏱</button></div></div>`;
+ $('#tbS').querySelectorAll('button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+ $('#mdS').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#mdS').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#go').onclick=()=>{let t=[...$('#tbS').querySelectorAll('[aria-pressed=true]')].map(b=>+b.dataset.t);if(!t.length)t=[2,3,4,5,10];const m=$('#mdS [aria-pressed=true]').dataset.m;store.set('sprintT',t);store.set('sprintM',m);runSprint(t,m)}}
+function runSprint(tb,mode){S={tb,mode,score:0,miss:[],end:Date.now()+60000};
+ $('#solostage').innerHTML=`<div class="card sp"><div class="timer" id="tm">60 s</div><div class="bar"><i id="tbar" style="width:100%"></i></div><div class="fact" id="fact"></div><form id="sf" autocomplete="off"><input class="ni" id="si" inputmode="numeric" aria-label="answer"></form><div class="last" id="last"></div><div class="pill" style="display:inline-block;margin-top:8px" id="ss">Score 0</div></div>`;
+ const newQ=()=>{const a=pick(S.tb),b=R(1,10);const div=S.mode==='div'||(S.mode==='both'&&R(0,1));S.q=div?{t:`${a*b} ÷ ${a}`,a:b}:(R(0,1)?{t:`${a} × ${b}`,a:a*b}:{t:`${b} × ${a}`,a:a*b});$('#fact').textContent=S.q.t+' = ?';$('#si').value='';$('#si').focus()};
+ $('#sf').onsubmit=e=>{e.preventDefault();const v=parseNum($('#si').value);if(v==null)return;if(v===S.q.a){S.score++;$('#last').innerHTML='<span class="oknote">✓</span>'}else{S.miss.push(`${S.q.t} = ${S.q.a}`);$('#last').innerHTML=`<span class="badnote">✗ ${S.q.t} = ${S.q.a}</span>`}$('#ss').textContent='Score '+S.score;newQ()};
+ newQ();clearInterval(S.iv);S.iv=setInterval(()=>{const left=Math.max(0,S.end-Date.now());const tm=$('#tm');if(!tm){clearInterval(S.iv);return}tm.textContent=Math.ceil(left/1000)+' s';$('#tbar').style.width=(left/600)+'%';if(left<=0){clearInterval(S.iv);sprintEnd()}},200)}
+function sprintEnd(){const b=store.get('sprintBest',0);if(S.score>b)store.set('sprintBest',S.score);
+ $('#solostage').innerHTML=`<div class="card score"><div class="big">${S.score}</div><p><b>${S.score>b?'New best score! 🎉':'facts correct in 60 seconds'}</b></p><p class="tip">Best: ${Math.max(b,S.score)}</p><div class="row"><button class="btn" id="ag">Go again</button><button class="btn alt" id="ch">Change tables</button></div>${S.miss.length?`<div class="rev"><div><b>Learn these:</b></div>${[...new Set(S.miss)].map(m=>`<div><em>${m}</em></div>`).join('')}</div>`:''}</div>`;
+ $('#ag').onclick=()=>runSprint(S.tb,S.mode);$('#ch').onclick=sprintSetup}
+
+$('#mixBtn').onclick=startMixed;$('#sprintBtn').onclick=sprintSetup;
+showHome();
+</script><script>try{localStorage.setItem("moh:last:mt3p1",Date.now());localStorage.setItem("moh:lastApp","mt3p1")}catch(e){}</script><script src="../../assets/moh-loader.js"></script></body></html>

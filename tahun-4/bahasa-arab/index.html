@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulang Kaji Bahasa Arab 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+<style>
+/* VOICE: cheerful revision buddy for a Year 4 pupil learning Arabic
+   IDEA: the textbook's teal hexagon world with robot helpers; Arabic always big and clear
+   COLOUR/TYPE: teal field, sunny yellow accent, pink for muannas/wrong; Baloo 2 + Nunito, Noto Naskh Arabic for all Arabic
+   LAYOUT: teal band header, unit cards, one-column practice view */
+:root{color-scheme:light dark;--bg:light-dark(#f1f8f8,#08191c);--card:light-dark(#fff,#10292d);--ink:light-dark(#0f2a2e,#e9f6f6);--mute:light-dark(#4f6d71,#9dbcbf);--teal:#0b7f86;--teal2:light-dark(#dff1f1,#16393d);--yel:#ffc93c;--pink:#d83a6e;--red:#d23a3a;--grn:#15885a;--line:light-dark(#cfe3e4,#22474c);--fa:light-dark(#ffd75e,#a7801c);--fb:light-dark(#bfe7e4,#1f5c60);--fc:light-dark(#f8b8cb,#8a3352);--fw:light-dark(#fff,#1b3b3f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;direction:rtl;unicode-bidi:isolate;font-size:1.22em;line-height:1.85;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--teal);color:#fff;padding:20px 0 24px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64l28 16v32M0 80l28-16' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");background-size:56px 97px;-webkit-mask:linear-gradient(90deg,transparent 30%,#000);mask:linear-gradient(90deg,transparent 30%,#000)}
+.top .wrap{position:relative;z-index:1}
+.top h1{font-size:clamp(28px,6vw,42px)}
+.top .sub{margin:4px 0 0;opacity:.92;font-size:15px}
+.top .har{font-size:clamp(26px,6vw,36px);line-height:1.5;margin-top:2px;display:block}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.pill{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;min-height:40px}
+.thm{margin-left:auto}
+.home{padding-block:20px 40px}
+.mix{display:flex;gap:12px;align-items:center;background:var(--yel);color:#3a2a00;border:0;border-radius:18px;padding:16px 18px;width:100%;text-align:left;font-weight:800;margin-bottom:22px;box-shadow:0 3px 0 #c99a10}
+.mix span{font-weight:600;display:block;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.u{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;text-align:left;display:flex;gap:14px;align-items:center;min-height:96px}
+.u:hover{border-color:var(--teal)}
+.hex{flex:none;width:52px;height:58px;background:var(--teal);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.u .ar{display:block;font-size:22px;line-height:1.5;font-weight:700;text-align:left}
+.u small{display:block;color:var(--mute);font-size:13px}
+.u b{font-size:16px}
+.best{color:var(--grn);font-weight:800}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+.unit{padding-block:16px 48px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:4px 0 18px;background:var(--teal2);padding:5px;border-radius:22px}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 2;font-size:14px;padding:9px 2px}.tabs button:nth-child(n+4){grid-column:span 3}}
+.tabs button[hidden]{display:none}
+.tabs button{font-size:15px;border:0;background:none;border-radius:999px;padding:10px 4px;font-weight:800;min-height:44px;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:12px;gap:8px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 4px 0 var(--line)}
+.card+.card{margin-top:14px}
+.q{font:700 20px/1.45 "Baloo 2",Nunito,sans-serif;margin-bottom:16px}
+.q .ar{font-size:1.25em;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 14px;min-height:54px;font-weight:600}
+.opt>b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--teal2);font-weight:800}
+.opt .ar{font-size:1.3em;flex:1;text-align:right}
+.opt:not(:disabled):hover{border-color:var(--teal)}
+.opt.ok{border-color:var(--grn);background:light-dark(#e1f5ea,#0f3424)}.opt.ok>b{background:var(--grn);color:#fff}
+.opt.no{border-color:var(--red);background:light-dark(#fde6e6,#3b1515)}.opt.no>b{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--teal2);font-size:15px}
+.fb strong{display:block;font-size:16px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--teal);color:#fff;flex:1}
+.btn.alt{background:var(--teal2);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center}
+.score .big{font:800 clamp(56px,14vw,84px)/1 "Baloo 2",sans-serif;color:var(--teal)}
+:root[data-theme=dark] .score .big{color:var(--yel)}
+.rev{text-align:left;margin-top:18px}
+.rev div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev em{color:var(--grn);font-style:normal;font-weight:800}
+.say{flex:none;border:0;background:var(--yel);color:#3a2a00;width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;font-size:18px;vertical-align:middle}
+.say svg{width:20px;height:20px}
+.flash{min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:0 4px 0 var(--line);position:relative}
+.flash .lab{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:6px}
+.flash .big{font-size:clamp(34px,9vw,52px);line-height:1.7;font-weight:700}
+.flash .ms{font:800 26px/1.25 "Baloo 2",sans-serif;color:var(--teal)}
+:root[data-theme=dark] .flash .ms{color:var(--yel)}
+.flash .small{font-size:28px;line-height:1.7}
+.flash.back{background:var(--teal2)}
+.fsay{position:absolute;top:12px;right:12px}
+.tip{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-weight:800;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#3a2a00}
+.seg.sm button{font-size:13.5px;padding:6px 12px;min-height:38px}
+.lead{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.sortw{text-align:center;padding:18px 10px 8px}
+.sortw .ar{font-size:clamp(36px,10vw,54px);line-height:1.6;font-weight:700;display:block}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bin{border:0;border-radius:16px;padding:14px 8px;min-height:64px;font-weight:800;font-size:16px;color:#fff}
+.bin .ar{font-size:1.2em}
+.bin.b0{background:var(--teal)}.bin.b1{background:var(--pink)}
+.bin:disabled{opacity:.6}
+.tally{display:flex;justify-content:center;gap:14px;font-weight:800;color:var(--mute);font-size:14px;margin-top:6px}
+.ans,.pool{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;min-height:58px;align-content:flex-start}
+.pool{margin:12px 0}
+.ans{padding:10px;border:2px dashed var(--line);border-radius:14px}
+.ans:empty::before{content:"Ketik perkataan di bawah mengikut susunan yang betul";color:var(--mute);font-size:14px;padding:6px;direction:ltr;font-family:Nunito,sans-serif}
+.tok{border:1.5px solid var(--teal);background:var(--teal2);border-radius:12px;padding:2px 14px;min-height:50px;font-family:"Noto Naskh Arabic",serif;font-size:24px;line-height:1.7}
+.tok.ok{border-color:var(--grn);background:light-dark(#e1f5ea,#0f3424)}.tok.no{border-color:var(--red);background:light-dark(#fde6e6,#3b1515)}
+.osub{color:var(--mute);font-size:14.5px;margin:0}
+.sent{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.sent:first-of-type{border-top:0}
+.sent .line{display:flex;flex-wrap:wrap;gap:6px;align-items:center;direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:24px;line-height:1.9}
+.slot{min-width:4.2em;min-height:46px;border:0;border-bottom:3px dashed var(--teal);background:var(--teal2);border-radius:10px 10px 0 0;padding:0 10px;font-family:"Noto Naskh Arabic",serif;font-size:24px;line-height:1.7}
+.slot.sel{outline:3px solid var(--yel)}
+.slot.ok{border-bottom:3px solid var(--grn);background:light-dark(#e1f5ea,#0f3424)}
+.slot.no{border-bottom:3px solid var(--red);background:light-dark(#fde6e6,#3b1515)}
+.sent small{display:block;color:var(--mute);font-size:13.5px}
+.fix{font-family:Nunito,sans-serif;font-size:13px;color:var(--grn);font-weight:800;direction:ltr}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding:12px;border:2px dashed var(--line);border-radius:14px;direction:rtl}
+.chip{border:1.5px solid var(--teal);background:var(--teal2);border-radius:12px;padding:0 14px;min-height:48px;font-family:"Noto Naskh Arabic",serif;font-size:22px;line-height:1.7}
+.chip.used{opacity:.4}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mt .col{display:flex;flex-direction:column;gap:8px}
+.it{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 10px;min-height:56px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px}
+.it .ar{font-size:1.4em;line-height:1.6}
+.it.sel{border-color:var(--teal);outline:3px solid var(--yel)}
+.it.ok{border-color:var(--grn);background:light-dark(#e1f5ea,#0f3424)}
+.it.no{border-color:var(--red);background:light-dark(#fde6e6,#3b1515)}
+.it:disabled{cursor:default}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sit h3{font-size:18px;line-height:1.45}
+.sit .no{font:800 13px Nunito,sans-serif;color:var(--mute);display:block;margin-bottom:4px}
+.sit textarea{width:100%;min-height:72px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical;margin-top:10px}
+.show{background:none;border:0;color:var(--teal);font-weight:800;padding:8px 0;margin-top:4px}
+:root[data-theme=dark] .show{color:var(--yel)}
+.model{margin-top:8px;padding:10px 14px;border-radius:14px;background:light-dark(#fff7d9,#2c2810);border:1.5px solid var(--yel)}
+.model strong{display:block;margin-bottom:2px}
+.ml{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px dashed color-mix(in srgb,var(--yel) 60%,transparent)}
+.ml:first-of-type{border-top:0}
+.ml div{flex:1}
+.ml .ar{display:block;font-size:1.35em;text-align:right}
+.ml small{display:block;color:var(--mute);font-size:14px}
+.nsec{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.nsec+.nsec{margin-top:14px}
+.nsec h3{background:var(--teal2);padding:12px 16px;font-size:19px}
+.nsec h3 .ar{font-size:1.1em}
+.nr{display:flex;gap:12px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.nr:first-of-type{border-top:0}
+.nr .ar{flex:1.3;text-align:right;font-size:1.4em;line-height:1.7}
+.nr .ms{flex:1;color:var(--mute);font-size:14.5px}
+.ntip{padding:12px 16px;border-top:1px solid var(--line);background:light-dark(#fff7d9,#2c2810);font-size:15px;line-height:1.7}
+.ntip .ar{font-size:1.3em}
+.ic{width:44px;height:44px;flex:none;color:var(--ink);overflow:visible}
+.ic.sm{width:32px;height:32px}.ic.mid{width:40px;height:40px}.ic.big{width:64px;height:64px}.ic.far{width:40px;height:40px;opacity:.75}.ic.huge{width:96px;height:96px}
+.ics{display:inline-flex;gap:2px;flex:none}.ics .ic{width:36px;height:36px}
+.ict{font:800 17px Nunito,sans-serif;text-anchor:middle;dominant-baseline:middle;fill:currentColor}
+.icar{font:700 19px "Noto Naskh Arabic",serif}
+.dg{width:100%;height:auto;display:block;max-width:440px;margin:8px auto 4px;color:var(--ink)}
+.dg .dar{font:700 17px "Noto Naskh Arabic",serif;text-anchor:middle;direction:rtl;fill:currentColor}
+.dg .dms{font:700 11.5px Nunito,sans-serif;text-anchor:middle;fill:var(--mute)}
+.dg .dbox{fill:var(--fa);stroke:currentColor;stroke-width:2.3}.dg .dbox2{fill:var(--fc);stroke:currentColor;stroke-width:2.3}.dg .dmain{fill:var(--fb);stroke:currentColor;stroke-width:2.6}
+.dg .arr path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.diag{padding:14px 12px;border-bottom:1px solid var(--line);background:light-dark(#fbfdfd,#0d2427)}
+.cap{margin:4px 6px 0;font-size:14px;color:var(--mute);text-align:center}.cap .ar{color:var(--ink)}
+.chat{display:grid;gap:10px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}
+.pair small{grid-column:1/-1;text-align:center;color:var(--mute);font-size:13px;margin-top:-4px}
+.bub{display:flex;align-items:center;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:2px 8px;font-size:15px;justify-content:space-between}
+.bub.l{border-bottom-left-radius:4px}.bub.r{border-bottom-right-radius:4px;background:var(--teal2)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.half{border-radius:16px;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.half.hq{background:light-dark(#eef4ff,#16223d)}.half.hs{background:light-dark(#fff4d6,#2d2610)}
+.half b{font-size:14px}.half small{font-size:12.5px;color:var(--mute);line-height:1.35}
+.bigw{font-size:28px!important;font-weight:700}
+.lets{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px;direction:rtl}
+.let{width:30px;height:34px;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:8px;font-size:20px!important;line-height:1}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.mt1{display:flex;flex-direction:column;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 4px 6px;text-align:center}
+.mt1 .ar{font-size:20px;line-height:1.6}.mt1 small{color:var(--mute);font-size:12.5px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.pt{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:14px;padding:8px 6px;background:var(--card);border:1.5px solid var(--line)}
+.pt.pf{border-color:var(--pink)}.pt.pm{border-color:var(--teal)}
+.pt small{color:var(--mute);font-size:12.5px}.arrow{font-size:11.5px;color:var(--mute);font-weight:700;line-height:1.2}
+.eqs{display:grid;gap:10px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px}
+.eq>div{display:flex;flex-direction:column;align-items:center}.eq .op{font-size:18px;color:var(--pink)}.eq small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+.nf{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.nf .h{font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:4px;text-align:center}
+.nf .rh{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11.5px;color:var(--mute)}
+.c1{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:14px;padding:8px 4px;background:var(--card);border:2px solid var(--teal)}
+.c1.f{border-color:var(--pink)}.c1.far{border-style:dashed;background:transparent}.c1 small{color:var(--mute);font-size:12.5px}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.t1{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 6px}
+.t1 small{color:var(--mute);font-size:12.5px}.mini{display:flex;gap:2px;margin-top:4px}
+.fpic{margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:9;max-width:90vw;text-align:center}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ba4:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>.tbar{flex-wrap:wrap}.mohHome{margin-right:auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:#ffc93c;color:#1b1f4b;font:800 15px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.2)}.mohHome:focus-visible{outline:3px solid #fff;outline-offset:2px}</style><style id="mohScroll">html{overflow-y:scroll;scrollbar-gutter:stable}::-webkit-scrollbar{width:14px;height:14px;-webkit-appearance:none}::-webkit-scrollbar-track{background:#e9e6f5}::-webkit-scrollbar-thumb{background:#1b1f4b;border:3px solid #e9e6f5;border-radius:0;min-height:40px}::-webkit-scrollbar-thumb:hover{background:#3b4cc0}@media (prefers-color-scheme:dark){::-webkit-scrollbar-track{background:#14122a}::-webkit-scrollbar-thumb{background:#ffc93c;border-color:#14122a}}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:auto;scrollbar-color:#1b1f4b #e9e6f5}}</style></head>
+<body>
+<header class="top"><div class="wrap">
+<div class="tbar"><a class="mohHome moh-go" href="../../index.html" aria-label="Kembali ke laman utama Moh Studi!">🏠 Moh Studi!</a><button class="pill" id="homeBtn" hidden>← Semua unit</button><button class="pill thm" id="thm" aria-label="Tukar mod cerah atau gelap">Mod gelap</button></div>
+<h1 id="hTitle">Ulang Kaji Bahasa Arab Tahun 4</h1>
+<span class="ar har" id="hAr" lang="ar">اللُّغَةُ الْعَرَبِيَّةُ لِلصَّفِّ الرَّابِعِ</span>
+<p class="sub" id="hSub">Kuiz, kad imbas dan latihan bagi setiap unit buku teks KSSR</p>
+</div></header>
+
+<main id="home" class="home wrap">
+<button class="mix" id="mixBtn"><div>Ujian Campuran<span>20 soalan rawak daripada semua unit</span></div></button>
+<div class="grid" id="units"></div>
+<p class="note">Semua kandungan berdasarkan buku teks Bahasa Arab Tahun 4 KSSR (Semakan 2017), KPM / DBP 2019. Butang <b>🔊</b> menyebut perkataan menggunakan suara Arab pada peranti anda, jika ada. Markah terbaik disimpan dalam pelayar ini sahaja.</p>
+</main>
+
+<main id="unit" class="unit wrap" hidden>
+<div class="tabs" role="tablist"><button role="tab" id="t-quiz">Kuiz</button><button role="tab" id="t-flash">Kad Imbas</button><button role="tab" id="t-prac">Latihan</button><button role="tab" id="t-sit">Situasi</button><button role="tab" id="t-note">Nota</button></div>
+<div id="stage"></div>
+</main>
+
+<script>
+const U=[
+// ================= PENGENALAN =================
+{ar:"التَّمْهِيدُ",n:"Pengenalan",
+v:[["صَبَاحَ الْخَيْرِ","Selamat pagi"],["صَبَاحَ النُّورِ","Selamat pagi (jawapan)"],["أَهْلًا وَسَهْلًا","Selamat datang"],["أَهْلًا بِكَ","Selamat datang juga (jawapan)"],["كَيْفَ حَالُكَ؟","Apa khabar?"],["أَنَا بِخَيْرٍ","Saya baik / sihat"],["مِنْ فَضْلِكِ، أَعْطِنِي التَّذْكِرَةَ","Tolong berikan saya tiket"],["تَفَضَّلِي بِالدُّخُولِ","Silakan masuk"],["حَسَنًا","Baiklah"],["شُكْرًا","Terima kasih"],["جَمِيلٌ","Cantik"],["مَا اسْمُكِ؟","Siapa nama awak?"],["اِسْمِي سَارَا","Nama saya Sara"],["كَمْ عُمْرُكِ؟","Berapa umur awak?"],["عُمْرِي عَشْرُ سَنَوَاتٍ","Umur saya sepuluh tahun"],["أَيْنَ تَسْكُنِينَ؟","Di mana awak tinggal?"],["مَنْ أَنْتَ؟","Siapa awak?"],["أَنَا تِلْمِيذٌ","Saya seorang murid"],["رَائِعٌ","Hebat"],["مُمْتَازٌ","Cemerlang"],
+["سَبْعَةٌ","Tujuh (7)"],["تِسْعَةٌ","Sembilan (9)"],["اِثْنَا عَشَرَ","Dua belas (12)"],["ثَمَانِيَةَ عَشَرَ","Lapan belas (18)"],["عِشْرُونَ","Dua puluh (20)"],["سِتَّةٌ وَعِشْرُونَ","Dua puluh enam (26)"],["وَاحِدٌ وَثَلَاثُونَ","Tiga puluh satu (31)"],
+["قِيَامًا","Bangun"],["جُلُوسًا","Duduk"],["تَعَالَ إِلَى الْأَمَامِ","Mari ke depan"],["تَمَهَّلْ","Perlahan-lahan"],["هَلْ فَهِمْتُمْ؟","Adakah kamu faham?"],["هَلْ عِنْدَكُمُ السُّؤَالُ؟","Adakah kamu ada soalan?"],["هَلْ أَنْتُمْ مُسْتَعِدُّونَ؟","Adakah kamu bersedia?"],["مَنْ يُرِيدُ أَنْ يُجِيبَ؟","Siapa mahu menjawab?"],["صَحِيحٌ","Betul"],["مُبَارَكٌ عَلَيْكَ","Tahniah"],["صَفِّقُوا الْيَدَ","Tepuk tangan"],["أَحْسَنْتَ","Bagus"],["لَا تَلْعَبْ","Jangan bermain"],["لَا تَجْرِ","Jangan berlari"],["لَا تَنَمْ","Jangan tidur"],["لَا تَخْجَلْ","Jangan malu"],["لَا تَتَأَخَّرْ","Jangan lewat"],["حَاوِلْ مَرَّةً أُخْرَى","Cuba sekali lagi"],["صَحِيحٌ أَمْ خَطَأٌ؟","Betul atau salah?"]],
+q:[
+["Jawapan yang sesuai bagi {صَبَاحَ الْخَيْرِ} ialah…",["صَبَاحَ النُّورِ","أَهْلًا بِكَ","شُكْرًا","أَنَا تِلْمِيذٌ"],"Selamat pagi dijawab dengan صَبَاحَ النُّورِ."],
+["Jawapan bagi {كَيْفَ حَالُكَ؟} ialah…",["أَنَا بِخَيْرٍ","اِسْمِي سَارَا","عُمْرِي عَشْرُ سَنَوَاتٍ","حَسَنًا"],"كَيْفَ حَالُكَ؟ = Apa khabar? Jawapannya أَنَا بِخَيْرٍ (Saya baik)."],
+["Jawapan bagi {أَهْلًا وَسَهْلًا} ialah…",["أَهْلًا بِكَ","صَبَاحَ النُّورِ","لَا تَنَمْ","مُمْتَازٌ"],"Selamat datang dijawab dengan أَهْلًا بِكَ."],
+["Soalan untuk bertanya nama ialah…",["مَا اسْمُكِ؟","كَمْ عُمْرُكِ؟","أَيْنَ تَسْكُنِينَ؟","كَيْفَ حَالُكَ؟"],"مَا اسْمُكِ؟ = Siapa nama awak?"],
+["{أَسْكُنُ فِي كوالا لمفور} ialah jawapan bagi soalan…",["أَيْنَ تَسْكُنِينَ؟","مَا اسْمُكِ؟","مَنْ أَنْتَ؟","كَمْ عُمْرُكِ؟"],"أَيْنَ تَسْكُنِينَ؟ = Di mana awak tinggal? Jawapan: Saya tinggal di Kuala Lumpur."],
+["Jawapan bagi {كَمْ عُمْرُكِ؟} ialah…",["عُمْرِي عَشْرُ سَنَوَاتٍ","اِسْمِي سَارَا","أَنَا بِخَيْرٍ","أَنَا تِلْمِيذٌ"],"كَمْ عُمْرُكِ؟ = Berapa umur awak? Jawapan: Umur saya sepuluh tahun."],
+["Nombor 12 dalam bahasa Arab ialah…",["اِثْنَا عَشَرَ","ثَمَانِيَةَ عَشَرَ","عِشْرُونَ","تِسْعَةٌ"],"12 = اِثْنَا عَشَرَ, 18 = ثَمَانِيَةَ عَشَرَ, 20 = عِشْرُونَ."],
+["{سِتَّةٌ وَعِشْرُونَ} ialah nombor…",["26","16","62","20"],"سِتَّةٌ (6) + عِشْرُونَ (20) = 26. Dalam bahasa Arab, angka sa disebut dahulu."],
+["{وَاحِدٌ وَثَلَاثُونَ} ialah nombor…",["31","13","21","30"],"وَاحِدٌ (1) + ثَلَاثُونَ (30) = 31."],
+["{ثَمَانِيَةَ عَشَرَ} ialah nombor…",["18","8","80","12"],"ثَمَانِيَةَ عَشَرَ = 18."],
+["Arahan guru {قِيَامًا} bermaksud…",["Bangun","Duduk","Mari ke depan","Perlahan-lahan"],"قِيَامًا = Bangun, جُلُوسًا = Duduk."],
+["Yang manakah ungkapan pujian (التَّعْزِيزُ)?",["أَحْسَنْتَ","لَا تَلْعَبْ","قِيَامًا","هَلْ فَهِمْتُمْ؟"],"Pujian: صَحِيحٌ، مُبَارَكٌ عَلَيْكَ، صَفِّقُوا الْيَدَ، أَحْسَنْتَ."],
+["Yang manakah larangan (النَّوَاهِي)?",["لَا تَتَأَخَّرْ","صَفِّقُوا الْيَدَ","جُلُوسًا","صَحِيحٌ"],"Larangan bermula dengan لَا (jangan): لَا تَلْعَبْ، لَا تَجْرِ، لَا تَنَمْ، لَا تَخْجَلْ، لَا تَتَأَخَّرْ."],
+["Guru berkata {حَاوِلْ مَرَّةً أُخْرَى} apabila…",["Jawapan murid belum betul","Murid menjawab dengan betul","Murid mahu keluar kelas","Kelas sudah tamat"],"حَاوِلْ مَرَّةً أُخْرَى = Cuba sekali lagi."],
+["{هَلْ أَنْتُمْ مُسْتَعِدُّونَ؟} bermaksud…",["Adakah kamu bersedia?","Adakah kamu faham?","Siapa mahu menjawab?","Adakah kamu ada soalan?"],"مُسْتَعِدُّونَ = bersedia."],
+["Seorang murid berlari di dalam kelas. Guru berkata…",["لَا تَجْرِ","لَا تَنَمْ","لَا تَخْجَلْ","تَمَهَّلْ"],"لَا تَجْرِ = Jangan berlari."],
+["Pengawal di Pusat Sains Negara berkata {تَفَضَّلِي بِالدُّخُولِ}. Maksudnya…",["Silakan masuk","Berikan saya tiket","Terima kasih","Selamat datang"],"تَفَضَّلِي = silakan (kepada perempuan), بِالدُّخُولِ = masuk."],
+["{هٰذَا مَرْكَزُ الْعُلُومِ الْوَطَنِيُّ} bermaksud…",["Ini Pusat Sains Negara","Di sana ada pameran robot","Saya suka pameran ini","Ini sekolah saya"],"مَرْكَزُ الْعُلُومِ الْوَطَنِيُّ = Pusat Sains Negara."]
+],
+s:[{t:"Pujian atau larangan?",b:["Pujian (التَّعْزِيزُ)","Larangan (النَّوَاهِي)"],i:[["صَحِيحٌ",0],["مُبَارَكٌ عَلَيْكَ",0],["صَفِّقُوا الْيَدَ",0],["أَحْسَنْتَ",0],["لَا تَلْعَبْ",1],["لَا تَجْرِ",1],["لَا تَنَمْ",1],["لَا تَخْجَلْ",1],["لَا تَتَأَخَّرْ",1]]},
+{t:"Arahan atau soalan?",b:["Arahan (الْأَوَامِرُ)","Soalan (الْأَسْئِلَةُ)"],i:[["قِيَامًا",0],["جُلُوسًا",0],["تَعَالَ إِلَى الْأَمَامِ",0],["تَمَهَّلْ",0],["هَلْ فَهِمْتُمْ؟",1],["هَلْ عِنْدَكُمُ السُّؤَالُ؟",1],["هَلْ أَنْتُمْ مُسْتَعِدُّونَ؟",1],["مَنْ يُرِيدُ أَنْ يُجِيبَ؟",1]]}],
+o:[["عُمْرِي عَشْرُ سَنَوَاتٍ.","Umur saya sepuluh tahun."],["أَسْكُنُ فِي كوالا لمفور.","Saya tinggal di Kuala Lumpur."],["هُنَاكَ مَعْرِضُ الرُّبُوتَاتِ.","Di sana ada pameran robot."],["أُحِبُّ هٰذَا الْمَعْرِضَ.","Saya suka pameran ini."],["هٰذَا مَرْكَزُ الْعُلُومِ الْوَطَنِيُّ.","Ini Pusat Sains Negara."],["مِنْ فَضْلِكِ أَعْطِنِي التَّذْكِرَةَ.","Tolong berikan saya tiket."]],
+f:[["صَبَاحَ الْخَيْرِ ← صَبَاحَ ___","النُّورِ","Selamat pagi ← Selamat pagi (jawapan)"],["كَيْفَ ___؟","حَالُكَ","Apa khabar?"],["أَنَا ___","بِخَيْرٍ","Saya baik."],["___ اسْمُكِ؟","مَا","Siapa nama awak?"],["عُمْرِي عَشْرُ ___","سَنَوَاتٍ","Umur saya sepuluh tahun."],["أَيْنَ ___؟","تَسْكُنِينَ","Di mana awak tinggal?"],["أَهْلًا ___","وَسَهْلًا","Selamat datang."]],
+fx:["شُكْرًا","هُنَا"],
+sit:[["Anda bertemu guru pada waktu pagi. Apakah ucapan anda, dan apakah jawapan guru?",[["صَبَاحَ الْخَيْرِ يَا أُسْتَاذُ.","Selamat pagi, cikgu."],["صَبَاحَ النُّورِ.","Selamat pagi (jawapan guru)."]]],
+["Perkenalkan diri anda kepada kawan baharu: nama, umur dan tempat tinggal.",[["اِسْمِي …","Nama saya …"],["عُمْرِي عَشْرُ سَنَوَاتٍ.","Umur saya sepuluh tahun."],["أَسْكُنُ فِي …","Saya tinggal di …"]]],
+["Anda mahu membeli tiket di kaunter Pusat Sains Negara.",[["مِنْ فَضْلِكِ، أَعْطِنِي التَّذْكِرَةَ.","Tolong berikan saya tiket."],["شُكْرًا.","Terima kasih."]]],
+["Rakan anda menjawab soalan guru dengan betul. Apakah pujian yang boleh diberi?",[["صَحِيحٌ!","Betul!"],["أَحْسَنْتَ!","Bagus!"],["مُبَارَكٌ عَلَيْكَ!","Tahniah!"],["صَفِّقُوا الْيَدَ!","Tepuk tangan!"]]],
+["Seorang rakan tertidur di dalam kelas, seorang lagi malu untuk menjawab. Apakah yang guru katakan?",[["لَا تَنَمْ!","Jangan tidur!"],["لَا تَخْجَلْ!","Jangan malu!"]]]],
+nt:[{h:"Ucapan & perkenalan",r:[["صَبَاحَ الْخَيْرِ — صَبَاحَ النُّورِ","Selamat pagi — Selamat pagi (jawapan)"],["أَهْلًا وَسَهْلًا — أَهْلًا بِكَ","Selamat datang — Selamat datang juga"],["كَيْفَ حَالُكَ؟ — أَنَا بِخَيْرٍ","Apa khabar? — Saya baik"],["مَا اسْمُكِ؟ — اِسْمِي سَارَا","Siapa nama awak? — Nama saya Sara"],["كَمْ عُمْرُكِ؟ — عُمْرِي عَشْرُ سَنَوَاتٍ","Berapa umur awak? — Umur saya 10 tahun"],["أَيْنَ تَسْكُنِينَ؟ — أَسْكُنُ فِي كوالا لمفور","Di mana awak tinggal? — Saya tinggal di KL"],["مَنْ أَنْتَ؟ — أَنَا تِلْمِيذٌ","Siapa awak? — Saya murid"],["هُنَاكَ مَعْرِضُ الرُّبُوتَاتِ","Di sana ada pameran robot"],["أُحِبُّ هٰذَا الْمَعْرِضَ","Saya suka pameran ini"]]},
+{h:"Nombor",r:[["سَبْعَةٌ","7"],["تِسْعَةٌ","9"],["اِثْنَا عَشَرَ","12"],["ثَمَانِيَةَ عَشَرَ","18"],["عِشْرُونَ","20"],["سِتَّةٌ وَعِشْرُونَ","26"],["وَاحِدٌ وَثَلَاثُونَ","31"]],t:"Untuk 21 ke atas, sebut angka sa dahulu, kemudian وَ + puluhan. Contoh: {سِتَّةٌ وَعِشْرُونَ} = enam dan dua puluh = 26."},
+{h:"Bahasa bilik darjah (لُغَةُ الْفَصْلِ)",r:[["قِيَامًا · جُلُوسًا","Arahan: Bangun · Duduk"],["تَعَالَ إِلَى الْأَمَامِ · تَمَهَّلْ","Arahan: Mari ke depan · Perlahan-lahan"],["هَلْ فَهِمْتُمْ؟","Soalan: Adakah kamu faham?"],["هَلْ عِنْدَكُمُ السُّؤَالُ؟","Soalan: Ada soalan?"],["هَلْ أَنْتُمْ مُسْتَعِدُّونَ؟","Soalan: Kamu bersedia?"],["مَنْ يُرِيدُ أَنْ يُجِيبَ؟","Soalan: Siapa mahu menjawab?"],["صَحِيحٌ · أَحْسَنْتَ","Pujian: Betul · Bagus"],["مُبَارَكٌ عَلَيْكَ · صَفِّقُوا الْيَدَ","Pujian: Tahniah · Tepuk tangan"],["لَا تَلْعَبْ · لَا تَجْرِ · لَا تَنَمْ","Larangan: Jangan main · lari · tidur"],["لَا تَخْجَلْ · لَا تَتَأَخَّرْ","Larangan: Jangan malu · lewat"],["أَيُّهُمَا صَحِيحٌ؟","Pembetulan: Yang mana betul?"],["إِجَابَتُكَ صَحِيحَةٌ / غَيْرُ صَحِيحَةٍ","Pembetulan: Jawapan kamu betul / tidak betul"],["صَحِيحٌ أَمْ خَطَأٌ؟ · حَاوِلْ مَرَّةً أُخْرَى","Betul atau salah? · Cuba sekali lagi"]]}]},
+
+// ================= UNIT 1 =================
+{ar:"الشُّهُورُ الْمِيلَادِيَّةُ",n:"Bulan-bulan Masihi",
+v:[["يَنَايِر","Januari"],["فَبْرَايِر","Februari"],["مَارِس","Mac"],["إِبْرِيل","April"],["مَايُو","Mei"],["يُونْيُو","Jun"],["يُولْيُو","Julai"],["أُغُسْطُس","Ogos"],["سِبْتَمْبَر","September"],["أُكْتُوبَر","Oktober"],["نُوفَمْبَر","November"],["دِيسَمْبَر","Disember"],["شَهْرٌ","Bulan"],["يَوْمُ الْمُعَلِّمِينَ","Hari Guru"],["يَوْمُ الْمِيلَادِ","Hari Lahir"],["اَلْيَوْمُ الرِّيَاضِيُّ","Hari Sukan"],["يَوْمُ اللُّغَةِ الْعَرَبِيَّةِ","Hari Bahasa Arab"],["حَفْلُ التَّكْرِيمِ","Majlis Anugerah Kecemerlangan"],["مَا هٰذَا الشَّهْرُ؟","Ini bulan apa?"],["هٰذَا الشَّهْرُ شَهْرُ …","Bulan ini bulan …"],["أَحْسَنْتَ / أَحْسَنْتِ","Bagus (kamu)"],["مَتَى…؟","Bila…?"],["… فِي شَهْرِ …","… pada bulan …"],["يَوْمُ مِيلَادِي فِي …","Hari lahir saya pada …"],["مُبَارَكٌ","Tahniah"],["كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ","Semoga kamu sentiasa dalam kebaikan"],["الِاحْتِفَالُ","Sambutan"],["أُشَارِكُ فِي سَرْدِ الْقِصَّةِ","Saya menyertai pertandingan bercerita"],["الْهَدَايَا","Hadiah-hadiah"],["الْكَعْكَةُ","Kek"]],
+q:[
+["Bulan pertama dalam tahun Masihi ialah…",["يَنَايِر","فَبْرَايِر","دِيسَمْبَر","مَارِس"],"يَنَايِر = Januari, bulan pertama."],
+["Bulan terakhir dalam tahun Masihi ialah…",["دِيسَمْبَر","نُوفَمْبَر","يَنَايِر","أُكْتُوبَر"],"دِيسَمْبَر = Disember, bulan ke-12."],
+["Bulan selepas {مَايُو} ialah…",["يُونْيُو","يُولْيُو","إِبْرِيل","مَارِس"],"مَايُو (Mei) → يُونْيُو (Jun). Jangan keliru dengan يُولْيُو (Julai)."],
+["Bulan sebelum {سِبْتَمْبَر} ialah…",["أُغُسْطُس","أُكْتُوبَر","يُولْيُو","نُوفَمْبَر"],"أُغُسْطُس (Ogos) → سِبْتَمْبَر (September)."],
+["{يُولْيُو} ialah bulan ke-…",["7","6","8","5"],"يُونْيُو = Jun (6), يُولْيُو = Julai (7)."],
+["Hari Malaysia disambut pada 16 haribulan…",["سِبْتَمْبَر","أُغُسْطُس","نُوفَمْبَر","دِيسَمْبَر"],"Hari Malaysia: 16 September = سِبْتَمْبَر."],
+["Hari Wilayah disambut pada 1 haribulan…",["فَبْرَايِر","يَنَايِر","مَارِس","مَايُو"],"1 Februari = فَبْرَايِر."],
+["Hari Kebangsaan (31 Ogos) jatuh pada bulan…",["أُغُسْطُس","سِبْتَمْبَر","يُولْيُو","يُونْيُو"],"Ogos = أُغُسْطُس."],
+["Bulan manakah yang mempunyai 30 hari?",["إِبْرِيل","يَنَايِر","مَارِس","أُغُسْطُس"],"Bulan 30 hari: إِبْرِيل، يُونْيُو، سِبْتَمْبَر، نُوفَمْبَر."],
+["Dalam buku teks, Hari Guru (يَوْمُ الْمُعَلِّمِينَ) disambut pada bulan…",["مَايُو","مَارِس","يَنَايِر","دِيسَمْبَر"],"يَوْمُ الْمُعَلِّمِينَ فِي شَهْرِ مَايُو = Hari Guru pada bulan Mei."],
+["Soalan 'Ini bulan apa?' dalam bahasa Arab ialah…",["مَا هٰذَا الشَّهْرُ؟","مَتَى يَوْمُ مِيلَادِكَ؟","كَيْفَ حَالُكَ؟","مَنْ أَنْتَ؟"],"مَا = apa, هٰذَا = ini, الشَّهْرُ = bulan."],
+["Jawapan bagi {مَا هٰذَا الشَّهْرُ؟} ialah…",["هٰذَا الشَّهْرُ شَهْرُ مَايُو","يَوْمُ مِيلَادِي فِي شَهْرِ مَايُو","مُبَارَكٌ","شُكْرًا"],"هٰذَا الشَّهْرُ شَهْرُ مَايُو = Bulan ini bulan Mei."],
+["Jawapan bagi {مَتَى يَوْمُ مِيلَادِكَ؟} ialah…",["يَوْمُ مِيلَادِي فِي شَهْرِ مَارِس","هٰذَا الشَّهْرُ شَهْرُ مَارِس","أَنَا بِخَيْرٍ","اِسْمِي أَحْمَدُ"],"مَتَى = bila. Jawapan: Hari lahir saya pada bulan Mac."],
+["{مَتَى} bermaksud…",["Bila","Di mana","Siapa","Apa"],"مَتَى = bila, أَيْنَ = di mana, مَنْ = siapa, مَا = apa."],
+["Ucapan kepada kawan yang menyambut hari lahir ialah…",["كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ","صَبَاحَ النُّورِ","لَا تَتَأَخَّرْ","مَعَ السَّلَامَةِ"],"كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ = Semoga kamu sentiasa dalam kebaikan."],
+["Dalam {الْيَوْمُ}, huruf ي ialah huruf…",["Qamariyyah: lam (ل) dibaca","Syamsiyyah: lam (ل) tidak dibaca","Bukan huruf hijaiyah","Huruf yang dibuang"],"ي ialah huruf Qamariyyah, jadi lam dibaca: al-yaumu."],
+["Perkataan yang mempunyai 'ال' Syamsiyyah ialah…",["الشَّهْرُ","الْيَوْمُ","الْمِيلَادُ","الْعَرَبِيَّةُ"],"ش ialah huruf Syamsiyyah: lam tidak dibaca dan ش bersabdu (asy-syahru)."],
+["Perkataan yang mempunyai 'ال' Qamariyyah ialah…",["الْمُعَلِّمُ","الرَّئِيسُ","التَّقْوِيمُ","اللُّغَةُ"],"م ialah huruf Qamariyyah: al-mu'allimu."],
+["Dalam 'ال' Syamsiyyah, huruf lam (ل)…",["Tidak dibaca, dan huruf selepasnya bersabdu","Dibaca dengan jelas (bertanda sukun)","Ditukar menjadi huruf mim","Dibuang daripada tulisan"],"Lam masih ditulis tetapi tidak disebut. Contoh: التَّكْرِيمُ dibaca at-takrīmu."],
+["Dalam bacaan {الِاحْتِفَالُ بِيَوْمِ الْمِيلَادِ}, guru perempuan menyuap murid dengan…",["Kek (الْكَعْكَةَ)","Nasi","Buah","Air"],"تُطْعِمُ الْمُعَلِّمَةُ التَّلَامِيذَ الْكَعْكَةَ."],
+["Dalam bacaan yang sama, apakah yang diberi oleh guru kepada murid?",["Hadiah (الْهَدَايَا)","Sijil (الشَّهَادَةَ)","Tiket (التَّذْكِرَةَ)","Buku"],"يُعْطِي الْمُعَلِّمُونَ التَّلَامِيذَ الْهَدَايَا = Guru-guru memberi murid hadiah."],
+["{أُشَارِكُ فِي سَرْدِ الْقِصَّةِ} bermaksud…",["Saya menyertai pertandingan bercerita","Saya suka membaca buku","Saya pergi ke perpustakaan","Saya menulis surat"],"أُشَارِكُ = saya menyertai, سَرْدُ الْقِصَّةِ = bercerita."]
+],
+s:[{t:"'ال' Qamariyyah atau Syamsiyyah?",b:["Qamariyyah","Syamsiyyah"],i:[["الْيَوْمُ",0],["الْمِيلَادُ",0],["الْعَرَبِيَّةُ",0],["الْمُعَلِّمُ",0],["الْعِيدُ",0],["الْمَكْتَبُ",0],["الْعَرِيفُ",0],["الْعَيْنُ",0],["الْمِمْسَحَةُ",0],["الرِّيَاضِيُّ",1],["التَّكْرِيمُ",1],["اللُّغَةُ",1],["الشَّهْرُ",1],["التَّقْوِيمُ",1],["الرَّئِيسُ",1],["اللِّسَانُ",1],["التَّلَامِيذُ",1],["الرَّجُلُ",1],["الشَّعْرُ",1]]},
+{t:"30 hari atau 31 hari?",b:["30 hari","31 hari"],i:[["إِبْرِيل",0],["يُونْيُو",0],["سِبْتَمْبَر",0],["نُوفَمْبَر",0],["يَنَايِر",1],["مَارِس",1],["مَايُو",1],["يُولْيُو",1],["أُغُسْطُس",1],["أُكْتُوبَر",1],["دِيسَمْبَر",1]]}],
+o:[["يَنَايِر فَبْرَايِر مَارِس إِبْرِيل مَايُو يُونْيُو","Susun bulan 1 hingga 6"],["يُولْيُو أُغُسْطُس سِبْتَمْبَر أُكْتُوبَر نُوفَمْبَر دِيسَمْبَر","Susun bulan 7 hingga 12"],["هٰذَا الشَّهْرُ شَهْرُ أُغُسْطُس.","Bulan ini bulan Ogos."],["يَوْمُ مِيلَادِي فِي شَهْرِ يُونْيُو.","Hari lahir saya pada bulan Jun."],["حَفْلُ التَّكْرِيمِ فِي شَهْرِ أُكْتُوبَر.","Majlis Anugerah Kecemerlangan pada bulan Oktober."],["يَوْمُ الْمُعَلِّمِينَ فِي شَهْرِ مَايُو.","Hari Guru pada bulan Mei."],["كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ.","Semoga kamu sentiasa dalam kebaikan."]],
+f:[["مَا هٰذَا ___؟","الشَّهْرُ","Ini bulan apa?"],["هٰذَا الشَّهْرُ ___ يَنَايِر.","شَهْرُ","Bulan ini bulan Januari."],["___ يَوْمُ مِيلَادِكَ؟","مَتَى","Bila hari lahir awak?"],["يَوْمُ مِيلَادِي ___ شَهْرِ مَارِس.","فِي","Hari lahir saya pada bulan Mac."],["كُلُّ عَامٍ وَأَنْتُمْ ___","بِخَيْرٍ","Semoga kamu sentiasa dalam kebaikan."],["يَوْمُ الْمُعَلِّمِينَ فِي شَهْرِ ___","مَايُو","Hari Guru pada bulan Mei."],["يَوْمُ اللُّغَةِ ___","الْعَرَبِيَّةِ","Hari Bahasa Arab"],["حَفْلُ ___","التَّكْرِيمِ","Majlis Anugerah Kecemerlangan"]],
+fx:["أَيْنَ","يُونْيُو"],
+sit:[["Kawan bertanya, {مَتَى يَوْمُ مِيلَادِكَ؟} Jawab dengan bulan lahir anda.",[["يَوْمُ مِيلَادِي فِي شَهْرِ …","Hari lahir saya pada bulan …"]]],
+["Hari ini hari lahir kawan anda. Apakah ucapan anda, dan apakah jawapan kawan?",[["كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ.","Semoga kamu sentiasa dalam kebaikan."],["مُبَارَكٌ.","Tahniah."],["شُكْرًا. وَأَنْتَ بِخَيْرٍ.","Terima kasih. Kamu juga."]]],
+["Guru menunjukkan kalendar bulan Mei dan bertanya, {مَا هٰذَا الشَّهْرُ؟}",[["هٰذَا الشَّهْرُ شَهْرُ مَايُو.","Bulan ini bulan Mei."]]],
+["Tanya kawan tentang Hari Bahasa Arab: bila, adakah dia menyertainya, dan apa yang disertainya.",[["مَتَى يَوْمُ اللُّغَةِ الْعَرَبِيَّةِ؟","Bila Hari Bahasa Arab?"],["هَلْ تُشَارِكُ فِي يَوْمِ اللُّغَةِ الْعَرَبِيَّةِ؟","Adakah awak menyertai Hari Bahasa Arab?"],["مَاذَا تُشَارِكُ فِيهِ؟","Apa yang awak sertai?"],["أُشَارِكُ فِي سَرْدِ الْقِصَّةِ.","Saya menyertai pertandingan bercerita."]]],
+["Tulis kad ucapan hari lahir kepada kawan anda, Muhammad.",[["إِلَى صَدِيقِي الْكَرِيمِ مُحَمَّد،","Kepada sahabatku yang mulia, Muhammad,"],["يَوْمُ مِيلَادٍ سَعِيدٌ وَمُبَارَكٌ.","Selamat hari lahir yang gembira dan diberkati."],["كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ.","Semoga kamu sentiasa dalam kebaikan."],["صَدِيقُكَ: …","Sahabatmu: …"]]]],
+nt:[{h:"12 bulan Masihi",r:[["يَنَايِر","1 · Januari"],["فَبْرَايِر","2 · Februari"],["مَارِس","3 · Mac"],["إِبْرِيل","4 · April"],["مَايُو","5 · Mei"],["يُونْيُو","6 · Jun"],["يُولْيُو","7 · Julai"],["أُغُسْطُس","8 · Ogos"],["سِبْتَمْبَر","9 · September"],["أُكْتُوبَر","10 · Oktober"],["نُوفَمْبَر","11 · November"],["دِيسَمْبَر","12 · Disember"]],t:"Awas: {يُونْيُو} (Jun) dan {يُولْيُو} (Julai) hampir sama. Jun ada huruf ن, Julai ada huruf ل."},
+{h:"Hari istimewa",r:[["يَوْمُ الْمُعَلِّمِينَ","Hari Guru"],["يَوْمُ الْمِيلَادِ","Hari Lahir"],["اَلْيَوْمُ الرِّيَاضِيُّ","Hari Sukan"],["يَوْمُ اللُّغَةِ الْعَرَبِيَّةِ","Hari Bahasa Arab"],["حَفْلُ التَّكْرِيمِ","Majlis Anugerah Kecemerlangan"]]},
+{h:"Ayat penting",r:[["مَا هٰذَا الشَّهْرُ؟","Ini bulan apa?"],["هٰذَا الشَّهْرُ شَهْرُ يَنَايِر.","Bulan ini bulan Januari."],["مَتَى حَفْلُ التَّكْرِيمِ؟","Bila Majlis Anugerah Kecemerlangan?"],["حَفْلُ التَّكْرِيمِ فِي شَهْرِ نُوفَمْبَر.","Majlis itu pada bulan November."],["مَتَى يَوْمُ مِيلَادِكَ؟","Bila hari lahir awak?"],["يَوْمُ مِيلَادِي فِي شَهْرِ مَارِس.","Hari lahir saya pada bulan Mac."],["كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ.","Semoga kamu sentiasa dalam kebaikan."],["وَأَنْتِ بِخَيْرٍ.","Kamu juga (jawapan)."],["مُبَارَكٌ. — شُكْرًا.","Tahniah. — Terima kasih."]]},
+{h:"'ال' Qamariyyah & Syamsiyyah",t:"<b>Qamariyyah</b> (bulan): lam dibaca, bertanda sukun. Contoh: {الْيَوْمُ}، {الْمِيلَادُ}، {الْعَرَبِيَّةُ}.<br><b>Syamsiyyah</b> (matahari): lam tidak dibaca, huruf selepasnya bersabdu. Contoh: {الرِّيَاضِيُّ}، {التَّكْرِيمُ}، {اللُّغَةُ}، {الشَّهْرُ}.<br><br>14 huruf Qamariyyah: {ا ب ج ح خ ع غ ف ق ك م و ه ي}<br>14 huruf Syamsiyyah: {ت ث د ذ ر ز س ش ص ض ط ظ ل ن}<br><br>Tip: ingat ayat {اِبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ} — semua huruf Qamariyyah ada di dalamnya."},
+{h:"Bacaan: الِاحْتِفَالُ بِيَوْمِ الْمِيلَادِ",r:[["يَحْتَفِلُ الْمُعَلِّمُونَ بِيَوْمِ مِيلَادِ التَّلَامِيذِ.","Guru-guru meraikan hari lahir murid-murid."],["تُطْعِمُ الْمُعَلِّمَةُ التَّلَامِيذَ الْكَعْكَةَ.","Guru perempuan menyuap murid-murid kek."],["يَقُولُ التَّلَامِيذُ \"كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ\".","Murid-murid berkata, \"Semoga kamu sentiasa dalam kebaikan.\""],["يُعْطِي الْمُعَلِّمُونَ التَّلَامِيذَ الْهَدَايَا.","Guru-guru memberi murid-murid hadiah."]]}]},
+
+// ================= UNIT 2 =================
+{ar:"مَنْ فِي الْمَدْرَسَةِ؟",n:"Siapa di Sekolah?",
+v:[["مُدِيرٌ","Guru Besar (lelaki)"],["مُدِيرَةٌ","Guru Besar (perempuan)"],["مُسَاعِدُ الْمُدِيرِ","Guru Penolong Kanan (lelaki)"],["مُسَاعِدَةُ الْمُدِيرِ","Guru Penolong Kanan (perempuan)"],["عَرِيفٌ","Pengawas (lelaki)"],["عَرِيفَةٌ","Pengawas (perempuan)"],["أَمِينُ الْمَكْتَبَةِ","Pengawas Perpustakaan (lelaki)"],["أَمِينَةُ الْمَكْتَبَةِ","Pengawas Perpustakaan (perempuan)"],["رَئِيسُ الْفَصْلِ","Ketua Kelas (lelaki)"],["رَئِيسَةُ الْفَصْلِ","Ketua Kelas (perempuan)"],["كَاتِبٌ","Kerani (lelaki)"],["كَاتِبَةٌ","Kerani (perempuan)"],["مُعَلِّمٌ","Guru (lelaki)"],["مُعَلِّمَةٌ","Guru (perempuan)"],["تِلْمِيذٌ","Murid (lelaki)"],["تِلْمِيذَةٌ","Murid (perempuan)"],["حَارِسٌ","Pengawal (lelaki)"],["حَارِسَةٌ","Pengawal (perempuan)"],["نَشِيطٌ / نَشِيطَةٌ","Aktif"],["مُجْتَهِدٌ / مُجْتَهِدَةٌ","Rajin"],["جَدِيدٌ","Baharu"],["مَنْ…؟","Siapa…?"],["هَلْ…؟","Adakah…?"],["مِنْ فَضْلِكَ يَا …","Izinkan saya wahai …"],["أُرِيدُ أَنْ أُقَابِلَ …","Saya ingin berjumpa …"],["لَحْظَةً","Sebentar"],["طَبْعًا","Sudah tentu"],["آسِفٌ / آسِفَةٌ","Maaf"],["عَظِيمٌ","Hebat!"],["إِلَى اللِّقَاءِ","Jumpa lagi"],["مَعَ السَّلَامَةِ","Selamat tinggal"],["عَفْوًا","Sama-sama"],["مَسَاءَ الْخَيْرِ","Selamat petang"],["مَسَاءَ النُّورِ","Selamat petang (jawapan)"],["أَنَا","Saya"],["أَنْتَ","Awak (lelaki)"],["أَنْتِ","Awak (perempuan)"],["هُوَ","Dia (lelaki)"],["هِيَ","Dia (perempuan)"],["نَعَمْ","Ya"],["لَا","Tidak"]],
+q:[
+["{مُدِيرَةٌ} ialah bentuk … bagi {مُدِيرٌ}.",["Perempuan (muannas)","Lelaki (mudzakkar)","Ramai (jamak)","Soalan"],"Tambah ة pada akhir perkataan untuk perempuan: مُدِيرٌ ← مُدِيرَةٌ."],
+["Kebanyakan perkataan muannas (perempuan) berakhir dengan huruf…",["ة (ta marbutah)","ي","ن","م"],"Contoh: مُعَلِّمَةٌ، تِلْمِيذَةٌ، كَاتِبَةٌ، حَارِسَةٌ."],
+["Perkataan muannas (perempuan) ialah…",["حَارِسَةٌ","كَاتِبٌ","عَرِيفٌ","مُعَلِّمٌ"],"حَارِسَةٌ berakhir dengan ة."],
+["Perkataan mudzakkar (lelaki) ialah…",["تِلْمِيذٌ","مُعَلِّمَةٌ","مُدِيرَةٌ","عَرِيفَةٌ"],"تِلْمِيذٌ tidak berakhir dengan ة."],
+["Untuk bertanya kepada murid LELAKI 'Siapa awak?', kita sebut…",["مَنْ أَنْتَ؟","مَنْ أَنْتِ؟","مَنْ هِيَ؟","مَنْ هُوَ؟"],"أَنْتَ (baris atas) untuk lelaki, أَنْتِ (baris bawah) untuk perempuan."],
+["Untuk bertanya kepada murid PEREMPUAN 'Siapa awak?', kita sebut…",["مَنْ أَنْتِ؟","مَنْ أَنْتَ؟","مَنْ هُوَ؟","مَنْ أَنَا؟"],"أَنْتِ = awak (perempuan)."],
+["{هِيَ} digunakan untuk…",["Dia (perempuan)","Dia (lelaki)","Saya","Awak (lelaki)"],"هُوَ = dia lelaki, هِيَ = dia perempuan."],
+["Jawapan yang betul bagi {هَلْ أَنْتَ عَرِيفٌ؟} ialah…",["نَعَمْ، أَنَا عَرِيفٌ.","نَعَمْ، أَنَا عَرِيفَةٌ.","نَعَمْ، هِيَ عَرِيفَةٌ.","لَا، هُوَ مُدِيرٌ."],"Soalan kepada lelaki (أَنْتَ), jadi jawab أَنَا عَرِيفٌ."],
+["{هَلْ هِيَ مُدِيرَةٌ؟} — Dia sebenarnya penolong kanan. Jawapan yang betul…",["لَا، هِيَ مُسَاعِدَةُ الْمُدِيرِ.","نَعَمْ، هِيَ مُدِيرَةٌ.","لَا، هُوَ مُسَاعِدُ الْمُدِيرِ.","لَا، أَنَا كَاتِبٌ."],"Untuk perempuan guna هِيَ dan مُسَاعِدَةُ."],
+["{أُرِيدُ أَنْ أُقَابِلَ الْمُدِيرَ} bermaksud…",["Saya ingin berjumpa guru besar","Guru besar dalam mesyuarat","Saya seorang kerani","Silakan masuk"],"أُرِيدُ أَنْ أُقَابِلَ = saya ingin berjumpa."],
+["Ungkapan sopan untuk memulakan permintaan kepada lelaki dewasa ialah…",["مِنْ فَضْلِكَ يَا سَيِّدِي","لَا تَخْجَلْ","عَظِيمٌ","مَعَ السَّلَامَةِ"],"مِنْ فَضْلِكَ يَا سَيِّدِي = Izinkan saya, tuan."],
+["Kerani berkata {آسِفَةٌ، الْمُدِيرُ فِي الِاجْتِمَاعِ}. Maksudnya…",["Maaf, guru besar dalam mesyuarat","Maaf, guru besar di kantin","Guru besar sedang bercuti","Sebentar, guru besar datang"],"الِاجْتِمَاعُ = mesyuarat."],
+["Jawapan bagi {شُكْرًا} ialah…",["عَفْوًا","مُبَارَكٌ","عَظِيمٌ","صَبَاحَ النُّورِ"],"شُكْرًا (terima kasih) dijawab عَفْوًا (sama-sama)."],
+["Jawapan bagi {مَسَاءَ الْخَيْرِ} ialah…",["مَسَاءَ النُّورِ","صَبَاحَ النُّورِ","عَفْوًا","طَبْعًا"],"Selamat petang dijawab مَسَاءَ النُّورِ."],
+["Ucapan ketika berpisah ialah…",["إِلَى اللِّقَاءِ","مَسَاءَ الْخَيْرِ","أَهْلًا وَسَهْلًا","لَحْظَةً"],"إِلَى اللِّقَاءِ = Jumpa lagi; مَعَ السَّلَامَةِ = Selamat tinggal."],
+["{طَبْعًا} bermaksud…",["Sudah tentu","Sebentar","Maaf","Hebat"],"طَبْعًا = sudah tentu, لَحْظَةً = sebentar."],
+["Dalam bacaan {حَفْلُ التَّكْرِيمِ}, pengawas menerima sijil daripada…",["Guru besar (الْمُدِيرِ)","Ibu bapa","Kerani","Ketua kelas"],"يَتَسَلَّمُ الْعَرِيفُ الشَّهَادَةَ مِنَ الْمُدِيرِ."],
+["Dalam bacaan yang sama, pengawas mendapat hadiah daripada…",["Ibu bapa (الْوَالِدَيْنِ)","Guru besar","Pengawal","Kawan"],"يَحْصُلُ الْعَرِيفُ عَلَى الْهَدِيَّةِ مِنَ الْوَالِدَيْنِ."],
+["{هُوَ عَرِيفٌ نَشِيطٌ} bermaksud…",["Dia pengawas yang aktif","Dia pengawas perpustakaan","Saya pengawas yang rajin","Dia ketua kelas yang baharu"],"نَشِيطٌ = aktif, مُجْتَهِدٌ = rajin."],
+["'ال' dalam {الْفَصْلُ} ialah…",["Qamariyyah","Syamsiyyah"],"ف ialah huruf Qamariyyah: al-faṣlu."],
+["'ال' dalam {الزِّيَارَةُ} ialah…",["Syamsiyyah","Qamariyyah"],"ز ialah huruf Syamsiyyah: az-ziyāratu."],
+["Susunan ayat yang betul ialah…",["هُوَ مُسَاعِدُ الْمُدِيرِ.","مُسَاعِدُ هُوَ الْمُدِيرِ.","الْمُدِيرِ مُسَاعِدُ هُوَ.","هُوَ الْمُدِيرِ مُسَاعِدُ."],"Dia penolong kanan = هُوَ مُسَاعِدُ الْمُدِيرِ."]
+],
+s:[{t:"Mudzakkar (lelaki) atau muannas (perempuan)?",b:["Mudzakkar","Muannas"],i:[["عَرِيفٌ",0],["مُدِيرٌ",0],["مُسَاعِدُ الْمُدِيرِ",0],["كَاتِبٌ",0],["تِلْمِيذٌ",0],["حَارِسٌ",0],["أَمِينُ الْمَكْتَبَةِ",0],["هُوَ",0],["أَنْتَ",0],["رَئِيسَةُ الْفَصْلِ",1],["حَارِسَةٌ",1],["مُعَلِّمَةٌ",1],["كَاتِبَةٌ",1],["تِلْمِيذَةٌ",1],["أَمِينَةُ الْمَكْتَبَةِ",1],["مُدِيرَةٌ",1],["هِيَ",1],["أَنْتِ",1]]},
+{t:"'ال' Qamariyyah atau Syamsiyyah?",b:["Qamariyyah","Syamsiyyah"],i:[["الْفَصْلُ",0],["الْإِدَارَةُ",0],["الْحَارِسُ",0],["الْكَاتِبُ",0],["الْكُمْبِيُوتَرُ",0],["الْحَفْلُ",0],["الْحِصَّةُ",0],["الْكَلَامُ",0],["الْأَمِينُ",0],["الْفِنَاءُ",0],["السَّلَامَةُ",1],["الظُّرُوفُ",1],["الزِّيَارَةُ",1],["السَّنَةُ",1],["الزَّمِيلُ",1],["الزُّهُورُ",1],["الظُّهْرُ",1],["السُّلَّمُ",1],["الظِّلَالُ",1]]}],
+o:[["هُوَ مُسَاعِدُ الْمُدِيرِ.","Dia penolong kanan."],["هِيَ أَمِينَةُ الْمَكْتَبَةِ.","Dia pengawas perpustakaan."],["أَنَا رَئِيسُ الْفَصْلِ.","Saya ketua kelas."],["أُرِيدُ أَنْ أُقَابِلَ مُسَاعِدَ الْمُدِيرِ.","Saya ingin berjumpa penolong kanan."],["هَلْ أَنْتَ رَئِيسُ الْفَصْلِ؟","Adakah awak ketua kelas?"],["لَا، أَنَا أَمِينُ الْمَكْتَبَةِ.","Tidak, saya pengawas perpustakaan."],["هُوَ مُسَاعِدُ الْمُدِيرِ الْجَدِيدُ.","Dia penolong kanan yang baharu."],["هِيَ تِلْمِيذَةٌ مُجْتَهِدَةٌ.","Dia murid perempuan yang rajin."]],
+f:[["مَنْ ___؟ — أَنَا عَرِيفٌ.","أَنْتَ","Siapa awak? — Saya pengawas."],["مَنْ هِيَ؟ — ___ أَمِينَةُ الْمَكْتَبَةِ.","هِيَ","Siapa dia? — Dia pengawas perpustakaan."],["مَنْ هُوَ؟ — ___ مُسَاعِدُ الْمُدِيرِ.","هُوَ","Siapa dia? — Dia penolong kanan."],["أُرِيدُ أَنْ ___ الْمُدِيرَ.","أُقَابِلَ","Saya ingin berjumpa guru besar."],["مَسَاءَ الْخَيْرِ — مَسَاءَ ___","النُّورِ","Selamat petang — (jawapan)"],["هِيَ تِلْمِيذَةٌ ___","مُجْتَهِدَةٌ","Dia murid perempuan yang rajin."],["هُوَ مُعَلِّمٌ ___","نَشِيطٌ","Dia guru lelaki yang aktif."],["هَلْ هِيَ مُدِيرَةٌ؟ — لَا، هِيَ ___ الْمُدِيرِ.","مُسَاعِدَةُ","Adakah dia guru besar? — Tidak, dia penolong kanan."]],
+fx:["مُجْتَهِدٌ","أَنْتِ","نَشِيطَةٌ"],
+sit:[["Anda mahu berjumpa guru besar. Minta dengan sopan daripada kerani lelaki. Apakah jawapan kerani?",[["مِنْ فَضْلِكَ يَا كَاتِبُ، أُرِيدُ أَنْ أُقَابِلَ الْمُدِيرَ.","Izinkan saya, kerani. Saya ingin berjumpa guru besar."],["طَبْعًا، الْمُدِيرُ فِي غُرْفَةِ الْمُدِيرِ. تَفَضَّلْ.","Sudah tentu, guru besar di biliknya. Silakan."],["شُكْرًا. — عَفْوًا.","Terima kasih. — Sama-sama."]]],
+["Apakah yang anda katakan untuk meminta izin berjumpa penolong kanan perempuan?",[["أُرِيدُ أَنْ أُقَابِلَ مُسَاعِدَةَ الْمُدِيرِ.","Saya ingin berjumpa penolong kanan."],["هَلْ يُمْكِنُ أَنْ أُقَابِلَ مُسَاعِدَةَ الْمُدِيرِ؟","Bolehkah saya berjumpa penolong kanan?"]]],
+["Kerani memberitahu guru besar sedang bermesyuarat. Apakah yang kerani katakan?",[["آسِفَةٌ، الْمُدِيرُ فِي الِاجْتِمَاعِ.","Maaf, guru besar dalam mesyuarat."],["لَحْظَةً… تَفَضَّلِي إِلَى غُرْفَتِهِ.","Sebentar… silakan ke biliknya."]]],
+["Seseorang bertanya {هَلْ أَنْتَ مُدِيرٌ؟} tetapi anda seorang kerani lelaki.",[["لَا، أَنَا كَاتِبٌ.","Tidak, saya kerani."]]],
+["Perkenalkan dua orang: seorang guru lelaki yang aktif dan seorang murid perempuan yang rajin.",[["هُوَ مُعَلِّمٌ. هُوَ مُعَلِّمٌ نَشِيطٌ.","Dia guru. Dia guru yang aktif."],["هِيَ تِلْمِيذَةٌ. هِيَ تِلْمِيذَةٌ مُجْتَهِدَةٌ.","Dia murid. Dia murid yang rajin."]]],
+["Anda mahu mengucapkan selamat tinggal kepada kerani yang membantu anda.",[["شُكْرًا، إِلَى اللِّقَاءِ.","Terima kasih, jumpa lagi."],["مَعَ السَّلَامَةِ.","Selamat tinggal."]]]],
+nt:[{h:"Orang di sekolah",r:[["مُدِيرٌ / مُدِيرَةٌ","Guru Besar"],["مُسَاعِدُ الْمُدِيرِ / مُسَاعِدَةُ الْمُدِيرِ","Guru Penolong Kanan"],["عَرِيفٌ / عَرِيفَةٌ","Pengawas"],["أَمِينُ الْمَكْتَبَةِ / أَمِينَةُ الْمَكْتَبَةِ","Pengawas Perpustakaan"],["رَئِيسُ الْفَصْلِ / رَئِيسَةُ الْفَصْلِ","Ketua Kelas"],["كَاتِبٌ / كَاتِبَةٌ","Kerani"],["مُعَلِّمٌ / مُعَلِّمَةٌ","Guru"],["تِلْمِيذٌ / تِلْمِيذَةٌ","Murid"],["حَارِسٌ / حَارِسَةٌ","Pengawal"],["نَشِيطٌ / نَشِيطَةٌ","Aktif"],["مُجْتَهِدٌ / مُجْتَهِدَةٌ","Rajin"]]},
+{h:"Mudzakkar & muannas",t:"Mudzakkar = lelaki, muannas = perempuan. Kebanyakan perkataan muannas berakhir dengan {ة}.<br>{مُعَلِّمٌ} ← {مُعَلِّمَةٌ}, {كَاتِبٌ} ← {كَاتِبَةٌ}.<br><br>Sifat ikut jantina: {هُوَ عَرِيفٌ نَشِيطٌ} tetapi {هِيَ تِلْمِيذَةٌ مُجْتَهِدَةٌ}."},
+{h:"Kata ganti nama",r:[["أَنَا","Saya"],["أَنْتَ","Awak (lelaki)"],["أَنْتِ","Awak (perempuan)"],["هُوَ","Dia (lelaki)"],["هِيَ","Dia (perempuan)"]]},
+{h:"Ayat penting",r:[["مَنْ أَنْتَ؟ — أَنَا عَرِيفٌ، وَمَنْ أَنْتِ؟","Siapa awak? — Saya pengawas, dan siapa awak?"],["أَنَا أَمِينَةُ الْمَكْتَبَةِ. مَنْ هِيَ؟","Saya pengawas perpustakaan. Siapa dia?"],["هِيَ رَئِيسَةُ الْفَصْلِ، وَمَنْ هُوَ؟","Dia ketua kelas, dan siapa dia?"],["هُوَ مُسَاعِدُ الْمُدِيرِ.","Dia penolong kanan."],["هَلْ أَنْتَ عَرِيفٌ؟ — نَعَمْ، أَنَا عَرِيفٌ. — عَظِيمٌ!","Adakah awak pengawas? — Ya. — Hebat!"],["هَلْ هِيَ مُدِيرَةٌ؟ — لَا، هِيَ مُسَاعِدَةُ الْمُدِيرِ.","Adakah dia guru besar? — Tidak, dia penolong kanan."]]},
+{h:"Dialog: berjumpa guru besar",r:[["مِنْ فَضْلِكَ يَا سَيِّدِي، هَلْ أَنْتَ مُدِيرٌ؟","Maaf tuan, adakah tuan guru besar?"],["لَا، أَنَا كَاتِبٌ.","Tidak, saya kerani."],["أُرِيدُ أَنْ أُقَابِلَ الْمُدِيرَ.","Saya ingin berjumpa guru besar."],["طَبْعًا، الْمُدِيرُ فِي غُرْفَةِ الْمُدِيرِ، تَفَضَّلِي.","Sudah tentu, guru besar di biliknya, silakan."],["شُكْرًا. — عَفْوًا.","Terima kasih. — Sama-sama."],["مَسَاءَ الْخَيْرِ — مَسَاءَ النُّورِ","Selamat petang — (jawapan)"],["آسِفَةٌ، الْمُدِيرُ فِي الِاجْتِمَاعِ.","Maaf, guru besar dalam mesyuarat."],["هَلْ يُمْكِنُ أَنْ أُقَابِلَ مُسَاعِدَ الْمُدِيرِ؟","Bolehkah saya berjumpa penolong kanan?"],["لَحْظَةً… تَفَضَّلِي إِلَى غُرْفَتِهِ.","Sebentar… silakan ke biliknya."],["شُكْرًا، إِلَى اللِّقَاءِ. — مَعَ السَّلَامَةِ.","Terima kasih, jumpa lagi. — Selamat tinggal."]]},
+{h:"Bacaan: حَفْلُ التَّكْرِيمِ",r:[["هُوَ عَرِيفٌ.","Dia seorang pengawas."],["الْعَرِيفُ تِلْمِيذٌ نَشِيطٌ.","Pengawas itu murid yang aktif."],["يَتَسَلَّمُ الْعَرِيفُ الشَّهَادَةَ مِنَ الْمُدِيرِ.","Pengawas menerima sijil daripada guru besar."],["يَحْصُلُ الْعَرِيفُ عَلَى الْهَدِيَّةِ مِنَ الْوَالِدَيْنِ.","Pengawas mendapat hadiah daripada ibu bapa."]]},
+{h:"Huruf 'ال' dalam unit ini",t:"Qamariyyah: {الْفَصْلُ} (ف)، {الْإِدَارَةُ} (ء)، {الْحَارِسُ} (ح)، {الْكَاتِبُ} (ك).<br>Syamsiyyah: {السَّلَامَةُ} (س)، {الظُّرُوفُ} (ظ)، {الزِّيَارَةُ} (ز)."}]},
+
+// ================= UNIT 3 =================
+{ar:"أُحِبُّ مَدْرَسَتِي",n:"Saya Sayang Sekolah Saya",
+v:[["إِدَارَةٌ","Pejabat"],["فِنَاءٌ","Dataran"],["مَكْتَبَةٌ","Perpustakaan"],["حَمَّامٌ","Tandas"],["مَطْعَمٌ","Kantin"],["مَلْعَبٌ","Padang"],["قَاعَةٌ","Dewan"],["فَصْلٌ","Kelas"],["حَدِيقَةٌ","Taman"],["مُصَلًّى","Surau"],["غُرْفَةُ الْمُعَلِّمِينَ","Bilik Guru"],["غُرْفَةُ الْمُدِيرِ","Bilik Guru Besar"],["مَعْمَلُ الْعُلُومِ","Makmal Sains"],["مَعْمَلُ الْكُمْبِيُوتَرِ","Makmal Komputer"],["دُكَّانُ الْمَدْرَسَةِ","Kedai Sekolah"],["هُنَا","Di sini"],["هُنَاكَ","Di sana"],["حَسَنًا","Baiklah"],["أَيْنَ…؟","Di manakah…?"],["يَمِينَ","Kanan"],["يَسَارَ","Kiri"],["أَمَامَ","Depan"],["وَرَاءَ","Belakang"],["بِجَانِبِ","Di sebelah"],["تَفَضَّلْ / تَفَضَّلِي","Silakan"],["اِسْمَحْ لِي بِالْخُرُوجِ إِلَى …","Izinkan saya keluar ke …"],["التَّدْرِيبُ عَلَى إِطْفَاءِ الْحَرِيقِ","Latihan Kebakaran"],["مَا أَجْمَلَ …!","Alangkah cantiknya …!"],["لَا تَتَأَخَّرْ","Jangan lewat"],["هٰذَا","Ini (lelaki)"],["هٰذِهِ","Ini (perempuan)"],["ذٰلِكَ","Itu (lelaki)"],["تِلْكَ","Itu (perempuan)"],["مِنْ أَيْنَ جِئْتَ؟","Dari mana awak datang?"],["جِئْتُ مِنْ …","Saya datang dari …"],["نَظِيفٌ","Bersih"],["مَدْرَسَةٌ","Sekolah"],["مَرْحَبًا","Selamat datang (Hai)"],["إِلَى أَيْنَ تَذْهَبُ؟","Ke mana awak pergi?"],["الْإِطْفَائِيُّ","Ahli bomba"]],
+q:[
+["Kita menggunakan {هٰذَا} untuk…",["Benda atau tempat mudzakkar yang dekat","Benda atau tempat muannas yang dekat","Benda yang jauh","Bertanya soalan"],"هٰذَا = ini (mudzakkar), هٰذِهِ = ini (muannas)."],
+["Perkataan yang sesuai dengan {هٰذِهِ} ialah…",["مَكْتَبَةٌ","مَطْعَمٌ","مَلْعَبٌ","فَصْلٌ"],"مَكْتَبَةٌ berakhir dengan ة, jadi guna هٰذِهِ."],
+["Perkataan yang sesuai dengan {هٰذَا} ialah…",["مُصَلًّى","قَاعَةٌ","حَدِيقَةٌ","إِدَارَةٌ"],"مُصَلًّى ialah mudzakkar: هٰذَا مُصَلًّى."],
+["Untuk menunjuk tempat yang jauh (mudzakkar), kita guna…",["ذٰلِكَ","تِلْكَ","هٰذَا","هٰذِهِ"],"ذٰلِكَ = itu (lelaki), تِلْكَ = itu (perempuan)."],
+["Jawapan yang betul bagi {مَا تِلْكَ؟} ialah…",["تِلْكَ إِدَارَةٌ.","تِلْكَ مَطْعَمٌ.","ذٰلِكَ إِدَارَةٌ.","هٰذَا إِدَارَةٌ."],"إِدَارَةٌ muannas dan jauh: تِلْكَ إِدَارَةٌ."],
+["Jawapan yang betul bagi {مَا ذٰلِكَ؟} ialah…",["ذٰلِكَ مَطْعَمٌ.","تِلْكَ مَطْعَمٌ.","هٰذِهِ مَطْعَمٌ.","ذٰلِكَ مَكْتَبَةٌ."],"مَطْعَمٌ mudzakkar: ذٰلِكَ مَطْعَمٌ."],
+["{هُنَاكَ} bermaksud…",["Di sana","Di sini","Di mana","Dari mana"],"هُنَا = di sini, هُنَاكَ = di sana."],
+["Jawapan bagi {أَيْنَ الْمَكْتَبَةُ؟} ialah…",["هُنَاكَ الْمَكْتَبَةُ.","ذٰلِكَ مَطْعَمٌ.","جِئْتُ مِنَ الْمَكْتَبَةِ.","أَنَا أَمِينُ الْمَكْتَبَةِ."],"أَيْنَ = di mana. Jawapan: Di sana perpustakaan."],
+["{الْإِدَارَةُ يَمِينَ الْقَاعَةِ} bermaksud pejabat berada di … dewan.",["sebelah kanan","sebelah kiri","hadapan","belakang"],"يَمِينَ = kanan, يَسَارَ = kiri."],
+["{دُكَّانُ الْمَدْرَسَةِ وَرَاءَ مَعْمَلِ الْكُمْبِيُوتَرِ} bermaksud kedai sekolah berada di … makmal komputer.",["belakang","hadapan","sebelah","kanan"],"وَرَاءَ = belakang, أَمَامَ = depan."],
+["{الْحَدِيقَةُ بِجَانِبِ الْمَلْعَبِ} bermaksud…",["Taman di sebelah padang","Taman di belakang padang","Padang di dalam taman","Taman di hadapan dewan"],"بِجَانِبِ = di sebelah."],
+["Jawapan bagi {مِنْ أَيْنَ جِئْتَ؟} ialah…",["جِئْتُ مِنْ دُكَّانِ الْمَدْرَسَةِ.","أَذْهَبُ إِلَى الْحَمَّامِ.","هُنَا الْمُصَلَّى.","أَنَا تِلْمِيذٌ."],"مِنْ أَيْنَ جِئْتَ؟ = Dari mana awak datang? Jawapan: Saya datang dari kedai sekolah."],
+["Untuk meminta izin keluar ke tandas daripada cikgu LELAKI, kita sebut…",["يَا أُسْتَاذُ! اِسْمَحْ لِي بِالْخُرُوجِ إِلَى الْحَمَّامِ.","يَا أُسْتَاذَةُ! اِسْمَحِي لِي بِالْخُرُوجِ إِلَى الْحَمَّامِ.","لَا تَتَأَخَّرْ!","مَا أَجْمَلَ مَدْرَسَتَكَ!"],"Cikgu lelaki: يَا أُسْتَاذُ + اِسْمَحْ. Cikgu perempuan: يَا أُسْتَاذَةُ + اِسْمَحِي."],
+["Guru membenarkan dan berkata {تَفَضَّلْ. لَا تَتَأَخَّرْ!} Maksudnya…",["Silakan. Jangan lewat!","Baiklah. Jangan berlari!","Silakan masuk. Terima kasih.","Tunggu sebentar."],"تَفَضَّلْ = silakan, لَا تَتَأَخَّرْ = jangan lewat."],
+["{مَا أَجْمَلَ مَدْرَسَتَكَ!} bermaksud…",["Alangkah cantiknya sekolah awak!","Di mana sekolah awak?","Sekolah awak bersih.","Saya suka sekolah saya."],"مَا أَجْمَلَ = alangkah cantiknya."],
+["Dalam latihan kebakaran, ke manakah murid pergi?",["Ke padang (الْمَلْعَبِ)","Ke kantin","Ke surau","Ke perpustakaan"],"يَذْهَبُ التَّلَامِيذُ إِلَى الْمَلْعَبِ."],
+["Siapakah yang memadamkan api dalam bacaan latihan kebakaran?",["Ahli bomba (الْإِطْفَائِيُّ)","Guru besar","Murid","Pengawal"],"يُطْفِئُ الْإِطْفَائِيُّ الْحَرِيقَ."],
+["Di manakah loceng berbunyi dalam latihan kebakaran?",["Di pejabat (الْإِدَارَةِ)","Di kelas","Di padang","Di dewan"],"يَرِنُّ الْجَرَسُ فِي الْإِدَارَةِ."],
+["Dalam lagu sekolah, kita makan di…",["الْمَطْعَمِ","الْمُصَلَّى","الْفَصْلِ","الْمَلْعَبِ"],"نَأْكُلُ فِي الْمَطْعَمِ. Kita belajar di kelas, bermain di padang, membaca di surau."],
+["Tempat yang BUKAN bangunan (غَيْرُ الْمَبْنَى) ialah…",["مَلْعَبٌ","مَكْتَبَةٌ","قَاعَةٌ","إِدَارَةٌ"],"Padang ialah kawasan terbuka, bukan bangunan."],
+["'ال' dalam {الدُّكَّانُ} ialah…",["Syamsiyyah","Qamariyyah"],"د ialah huruf Syamsiyyah: ad-dukkānu."],
+["'ال' dalam {الْخُرُوجُ} ialah…",["Qamariyyah","Syamsiyyah"],"خ ialah huruf Qamariyyah: al-khurūju."],
+["Pilih ayat yang betul:",["هٰذِهِ الْمَكْتَبَةُ نَظِيفَةٌ.","هٰذَا الْمَكْتَبَةُ نَظِيفَةٌ.","هٰذِهِ الْمَطْعَمُ نَظِيفٌ.","هٰذَا الْمَكْتَبَةُ نَظِيفٌ."],"مَكْتَبَةٌ muannas: guna هٰذِهِ dan sifat نَظِيفَةٌ."]
+],
+s:[{t:"هٰذَا atau هٰذِهِ?",b:["هٰذَا","هٰذِهِ"],i:[["مَطْعَمٌ",0],["مَلْعَبٌ",0],["فَصْلٌ",0],["حَمَّامٌ",0],["فِنَاءٌ",0],["مُصَلًّى",0],["دُكَّانٌ",0],["مَعْمَلُ الْعُلُومِ",0],["مَعْمَلُ الْكُمْبِيُوتَرِ",0],["مَكْتَبَةٌ",1],["إِدَارَةٌ",1],["قَاعَةٌ",1],["حَدِيقَةٌ",1],["غُرْفَةُ الْمُعَلِّمِينَ",1],["غُرْفَةُ الْمُدِيرِ",1]]},
+{t:"Bangunan atau bukan bangunan?",b:["Bangunan (الْمَبْنَى)","Bukan bangunan"],i:[["إِدَارَةٌ",0],["مَكْتَبَةٌ",0],["قَاعَةٌ",0],["فَصْلٌ",0],["مُصَلًّى",0],["مَطْعَمٌ",0],["مَعْمَلُ الْعُلُومِ",0],["مَلْعَبٌ",1],["حَدِيقَةٌ",1],["فِنَاءٌ",1]]},
+{t:"'ال' Qamariyyah atau Syamsiyyah?",b:["Qamariyyah","Syamsiyyah"],i:[["الْغُرْفَةُ",0],["الْوَرَاءُ",0],["الْقَاعَةُ",0],["الْخُرُوجُ",0],["الْقَامُوسُ",0],["الْخِمَارُ",0],["الْوَاسِعُ",0],["الْخُبْزُ",0],["الْقُرْآنُ",0],["الْخَيْمَةُ",0],["الدُّكَّانُ",1],["الثُّلَاثَاءُ",1],["الذِّكْرُ",1],["الثَّالِثُ",1],["الدَّرْسُ",1],["الثُّومُ",1],["الدُّولَابُ",1],["الثَّلَّاجَةُ",1],["الدَّفْتَرُ",1]]}],
+o:[["ذٰلِكَ مَطْعَمٌ.","Itu kantin."],["هُنَا الْمُصَلَّى.","Di sini surau."],["الْفَصْلُ أَمَامَ الْحَمَّامِ.","Kelas di hadapan tandas."],["الْإِدَارَةُ يَمِينَ الْقَاعَةِ.","Pejabat di sebelah kanan dewan."],["الْمُصَلَّى يَسَارَ الْمَكْتَبَةِ.","Surau di sebelah kiri perpustakaan."],["الْحَدِيقَةُ بِجَانِبِ الْمَلْعَبِ.","Taman di sebelah padang."],["جِئْتُ مِنْ دُكَّانِ الْمَدْرَسَةِ.","Saya datang dari kedai sekolah."],["مَا أَجْمَلَ مَدْرَسَتَكَ!","Alangkah cantiknya sekolah awak!"],["هٰذَا الْمَطْعَمُ نَظِيفٌ.","Kantin ini bersih."],["هُنَاكَ حَدِيقَةٌ جَمِيلَةٌ.","Di sana ada taman yang cantik."],["الْمَلْعَبُ يَمِينَ الْقَاعَةِ.","Padang di sebelah kanan dewan."]],
+f:[["مَا ذٰلِكَ؟ — ___ مَطْعَمٌ.","ذٰلِكَ","Apa itu? — Itu kantin."],["مَا تِلْكَ؟ — ___ إِدَارَةٌ.","تِلْكَ","Apa itu? — Itu pejabat."],["أَيْنَ الْمُصَلَّى؟ — ___ الْمُصَلَّى.","هُنَا","Di mana surau? — Di sini surau."],["مِنْ ___ جِئْتِ؟","أَيْنَ","Dari mana awak datang?"],["يَا أُسْتَاذُ! اِسْمَحْ لِي ___ إِلَى الْحَمَّامِ.","بِالْخُرُوجِ","Cikgu! Izinkan saya keluar ke tandas."],["___ أَجْمَلَ مَدْرَسَتَكَ!","مَا","Alangkah cantiknya sekolah awak!"],["___ الْمَطْعَمُ نَظِيفٌ.","هٰذَا","Kantin ini bersih."],["___ الْمَكْتَبَةُ نَظِيفَةٌ.","هٰذِهِ","Perpustakaan ini bersih."],["الْفَصْلُ ___ الْحَمَّامِ.","أَمَامَ","Kelas di hadapan tandas."]],
+fx:["هُنَاكَ","وَرَاءَ"],
+sit:[["Anda mahu ke tandas semasa kelas. Guru anda lelaki. Apakah permintaan anda dan jawapan guru?",[["يَا أُسْتَاذُ! اِسْمَحْ لِي بِالْخُرُوجِ إِلَى الْحَمَّامِ.","Cikgu! Izinkan saya keluar ke tandas."],["تَفَضَّلْ. لَا تَتَأَخَّرْ!","Silakan. Jangan lewat!"],["حَسَنًا.","Baiklah."]]],
+["Guru perempuan bertanya ke mana anda pergi. Jawab dan minta izin.",[["إِلَى أَيْنَ تَذْهَبُ؟","Ke mana awak pergi?"],["أَذْهَبُ إِلَى الْحَمَّامِ. اِسْمَحِي لِي يَا أُسْتَاذَةُ.","Saya pergi ke tandas. Izinkan saya, cikgu."],["تَفَضَّلْ.","Silakan."]]],
+["Pelawat bertanya, {أَيْنَ الْمَكْتَبَةُ؟} Perpustakaan berada di sebelah kiri kantin.",[["الْمَكْتَبَةُ يَسَارَ الْمَطْعَمِ.","Perpustakaan di sebelah kiri kantin."],["هُنَاكَ الْمَكْتَبَةُ.","Di sana perpustakaan."]]],
+["Sambut pelawat ke sekolah anda. Apakah pujian pelawat itu?",[["أَهْلًا وَسَهْلًا إِلَى مَدْرَسَتِنَا.","Selamat datang ke sekolah kami."],["مَرْحَبًا.","Selamat datang."],["مَا أَجْمَلَ مَدْرَسَتَكَ!","Alangkah cantiknya sekolah awak!"]]],
+["Nyatakan faedah latihan kebakaran (التَّدْرِيبُ عَلَى إِطْفَاءِ الْحَرِيقِ).",[["","Murid tahu cara keluar dari kelas dengan selamat dan tenang."],["","Murid tahu tempat berkumpul (padang)."],["","Tidak panik jika berlaku kebakaran sebenar."],["","Mengenali tugas ahli bomba."]]],
+["Cikgu bertanya, {مِنْ أَيْنَ جِئْتَ؟} Anda baru balik dari kantin.",[["جِئْتُ مِنَ الْمَطْعَمِ.","Saya datang dari kantin."]]]],
+nt:[{h:"Tempat di sekolah",r:[["إِدَارَةٌ","Pejabat"],["فِنَاءٌ","Dataran"],["مَكْتَبَةٌ","Perpustakaan"],["حَمَّامٌ","Tandas"],["مَطْعَمٌ","Kantin"],["مَلْعَبٌ","Padang"],["قَاعَةٌ","Dewan"],["فَصْلٌ","Kelas"],["حَدِيقَةٌ","Taman"],["مُصَلًّى","Surau"],["غُرْفَةُ الْمُعَلِّمِينَ","Bilik Guru"],["غُرْفَةُ الْمُدِيرِ","Bilik Guru Besar"],["مَعْمَلُ الْعُلُومِ","Makmal Sains"],["مَعْمَلُ الْكُمْبِيُوتَرِ","Makmal Komputer"],["دُكَّانُ الْمَدْرَسَةِ","Kedai Sekolah"]]},
+{h:"Ini, itu, di sini, di sana",r:[["هٰذَا","Ini (dekat, mudzakkar)"],["هٰذِهِ","Ini (dekat, muannas)"],["ذٰلِكَ","Itu (jauh, mudzakkar)"],["تِلْكَ","Itu (jauh, muannas)"],["هُنَا","Di sini"],["هُنَاكَ","Di sana"]],t:"Perkataan berakhir dengan {ة} guna {هٰذِهِ} / {تِلْكَ}: {هٰذِهِ مَكْتَبَةٌ}، {تِلْكَ إِدَارَةٌ}.<br>Yang lain guna {هٰذَا} / {ذٰلِكَ}: {هٰذَا مَطْعَمٌ}، {ذٰلِكَ مَلْعَبٌ}."},
+{h:"Kedudukan",r:[["يَمِينَ","Kanan"],["يَسَارَ","Kiri"],["أَمَامَ","Depan"],["وَرَاءَ","Belakang"],["بِجَانِبِ","Di sebelah"],["الْفَصْلُ أَمَامَ الْحَمَّامِ.","Kelas di hadapan tandas."],["الْمُصَلَّى يَسَارَ الْمَكْتَبَةِ.","Surau di sebelah kiri perpustakaan."],["الْإِدَارَةُ يَمِينَ الْقَاعَةِ.","Pejabat di sebelah kanan dewan."],["الْحَدِيقَةُ بِجَانِبِ الْمَلْعَبِ.","Taman di sebelah padang."],["دُكَّانُ الْمَدْرَسَةِ وَرَاءَ مَعْمَلِ الْكُمْبِيُوتَرِ.","Kedai sekolah di belakang makmal komputer."]]},
+{h:"Ayat penting",r:[["مَا ذٰلِكَ؟ — ذٰلِكَ مَطْعَمٌ.","Apa itu? — Itu kantin."],["مَا تِلْكَ؟ — تِلْكَ إِدَارَةٌ.","Apa itu? — Itu pejabat."],["أَيْنَ الْمُصَلَّى؟ — هُنَا الْمُصَلَّى.","Di mana surau? — Di sini surau."],["أَيْنَ الْمَكْتَبَةُ؟ — هُنَاكَ الْمَكْتَبَةُ.","Di mana perpustakaan? — Di sana."],["مِنْ أَيْنَ أَنْتَ؟ — أَنَا مِنْ غُرْفَةِ الْمُعَلِّمِينَ.","Awak dari mana? — Saya dari bilik guru."],["مِنْ أَيْنَ جِئْتِ؟ — جِئْتُ مِنْ دُكَّانِ الْمَدْرَسَةِ.","Dari mana awak datang? — Dari kedai sekolah."],["أَهْلًا وَسَهْلًا · مَرْحَبًا","Selamat datang"],["مَا أَجْمَلَ مَدْرَسَتَكَ!","Alangkah cantiknya sekolah awak!"],["هٰذَا الْمَطْعَمُ نَظِيفٌ.","Kantin ini bersih."],["هٰذِهِ الْمَكْتَبَةُ نَظِيفَةٌ.","Perpustakaan ini bersih."]]},
+{h:"Dialog: meminta izin",r:[["يَا أُسْتَاذُ! اِسْمَحْ لِي بِالْخُرُوجِ إِلَى الْحَمَّامِ.","Cikgu! Izinkan saya keluar ke tandas."],["تَفَضَّلْ. لَا تَتَأَخَّرْ! — حَسَنًا.","Silakan. Jangan lewat! — Baiklah."],["إِلَى أَيْنَ تَذْهَبُ يَا تُونِي؟","Ke mana awak pergi, Tony?"],["أَذْهَبُ إِلَى الْحَمَّامِ. اِسْمَحِي لِي يَا أُسْتَاذَةُ.","Saya ke tandas. Izinkan saya, cikgu."]],t:"Kepada cikgu lelaki: {يَا أُسْتَاذُ}، {اِسْمَحْ لِي}. Kepada cikgu perempuan: {يَا أُسْتَاذَةُ}، {اِسْمَحِي لِي}."},
+{h:"Bacaan: التَّدْرِيبُ عَلَى إِطْفَاءِ الْحَرِيقِ",r:[["يَرِنُّ الْجَرَسُ فِي الْإِدَارَةِ.","Loceng berbunyi di pejabat."],["يَخْرُجُ التَّلَامِيذُ مِنَ الْفَصْلِ.","Murid-murid keluar dari kelas."],["يَذْهَبُ التَّلَامِيذُ إِلَى الْمَلْعَبِ.","Murid-murid pergi ke padang."],["يُطْفِئُ الْإِطْفَائِيُّ الْحَرِيقَ.","Ahli bomba memadamkan kebakaran."]]},
+{h:"Lagu: apa kita buat di sekolah",r:[["نَدْرُسُ فِي الْفَصْلِ","Kita belajar di kelas"],["وَنَلْعَبُ فِي الْمَلْعَبِ","dan bermain di padang"],["نَقْرَأُ فِي الْمُصَلَّى","Kita membaca di surau"],["وَنَأْكُلُ فِي الْمَطْعَمِ","dan makan di kantin"]]},
+{h:"Huruf 'ال' dalam unit ini",t:"Qamariyyah: {الْغُرْفَةُ} (غ)، {الْوَرَاءُ} (و)، {الْقَاعَةُ} (ق)، {الْخُرُوجُ} (خ).<br>Syamsiyyah: {الدُّكَّانُ} (د)، {الثُّلَاثَاءُ} (ث)، {الذِّكْرُ} (ذ)."}]},
+
+// ================= UNIT 4 =================
+{ar:"بَيْتِي جَنَّتِي",n:"Rumahku Syurgaku",
+v:[["حَمَّامٌ","Tandas"],["سُلَّمٌ","Tangga"],["كَنَبَةٌ","Sofa"],["هَاتِفٌ","Telefon"],["تِلِفِزْيُون","Televisyen"],["سَاعَةٌ","Jam"],["سِتَارٌ","Langsir"],["طَاوِلَةٌ","Meja"],["مَخْزَنٌ","Stor"],["سَرِيرٌ","Katil"],["وِسَادَةٌ","Bantal"],["صَالَةُ الضُّيُوفِ","Ruang tamu"],["صَالَةُ الطَّعَامِ","Ruang makan"],["غُرْفَةُ النَّوْمِ","Bilik tidur"],["مَوْقِفُ السَّيَّارَةِ","Garaj kereta"],["هَلْ عِنْدَكَ … فِي …؟","Adakah awak mempunyai … di …?"],["عِنْدِي","Saya ada"],["مَا عِنْدِي","Saya tiada"],["عَلَى / فَوْقَ","Atas"],["تَحْتَ","Bawah"],["فِي بَيْتِي …","Di rumah saya …"],["هٰذَا مِنْ فَضْلِ رَبِّي","Inilah kurniaan Tuhanku"],["النَّظَافَةُ مِنَ الْإِيمَانِ","Kebersihan sebahagian daripada iman"],["بَيْتُ الْمُسِنِّينَ","Rumah orang tua"],["بَيْتٌ","Rumah"],["جَمِيلٌ / جَمِيلَةٌ","Cantik"],["نَظِيفٌ / نَظِيفَةٌ","Bersih"],["جَدِيدٌ / جَدِيدَةٌ","Baharu"],["وَاسِعٌ","Luas"],["مَا أَجْمَلَ بَيْتَكِ!","Alangkah cantiknya rumah awak!"],["تَفَضَّلِي بِالدُّخُولِ","Silakan masuk"],["أُسْرَتِي","Keluarga saya"]],
+q:[
+["{الْوِسَادَةُ عَلَى السَّرِيرِ} bermaksud…",["Bantal di atas katil","Bantal di bawah katil","Katil di atas bantal","Bantal di sebelah katil"],"عَلَى = atas."],
+["{الْمَخْزَنُ تَحْتَ السُّلَّمِ}. Di manakah stor?",["Di bawah tangga","Di atas tangga","Di sebelah tangga","Di belakang tangga"],"تَحْتَ = bawah."],
+["Lawan bagi {تَحْتَ} ialah…",["فَوْقَ","أَمَامَ","يَمِينَ","فِي"],"تَحْتَ (bawah) ↔ فَوْقَ (atas)."],
+["{السَّاعَةُ فَوْقَ الطَّاوِلَةِ} bermaksud…",["Jam di atas meja","Jam di bawah meja","Meja di atas jam","Jam di dalam bilik"],"فَوْقَ = atas, طَاوِلَةٌ = meja."],
+["Jawapan 'Ya' bagi {هَلْ عِنْدَكَ تِلِفِزْيُون فِي الْبَيْتِ؟} ialah…",["نَعَمْ، عِنْدِي تِلِفِزْيُون فِي الْبَيْتِ.","لَا، مَا عِنْدِي تِلِفِزْيُون.","هٰذَا تِلِفِزْيُون.","التِّلِفِزْيُون جَدِيدٌ."],"نَعَمْ = ya, عِنْدِي = saya ada."],
+["{لَا، مَا عِنْدِي سَاعَةٌ فِي صَالَةِ الطَّعَامِ} bermaksud…",["Tidak, saya tiada jam di ruang makan","Ya, saya ada jam di ruang makan","Jam itu di ruang tamu","Ini jam yang cantik"],"مَا عِنْدِي = saya tiada."],
+["{عِنْدِي} bermaksud…",["Saya ada","Awak ada","Di sini","Rumah saya"],"عِنْدِي = saya ada; عِنْدَكَ = awak ada."],
+["Perkataan yang sesuai dengan {هٰذِهِ} ialah…",["كَنَبَةٌ","سَرِيرٌ","سُلَّمٌ","هَاتِفٌ"],"كَنَبَةٌ berakhir dengan ة: هٰذِهِ كَنَبَةٌ."],
+["Perkataan yang sesuai dengan {هٰذَا} ialah…",["سِتَارٌ","سَاعَةٌ","وِسَادَةٌ","طَاوِلَةٌ"],"سِتَارٌ mudzakkar: هٰذَا سِتَارٌ."],
+["Pilih ayat yang betul:",["السِّتَارُ جَمِيلٌ.","السِّتَارُ جَمِيلَةٌ.","الْكَنَبَةُ نَظِيفٌ.","الطَّاوِلَةُ جَدِيدٌ."],"Sifat mesti ikut jantina: السِّتَارُ جَمِيلٌ، الْكَنَبَةُ نَظِيفَةٌ، الطَّاوِلَةُ جَدِيدَةٌ."],
+["{فِي غُرْفَةِ النَّوْمِ وِسَادَةٌ …} Perkataan yang sesuai ialah…",["جَمِيلَةٌ","جَمِيلٌ","جَدِيدٌ","نَظِيفٌ"],"وِسَادَةٌ muannas, jadi sifatnya جَمِيلَةٌ."],
+["{النَّظَافَةُ مِنَ الْإِيمَانِ} bermaksud…",["Kebersihan sebahagian daripada iman","Rumah saya bersih","Inilah kurniaan Tuhanku","Bersihkan tandas setiap hari"],"Kata-kata ini mengingatkan kita menjaga kebersihan."],
+["Apabila kawan memuji rumah anda, anda menjawab…",["شُكْرًا، هٰذَا مِنْ فَضْلِ رَبِّي.","لَا تَتَأَخَّرْ!","آسِفَةٌ، الْمُدِيرُ فِي الِاجْتِمَاعِ.","صَبَاحَ النُّورِ."],"هٰذَا مِنْ فَضْلِ رَبِّي = Inilah kurniaan Tuhanku."],
+["{بَيْتُكِ وَاسِعٌ} bermaksud…",["Rumah awak luas","Rumah awak bersih","Rumah awak baharu","Rumah awak jauh"],"وَاسِعٌ = luas."],
+["Tempat untuk menyambut tetamu ialah…",["صَالَةُ الضُّيُوفِ","صَالَةُ الطَّعَامِ","غُرْفَةُ النَّوْمِ","مَوْقِفُ السَّيَّارَةِ"],"الضُّيُوفُ = tetamu. صَالَةُ الضُّيُوفِ = ruang tamu."],
+["Kita meletakkan kereta di…",["مَوْقِفِ السَّيَّارَةِ","صَالَةِ الطَّعَامِ","الْمَخْزَنِ","غُرْفَةِ النَّوْمِ"],"مَوْقِفُ السَّيَّارَةِ = garaj kereta."],
+["Katil biasanya terdapat di…",["غُرْفَةِ النَّوْمِ","صَالَةِ الطَّعَامِ","الْمَخْزَنِ","مَوْقِفِ السَّيَّارَةِ"],"عِنْدِي سَرِيرٌ فِي غُرْفَةِ النَّوْمِ."],
+["Benda manakah yang ada di rumah DAN di sekolah?",["سَاعَةٌ","سَرِيرٌ","غُرْفَةُ الْمُدِيرِ","صَالَةُ الطَّعَامِ"],"Jam (dan tandas) ada di kedua-dua tempat."],
+["Dalam bacaan {زِيَارَةُ بَيْتِ الْمُسِنِّينَ}, murid menyapu sampah di…",["Luar rumah (خَارِجَ الْبَيْتِ)","Dalam bilik tidur","Sekolah","Dapur"],"يَكْنُسُ التَّلَامِيذُ الْقُمَامَاتِ خَارِجَ الْبَيْتِ."],
+["Bagaimanakah perasaan warga emas dengan lawatan murid?",["Gembira (يَفْرَحُ)","Sedih","Marah","Takut"],"يَفْرَحُ الْمُسِنُّونَ بِزِيَارَةِ التَّلَامِيذِ."],
+["Perkataan yang mempunyai 'ال' Syamsiyyah ialah…",["الصَّالَةُ","الْبَابُ","الْهَاتِفُ","الْجَمِيلُ"],"ص ialah huruf Syamsiyyah: aṣ-ṣālatu."],
+["'ال' dalam {الْهَاتِفُ} ialah…",["Qamariyyah","Syamsiyyah"],"ه ialah huruf Qamariyyah: al-hātifu."]
+],
+s:[{t:"هٰذَا atau هٰذِهِ?",b:["هٰذَا","هٰذِهِ"],i:[["حَمَّامٌ",0],["سَرِيرٌ",0],["سِتَارٌ",0],["سُلَّمٌ",0],["هَاتِفٌ",0],["مَخْزَنٌ",0],["تِلِفِزْيُون",0],["سَاعَةٌ",1],["وِسَادَةٌ",1],["كَنَبَةٌ",1],["طَاوِلَةٌ",1]]},
+{t:"Di rumah atau di sekolah?",b:["Di rumah","Di sekolah"],i:[["غُرْفَةُ النَّوْمِ",0],["صَالَةُ الطَّعَامِ",0],["صَالَةُ الضُّيُوفِ",0],["سَرِيرٌ",0],["مَوْقِفُ السَّيَّارَةِ",0],["الْمَطْعَمُ",1],["غُرْفَةُ الْمُدِيرِ",1],["مَعْمَلُ الْعُلُومِ",1],["غُرْفَةُ الْمُعَلِّمِينَ",1],["الْفَصْلُ",1]]},
+{t:"'ال' Qamariyyah atau Syamsiyyah?",b:["Qamariyyah","Syamsiyyah"],i:[["الْجَمِيلُ",0],["الْبَابُ",0],["الْهَاتِفُ",0],["الْجِدَارُ",0],["الْبِسَاطُ",0],["الْبَيْتُ",0],["الْجَرِيدَةُ",0],["الْكَنَبَةُ",0],["الصَّالَةُ",1],["الطَّعَامُ",1],["النَّوْمُ",1],["الضُّيُوفُ",1],["الطَّاوِلَةُ",1],["الصَّبَاحُ",1],["الصَّحْنُ",1],["النَّافِذَةُ",1],["الشَّاشَةُ",1],["السَّبُّورَةُ",1]]}],
+o:[["الْوِسَادَةُ عَلَى السَّرِيرِ.","Bantal di atas katil."],["السَّاعَةُ فَوْقَ الطَّاوِلَةِ.","Jam di atas meja."],["الْمَخْزَنُ تَحْتَ السُّلَّمِ.","Stor di bawah tangga."],["مَوْقِفُ السَّيَّارَةِ نَظِيفٌ.","Garaj kereta bersih."],["فِي صَالَةِ الطَّعَامِ طَاوِلَةٌ جَدِيدَةٌ.","Di ruang makan ada meja baharu."],["صَالَةُ الضُّيُوفِ جَمِيلَةٌ وَنَظِيفَةٌ.","Ruang tamu cantik dan bersih."],["عِنْدِي سَرِيرٌ فِي غُرْفَةِ النَّوْمِ.","Saya ada katil di bilik tidur."],["هَلْ عِنْدَكَ سَاعَةٌ فِي الْبَيْتِ؟","Adakah awak ada jam di rumah?"],["هٰذِهِ كَنَبَةٌ جَمِيلَةٌ.","Ini sofa yang cantik."],["النَّظَافَةُ مِنَ الْإِيمَانِ.","Kebersihan sebahagian daripada iman."]],
+f:[["الْوِسَادَةُ ___ السَّرِيرِ.","عَلَى","Bantal di atas katil."],["الْمَخْزَنُ ___ السُّلَّمِ.","تَحْتَ","Stor di bawah tangga."],["هَلْ ___ تِلِفِزْيُون فِي الْبَيْتِ؟","عِنْدَكَ","Adakah awak ada televisyen di rumah?"],["نَعَمْ، ___ تِلِفِزْيُون فِي الْبَيْتِ.","عِنْدِي","Ya, saya ada televisyen di rumah."],["___ كَنَبَةٌ.","هٰذِهِ","Ini sofa."],["___ سِتَارٌ جَمِيلٌ.","هٰذَا","Ini langsir yang cantik."],["مَا أَجْمَلَ ___!","بَيْتَكِ","Alangkah cantiknya rumah awak!"],["النَّظَافَةُ مِنَ ___","الْإِيمَانِ","Kebersihan sebahagian daripada iman."],["فِي غُرْفَةِ النَّوْمِ وِسَادَةٌ ___","جَمِيلَةٌ","Di bilik tidur ada bantal yang cantik."]],
+fx:["فَوْقَ","جَمِيلٌ"],
+sit:[["Kawan perempuan datang ke rumah anda. Sambut dan jemput dia masuk ke ruang tamu.",[["أَهْلًا وَسَهْلًا إِلَى بَيْتِي.","Selamat datang ke rumah saya."],["تَفَضَّلِي بِالدُّخُولِ.","Silakan masuk."],["تَفَضَّلِي إِلَى صَالَةِ الضُّيُوفِ.","Silakan ke ruang tamu."]]],
+["Kawan memuji rumah anda. Apakah jawapan anda?",[["شُكْرًا، هٰذَا مِنْ فَضْلِ رَبِّي.","Terima kasih, inilah kurniaan Tuhanku."]]],
+["Anda melawat rumah kawan yang luas dan bersih. Pujilah rumahnya.",[["مَا أَجْمَلَ بَيْتَكِ!","Alangkah cantiknya rumah awak!"],["بَيْتُكِ وَاسِعٌ وَجَمِيلٌ.","Rumah awak luas dan cantik."],["صَالَةُ الضُّيُوفِ نَظِيفَةٌ!","Ruang tamu bersih!"]]],
+["Kawan bertanya, {هَلْ عِنْدَكَ سَاعَةٌ فِي غُرْفَةِ النَّوْمِ؟} Beri jawapan 'ya' dan jawapan 'tidak'.",[["نَعَمْ، عِنْدِي سَاعَةٌ فِي غُرْفَةِ النَّوْمِ.","Ya, saya ada jam di bilik tidur."],["لَا، مَا عِنْدِي سَاعَةٌ فِي غُرْفَةِ النَّوْمِ.","Tidak, saya tiada jam di bilik tidur."]]],
+["Terangkan bilik tidur anda dalam tiga ayat.",[["هٰذِهِ غُرْفَةُ النَّوْمِ.","Ini bilik tidur."],["عِنْدِي سَرِيرٌ فِي غُرْفَةِ النَّوْمِ.","Saya ada katil di bilik tidur."],["الْوِسَادَةُ عَلَى السَّرِيرِ.","Bantal di atas katil."]]],
+["Adakah anda sayang datuk dan nenek anda? Mengapa?",[["","Ya, kerana mereka menyayangi dan menjaga kita."],["","Mereka banyak berjasa kepada keluarga."],["","Kita perlu menghormati dan menggembirakan orang tua, seperti murid yang melawat بَيْتُ الْمُسِنِّينَ."]]]],
+nt:[{h:"Benda di rumah",r:[["حَمَّامٌ","Tandas"],["سُلَّمٌ","Tangga"],["كَنَبَةٌ","Sofa"],["هَاتِفٌ","Telefon"],["تِلِفِزْيُون","Televisyen"],["سَاعَةٌ","Jam"],["سِتَارٌ","Langsir"],["طَاوِلَةٌ","Meja"],["مَخْزَنٌ","Stor"],["سَرِيرٌ","Katil"],["وِسَادَةٌ","Bantal"]],t:"{هٰذَا}: حَمَّامٌ، سُلَّمٌ، هَاتِفٌ، تِلِفِزْيُون، سِتَارٌ، مَخْزَنٌ، سَرِيرٌ.<br>{هٰذِهِ}: كَنَبَةٌ، سَاعَةٌ، طَاوِلَةٌ، وِسَادَةٌ."},
+{h:"Ruang di rumah",r:[["صَالَةُ الضُّيُوفِ","Ruang tamu"],["صَالَةُ الطَّعَامِ","Ruang makan"],["غُرْفَةُ النَّوْمِ","Bilik tidur"],["مَوْقِفُ السَّيَّارَةِ","Garaj kereta"]]},
+{h:"Di mana?",r:[["أَيْنَ الْوِسَادَةُ؟ — الْوِسَادَةُ عَلَى السَّرِيرِ.","Di mana bantal? — Bantal di atas katil."],["أَيْنَ الْمَخْزَنُ؟ — الْمَخْزَنُ تَحْتَ السُّلَّمِ.","Di mana stor? — Stor di bawah tangga."],["أَيْنَ السَّاعَةُ؟ — السَّاعَةُ فَوْقَ الطَّاوِلَةِ.","Di mana jam? — Jam di atas meja."]]},
+{h:"Saya ada / tiada",r:[["هَلْ عِنْدَكَ تِلِفِزْيُون فِي الْبَيْتِ؟","Adakah awak ada televisyen di rumah?"],["نَعَمْ، عِنْدِي تِلِفِزْيُون فِي الْبَيْتِ.","Ya, saya ada televisyen di rumah."],["وَهَلْ عِنْدَكِ سَاعَةٌ فِي صَالَةِ الطَّعَامِ؟","Dan adakah awak ada jam di ruang makan?"],["لَا، مَا عِنْدِي سَاعَةٌ فِي صَالَةِ الطَّعَامِ.","Tidak, saya tiada jam di ruang makan."],["عِنْدِي سُلَّمٌ فِي الْمَخْزَنِ.","Saya ada tangga di dalam stor."],["عِنْدِي كَنَبَةٌ فِي صَالَةِ الضُّيُوفِ.","Saya ada sofa di ruang tamu."]]},
+{h:"Sifat ikut jantina",r:[["السِّتَارُ جَمِيلٌ.","Langsir itu cantik."],["الْحَمَّامُ نَظِيفٌ.","Tandas itu bersih."],["الْهَاتِفُ جَدِيدٌ.","Telefon itu baharu."],["فِي غُرْفَةِ النَّوْمِ وِسَادَةٌ جَمِيلَةٌ.","Di bilik tidur ada bantal yang cantik."],["فِي صَالَةِ الضُّيُوفِ كَنَبَةٌ نَظِيفَةٌ.","Di ruang tamu ada sofa yang bersih."],["فِي بَيْتِي طَاوِلَةٌ جَدِيدَةٌ.","Di rumah saya ada meja baharu."]],t:"Benda muannas (berakhir {ة}) mesti diikuti sifat yang juga berakhir {ة}: {كَنَبَةٌ نَظِيفَةٌ}، bukan {كَنَبَةٌ نَظِيفٌ}."},
+{h:"Dialog: melawat rumah kawan",r:[["أَهْلًا وَسَهْلًا إِلَى بَيْتِي. تَفَضَّلِي بِالدُّخُولِ.","Selamat datang ke rumah saya. Silakan masuk."],["مَا أَجْمَلَ بَيْتَكِ! بَيْتُكِ وَاسِعٌ.","Alangkah cantiknya rumah awak! Rumah awak luas."],["هٰذَا مِنْ فَضْلِ رَبِّي. تَفَضَّلِي إِلَى صَالَةِ الضُّيُوفِ.","Inilah kurniaan Tuhanku. Silakan ke ruang tamu."],["وَاه… صَالَةُ الضُّيُوفِ نَظِيفَةٌ!","Wah… ruang tamu bersih!"],["شُكْرًا، \"النَّظَافَةُ مِنَ الْإِيمَانِ\".","Terima kasih, \"Kebersihan sebahagian daripada iman\"."],["الْحَمَّامُ فِي بَيْتِي نَظِيفٌ. أُنَظِّفُ الْحَمَّامَ كُلَّ يَوْمٍ.","Tandas di rumah saya bersih. Saya membersihkannya setiap hari."]]},
+{h:"Bacaan: زِيَارَةُ بَيْتِ الْمُسِنِّينَ",r:[["يَزُورُ التَّلَامِيذُ بَيْتَ الْمُسِنِّينَ.","Murid-murid melawat rumah orang tua."],["يَتَعَامَلُ التَّلَامِيذُ مَعَ الْمُسِنِّينَ.","Murid-murid bergaul dengan warga emas."],["يَكْنُسُ التَّلَامِيذُ الْقُمَامَاتِ خَارِجَ الْبَيْتِ.","Murid-murid menyapu sampah di luar rumah."],["يَفْرَحُ الْمُسِنُّونَ بِزِيَارَةِ التَّلَامِيذِ.","Warga emas gembira dengan lawatan murid-murid."]]},
+{h:"Huruf 'ال' dalam unit ini",t:"Qamariyyah: {الْجَمِيلُ} (ج)، {الْبَابُ} (ب)، {الْهَاتِفُ} (ه).<br>Syamsiyyah: {الصَّالَةُ} (ص)، {الطَّعَامُ} (ط)، {النَّوْمُ} (ن)، {الضُّيُوفُ} (ض)."}]}
+];
+
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR=/[؀-ۿ]/;
+const RUN=/[؀-ۿ](?:[؀-ۿ\s.!…\-—/·]*[؀-ۿ.!…])?/g;
+// render text: Arabic runs become styled spans; {braces} are just delimiters
+const arx=s=>esc(String(s).replace(/[{}]/g,"")).replace(RUN,m=>`<span class="ar" lang="ar">${m}</span>`);
+const arOnly=s=>`<span class="ar" lang="ar">${esc(s)}</span>`;
+const fmtTip=s=>String(s).split(/(<br>|<\/?b>)/).map(p=>/^<\/?b>$|^<br>$/.test(p)?p:arx(p)).join("");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+// ---------- doodle icon library (48x48, hand-drawn look) ----------
+const PB={m:'<path d="M5 44v-7q0-11 11-11t11 11v7" class="b"/><circle cx="16" cy="15" r="7" class="w"/><path d="M9 13q7-9 14 0"/>',
+ f:'<path d="M5 44v-7q0-11 11-11t11 11v7" class="c"/><path d="M7 24q-2-17 9-17t9 17q-4 3-9 3t-9-3z" class="c"/><circle cx="16" cy="16" r="5.5" class="w"/>'};
+const PROP={gb:'<rect x="29" y="33" width="17" height="9" rx="1" class="a"/><path d="M32 37h11"/><path d="M16 27l-2 3 2 9 2-9z" class="c"/>',
+ pk:'<rect x="31" y="20" width="14" height="20" rx="2" class="a"/><path d="M35 20v-2h6v2M34 26h8M34 30h8M34 34h5"/>',
+ pg:'<path d="M38 20l2.4 5 5.4.6-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.6z" class="a"/>',
+ lib:'<rect x="30" y="35" width="15" height="6" class="a"/><rect x="31" y="29" width="13" height="6" class="w"/><rect x="30" y="23" width="15" height="6" class="c"/>',
+ kk:'<path d="M33 44V18"/><path d="M33 19h11l-3 4 3 4H33" class="a"/>',
+ kr:'<rect x="29" y="22" width="17" height="12" rx="1" class="w"/><path d="M37 34v4M33 40h9M32 27h8"/>',
+ gr:'<rect x="29" y="14" width="17" height="14" class="w"/><path d="M32 19h10M32 23h6M28 36l8-10"/>',
+ st:'<rect x="31" y="24" width="13" height="17" rx="4" class="a"/><path d="M34 24v-3q3.5-4 7 0v3M34 32h7"/>',
+ sec:'<path d="M38 18l8 3v7q0 9-8 13-8-4-8-13v-7z" class="a"/><path d="M34 29l3 3 5-6"/>'};
+const IC={
+sun:'<circle cx="24" cy="24" r="9" class="a"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/>',
+moon:'<path d="M30 6a18 18 0 1 0 12 26A15 15 0 0 1 30 6z" class="a"/><circle cx="20" cy="22" r="2"/><circle cx="26" cy="32" r="1.5"/>',
+morning:'<path d="M4 36h40"/><path d="M12 36a12 12 0 0 1 24 0z" class="a"/><path d="M24 16v-7M11 22l-5-4M37 22l5-4"/>',
+evening:'<path d="M4 36h40"/><path d="M12 36a12 12 0 0 1 24 0z" class="c"/><path d="M33 6a7 7 0 1 0 8 9 6 6 0 0 1-8-9z" class="a"/>',
+door:'<path d="M8 42V6h22v36"/><path d="M30 6l10 5v35l-10-4z" class="a"/><path d="M4 42h40"/><path d="M33 26v3"/>',
+smile:'<circle cx="24" cy="24" r="17" class="a"/><circle cx="18" cy="20" r="1.6"/><circle cx="30" cy="20" r="1.6"/><path d="M16 28q8 8 16 0"/>',
+sad:'<circle cx="24" cy="24" r="17" class="b"/><circle cx="18" cy="20" r="1.6"/><circle cx="30" cy="20" r="1.6"/><path d="M17 33q7-7 14 0"/>',
+blush:'<circle cx="24" cy="24" r="16" class="a"/><circle cx="16" cy="27" r="3.5" class="c"/><circle cx="32" cy="27" r="3.5" class="c"/><path d="M17 20h3M28 20h3M21 31q3 2 6 0"/>',
+ticket:'<path d="M5 14h38v6a4 4 0 0 0 0 8v6H5v-6a4 4 0 0 0 0-8z" class="a"/><path d="M31 14v20" stroke-dasharray="2 3"/><path d="M11 21h14M11 27h10"/>',
+heart:'<path d="M24 41Q5 29 5 17a9.5 9.5 0 0 1 19-3 9.5 9.5 0 0 1 19 3q0 12-19 24z" class="c"/>',
+sparkle:'<path d="M24 4l4 14 14 6-14 6-4 14-4-14-14-6 14-6z" class="a"/><path d="M40 4v8M36 8h8"/>',
+nametag:'<rect x="5" y="12" width="38" height="25" rx="3" class="w"/><path d="M5 15q0-3 3-3h32q3 0 3 3v5H5z" class="c"/><path d="M11 29h26"/>',
+cake:'<rect x="9" y="26" width="30" height="15" rx="2" class="c"/><path d="M9 32q5 3 10 0 5 3 10 0 5 3 10 0M24 26v-8"/><path d="M24 11q3.5 3.5 0 7-3.5-3.5 0-7z" class="a"/>',
+house:'<path d="M9 22L24 9l15 13v20H9z" class="a"/><path d="M5 24L24 7l19 17M20 42V31h8v11"/>',
+who:'<path d="M5 44v-7q0-11 11-11t11 11v7" class="b"/><circle cx="16" cy="15" r="7" class="w"/><path d="M32 12q0-6 6-6t6 5q0 4-6 6v4M38 27v.5"/>',
+star:'<path d="M24 5l5.6 12 13 1.4-9.7 8.8 2.7 12.8L24 33.5 12.4 40l2.7-12.8-9.7-8.8 13-1.4z" class="a"/>',
+thumb:'<path d="M6 22h8v20H6z" class="w"/><path d="M14 24l6-12q2-6 5.5-4t0 10H37q4.5 0 3.5 4.5l-3 13q-1 4.5-5.5 4.5H14z" class="a"/>',
+tick:'<circle cx="24" cy="24" r="17" class="b"/><path d="M15 24l6 6 12-13"/>',
+cross:'<circle cx="24" cy="24" r="17" class="c"/><path d="M17 17l14 14M31 17L17 31"/>',
+tf:'<rect x="4" y="12" width="18" height="18" rx="4" class="b"/><path d="M8 21l4 4 6-7"/><rect x="26" y="18" width="18" height="18" rx="4" class="c"/><path d="M31 23l8 8M39 23l-8 8"/>',
+choice:'<rect x="4" y="16" width="16" height="16" rx="3" class="b"/><rect x="28" y="16" width="16" height="16" rx="3" class="a"/><path d="M21 10q0-5 3-5t3 4q0 2-3 3v2M24 19v.5"/>',
+stand:'<circle cx="18" cy="9" r="5" class="w"/><path d="M18 14v15M18 29l-5 13M18 29l5 13M10 20h16"/><path d="M36 40V10M30 16l6-6 6 6"/>',
+sit:'<circle cx="18" cy="9" r="5" class="w"/><path d="M18 14v13h11v15M18 19l-6 7"/><path d="M8 26v16M8 33h18v9" class="n"/><rect x="6" y="31" width="20" height="4" class="a"/>',
+forward:'<circle cx="12" cy="10" r="5" class="w"/><path d="M12 15v14M12 29l-4 13M12 29l4 13M6 21h12"/><path d="M24 28h18M36 22l6 6-6 6"/>',
+snail:'<circle cx="22" cy="26" r="11" class="a"/><path d="M22 26a5 5 0 1 0 5-5"/><path d="M5 37h34q5 0 5-7M38 24l1-9M43 25l4-7"/>',
+bulb:'<path d="M24 5a12 12 0 0 0-7 22v6h14v-6A12 12 0 0 0 24 5z" class="a"/><path d="M18 38h12M20 42h8M24 33V22"/>',
+question:'<circle cx="24" cy="24" r="17" class="a"/><path d="M19 19q0-6 5-6t5 5q0 4-5 5v4M24 33v.5"/>',
+flag:'<path d="M12 44V5"/><path d="M12 7h25l-5 7 5 7H12" class="a"/>',
+hand:'<path d="M17 43q-9-6-9-16v-8q0-3 3-3t3 3v6V10q0-3 3-3t3 3v12V8q0-3 3-3t3 3v14V12q0-3 3-3t3 3v17q0 10-8 14z" class="a"/>',
+clap:'<path d="M14 42q-8-5-8-14v-7q0-3 3-3t3 3v4V12q0-3 3-3t3 3v10V10q0-3 3-3t3 3v13q0 13-10 19z" class="a"/><path d="M30 8l3-4M36 12l5-2M38 19h5"/>',
+medal:'<path d="M15 4l7 14M33 4l-7 14"/><circle cx="24" cy="30" r="11" class="a"/><path d="M24 24l2 4 4.5.5-3.3 3 1 4.5-4.2-2.3-4.2 2.3 1-4.5-3.3-3 4.5-.5z"/>',
+ball:'<circle cx="24" cy="24" r="12" class="a"/><path d="M12 24h24M24 12q-7 12 0 24M24 12q7 12 0 24"/>',
+run:'<circle cx="29" cy="8" r="4.5" class="w"/><path d="M28 13l-6 12 7 6-2 11M22 25l-9 4M27 17l8 5M25 17h-8"/><path d="M4 44h40"/>',
+zzz:'<path d="M8 16h11L8 28h11M24 24h8l-8 10h8M34 8h7l-7 9h7"/>',
+clock:'<circle cx="24" cy="24" r="17" class="b"/><path d="M24 13v11l7 5"/><path d="M24 9v2M24 37v2M9 24h2M37 24h2"/>',
+retry:'<path d="M38 24a14 14 0 1 1-4-10" stroke-width="3"/><path d="M36 5v9h-9"/>',
+robot:'<rect x="11" y="14" width="26" height="19" rx="5" class="b"/><circle cx="19" cy="23" r="3" class="w"/><circle cx="29" cy="23" r="3" class="w"/><path d="M24 14V8M21 6h6M16 33v8M32 33v8M7 21h4M37 21h4M20 29h8"/>',
+cal:'<rect x="6" y="10" width="36" height="32" rx="3" class="w"/><path d="M6 13q0-3 3-3h30q3 0 3 3v6H6z" class="c"/><path d="M15 6v8M33 6v8"/>',
+gift:'<rect x="8" y="21" width="32" height="21" class="c"/><rect x="6" y="15" width="36" height="7" class="a"/><path d="M24 15v27M24 15q-8-10-11-4t11 4q8-10 11-4t-11 4"/>',
+trophy:'<path d="M14 7h20v9q0 12-10 12T14 16z" class="a"/><path d="M14 10H8q0 9 7 9M34 10h6q0 9-7 9M24 28v6M16 42h16v-8H16z"/>',
+apple:'<path d="M24 15q-12-5-15 7t8 19q4 2 7 0 3 2 7 0 11-7 8-19t-15-7z" class="c"/><path d="M24 15q0-6 4-9M24 13q6-7 11-2-6 5-11 2z"/>',
+dhad:'<path d="M5 9h38v24H20l-8 8v-8H5z" class="b"/>',
+book:'<path d="M24 12q-8-5-19-2v29q11-2 19 2 8-4 19-2V10q-11-3-19 2z" class="a"/><path d="M24 12v29M9 16q6-1 11 1M9 22q6-1 11 1M28 17q5-2 11-1M28 23q5-2 11-1"/>',
+balloon:'<ellipse cx="17" cy="15" rx="8" ry="10" class="c"/><ellipse cx="31" cy="19" rx="7" ry="9" class="a"/><path d="M17 25q-3 8 2 18M31 28q3 6-1 15"/>',
+bolt:'<path d="M27 4L10 28h12l-4 16 19-26H25z" class="a"/>',
+hourglass:'<path d="M13 5h22M13 43h22M16 5q0 12 8 19-8 7-8 19h16q0-12-8-19 8-7 8-19" class="b"/><path d="M19 38q5-5 10 0z" class="a"/>',
+meet:'<circle cx="12" cy="10" r="5" class="w"/><circle cx="36" cy="10" r="5" class="w"/><path d="M4 44v-12q0-12 8-12t8 9l4 5 4-5q0-9 8-9t8 12v12"/><path d="M20 29l4 5 4-5" class="n"/>',
+school:'<path d="M5 42V22l19-12 19 12v20z" class="a"/><path d="M3 42h42M20 42V32h8v10M24 10V3l8 2.5-8 2.5"/><rect x="10" y="25" width="6" height="5" class="w"/><rect x="32" y="25" width="6" height="5" class="w"/>',
+office:'<rect x="8" y="18" width="32" height="24" class="b"/><path d="M4 42h40M6 19L24 9l18 10"/><rect x="13" y="23" width="7" height="6" class="w"/><rect x="28" y="23" width="7" height="6" class="w"/><path d="M21 42v-8h6v8"/>',
+square:'<path d="M3 40l8-12h34l-8 12z" class="b"/><path d="M22 34V5"/><path d="M22 6h14l-3 4 3 4H22" class="c"/>',
+library:'<rect x="7" y="5" width="34" height="38" rx="2"/><path d="M7 18h34M7 30h34"/><rect x="10" y="8" width="5" height="10" class="a"/><rect x="16" y="10" width="4" height="8" class="c"/><rect x="21" y="8" width="4" height="10" class="b"/><rect x="10" y="21" width="5" height="9" class="c"/><rect x="17" y="22" width="4" height="8" class="a"/><rect x="27" y="33" width="5" height="10" class="a"/><rect x="33" y="34" width="4" height="9" class="b"/>',
+toilet:'<rect x="11" y="5" width="15" height="15" rx="2" class="b"/><path d="M6 21h30q0 10-10 12l2 10H14l2-10Q6 31 6 21z" class="b"/><path d="M6 21h30"/>',
+canteen:'<circle cx="24" cy="26" r="12" class="a"/><circle cx="24" cy="26" r="6.5" class="w"/><path d="M7 9v9q0 3 2 3v21M5 9v6M9 9v6M42 9q-5 0-5 9 0 3 5 3v21"/>',
+field:'<path d="M3 41h42"/><path d="M8 41V15h23v26"/><path d="M8 21h23M8 27h23M8 33h23M14 15v26M20 15v26M26 15v26" stroke-width="1"/><circle cx="38" cy="36" r="5" class="a"/>',
+hall:'<rect x="4" y="7" width="40" height="31" class="b"/><path d="M4 7q9 15 2 31M44 7q-9 15-2 31" class="c"/><path d="M2 38h44v5H2z" class="a"/><path d="M22 31v-6M20 25h4"/>',
+class:'<rect x="7" y="5" width="34" height="19" class="b"/><path d="M12 11h15M12 17h9"/><rect x="10" y="30" width="28" height="4" class="a"/><path d="M14 34v9M34 34v9"/>',
+garden:'<path d="M24 43V25"/><circle cx="24" cy="15" r="4.5" class="a"/><circle cx="17" cy="13" r="4" class="c"/><circle cx="31" cy="13" r="4" class="c"/><circle cx="24" cy="7.5" r="4" class="c"/><circle cx="24" cy="21" r="3.5" class="c"/><path d="M24 36q-9-7-14-3 5 7 14 3zM24 33q9-7 14-3-5 7-14 3z" class="b"/>',
+surau:'<path d="M9 43V26h30v17z" class="b"/><path d="M11 26q0-14 13-14t13 14z" class="a"/><path d="M24 12V5"/><path d="M22 5a3 3 0 1 0 4 0"/><path d="M20 43v-8a4 4 0 0 1 8 0v8"/>',
+tdoor:'<rect x="12" y="5" width="24" height="37" class="b"/><path d="M7 42h34"/><circle cx="31" cy="26" r="1.6"/><rect x="15" y="9" width="18" height="7" class="a"/>',
+gbdoor:'<rect x="12" y="5" width="24" height="37" class="w"/><path d="M7 42h34"/><circle cx="31" cy="26" r="1.6"/><rect x="15" y="9" width="18" height="7" class="c"/><path d="M24 20l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.4z" class="a"/>',
+flask:'<path d="M19 5h10M21 5v12L10 37q-2 5 3 5h22q5 0 3-5L27 17V5"/><path d="M14 29h20l4 8q1 5-3 5H13q-4 0-3-5z" class="b"/><circle cx="22" cy="35" r="1.5"/><circle cx="27" cy="32" r="1"/>',
+monitor:'<rect x="5" y="7" width="38" height="26" rx="2" class="b"/><path d="M24 33v6M15 41h18M11 14h15M11 20h21M11 26h10"/>',
+shop:'<path d="M5 18l4-11h30l4 11z" class="c"/><path d="M5 18q4.5 5 9.5 0 4.5 5 9.5 0 4.5 5 9.5 0 4.5 5 9.5 0"/><rect x="8" y="21" width="32" height="21"/><rect x="12" y="27" width="10" height="15" class="a"/><rect x="26" y="27" width="10" height="8" class="b"/>',
+here:'<circle cx="24" cy="38" r="5" class="a"/><path d="M24 29V6M17 22l7 7 7-7"/>',
+there:'<circle cx="9" cy="35" r="4" class="a"/><path d="M13 32L36 13" stroke-dasharray="3 4"/><path d="M40 4q-6 0-6 6 0 4 6 10 6-6 6-10 0-6-6-6z" class="c"/>',
+pin:'<path d="M24 44Q10 28 10 20a14 14 0 0 1 28 0q0 8-14 24z" class="c"/><path d="M20 16q0-5 4-5t4 4q0 3-4 4v3M24 26v.5"/>',
+right:'<rect x="5" y="15" width="14" height="18" class="b"/><path d="M23 24h19M36 18l6 6-6 6"/>',
+left:'<rect x="29" y="15" width="14" height="18" class="b"/><path d="M25 24H6M12 18l-6 6 6 6"/>',
+front:'<rect x="12" y="5" width="24" height="16" class="b"/><rect x="15" y="28" width="18" height="15" class="a"/><path d="M24 22v4"/>',
+back:'<rect x="17" y="4" width="14" height="12" class="a"/><rect x="8" y="14" width="32" height="26" class="b"/>',
+beside:'<rect x="4" y="16" width="18" height="22" class="b"/><rect x="26" y="20" width="18" height="18" class="a"/>',
+exit:'<path d="M6 44V6h20v38"/><path d="M26 6l-8 4v37l8-3" class="b"/><path d="M28 25h16M38 19l6 6-6 6"/>',
+fire:'<path d="M24 44q-13 0-13-12 0-9 8-15 0 6 4 8 0-10 6-19 0 11 7 17 2 3 2 9 0 12-14 12z" class="c"/><path d="M24 44q-5 0-5-6 0-4 5-9 5 5 5 9 0 6-5 6z" class="a"/>',
+helmet:'<path d="M8 33q0-20 16-20t16 20z" class="c"/><path d="M4 33h40M24 13v20"/><rect x="20" y="19" width="8" height="7" class="a"/>',
+clean:'<circle cx="16" cy="28" r="9" class="b"/><circle cx="32" cy="35" r="5.5" class="b"/><circle cx="29" cy="17" r="3.5"/><path d="M39 4v11M33.5 9.5h11"/>',
+from:'<rect x="3" y="16" width="17" height="22" class="b"/><path d="M3 18L11.5 10 20 18"/><path d="M24 28h19M37 22l6 6-6 6"/>',
+nearm:'<circle cx="11" cy="15" r="5" class="w"/><path d="M11 20v13M11 33l-4 10M11 33l4 10M11 25l11-4"/><rect x="25" y="22" width="16" height="16" rx="2" class="b"/>',
+nearf:'<circle cx="11" cy="15" r="5" class="w"/><path d="M11 20v13M11 33l-4 10M11 33l4 10M11 25l11-4"/><rect x="25" y="22" width="16" height="16" rx="2" class="c"/>',
+farm:'<circle cx="9" cy="17" r="5" class="w"/><path d="M9 22v12M9 34l-4 9M9 34l4 9M9 27l9-4"/><path d="M20 21l15-9" stroke-dasharray="2 3"/><rect x="37" y="5" width="8" height="8" class="b"/>',
+farf:'<circle cx="9" cy="17" r="5" class="w"/><path d="M9 22v12M9 34l-4 9M9 34l4 9M9 27l9-4"/><path d="M20 21l15-9" stroke-dasharray="2 3"/><rect x="37" y="5" width="8" height="8" class="c"/>',
+stairs:'<path d="M5 43V35h8v-8h8v-8h8v-8h8V5h6v38z" class="b"/>',
+sofa:'<path d="M10 22v-6q0-4 4-4h20q4 0 4 4v6" class="c"/><path d="M5 25q0-4 4-4t4 4v4h22v-4q0-4 4-4t4 4v12H5z" class="c"/><path d="M13 29h22M9 37v5M39 37v5"/>',
+phone:'<path d="M9 20q0-9 15-9t15 9v3h-7v-3H16v3H9z" class="a"/><rect x="11" y="24" width="26" height="17" rx="3" class="b"/><circle cx="24" cy="32.5" r="4" class="w"/>',
+tv:'<rect x="4" y="10" width="40" height="25" rx="2" class="b"/><path d="M17 41h14M24 35v6M17 3l7 7 7-7"/>',
+curtain:'<rect x="14" y="11" width="20" height="24" class="w"/><path d="M4 7h40"/><path d="M7 7v35q7-2 7-12t4-23z" class="c"/><path d="M41 7v35q-7-2-7-12t-4-23z" class="c"/>',
+table:'<rect x="5" y="18" width="38" height="5" class="a"/><path d="M9 23v18M39 23v18"/>',
+store:'<rect x="9" y="5" width="30" height="38" class="w"/><rect x="13" y="31" width="10" height="10" class="a"/><rect x="25" y="31" width="10" height="10" class="a"/><rect x="18" y="21" width="10" height="10" class="b"/>',
+bed:'<path d="M5 41V13M43 41V25M5 31h38"/><rect x="5" y="25" width="38" height="6" class="c"/><rect x="8" y="19" width="12" height="6" rx="2.5" class="b"/>',
+pillow:'<path d="M7 17q17-7 34 0 3 7 0 14-17 7-34 0-3-7 0-14z" class="b"/><path d="M15 24h18" stroke-dasharray="2 3"/>',
+dining:'<rect x="10" y="20" width="28" height="4" class="a"/><path d="M14 24v15M34 24v15M5 13v26M5 30h6v9M43 13v26M43 30h-6v9"/><circle cx="24" cy="16" r="3.5" class="c"/>',
+car:'<path d="M4 33v-7l6-9h22l8 9h4v7z" class="c"/><path d="M13 19l-3 7h26l-6-7z" class="w"/><circle cx="14" cy="34" r="4.5" class="a"/><circle cx="35" cy="34" r="4.5" class="a"/>',
+have:'<rect x="14" y="10" width="20" height="17" class="a"/><path d="M14 18h20M24 10v17M4 34q9-6 20 0 11-6 20 0"/>',
+havenot:'<path d="M10 22h28v19H10z" class="w"/><path d="M10 22l-5-7M38 22l5-7M19 27l10 9M29 27l-10 9"/>',
+on:'<rect x="9" y="28" width="30" height="14" class="b"/><circle cx="24" cy="21" r="7" class="a"/>',
+above:'<rect x="9" y="30" width="30" height="12" class="b"/><circle cx="24" cy="12" r="7" class="a"/><path d="M24 21v6" stroke-dasharray="2 2"/>',
+under:'<rect x="6" y="11" width="36" height="5" class="b"/><path d="M10 16v26M38 16v26"/><circle cx="24" cy="35" r="7" class="a"/>',
+broom:'<path d="M37 4L21 27"/><path d="M21 27l-10 3-5 13 14-4 5-10z" class="a"/><path d="M12 37l5-5M16 40l5-5"/>',
+elder:'<path d="M7 44v-9q0-11 10-11t10 11v9" class="b"/><circle cx="17" cy="13" r="6.5" class="w"/><path d="M11 12q6-3 12 0"/><path d="M29 29q5-1 5 3v12"/>',
+family:'<circle cx="11" cy="14" r="5" class="w"/><circle cx="37" cy="14" r="5" class="w"/><circle cx="24" cy="23" r="4" class="w"/><path d="M3 44v-9q0-12 8-12t8 9M45 44v-9q0-12-8-12t-8 9M17 44v-5q0-8 7-8t7 8v5"/>',
+flower:'<path d="M24 44V26"/><circle cx="24" cy="17" r="4.5" class="a"/><circle cx="16" cy="15" r="5" class="c"/><circle cx="32" cy="15" r="5" class="c"/><circle cx="24" cy="8" r="5" class="c"/><circle cx="24" cy="24" r="4" class="c"/><path d="M24 37q-8-6-12-2 4 6 12 2z" class="b"/>',
+wide:'<rect x="16" y="16" width="16" height="16" class="b"/><path d="M13 13L5 5M5 11V5h6M35 13l8-8M37 5h6v6M13 35l-8 8M5 37v6h6M35 35l8 8M43 37v6h-6"/>',
+bubble:'<path d="M5 9h38v23H22l-9 8v-8H5z" class="b"/><path d="M12 18h24M12 24h16"/>'
+};
+for(const k in PB)for(const p in PROP)IC["p"+k+"-"+p]=PB[k]+PROP[p];
+IC.pm=PB.m;IC.pf=PB.f;
+const NO=["ball","run","zzz","blush","clock"];
+NO.forEach(k=>IC["no-"+k]=IC[k]+'<circle cx="24" cy="24" r="21" class="n" style="stroke:var(--red)" stroke-width="3.5"/><path d="M9 9l30 30" style="stroke:var(--red)" stroke-width="3.5"/>');
+const SPRITE='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>'+
+ Object.keys(IC).map(k=>`<symbol id="i-${k}" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob)">${IC[k].replace(/class="([abcwn])"/g,(m,c)=>c==="n"?'fill="none"':`style="fill:var(--f${c})"`)}</g></symbol>`).join("")+'</defs></svg>';
+
+// ---------- which doodle goes with which word ----------
+const MAP={
+"صَبَاحَ الْخَيْرِ":"morning","صَبَاحَ النُّورِ":"morning","أَهْلًا وَسَهْلًا":"door","أَهْلًا بِكَ":"door","كَيْفَ حَالُكَ؟":"smile","أَنَا بِخَيْرٍ":"smile","مِنْ فَضْلِكِ، أَعْطِنِي التَّذْكِرَةَ":"ticket","تَفَضَّلِي بِالدُّخُولِ":"door","حَسَنًا":"thumb","شُكْرًا":"heart","جَمِيلٌ":"flower","مَا اسْمُكِ؟":"nametag","اِسْمِي سَارَا":"nametag","كَمْ عُمْرُكِ؟":"cake","عُمْرِي عَشْرُ سَنَوَاتٍ":"cake","أَيْنَ تَسْكُنِينَ؟":"house","مَنْ أَنْتَ؟":"who","أَنَا تِلْمِيذٌ":"pm-st","رَائِعٌ":"star","مُمْتَازٌ":"star",
+"سَبْعَةٌ":"#7","تِسْعَةٌ":"#9","اِثْنَا عَشَرَ":"#12","ثَمَانِيَةَ عَشَرَ":"#18","عِشْرُونَ":"#20","سِتَّةٌ وَعِشْرُونَ":"#26","وَاحِدٌ وَثَلَاثُونَ":"#31",
+"قِيَامًا":"stand","جُلُوسًا":"sit","تَعَالَ إِلَى الْأَمَامِ":"forward","تَمَهَّلْ":"snail","هَلْ فَهِمْتُمْ؟":"bulb","هَلْ عِنْدَكُمُ السُّؤَالُ؟":"question","هَلْ أَنْتُمْ مُسْتَعِدُّونَ؟":"flag","مَنْ يُرِيدُ أَنْ يُجِيبَ؟":"hand","صَحِيحٌ":"tick","مُبَارَكٌ عَلَيْكَ":"medal","صَفِّقُوا الْيَدَ":"clap","أَحْسَنْتَ":"thumb","لَا تَلْعَبْ":"no-ball","لَا تَجْرِ":"no-run","لَا تَنَمْ":"no-zzz","لَا تَخْجَلْ":"no-blush","لَا تَتَأَخَّرْ":"no-clock","حَاوِلْ مَرَّةً أُخْرَى":"retry","صَحِيحٌ أَمْ خَطَأٌ؟":"tf","أَيُّهُمَا صَحِيحٌ؟":"choice","إِجَابَتُكَ صَحِيحَةٌ / غَيْرُ صَحِيحَةٍ":"tf","هُنَاكَ مَعْرِضُ الرُّبُوتَاتِ":"robot","أُحِبُّ هٰذَا الْمَعْرِضَ":"heart",
+"يَنَايِر":"@1","فَبْرَايِر":"@2","مَارِس":"@3","إِبْرِيل":"@4","مَايُو":"@5","يُونْيُو":"@6","يُولْيُو":"@7","أُغُسْطُس":"@8","سِبْتَمْبَر":"@9","أُكْتُوبَر":"@10","نُوفَمْبَر":"@11","دِيسَمْبَر":"@12","شَهْرٌ":"cal","يَوْمُ الْمُعَلِّمِينَ":"apple","يَوْمُ الْمِيلَادِ":"cake","اَلْيَوْمُ الرِّيَاضِيُّ":"run","يَوْمُ اللُّغَةِ الْعَرَبِيَّةِ":"@ض","حَفْلُ التَّكْرِيمِ":"trophy","مَا هٰذَا الشَّهْرُ؟":"@?","هٰذَا الشَّهْرُ شَهْرُ …":"cal","أَحْسَنْتَ / أَحْسَنْتِ":"thumb","مَتَى…؟":"clock","… فِي شَهْرِ …":"cal","يَوْمُ مِيلَادِي فِي …":"cake","مُبَارَكٌ":"medal","كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ":"balloon","الِاحْتِفَالُ":"balloon","أُشَارِكُ فِي سَرْدِ الْقِصَّةِ":"book","الْهَدَايَا":"gift","الْكَعْكَةُ":"cake",
+"مُدِيرٌ":"pm-gb","مُدِيرَةٌ":"pf-gb","مُسَاعِدُ الْمُدِيرِ":"pm-pk","مُسَاعِدَةُ الْمُدِيرِ":"pf-pk","عَرِيفٌ":"pm-pg","عَرِيفَةٌ":"pf-pg","أَمِينُ الْمَكْتَبَةِ":"pm-lib","أَمِينَةُ الْمَكْتَبَةِ":"pf-lib","رَئِيسُ الْفَصْلِ":"pm-kk","رَئِيسَةُ الْفَصْلِ":"pf-kk","كَاتِبٌ":"pm-kr","كَاتِبَةٌ":"pf-kr","مُعَلِّمٌ":"pm-gr","مُعَلِّمَةٌ":"pf-gr","تِلْمِيذٌ":"pm-st","تِلْمِيذَةٌ":"pf-st","حَارِسٌ":"pm-sec","حَارِسَةٌ":"pf-sec","نَشِيطٌ / نَشِيطَةٌ":"bolt","مُجْتَهِدٌ / مُجْتَهِدَةٌ":"book","نَشِيطٌ":"bolt","نَشِيطَةٌ":"bolt","مُجْتَهِدٌ":"book","مُجْتَهِدَةٌ":"book","جَدِيدٌ":"sparkle","مَنْ…؟":"who","هَلْ…؟":"question","مِنْ فَضْلِكَ يَا …":"hand","أُرِيدُ أَنْ أُقَابِلَ …":"meet","لَحْظَةً":"hourglass","طَبْعًا":"tick","آسِفٌ / آسِفَةٌ":"sad","عَظِيمٌ":"star","إِلَى اللِّقَاءِ":"hand","مَعَ السَّلَامَةِ":"hand","عَفْوًا":"smile","مَسَاءَ الْخَيْرِ":"evening","مَسَاءَ النُّورِ":"evening","أَنَا":"pm","أَنْتَ":"pm","أَنْتِ":"pf","هُوَ":"pm","هِيَ":"pf","نَعَمْ":"tick","لَا":"cross",
+"إِدَارَةٌ":"office","فِنَاءٌ":"square","مَكْتَبَةٌ":"library","حَمَّامٌ":"toilet","مَطْعَمٌ":"canteen","مَلْعَبٌ":"field","قَاعَةٌ":"hall","فَصْلٌ":"class","حَدِيقَةٌ":"garden","مُصَلًّى":"surau","غُرْفَةُ الْمُعَلِّمِينَ":"tdoor","غُرْفَةُ الْمُدِيرِ":"gbdoor","مَعْمَلُ الْعُلُومِ":"flask","مَعْمَلُ الْكُمْبِيُوتَرِ":"monitor","دُكَّانُ الْمَدْرَسَةِ":"shop","هُنَا":"here","هُنَاكَ":"there","أَيْنَ…؟":"pin","يَمِينَ":"right","يَسَارَ":"left","أَمَامَ":"front","وَرَاءَ":"back","بِجَانِبِ":"beside","تَفَضَّلْ / تَفَضَّلِي":"door","اِسْمَحْ لِي بِالْخُرُوجِ إِلَى …":"exit","التَّدْرِيبُ عَلَى إِطْفَاءِ الْحَرِيقِ":"fire","مَا أَجْمَلَ …!":"sparkle","هٰذَا":"nearm","هٰذِهِ":"nearf","ذٰلِكَ":"farm","تِلْكَ":"farf","مِنْ أَيْنَ جِئْتَ؟":"from","جِئْتُ مِنْ …":"from","نَظِيفٌ":"clean","مَدْرَسَةٌ":"school","مَرْحَبًا":"hand","إِلَى أَيْنَ تَذْهَبُ؟":"pin","الْإِطْفَائِيُّ":"helmet",
+"سُلَّمٌ":"stairs","كَنَبَةٌ":"sofa","هَاتِفٌ":"phone","تِلِفِزْيُون":"tv","سَاعَةٌ":"clock","سِتَارٌ":"curtain","طَاوِلَةٌ":"table","مَخْزَنٌ":"store","سَرِيرٌ":"bed","وِسَادَةٌ":"pillow","صَالَةُ الضُّيُوفِ":"sofa","صَالَةُ الطَّعَامِ":"dining","غُرْفَةُ النَّوْمِ":"bed","مَوْقِفُ السَّيَّارَةِ":"car","هَلْ عِنْدَكَ … فِي …؟":"question","عِنْدِي":"have","مَا عِنْدِي":"havenot","عَلَى / فَوْقَ":"on","تَحْتَ":"under","فِي بَيْتِي …":"house","هٰذَا مِنْ فَضْلِ رَبِّي":"heart","النَّظَافَةُ مِنَ الْإِيمَانِ":"broom","بَيْتُ الْمُسِنِّينَ":"elder","بَيْتٌ":"house","جَمِيلٌ / جَمِيلَةٌ":"flower","نَظِيفٌ / نَظِيفَةٌ":"clean","جَدِيدٌ / جَدِيدَةٌ":"sparkle","وَاسِعٌ":"wide","مَا أَجْمَلَ بَيْتَكِ!":"house","أُسْرَتِي":"family"};
+// fallback by the Malay meaning (first match wins)
+const KW=[["latihan kebakaran","fire"],["kebakaran","fire"],["bomba","helmet"],["loceng","fire"],["penolong kanan","pm-pk"],["guru besar","pm-gb"],["pengawas perpustakaan","pf-lib"],["pengawas","pm-pg"],["ketua kelas","pf-kk"],["kerani","pm-kr"],["tandas","toilet"],["kantin","canteen"],["perpustakaan","library"],["padang","field"],["dewan","hall"],["pejabat","office"],["surau","surau"],["kedai sekolah","shop"],["makmal komputer","monitor"],["makmal sains","flask"],["bilik guru","tdoor"],["taman","garden"],["bilik tidur","bed"],["ruang tamu","sofa"],["ruang makan","dining"],["garaj","car"],["bantal","pillow"],["katil","bed"],["televisyen","tv"],["telefon","phone"],["tangga","stairs"],["stor","store"],["sofa","sofa"],["jam","clock"],["meja","table"],["langsir","curtain"],["warga emas","elder"],["orang tua","elder"],["rumah","house"],["hari lahir","cake"],["hadiah","gift"],["kek","cake"],["sijil","trophy"],["anugerah","trophy"],["bercerita","book"],["hari bahasa arab","@ض"],["bulan","cal"],["selamat pagi","morning"],["selamat petang","evening"],["selamat datang","door"],["apa khabar","smile"],["terima kasih","heart"],["nama saya","nametag"],["umur","cake"],["tinggal di","house"],["tiket","ticket"],["robot","robot"],["pameran","robot"],["silakan","door"],["murid","pm-st"],["guru","pm-gr"],["sekolah","school"],["jumpa lagi","hand"],["selamat tinggal","hand"],["maaf","sad"],["hebat","star"],["bersih","clean"],["cantik","flower"],["kebaikan","balloon"],["kamu juga","smile"],["ke mana","pin"],["belajar","class"],["membaca","book"],["bermain","ball"],["makan","canteen"]];
+const ALIAS={};
+function iconFor(ar,ms){
+  if(MAP[ar])return MAP[ar];
+  const t=String(ar).replace(/[.!]+$/,"");if(MAP[t])return MAP[t];
+  const parts=String(ar).split(/ — | · /);
+  for(const p of parts)if(MAP[p.trim()])return MAP[p.trim()];
+  const m=String(ms||"").toLowerCase();
+  for(const [k,v] of KW)if(m.includes(k))return v;
+  return null;
+}
+function icon(key,cls="ic"){
+  if(!key)return "";
+  if(key[0]==="#")return `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" style="fill:var(--fa)" stroke="currentColor" stroke-width="2.3" filter="url(#wob)"/><text x="24" y="25" class="ict">${key.slice(1)}</text></svg>`;
+  if(key[0]==="@")return `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cal"/><text x="24" y="${key.length>2&&!/[؀-ۿ?]/.test(key)?34:33}" class="ict${/[؀-ۿ]/.test(key)?" icar":""}">${esc(key.slice(1))}</text></svg>`;
+  if(!IC[key])return "";
+  return `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${key}"/></svg>`;
+}
+// pair rows like "مُدِيرٌ / مُدِيرَةٌ" get both doodles
+function iconsFor(ar,ms){
+  const sp=String(ar).split(" / ");
+  if(sp.length===2&&!MAP[ar]){const a=iconFor(sp[0],""),b=iconFor(sp[1],"");if(a&&b&&a!==b)return `<span class="ics">${icon(a)}${icon(b)}</span>`}
+  return icon(iconFor(ar,ms));
+}
+
+// ---------- big picture diagrams for the notes ----------
+const T=(t,cls="")=>`<span class="ar ${cls}" lang="ar">${esc(t)}</span>`;
+const DIAG={
+greet:()=>`<div class="chat">${[["morning","صَبَاحَ الْخَيْرِ","صَبَاحَ النُّورِ","Selamat pagi"],["door","أَهْلًا وَسَهْلًا","أَهْلًا بِكَ","Selamat datang"],["smile","كَيْفَ حَالُكَ؟","أَنَا بِخَيْرٍ","Apa khabar? — Saya baik"],["nametag","مَا اسْمُكِ؟","اِسْمِي سَارَا","Siapa nama awak?"]].map(r=>`<div class="pair"><div class="bub l">${icon("pm","ic sm")}${T(r[1])}</div>${icon(r[0],"ic mid")}<div class="bub r">${T(r[2])}${icon("pf","ic sm")}</div><small>${esc(r[3])}</small></div>`).join("")}</div>`,
+alsun:()=>`<div class="duo"><div class="half hq">${icon("moon","ic big")}<b>Qamariyyah · bulan</b>${T("الْقَمَرُ","bigw")}<small>Lam <b>dibaca</b> (ada sukun ـْ)</small><div class="lets">${"ا ب ج ح خ ع غ ف ق ك م و ه ي".split(" ").map(x=>T(x,"let")).join("")}</div></div><div class="half hs">${icon("sun","ic big")}<b>Syamsiyyah · matahari</b>${T("الشَّمْسُ","bigw")}<small>Lam <b>tidak dibaca</b>, huruf seterusnya bersabdu ـّ</small><div class="lets">${"ت ث د ذ ر ز س ش ص ض ط ظ ل ن".split(" ").map(x=>T(x,"let")).join("")}</div></div></div>`,
+months:()=>`<div class="mgrid">${U[1].v.slice(0,12).map((m,i)=>`<div class="mt1">${icon("@"+(i+1),"ic mid")}${T(m[0])}<small>${esc(m[1])}</small></div>`).join("")}</div>`,
+pron:()=>`<div class="pgrid">${[["pm","أَنَا","Saya","me"],["pm","أَنْتَ","Awak (lelaki)","you"],["pf","أَنْتِ","Awak (perempuan)","you"],["pm","هُوَ","Dia (lelaki)","he"],["pf","هِيَ","Dia (perempuan)","she"]].map(r=>`<div class="pt ${r[0]}">${icon(r[0],"ic big")}${'<span class="arrow">'+(r[3]==="me"?"diri sendiri":r[3]==="you"?"orang yang kita bercakap dengannya":"orang lain")+'</span>'}${T(r[1],"bigw")}<small>${esc(r[2])}</small></div>`).join("")}</div>`,
+mf:()=>`<div class="eqs">${[["pm-gr","مُعَلِّمٌ","pf-gr","مُعَلِّمَةٌ","Guru"],["pm-kr","كَاتِبٌ","pf-kr","كَاتِبَةٌ","Kerani"],["pm-gb","مُدِيرٌ","pf-gb","مُدِيرَةٌ","Guru Besar"]].map(r=>`<div class="eq"><div>${icon(r[0],"ic big")}${T(r[1])}</div><b class="op">+ ${T("ة")}</b><div>${icon(r[2],"ic big")}${T(r[3])}</div><small>${esc(r[4])}: lelaki → perempuan</small></div>`).join("")}</div>`,
+pos:()=>{const box=(x,y,w,h,ar,ms,cls,ic)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" class="${cls}" filter="url(#wob)"/>${ic?`<use href="#i-${ic}" x="${x+w/2-20}" y="${y+6}" width="40" height="40"/>`:""}<text x="${x+w/2}" y="${y+h-(ic?26:28)}" class="dar">${ar}</text><text x="${x+w/2}" y="${y+h-10}" class="dms">${ms}</text></g>`;
+ return `<svg class="dg" viewBox="0 0 340 330" role="img" aria-label="Rajah kedudukan: hadapan, belakang, kanan, kiri, sebelah">
+ <g class="arr" filter="url(#wob)"><path d="M170 100V80M170 200v16M116 150H104M224 150h14"/><path d="M164 86l6-8 6 8M164 210l6 8 6-8M110 144l-8 6 8 6M232 144l8 6-8 6"/></g>
+ ${box(130,10,80,66,"وَرَاءَ","belakang","dbox")}${box(116,100,108,100,"الْقَاعَةُ","dewan","dmain","hall")}${box(130,218,80,66,"أَمَامَ","depan","dbox")}${box(14,118,86,66,"يَسَارَ","kiri","dbox2")}${box(240,118,86,66,"يَمِينَ","kanan","dbox2")}
+ <use href="#i-pm" x="152" y="290" width="34" height="34"/><text x="194" y="314" class="dms" style="text-anchor:start">anda</text></svg>
+ <p class="cap">Anda berdiri di depan dan menghadap dewan.<br>${T("بِجَانِبِ")} = di sebelah (kanan atau kiri). Contoh: ${T("الْإِدَارَةُ يَمِينَ الْقَاعَةِ")} — pejabat di sebelah kanan dewan.</p>`},
+near:()=>`<div class="nf"><div class="h"></div><div class="h">${icon("here","ic sm")} Dekat · ${T("هُنَا")}</div><div class="h">${icon("there","ic sm")} Jauh · ${T("هُنَاكَ")}</div>
+ <div class="rh">${icon("pm","ic sm")}<small>lelaki<br>(tiada ة)</small></div><div class="c1 near">${icon("canteen","ic big")}${T("هٰذَا مَطْعَمٌ")}<small>Ini kantin</small></div><div class="c1 far">${icon("field","ic far")}${T("ذٰلِكَ مَلْعَبٌ")}<small>Itu padang</small></div>
+ <div class="rh">${icon("pf","ic sm")}<small>perempuan<br>(ada ة)</small></div><div class="c1 near f">${icon("library","ic big")}${T("هٰذِهِ مَكْتَبَةٌ")}<small>Ini perpustakaan</small></div><div class="c1 far f">${icon("office","ic far")}${T("تِلْكَ إِدَارَةٌ")}<small>Itu pejabat</small></div></div>`,
+onunder:()=>`<div class="tri">${[["on","عَلَى / فَوْقَ","atas","الْوِسَادَةُ عَلَى السَّرِيرِ","Bantal di atas katil","pillow","bed"],["above","فَوْقَ","atas (tergantung)","السَّاعَةُ فَوْقَ الطَّاوِلَةِ","Jam di atas meja","clock","table"],["under","تَحْتَ","bawah","الْمَخْزَنُ تَحْتَ السُّلَّمِ","Stor di bawah tangga","store","stairs"]].map(r=>`<div class="t1">${icon(r[0],"ic big")}${T(r[1],"bigw")}<small>${esc(r[2])}</small><div class="mini">${icon(r[5],"ic sm")}${icon(r[6],"ic sm")}</div>${T(r[3])}<small>${esc(r[4])}</small></div>`).join("")}</div>`,
+house:()=>{const room=(x,y,w,h,ic,ar,ms,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(--f${fill})" stroke="currentColor" stroke-width="2.3" filter="url(#wob)"/><use href="#i-${ic}" x="${x+w/2-22}" y="${y+6}" width="44" height="44"/><text x="${x+w/2}" y="${y+h-18}" class="dar">${ar}</text><text x="${x+w/2}" y="${y+h-5}" class="dms">${ms}</text>`;
+ return `<svg class="dg" viewBox="0 0 340 300" role="img" aria-label="Rajah rumah dengan bilik-bilik">
+ <path d="M4 84L110 14l106 70" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" filter="url(#wob)"/><path d="M18 80L110 22l92 58z" style="fill:var(--fc)" filter="url(#wob)"/>
+ <text x="110" y="68" class="dar">بَيْتِي جَنَّتِي</text>
+ ${room(10,84,100,96,"bed","غُرْفَةُ النَّوْمِ","bilik tidur","b")}${room(110,84,100,96,"toilet","الْحَمَّامُ","tandas","w")}${room(10,180,100,104,"sofa","صَالَةُ الضُّيُوفِ","ruang tamu","a")}${room(110,180,100,104,"dining","صَالَةُ الطَّعَامِ","ruang makan","b")}
+ <path d="M212 166h124M218 166v118M332 166v118" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" filter="url(#wob)"/><use href="#i-car" x="247" y="196" width="56" height="56"/><text x="275" y="266" class="dar">مَوْقِفُ السَّيَّارَةِ</text><text x="275" y="281" class="dms">garaj</text>
+ <path d="M4 284h332" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>`}
+};
+const DG={"Ucapan & perkenalan":"greet","'ال' Qamariyyah & Syamsiyyah":"alsun","Huruf 'ال' dalam unit ini":"alsun","12 bulan Masihi":"months","Kata ganti nama":"pron","Mudzakkar & muannas":"mf","Kedudukan":"pos","Ini, itu, di sini, di sana":"near","Di mana?":"onunder","Ruang di rumah":"house"};
+
+document.body.insertAdjacentHTML('afterbegin',SPRITE);
+const store={get(k){try{return JSON.parse(localStorage.getItem("ba4:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("ba4:"+k,k==="theme"?v:JSON.stringify(v))}catch(e){}}};
+const GOOD=["أَحْسَنْتَ! Bagus!","صَحِيحٌ! Betul!","مُمْتَازٌ! Cemerlang!","رَائِعٌ! Hebat!"],BAD=["حَاوِلْ مَرَّةً أُخْرَى · Cuba lagi","Hampir!","Tidak mengapa, teruskan!"];
+const LBL=["Pengenalan","Unit 1","Unit 2","Unit 3","Unit 4"];
+
+// ---------- speech ----------
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+let arVoice=null;const hasTTS="speechSynthesis" in window;
+function loadVoice(){try{const v=speechSynthesis.getVoices();arVoice=v.find(x=>/^ar/i.test(x.lang))||null}catch(e){}}
+if(hasTTS){loadVoice();try{speechSynthesis.onvoiceschanged=loadVoice}catch(e){}}
+let tt=null;function toast(m){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t)}t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.remove(),2600)}
+function say(text){
+  if(!hasTTS){toast("Peranti ini tidak menyokong sebutan suara.");return}
+  loadVoice();
+  const clean=String(text).replace(/…|—|·|\//g,"، ").replace(/\s+/g," ").trim();
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean);u.lang=arVoice?arVoice.lang:"ar-SA";if(arVoice)u.voice=arVoice;u.rate=.8;speechSynthesis.speak(u);
+    if(!arVoice)setTimeout(()=>{if(!arVoice)toast("Suara Arab mungkin tiada pada peranti ini.")},400)}catch(e){toast("Sebutan tidak dapat dimainkan.")}
+}
+const sayBtn=(t,cls="")=>hasTTS?`<button class="say ${cls}" data-say="${esc(t)}" aria-label="Dengar sebutan">${SPK}</button>`:"";
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();say(b.dataset.say)}},true);
+
+// ---------- theme ----------
+const thm=$("thm");
+function setTheme(t){document.documentElement.dataset.theme=t;thm.textContent=t==="dark"?"Mod cerah":"Mod gelap";store.set("theme",t)}
+thm.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+thm.textContent=document.documentElement.dataset.theme==="dark"?"Mod cerah":"Mod gelap";
+
+// ---------- quiz builders ----------
+const vocabOf=u=>u.v.filter(x=>!/…/.test(x[0]));
+function vocabQs(ui){
+  const u=U[ui],V=vocabOf(u),out=[];
+  V.forEach((x,i)=>{
+    const others=shuf(V.filter((y,j)=>j!==i&&y[1]!==x[1]&&y[0]!==x[0])).slice(0,3);
+    if(others.length<3)return;
+    if(i%2===0)out.push({p:`Apakah maksud {${x[0]}}?`,o:[x[1],...others.map(y=>y[1])],e:`${x[0]} = ${x[1]}`,u:ui});
+    else out.push({p:`Apakah bahasa Arab bagi “${x[1]}”?`,o:[x[0],...others.map(y=>y[0])],e:`${x[1]} = ${x[0]}`,u:ui});
+  });
+  return out;
+}
+const handQs=ui=>U[ui].q.map(q=>({p:q[0],o:q[1],e:q[2],u:ui}));
+
+// ---------- home ----------
+function home(){
+  $("home").hidden=false;$("unit").hidden=true;$("homeBtn").hidden=true;
+  $("hTitle").textContent="Ulang Kaji Bahasa Arab Tahun 4";$("hAr").textContent="اللُّغَةُ الْعَرَبِيَّةُ لِلصَّفِّ الرَّابِعِ";$("hSub").textContent="Kuiz, kad imbas dan latihan bagi setiap unit buku teks KSSR";
+  $("units").innerHTML=U.map((u,i)=>{const b=store.get("best"+i);
+    return `<button class="u" data-u="${i}"><div class="hex">${i===0?"★":i}</div><div><small>${LBL[i]}</small><span class="ar" lang="ar">${esc(u.ar)}</span><b>${esc(u.n)}</b><small>${u.v.length} kosa kata${b!=null?` · <span class="best">Kuiz terbaik ${b}/20</span>`:""}</small></div></button>`}).join("");
+  window.scrollTo(0,0);
+}
+$("units").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(b)location.hash="unit-"+b.dataset.u});
+$("homeBtn").addEventListener("click",()=>{location.hash=""});
+$("mixBtn").addEventListener("click",()=>{location.hash="ujian"});
+
+// ---------- unit ----------
+let S=null,mode="quiz";
+const TABS=["quiz","flash","prac","sit","note"];
+function openSet(key){
+  S={key};
+  $("home").hidden=true;$("unit").hidden=false;$("homeBtn").hidden=false;
+  if(key==="mix"){$("hTitle").textContent="Ujian Campuran";$("hAr").textContent="الِاخْتِبَارُ";$("hSub").textContent="20 soalan rawak daripada Pengenalan hingga Unit 4"}
+  else{const u=U[key];$("hTitle").textContent=`${LBL[key]}: ${u.n}`;$("hAr").textContent=u.ar;$("hSub").textContent=`${u.v.length} kosa kata · ${u.q.length} soalan kefahaman`}
+  ["t-flash","t-prac","t-sit","t-note"].forEach(t=>$(t).hidden=key==="mix");
+  setMode(key==="mix"?"quiz":mode);window.scrollTo(0,0);
+}
+function setMode(m){mode=m;TABS.forEach(t=>$("t-"+t).setAttribute("aria-selected",t===m));({quiz:startQuiz,flash:startFlash,prac:()=>drawPrac(),sit:drawSit,note:drawNote})[m]()}
+TABS.forEach(t=>$("t-"+t).addEventListener("click",()=>setMode(t)));
+
+// ---------- quiz ----------
+let Q=null;
+function startQuiz(retry){
+  let qs;
+  if(retry)qs=retry;
+  else if(S.key==="mix")qs=shuf(U.flatMap((u,i)=>[...handQs(i),...vocabQs(i)])).slice(0,20);
+  else qs=shuf([...shuf(handQs(S.key)).slice(0,12),...shuf(vocabQs(S.key)).slice(0,8)]);
+  Q={qs:qs.map(q=>({...q,ord:shuf(q.o.map((t,j)=>({t,c:j===0})))})),i:0,score:0,wrong:[],retry:!!retry};
+  drawQ();
+}
+function drawQ(){
+  const q=Q.qs[Q.i],n=Q.qs.length;
+  $("stage").innerHTML=`<div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
+  <div class="meta"><span>Soalan ${Q.i+1} / ${n}${S.key==="mix"?` · ${LBL[q.u]}`:""}</span><span>Markah: ${Q.score}</span></div>
+  <div class="card"><div class="q">${arx(q.p)}</div><div class="opts">${q.ord.map((o,j)=>`<button class="opt" data-j="${j}"><b>${"ABCD"[j]}</b><span${AR.test(o.t)&&!/[A-Za-z]/.test(o.t)?' class="ar" lang="ar"':""}>${AR.test(o.t)&&!/[A-Za-z]/.test(o.t)?esc(o.t):arx(o.t)}</span></button>`).join("")}</div><div id="fb"></div></div>`;
+  $("stage").querySelector(".opts").addEventListener("click",e=>{
+    const b=e.target.closest(".opt");if(!b||b.disabled)return;
+    const pickd=q.ord[+b.dataset.j],btns=[...$("stage").querySelectorAll(".opt")];
+    btns.forEach((x,k)=>{x.disabled=true;if(q.ord[k].c)x.classList.add("ok")});
+    if(pickd.c)Q.score++;else{b.classList.add("no");Q.wrong.push(q)}
+    $("fb").innerHTML=`<div class="fb"><strong>${arx(pickd.c?pick(GOOD):pick(BAD))}</strong>${arx(q.e)}</div><div class="row"><button class="btn" id="nx">${Q.i+1<n?"Soalan seterusnya →":"Lihat markah"}</button></div>`;
+    $("nx").addEventListener("click",()=>{Q.i++;Q.i<n?drawQ():endQ()});$("nx").focus({preventScroll:true});
+  });
+}
+function endQ(){
+  const n=Q.qs.length;
+  if(!Q.retry&&S.key!=="mix"&&n===20){const b=store.get("best"+S.key);if(b==null||Q.score>b)store.set("best"+S.key,Q.score)}
+  const pct=Q.score/n,msg=pct===1?"مُمْتَازٌ! Semua betul!":pct>=.8?"أَحْسَنْتَ! Hebat!":pct>=.5?"Bagus, teruskan berlatih!":"Ulang kaji Nota dahulu, kemudian cuba lagi.";
+  $("stage").innerHTML=`<div class="card score"><div class="big">${Q.score}/${n}</div><p style="font-weight:800;font-size:18px;margin:8px 0">${arx(msg)}</p>
+  <div class="row">${Q.wrong.length?`<button class="btn" id="rw">Ulang soalan salah (${Q.wrong.length})</button>`:""}<button class="btn alt" id="ra">Kuiz baharu</button></div>
+  ${Q.wrong.length?`<div class="rev"><strong>Semak semula:</strong>${Q.wrong.map(q=>`<div>${arx(q.p)}<br><em>${arx(q.o[0])}</em></div>`).join("")}</div>`:""}</div>`;
+  $("ra").addEventListener("click",()=>startQuiz());
+  if(Q.wrong.length)$("rw").addEventListener("click",()=>startQuiz(Q.wrong.map(q=>({p:q.p,o:q.o,e:q.e,u:q.u}))));
+}
+
+// ---------- flashcards ----------
+let F=null;
+function startFlash(shuffle){
+  const v=U[S.key].v.map(x=>x);
+  F={cards:shuffle?shuf(v):v,i:0,back:false,dir:F?F.dir:"ar"};
+  drawFlash();
+}
+function drawFlash(){
+  const c=F.cards[F.i],front=F.dir==="ar";
+  const showAr=front!==F.back;
+  const arBig=c[0].length>22?"small":"big";
+  $("stage").innerHTML=`<div class="seg sm"><button data-d="ar" aria-pressed="${F.dir==="ar"}">Arab → Melayu</button><button data-d="ms" aria-pressed="${F.dir==="ms"}">Melayu → Arab</button></div>
+  <div class="meta"><span>Kad ${F.i+1} / ${F.cards.length}</span><span>Ketik kad untuk terbalikkan</span></div>
+  <div class="flash${F.back?" back":""}" id="fc" role="button" tabindex="0" aria-label="Terbalikkan kad">
+   ${showAr?sayBtn(c[0],"fsay"):""}
+   <div class="lab">${F.back?"Jawapan":(front?"Apakah maksudnya?":"Apakah bahasa Arabnya?")}</div>
+   ${showAr?`<span class="ar ${arBig}" lang="ar">${esc(c[0])}</span>`:`<div class="ms">${esc(c[1])}</div>`}
+   ${F.back?`<div class="fpic">${icon(iconFor(c[0],c[1]),"ic huge")}</div>`:""}
+   ${F.back?(showAr?`<div class="osub">${esc(c[1])}</div>`:`<div class="osub" dir="rtl" style="font-size:20px">${arOnly(c[0])}</div>`):""}
+  </div>
+  <div class="row"><button class="btn alt" id="fp" ${F.i===0?"disabled":""}>← Sebelum</button><button class="btn" id="fn">${F.i+1<F.cards.length?"Seterusnya →":"Mula semula"}</button></div>
+  <div class="row"><button class="btn alt" id="fs">Kocok kad</button></div>`;
+  const flip=()=>{F.back=!F.back;drawFlash();if(F.back&&!showAr&&hasTTS)say(c[0])};
+  $("fc").addEventListener("click",flip);$("fc").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+  $("fn").addEventListener("click",()=>{F.i=(F.i+1)%F.cards.length;F.back=false;drawFlash()});
+  $("fp").addEventListener("click",()=>{F.i--;F.back=false;drawFlash()});
+  $("fs").addEventListener("click",()=>startFlash(true));
+  $("stage").querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b){F.dir=b.dataset.d;F.back=false;drawFlash()}});
+}
+
+// ---------- practice ----------
+let PS="s",SI=0;
+function drawPrac(sub){
+  if(sub)PS=sub;
+  const lab={s:"Asingkan",o:"Susun ayat",f:"Isi tempat kosong",m:"Padankan"};
+  $("stage").innerHTML=`<div class="seg">${Object.keys(lab).map(k=>`<button data-s="${k}" aria-pressed="${k===PS}">${lab[k]}</button>`).join("")}</div><div id="ps"></div>`;
+  $("stage").querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){SI=0;drawPrac(b.dataset.s)}});
+  ({s:drawSort,o:drawOrder,f:drawBlanks,m:drawMatch})[PS]();
+}
+// sort game
+function drawSort(){
+  const sets=U[S.key].s;if(SI>=sets.length)SI=0;
+  const set=sets[SI],items=shuf(set.i);let k=0,ok=0;const miss=[];
+  $("ps").innerHTML=`${sets.length>1?`<div class="seg sm">${sets.map((x,i)=>`<button data-si="${i}" aria-pressed="${i===SI}">${arx(x.t)}</button>`).join("")}</div>`:""}<div class="card"><h3 style="font-size:19px">${arx(set.t)}</h3><div id="sg"></div></div>`;
+  $("ps").querySelector(".seg")?.addEventListener("click",e=>{const b=e.target.closest("[data-si]");if(b){SI=+b.dataset.si;drawSort()}});
+  const step=()=>{
+    if(!$("sg"))return;
+    if(k>=items.length){$("sg").innerHTML=`<div class="score" style="padding-top:10px"><div class="big">${ok}/${items.length}</div><p style="font-weight:800">${ok===items.length?arx("مُمْتَازٌ! Semua betul!"):"Semak yang tersilap di bawah."}</p></div>${miss.length?`<div class="rev">${miss.map(x=>`<div>${arOnly(x[0])} → <em>${arx(set.b[x[1]])}</em></div>`).join("")}</div>`:""}<div class="row"><button class="btn" id="sr">Main lagi</button></div>`;$("sr").addEventListener("click",drawSort);return}
+    const it=items[k];
+    $("sg").innerHTML=`<div class="bar" style="margin-top:12px"><i style="width:${k/items.length*100}%"></i></div><div class="sortw">${sayBtn(it[0])}<span class="ar" lang="ar">${esc(it[0])}</span></div>
+    <div class="bins">${set.b.map((b,j)=>`<button class="bin b${j}" data-b="${j}">${arx(b)}</button>`).join("")}</div><div id="sf" style="min-height:52px"></div><div class="tally"><span>✓ ${ok}</span><span>✗ ${k-ok}</span><span>${items.length-k} lagi</span></div>`;
+    $("sg").querySelector(".bins").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b||b.disabled)return;
+      $("sg").querySelectorAll(".bin").forEach(x=>x.disabled=true);
+      const good=+b.dataset.b===it[1];if(good)ok++;else miss.push(it);
+      $("sf").innerHTML=`<div class="fb"><strong>${good?"Betul!":"Belum tepat."}</strong>${arOnly(it[0])} → ${arx(set.b[it[1]])}</div>`;
+      k++;const me=$("sg");setTimeout(()=>{if($("sg")===me)step()},good?750:1500)});
+  };
+  step();
+}
+// sentence order
+function drawOrder(){
+  const list=shuf(U[S.key].o);
+  $("ps").innerHTML=`<p class="lead">Ketik perkataan mengikut susunan yang betul. Bahasa Arab dibaca dari kanan ke kiri.</p>`+list.map((x,i)=>`<div class="card ord" data-o="${i}"><p class="osub">${esc(x[1])}</p><div class="ans"></div><div class="pool">${shuf(x[0].split(" ").map((t,j)=>({t,j}))).map(y=>`<button class="tok" data-t="${esc(y.t)}">${esc(y.t)}</button>`).join("")}</div><div class="res"></div><div class="row"><button class="btn chk" disabled>Semak</button><button class="btn alt rst">Semula</button></div></div>`).join("");
+  $("ps").querySelectorAll(".ord").forEach(c=>{
+    const x=list[+c.dataset.o],words=x[0].split(" "),pool=c.querySelector(".pool"),ans=c.querySelector(".ans"),chk=c.querySelector(".chk");let done=false;
+    const upd=()=>{chk.disabled=pool.children.length>0||done};
+    pool.addEventListener("click",e=>{const b=e.target.closest(".tok");if(!b||done)return;ans.appendChild(b);upd()});
+    ans.addEventListener("click",e=>{const b=e.target.closest(".tok");if(!b||done)return;pool.appendChild(b);upd()});
+    chk.addEventListener("click",()=>{done=true;let ok=0;[...ans.children].forEach((b,k)=>{const g=b.dataset.t===words[k];b.classList.add(g?"ok":"no");if(g)ok++});upd();
+      c.querySelector(".res").innerHTML=`<div class="fb"><strong>${ok===words.length?"أَحْسَنْتَ! Susunan betul.":"Belum tepat. Susunan betul:"}</strong>${sayBtn(x[0])} ${arOnly(x[0])}</div>`});
+    c.querySelector(".rst").addEventListener("click",()=>{done=false;[...ans.children].forEach(b=>{b.classList.remove("ok","no");pool.appendChild(b)});c.querySelector(".res").innerHTML="";upd()});
+  });
+}
+// blanks with word bank
+function drawBlanks(){
+  const u=U[S.key],d=shuf(u.f),bank=shuf([...d.map(x=>x[1]),...(u.fx||[])]);let cur=0;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Ketik ruang kosong, kemudian ketik perkataan yang betul dalam bank kata.</p>
+  <div class="bank">${bank.map(w=>`<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+  ${d.map((x,i)=>{const [a,b]=x[0].split("___");return `<div class="sent"><div class="line">${a.trim()?`<span>${esc(a.trim())}</span>`:""}<button class="slot" data-i="${i}" aria-label="Ruang kosong ${i+1}"></button>${b.trim()?`<span>${esc(b.trim())}</span>`:""}</div><small>${esc(x[2])}</small></div>`}).join("")}
+  <div id="bres"></div><div class="row"><button class="btn" id="bchk">Semak jawapan</button><button class="btn alt" id="bnew">Semula</button></div></div>`;
+  const slots=[...$("ps").querySelectorAll(".slot")],chips=[...$("ps").querySelectorAll(".chip")];
+  const mark=()=>{slots.forEach((s,i)=>s.classList.toggle("sel",i===cur))};mark();
+  const sync=()=>{const used=slots.map(s=>s.textContent);const cnt={};used.forEach(w=>{if(w)cnt[w]=(cnt[w]||0)+1});chips.forEach(c=>{const w=c.dataset.w;if(cnt[w]){c.classList.add("used");cnt[w]--}else c.classList.remove("used")})};
+  slots.forEach((s,i)=>s.addEventListener("click",()=>{if(s.textContent&&cur===i){s.textContent="";sync()}cur=i;mark()}));
+  $("ps").querySelector(".bank").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const s=slots[cur];if(!s||s.disabled)return;
+    s.textContent=c.dataset.w;s.classList.remove("ok","no");sync();const nx=slots.findIndex(x=>!x.textContent);cur=nx<0?cur:nx;mark()});
+  $("bchk").addEventListener("click",()=>{let ok=0;slots.forEach(s=>{const x=d[+s.dataset.i],good=s.textContent===x[1];s.classList.toggle("ok",good);s.classList.toggle("no",!good);
+    const nx=s.parentNode.parentNode.querySelector(".fix");nx&&nx.remove();if(good)ok++;else s.parentNode.insertAdjacentHTML("afterend",`<div class="fix">Jawapan: ${arOnly(x[1])}</div>`)});
+    $("bres").innerHTML=`<div class="fb"><strong>${ok}/${d.length} betul</strong>${ok===d.length?arx("مُمْتَازٌ! Semua tepat."):"Lihat jawapan hijau di bawah ruang yang salah, kemudian tekan Semula."}</div>`});
+  $("bnew").addEventListener("click",drawBlanks);
+}
+// matching
+function drawMatch(){
+  const V=shuf(vocabOf(U[S.key])),seen=new Set(),d=[];
+  for(const x of V){if(!seen.has(x[1])&&!seen.has(x[0])){seen.add(x[1]);seen.add(x[0]);d.push(x)}if(d.length===6)break}
+  const L=shuf(d.map((x,i)=>i)),R=shuf(d.map((x,i)=>i));let sel=null,miss=0,got=0;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Ketik perkataan Arab, kemudian ketik maksudnya. Setiap pusingan memilih 6 perkataan rawak.</p><div class="mt"><div class="col" id="ml">${L.map(i=>`<button class="it" data-i="${i}">${arOnly(d[i][0])}</button>`).join("")}</div><div class="col" id="mr">${R.map(i=>`<button class="it" data-i="${i}">${esc(d[i][1])}</button>`).join("")}</div></div><div id="mres"></div><div class="row"><button class="btn alt" id="mnew">Set baharu</button></div></div>`;
+  $("ml").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;$("ml").querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b;if(hasTTS&&arVoice)say(d[+b.dataset.i][0])});
+  $("mr").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;
+    if(!sel){b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);return}
+    if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok");x.disabled=true});sel=null;got++;
+      if(got===d.length)$("mres").innerHTML=`<div class="fb"><strong>${miss===0?arx("مُمْتَازٌ! Tiada silap."):"Selesai!"}</strong>${miss?"Anda tersilap "+miss+" kali. Cuba set baharu.":""}</div>`}
+    else{miss++;b.classList.add("no","shake");setTimeout(()=>b.classList.remove("no","shake"),500)}});
+  $("mnew").addEventListener("click",drawMatch);
+}
+
+// ---------- situations ----------
+function drawSit(){
+  const d=U[S.key].sit;
+  $("stage").innerHTML=`<p class="lead">Bayangkan situasi ini. Cuba sebut atau tulis jawapan anda dalam bahasa Arab dahulu, kemudian bandingkan dengan contoh.</p>`+d.map((x,i)=>`<div class="card sit"><span class="no">SITUASI ${i+1}</span><h3>${arx(x[0])}</h3><textarea dir="auto" aria-label="Jawapan situasi ${i+1}" placeholder="Tulis jawapan anda di sini…"></textarea><button class="show" data-k="${i}">Lihat jawapan contoh</button><div class="mdl"></div></div>`).join("");
+}
+$("stage").addEventListener("click",e=>{const b=e.target.closest(".show[data-k]");if(!b||mode!=="sit")return;const x=U[S.key].sit[+b.dataset.k],m=b.nextElementSibling;
+  if(m.innerHTML){m.innerHTML="";b.textContent="Lihat jawapan contoh";return}
+  m.innerHTML=`<div class="model"><strong>Jawapan contoh</strong>${x[1].map(l=>`<div class="ml">${l[0]?sayBtn(l[0]):""}<div>${l[0]?arOnly(l[0]):""}<small>${arx(l[1])}</small></div></div>`).join("")}</div>`;b.textContent="Sembunyikan jawapan contoh"});
+
+// ---------- notes ----------
+function drawNote(){
+  const u=U[S.key];
+  const row=r=>`<div class="nr">${iconsFor(r[0],r[1])}<span class="ar" lang="ar">${esc(r[0])}</span><span class="ms">${arx(r[1])}</span>${sayBtn(r[0])}</div>`;
+  $("stage").innerHTML=u.nt.map(s=>{const g=DG[s.h];return `<section class="nsec"><h3>${arx(s.h)}</h3>${g?`<div class="diag">${DIAG[g]()}</div>`:""}${g==="months"?"":(s.r||[]).map(row).join("")}${s.t?`<div class="ntip">${fmtTip(s.t)}</div>`:""}</section>`}).join("")+`<div class="nsec" style="margin-top:14px"><h3>Semua kosa kata (${u.v.length})</h3>${u.v.map(row).join("")}</div>`;
+}
+
+// ---------- routing ----------
+function route(){const h=location.hash.slice(1);if(h==="ujian")openSet("mix");else if(/^unit-[0-4]$/.test(h))openSet(+h.slice(5));else home()}
+window.addEventListener("hashchange",route);route();
+}
+</script>
+<script>try{localStorage.setItem("moh:last:ba4",Date.now());localStorage.setItem("moh:lastApp","ba4")}catch(e){}</script><script src="../../assets/moh-loader.js"></script></body>
+</html>

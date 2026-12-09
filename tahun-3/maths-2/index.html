@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision Maths Year 3 Part 2</title>
+<meta name="claude:search" content="A revision study app for Year 3 Mathematics (Dual Language Programme, textbook Part 2): money, time, length, mass, volume of liquid, shapes, location and data. Pupils pick a topic and practise with fresh questions in money columns, unit boxes such as kg and g, grids and charts, take quizzes, flip flashcards, try challenge questions and read hand-drawn style notes. Includes a mixed test and a 60-second unit conversion sprint. Looks like a squared maths exercise book in indigo and amber.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: cheerful maths coach for a Year 3 DLP pupil
+   IDEA: a squared maths exercise book; units grouped by chapter; practice that never runs out
+   COLOUR/TYPE: indigo field, sunny amber accent, green right / red wrong; Baloo 2 + Nunito, hand fonts for notes */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4fb,#0b0f24);--card:light-dark(#fff,#151a36);--ink:light-dark(#171c3d,#eceefb);--mute:light-dark(#545a80,#a5aad0);--blue:#3b4cc0;--blue2:light-dark(#e3e6fa,#232a55);--yel:#ffb703;--red:#d62839;--grn:#178a4c;--line:light-dark(#d5d9f0,#2d3566)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--blue);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top h1{font-size:clamp(28px,6vw,42px)}
+.top p{margin:6px 0 0;opacity:.9;font-size:15px}
+.sq{position:absolute;right:-10px;top:-10px;bottom:-10px;width:clamp(90px,26vw,260px);opacity:.22;color:#fff;font:700 26px Kalam,cursive;line-height:1.3;white-space:pre;-webkit-mask:linear-gradient(90deg,transparent,#000 55%);mask:linear-gradient(90deg,transparent,#000 55%);
+ background:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px) 0 0/22px 22px}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.thm{margin-left:auto;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;min-height:40px}
+.home-btn{background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:8px 14px;color:#fff;font-weight:700;min-height:40px}
+/* home */
+.home{padding-block:20px 40px}
+.hero2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:8px}
+.mix{display:flex;gap:12px;align-items:center;background:var(--yel);color:#13204a;border:0;border-radius:18px;padding:16px 18px;width:100%;text-align:left;font-weight:800;box-shadow:0 3px 0 #c98a00}
+.mix.b{background:var(--card);color:var(--ink);border:2px solid var(--blue);box-shadow:0 3px 0 var(--line)}
+.mix span{font-weight:600;display:block;font-size:14px}
+.mix .ico{flex:none;font:800 26px "Baloo 2",sans-serif;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.55)}
+.mix.b .ico{background:var(--blue2)}
+.tj{margin:24px 0 10px;font-size:15px;color:var(--mute);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.u{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;display:flex;gap:14px;align-items:center;min-height:84px}
+.u:hover{border-color:var(--blue)}
+.num{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif}
+.u h3{font-size:18px}
+.u small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.best{color:var(--grn);font-weight:800}
+:root[data-theme=dark] .best{color:#5fd39a}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+/* unit */
+.unit{padding-block:16px 48px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 12px minmax(0,1.1fr);gap:4px;margin:4px 0 18px;background:var(--blue2);padding:5px;border-radius:22px}
+.tabs .tmap{grid-column:6;border:2px dashed var(--blue)!important;font-family:Kalam,"Baloo 2",cursive;font-size:17px!important}
+:root[data-theme=dark] .tabs .tmap{border-color:var(--yel)!important}
+.tabs .tmap[aria-selected=true]{border-style:solid!important}
+@media(max-width:600px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}.tabs button{font-size:13.5px;padding:10px 2px;white-space:nowrap}.tabs .tmap{grid-column:1/-1}}
+.tabs button{font-size:15px;border:0;background:none;border-radius:999px;padding:10px;font-weight:800;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:12px;flex-wrap:wrap}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 4px 0 var(--line)}
+.q{font:700 20px/1.45 "Baloo 2",Nunito,sans-serif;margin-bottom:16px}
+.q .big{font-size:clamp(24px,6vw,32px);margin-top:8px;letter-spacing:.3px}
+.q .big2{font-size:1.15em}
+.bx{display:inline-block;min-width:1.6em;padding:0 .25em;border:2.5px dashed var(--blue);border-radius:8px;text-align:center;color:var(--blue);line-height:1.2}
+:root[data-theme=dark] .bx{border-color:var(--yel);color:var(--yel)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .12em;font-weight:800}
+.fr i{font-style:normal;padding:0 .2em}.fr i:first-child{border-bottom:2.5px solid currentColor}
+.fr .bx{font-size:.8em;min-width:1.2em;padding:0 .1em;margin:1px 0}
+b.w{font-size:1.15em;margin-right:.05em}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:52px;font-weight:700;font-size:17px}
+.opt span{flex:1;text-align:start}
+.opt b.k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);font-weight:800;font-size:15px}
+.opt:not(:disabled):hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.opt.ok b.k{background:var(--grn);color:#fff}
+.opt.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}.opt.no b.k{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--blue2);font-size:15.5px}
+.fb strong{display:block;font-size:16.5px}
+.fb.good{background:light-dark(#e3f6ea,#123826)}.fb.bad{background:light-dark(#fde8ea,#3d1520)}
+.steps{margin:8px 0 0;padding-left:22px}.steps li{margin:4px 0}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue);color:#fff;flex:1}
+.btn.alt{background:var(--blue2);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{background:none;border:0;color:var(--blue);font-weight:800;padding:8px 0;margin-top:6px}
+:root[data-theme=dark] .hint{color:var(--yel)}
+.hintbox{margin-top:8px;padding:10px 12px;border-radius:12px;background:light-dark(#fff6d6,#2b2a17);border:1.5px dashed var(--yel);font-size:15px}
+.score{text-align:center}
+.score .big{font:800 clamp(56px,14vw,84px)/1 "Baloo 2",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .score .big{color:var(--yel)}
+.rev{text-align:left;margin-top:18px}
+.rev div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev em{color:var(--grn);font-style:normal;font-weight:800}
+:root[data-theme=dark] .rev em{color:#5fd39a}
+.flash{min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:0 4px 0 var(--line)}
+.flash .lab{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:10px}
+.flash .face{font:800 25px/1.4 "Baloo 2",sans-serif}
+.flash.back{background:var(--blue2)}.flash.back .face{color:var(--blue)}
+:root[data-theme=dark] .flash.back .face{color:var(--yel)}
+.tip{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+/* practice */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;min-height:40px;font-weight:800;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#13204a}
+.seg.lv button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg small{font-weight:700;opacity:.75;margin-left:4px}
+.lab2{font-size:13px;font-weight:800;color:var(--mute);margin:4px 0 6px}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.pill{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.pill.fire{border-color:var(--yel)}
+.ansin{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ni{font:800 24px "Baloo 2",Nunito,sans-serif;width:min(220px,100%);padding:8px 14px;border:2.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:center}
+.ni.sm{width:90px}
+.ni:focus{border-color:var(--blue);outline:none}
+.ni.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.ni.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}
+.unitlab{font-weight:800;font-size:20px}
+.fin{display:inline-flex;align-items:center;gap:8px}
+.fin .stack{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.fin .stack i{display:block;width:80px;height:3px;background:var(--ink);border-radius:2px}
+.fin .ni{width:80px;padding:6px 4px;font-size:22px}
+.fin .ni.wh{width:66px;font-size:26px}
+/* column widget */
+.colw{--cw:46px;display:inline-grid;gap:4px 3px;font:800 30px/1 "Baloo 2",Nunito,sans-serif;margin:4px 0 2px;padding:12px 14px;border-radius:16px;
+ background-color:light-dark(#fff,#10152e);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:50px 50px;background-position:12px 10px;border:1.5px solid var(--line)}
+.colw .c{height:46px;display:grid;place-items:center}
+.colw .opc{color:var(--blue)}:root[data-theme=dark] .colw .opc{color:var(--yel)}
+.colw .hd{font:800 11px Nunito,sans-serif;color:var(--mute);height:16px;text-transform:uppercase}
+.colw .cin{width:30px;height:26px;margin-top:14px;font:800 15px Nunito,sans-serif;text-align:center;border:1.5px dashed var(--mute);border-radius:7px;background:transparent;color:var(--red);padding:0}
+.colw .ln{grid-column:1/-1;height:3px;background:var(--ink);border-radius:2px;margin:2px 0}
+.colw .din{width:calc(var(--cw) - 4px);height:46px;font:800 28px "Baloo 2",Nunito,sans-serif;text-align:center;border:2.5px solid var(--blue);border-radius:10px;background:var(--card);color:var(--ink);padding:0}
+.colw .din.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.colw .din.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}
+.colw .cr{font-size:15px;color:var(--red);align-self:end;height:22px}
+.colhelp{font-size:13px;color:var(--mute);margin-top:4px}
+.pic{margin:4px 0 14px}.pic svg{max-width:100%;height:auto;display:block}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* challenge */
+.mc{margin-bottom:16px}
+.mc .no{font:800 13px Nunito,sans-serif;color:var(--mute);display:block;margin-bottom:4px}
+.mc .qq{font-weight:700;font-size:17px;margin-bottom:10px}
+.model{margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff6d6,#2b2a17);border:1.5px solid var(--yel)}
+.model strong{display:block;margin-bottom:4px}
+.model ol{margin:0;padding-left:20px}.model li{margin:3px 0}
+/* sprint */
+.sp{text-align:center}
+.sp .timer{font:800 22px "Baloo 2",sans-serif;color:var(--mute)}
+.sp .fact{font:800 clamp(40px,11vw,64px)/1.1 "Baloo 2",sans-serif;margin:14px 0}
+.sp .ni{font-size:32px;width:160px}
+.sp .last{min-height:24px;font-weight:800;margin-top:10px}
+.oknote{color:var(--grn)}:root[data-theme=dark] .oknote{color:#5fd39a}.badnote{color:var(--red)}
+/* notes */
+.mmwrap{position:relative;border-radius:20px;padding:22px 16px 26px;border:1.5px solid var(--line);
+ --paper:light-dark(#ffffff,#121733);--grid:light-dark(#dfe3f6,#222a52);--pen:light-dark(#1c2142,#e8eaf8);
+ background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+ font-family:"Patrick Hand","Kalam",cursive;color:var(--pen)}
+.mmc{position:relative;margin:0 auto 28px;width:fit-content;max-width:92%;text-align:center;padding:14px 26px;
+ background:var(--yel);color:#1d2540;border:3px solid #1d2540;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;
+ font:700 clamp(22px,5vw,30px)/1.15 Kalam,cursive;transform:rotate(-1.2deg);box-shadow:4px 5px 0 rgba(29,37,64,.25)}
+.mmc small{display:block;font:400 16px "Patrick Hand",cursive;margin-top:2px}
+.mmg{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:700px){.mmg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:34px}}
+.br{--c:#3b4cc0;--ct:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff));background:var(--paper);border:2.5px solid var(--ct);padding:12px 16px 14px;
+ border-radius:255px 18px 225px 18px/18px 225px 18px 255px;transform:rotate(var(--r,0deg));box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.br h3{font:700 22px/1.15 Kalam,cursive;color:var(--ct);margin:0 0 6px;display:inline;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 22%,transparent) 58%)}
+.br ul{margin:8px 0 0;padding:0;list-style:none}
+.br li{position:relative;padding-left:20px;font-size:19px;line-height:1.4;margin:5px 0}
+.br li::before{content:"";position:absolute;left:3px;top:.55em;width:8px;height:8px;border:2px solid var(--ct);border-radius:50% 40% 55% 45%}
+.br b{color:var(--ct);font-weight:400;text-decoration:underline wavy color-mix(in srgb,var(--c) 55%,transparent);text-underline-offset:3px}
+.br .fr{font-family:Nunito,sans-serif;font-size:.8em}
+.dz{margin:0 auto 26px;max-width:560px;background:var(--paper);border:2.5px dashed color-mix(in srgb,var(--pen) 30%,transparent);border-radius:18px;padding:12px 10px 6px;transform:rotate(.4deg)}
+.dz svg{display:block;width:100%;height:auto;overflow:visible}
+.dz figcaption{text-align:center;font:400 17px/1.3 "Patrick Hand",Kalam,cursive;color:var(--mute);margin-top:4px}
+.dzs{--d0:light-dark(#178a4c,#5fd39a);--d1:light-dark(#c0392b,#ff8a7a);--d2:light-dark(#3b4cc0,#9aa6ff);--d3:light-dark(#b7791f,#f2c062);--d4:light-dark(#7b3fa0,#d29bf2)}
+.dzs text{font-family:"Patrick Hand",Kalam,cursive;fill:var(--pen)}
+.dzs .ink{stroke:var(--pen)}
+.dzs .t0{fill:var(--d0)}.dzs .t1{fill:var(--d1)}.dzs .t2{fill:var(--d2)}.dzs .t3{fill:var(--d3)}.dzs .t4{fill:var(--d4)}
+.dzs .s0{stroke:var(--d0)}.dzs .s1{stroke:var(--d1)}.dzs .s2{stroke:var(--d2)}.dzs .s3{stroke:var(--d3)}
+.dzs .f0{fill:color-mix(in srgb,var(--d0) 22%,var(--paper))}.dzs .f1{fill:color-mix(in srgb,var(--d1) 22%,var(--paper))}.dzs .f2{fill:color-mix(in srgb,var(--d2) 22%,var(--paper))}.dzs .f3{fill:color-mix(in srgb,var(--d3) 30%,var(--paper))}
+.dzs .F2{fill:var(--d2)}.dzs .F3{fill:var(--d3)}.dzs .F0{fill:var(--d0)}
+.pics .shp{fill:color-mix(in srgb,var(--blue) 70%,#fff)}.pics .emp{fill:var(--card)}.pics .edge{stroke:var(--ink);stroke-width:2.5;fill:none}.pics .shp.edge{fill:color-mix(in srgb,var(--blue) 55%,var(--card))}.pics .shp2.edge{fill:color-mix(in srgb,var(--blue) 38%,var(--card))}
+.wex{margin-top:24px;background:var(--paper);border:2.5px solid var(--yel);border-radius:16px 30px 18px 26px/26px 16px 30px 18px;padding:12px 16px;transform:rotate(-.3deg)}
+.wex h3{font:700 21px Kalam,cursive;margin-bottom:2px}
+.wex .wq{font-size:20px;margin-bottom:6px}
+.wex ol{margin:0;padding-left:24px;font-size:19px}
+.wex .fr{font-family:Nunito,sans-serif;font-size:.8em}
+.mmfoot{text-align:center;font:400 17px "Patrick Hand",cursive;color:var(--mute);margin-top:14px}
+.colw.dp .hd{text-transform:none}.colw.dp{--cw:36px;font-size:26px;padding:12px 8px}.colw.dp .din{font-size:24px}.colw.dp .cin{width:26px}
+.colscroll{max-width:100%;overflow-x:auto;padding-bottom:2px}
+.colw .hu{font-size:13px;color:var(--blue);font-weight:800}:root[data-theme=dark] .colw .hu{color:var(--yel)}
+.colw .dot{font-size:30px;line-height:46px}
+.cst{display:inline-block;font:800 24px/1.35 "Baloo 2",Nunito,sans-serif;text-align:right;margin-top:6px;padding:6px 12px;border-bottom:3px solid var(--ink)}.cst span{display:inline-block;min-width:1.2em;color:var(--blue);text-align:left}
+.ni.sm2{width:96px}
+.pairin{gap:8px 14px}.pp{display:inline-flex;align-items:center;gap:8px}
+.tbl{border-collapse:collapse;margin:10px 0;font:600 15px/1.35 Nunito,sans-serif;width:100%;max-width:480px}.tbl th,.tbl td{border:1.5px solid var(--line);padding:6px 10px;text-align:left}.tbl th{background:var(--blue2)}
+.raw{font:600 15px/1.6 Nunito,sans-serif;background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ctitle{font:800 15px Nunito,sans-serif;margin-bottom:4px;color:var(--mute)}
+.pics .shp2{fill:color-mix(in srgb,var(--blue) 38%,var(--card))}
+.opt svg{display:block}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mt3p2:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>.tbar{flex-wrap:wrap}.mohHome{margin-right:auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:#ffc93c;color:#1b1f4b;font:800 15px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.2)}.mohHome:focus-visible{outline:3px solid #fff;outline-offset:2px}</style><style id="mohScroll">html{overflow-y:scroll;scrollbar-gutter:stable}::-webkit-scrollbar{width:14px;height:14px;-webkit-appearance:none}::-webkit-scrollbar-track{background:#e9e6f5}::-webkit-scrollbar-thumb{background:#1b1f4b;border:3px solid #e9e6f5;border-radius:0;min-height:40px}::-webkit-scrollbar-thumb:hover{background:#3b4cc0}@media (prefers-color-scheme:dark){::-webkit-scrollbar-track{background:#14122a}::-webkit-scrollbar-thumb{background:#ffc93c;border-color:#14122a}}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:auto;scrollbar-color:#1b1f4b #e9e6f5}}</style></head>
+<body>
+<header class="top"><div class="sq" aria-hidden="true"> RM9.50
+ 1 h = 60 min
+ 1 kg = 1 000 g
+ C3</div><div class="wrap">
+<div class="tbar"><a class="mohHome moh-go" href="../../index.html" aria-label="Kembali ke laman utama Moh Studi!">🏠 Moh Studi!</a><button class="home-btn" id="homeBtn" hidden>← All topics</button><button class="thm" id="thm" aria-label="Switch light or dark mode">Dark mode</button></div>
+<h1 id="hTitle">Maths Revision · Year 3</h1>
+<p id="hSub">DLP Textbook Part 2 · practice, quizzes, flashcards and notes for every topic</p>
+</div></header>
+<main id="home" class="home wrap">
+<div class="hero2">
+<button class="mix" id="mixBtn"><span class="ico">20</span><div>Mixed Test<span>20 questions from every topic</span></div></button>
+<button class="mix b" id="sprintBtn"><span class="ico">⇄</span><div>Conversion Sprint<span>m ↔ cm, kg ↔ g, h ↔ min… in 60 seconds</span></div></button>
+</div>
+<div id="units"></div>
+<p class="note">Based on the KSSR Mathematics Year 3 DLP Textbook Part 2 (KPM, 2018), Chapters 4–9. Practice questions are made fresh every time, so you can keep going. Scores are saved in this browser only.</p>
+</main>
+<main id="unit" class="unit wrap" hidden>
+<div class="tabs" role="tablist"><button role="tab" data-t="prac">Practice</button><button role="tab" data-t="quiz">Quiz</button><button role="tab" data-t="flash">Flashcards</button><button role="tab" data-t="mc">Challenge</button><button role="tab" data-t="notes" class="tmap">Notes ✎</button></div>
+<div id="stage"></div>
+</main>
+<main id="solo" class="unit wrap" hidden><div id="solostage"></div></main>
+<script>
+/* ===== Question generators (pure, no DOM) ===== */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const F=n=>{if(typeof n==='string')return n;const neg=n<0;n=Math.abs(n);let s=String(n);let [i,d]=s.split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (neg?'−':'')+i+(d!==undefined?'.'+d:'')};
+const BOX='<span class="bx">?</span>';
+const PLACES=['ones','tens','hundreds','thousands','ten thousands','hundred thousands'];
+const PM=['sen','10 sen','RM1s','RM10s','RM100s','RM1 000s'];
+const digits=n=>String(n).split('').reverse().map(Number);
+const NAMES=['Aisyah','Arif','Mei Ling','Ravi','Siti','Daniel','Nurul','Kumar','Hana','Jason','Farah','Amir','Devi','Wei Jie','Iman','Haziq','Priya','Adam'];
+const pad2=n=>String(n).padStart(2,'0');
+const RMf=s=>{const neg=s<0;s=Math.abs(s);return(neg?'−':'')+'RM'+F(Math.floor(s/100))+'.'+pad2(s%100)};
+const RMx=s=>s%100?RMf(s):'RM'+F(s/100);
+const r5=(a,b)=>R(Math.ceil(a/5),Math.floor(b/5))*5; // sen amount ending in 0 or 5
+
+function nearWrong(a,extra){const out=new Set((extra||[]).filter(x=>x!==a&&x>=0&&Number.isFinite(x)));
+ const m=a>=1000?[1000,100,10,1]:a>=100?[100,10,1]:a>=10?[10,1,2]:[1,2,3];
+ let g=0;while(out.size<6&&g++<60){const k=pick(m)*pick([1,-1,2,-2]);const v=a+k;if(v>=0&&v!==a)out.add(v)}
+ return [...out]}
+
+/* ---------- column helpers ---------- */
+function addSteps(nums,P=PLACES){const ds=nums.map(digits);const L=Math.max(...ds.map(x=>x.length));let c=0;const st=[];
+ for(let i=0;i<L;i++){const parts=ds.map(d=>d[i]||0);const s=parts.reduce((a,b)=>a+b,0)+c;
+  const expr=parts.join(' + ')+(c?` + <b>${c}</b> (carried)`:'');
+  if(s>=10)st.push(`<b>${P[i]}</b>: ${expr} = ${s}. Write <b>${s%10}</b>, carry <b>${Math.floor(s/10)}</b> to the ${P[i+1]||'next'}.`);
+  else st.push(`<b>${P[i]}</b>: ${expr} = <b>${s}</b>.`);c=Math.floor(s/10)}
+ if(c)st.push(`Write the carried <b>${c}</b> in the ${P[L]} place.`);return st}
+function subSteps(a,b,P=PLACES,fmt=F){const t=digits(a),bd=digits(b);const st=[];
+ for(let i=0;i<t.length;i++){const bb=bd[i]||0;
+  if(t[i]<bb){let j=i+1;while(t[j]===0)j++;
+   let msg=`<b>${P[i]}</b>: ${t[i]} is smaller than ${bb}. `;
+   if(j>i+1)msg+=`The next place${j>i+2?'s are':' is'} 0, so regroup from the <b>${P[j]}</b>: ${t[j]} → ${t[j]-1}${P.slice(i+1,j).map(()=>', 0 → 9').join('')}, and ${t[i]} → ${t[i]+10}. `;
+   else msg+=`Regroup 1 from the ${P[j]} (${t[j]} → ${t[j]-1}), so ${t[i]} becomes ${t[i]+10}. `;
+   t[j]--;for(let k=i+1;k<j;k++)t[k]=9;t[i]+=10;msg+=`${t[i]} − ${bb} = <b>${t[i]-bb}</b>.`;st.push(msg)}
+  else st.push(`<b>${P[i]}</b>: ${t[i]} − ${bb} = <b>${t[i]-bb}</b>.`)}
+ st.push(`Check by adding: ${fmt(a-b)} + ${fmt(b)} = ${fmt(a)} ✓`);return st}
+function mulSteps(a,m,P=PLACES,fmt=F){const d=digits(a);let c=0;const st=[];
+ for(let i=0;i<d.length;i++){const p=d[i]*m+c;const ex=`${m} × ${d[i]}`+(c?` = ${d[i]*m}, + ${c} carried`:'');
+  if(p>=10&&i<d.length-1)st.push(`<b>${P[i]}</b>: ${ex} = ${p}. Write <b>${p%10}</b>, carry <b>${Math.floor(p/10)}</b>.`);
+  else st.push(`<b>${P[i]}</b>: ${ex} = <b>${p}</b>.`+(p>=10?` Write ${p}.`:''));c=Math.floor(p/10)}
+ const e=Math.pow(10,String(a).length-1),est=Math.round(a/e)*e;
+ st.push(`Estimate to check: ${fmt(est)} × ${m} = ${fmt(est*m)}, close to ${fmt(a*m)} ✓`);return st}
+function divSteps(n,d){const s=String(n);const st=[];let r=0,started=false;
+ for(let i=0;i<s.length;i++){const cur=r*10+(+s[i]);const place=PLACES[s.length-1-i];const qd=Math.floor(cur/d);
+  if(!started&&qd===0&&i<s.length-1){r=cur;st.push(`${s[i]} ${place} ÷ ${d}: too small. Change ${cur} ${place} into ${cur*10} ${PLACES[s.length-2-i]}.`);continue}
+  started=true;const rr=cur-qd*d;
+  st.push(`<b>${place}</b>: ${cur} ÷ ${d} = <b>${qd}</b>`+(rr?` remainder ${rr}`:'')+(rr&&i<s.length-1?`. Change ${rr} ${place} into ${rr*10} ${PLACES[s.length-2-i]}.`:'.'));r=rr}
+ st.push(`Check: ${F(Math.floor(n/d))} × ${d}`+(n%d?` + ${n%d}`:'')+` = ${F(n)} ✓`);return st}
+function colQ(nums,op,ans,extra,head){const steps=op==='+'?addSteps(nums):op==='−'?subSteps(nums[0],nums[1]):mulSteps(nums[0],nums[1]);
+ return Object.assign({type:'col',col:{nums,op,head:head||''},a:ans,steps},extra||{})}
+// money in a column (amounts in sen, 2 decimal places)
+function colM(nums,op,extra){const ans=op==='+'?nums.reduce((a,b)=>a+b,0):op==='−'?nums[0]-nums[1]:nums[0]*nums[1];
+ const steps=op==='+'?addSteps(nums,PM):op==='−'?subSteps(nums[0],nums[1],PM,RMf):mulSteps(nums[0],nums[1],PM,RMf);
+ steps.unshift(op==='×'?'Multiply the sen first, then the ringgit. 100 sen = RM1.':'Line up the decimal points. Start from the sen. 100 sen = RM1.');
+ steps.push(`Answer: <b>${RMf(ans)}</b>`);
+ return Object.assign({type:'col',col:{nums,op,dp:2,head:'RM',mon:op==='×'?[1,0]:nums.map(()=>1)},money:true,a:ans,steps,hint:'Line up the decimal points. Carry or regroup just like whole numbers.'},extra||{})}
+
+/* ===================== MONEY ===================== */
+const G={};
+const amt=(lo,hi)=>R(0,2)?r5(lo,hi):R(lo,hi);
+G.madd=l=>{if(l===1){const a=R(120,700),b=R(25,999-a);return colQ([a,b],'+',a+b,{pre:'RM',hint:'Add the ones first, then tens, then hundreds.'},'RM')}
+ if(l===2){const a=amt(1000,60000),b=amt(500,99000-a);return colM([a,b],'+')}
+ if(R(0,1)){const a=amt(100000,500000),b=amt(5000,300000),c=amt(500,999999-a-b>9000?90000:9000);return colM([a,b,c],'+')}
+ const a=amt(100000,600000),b=amt(5000,999990-a);return colM([a,b],'+')};
+G.msub=l=>{if(l===1){const a=R(200,999),b=R(15,a-10);return colQ([a,b],'−',a-b,{pre:'RM',hint:'If the top digit is smaller, regroup from the next place.'},'RM')}
+ if(l===2){const a=amt(2000,99999),b=amt(100,a-50);return colM([a,b],'−')}
+ const a=pick([R(2,9)*10000,R(11,99)*1000,R(101,999)*100,amt(100000,999999)]),b=amt(1000,a-100);return colM([a,b],'−')};
+G.mmiss=l=>{const hi=l===1?99900:l===2?500000:999900;const t=R(0,2);let q,ans,st;
+ const a=l===1?R(1,499)*100:amt(1000,hi/2),c=a+(l===1?R(1,499)*100:amt(500,hi/2));
+ if(t===0){q=`${RMx(a)} + ${BOX} = ${RMx(c)}`;ans=c-a;st=['The missing part of an addition → subtract.',`${RMx(c)} − ${RMx(a)} = <b>${RMx(ans)}</b>`,`Check: ${RMx(a)} + ${RMx(ans)} = ${RMx(c)} ✓`]}
+ else if(t===1){q=`${BOX} − ${RMx(a)} = ${RMx(c-a)}`;ans=c;st=['The missing number is the starting amount → add.',`${RMx(c-a)} + ${RMx(a)} = <b>${RMx(c)}</b>`]}
+ else{q=`${RMx(c)} − ${BOX} = ${RMx(a)}`;ans=c-a;st=[`${RMx(c)} − ${RMx(a)} = <b>${RMx(ans)}</b>`,`Check: ${RMx(c)} − ${RMx(ans)} = ${RMx(a)} ✓`]}
+ return{q:`Find the missing amount:<div class="big">${q}</div>`,type:'num',money:true,a:ans,steps:st,hint:'Use the opposite operation: + ↔ −.',wrong:[ans+1000,ans-100,c+a]}};
+G.mmix=l=>{const hi=l===1?50000:l===2?300000:700000;const a=l===1?R(2,400)*100:amt(10000,hi),b=l===1?R(1,300)*100:amt(500,hi/2);const t=R(0,1);let c,q,ans,st;
+ if(t===0){c=l===1?R(1,(a+b)/100-1)*100:amt(100,a+b-100);ans=a+b-c;q=`${RMx(a)} + ${RMx(b)} − ${RMx(c)}`;st=[`Work from left to right. Add first: ${RMx(a)} + ${RMx(b)} = ${RMx(a+b)}`,`Then subtract: ${RMx(a+b)} − ${RMx(c)} = <b>${RMx(ans)}</b>`]}
+ else{const bb=Math.min(b,a-100);c=l===1?R(1,300)*100:amt(500,hi/2);ans=a-bb+c;q=`${RMx(a)} − ${RMx(bb)} + ${RMx(c)}`;st=[`Subtract first: ${RMx(a)} − ${RMx(bb)} = ${RMx(a-bb)}`,`Then add: ${RMx(a-bb)} + ${RMx(c)} = <b>${RMx(ans)}</b>`]}
+ return{q:`Calculate:<div class="big">${q} = ${BOX}</div>`,type:'num',money:true,a:ans,steps:st,hint:'Work from left to right, one step at a time.',wrong:[a+b+c,ans+100,ans-1000]}};
+G.mmul=l=>{if(l===1){const m=R(2,9),a=R(12,Math.floor(2000/m));return colQ([a,m],'×',a*m,{pre:'RM',hint:'Multiply the ones, then tens, then hundreds. Remember your carries.'},'RM')}
+ if(l===2){const m=R(2,9),a=amt(105,Math.floor(99000/m));return colM([a,m],'×')}
+ const k=pick([10,100,1000]);const a=k===10?amt(1000,99000):k===100?pick([R(1,99)*100,amt(10,999)]):R(1,9)*100;const ans=a*k;
+ return{q:`Calculate:<div class="big">${k===10?'10':F(k)} × ${RMx(a)} = ${BOX}</div>`,type:'num',money:true,a:ans,steps:[`× ${F(k)} makes every digit ${k===10?'10':F(k)} times bigger: move the digits ${k===10?'one place':k===100?'two places':'three places'} to the left.`,`${RMx(a)} = ${F(a)} sen → ${F(a)} × ${F(k)} = ${F(ans)} sen`,`${F(ans)} sen = <b>${RMx(ans)}</b>`],hint:`× ${F(k)}: add ${String(k).length-1} zero${k>10?'s':''} to the number of sen.`,wrong:[a*k/10,a*k*10,a*k+100]}};
+G.mdiv=l=>{if(l===1){const d=R(2,9),q=R(11,Math.floor(4000/d)),n=q*d;return{q:`Divide:<div class="big">RM${F(n)} ÷ ${d} = ${BOX}</div>`,type:'num',pre:'RM',a:q,steps:divSteps(n,d),hint:'Long division: start from the biggest place.',wrong:[q+1,q*10,q-10]}}
+ if(l===2){const d=R(2,9),q=amt(15,Math.floor(150000/d)),n=q*d;const rg=Math.floor(n/100),s=n%100,qr=Math.floor(rg/d),rr=rg%d,qs=(rr*100+s)/d;
+  const st=[`Ringgit first: RM${F(rg)} ÷ ${d} = RM${F(qr)}`+(rr?` remainder RM${rr}`:''),rr?`Change RM${rr} into ${rr*100} sen and add the ${s} sen → ${rr*100+s} sen.`:`Now the sen: ${s} sen.`,`${rr*100+s} sen ÷ ${d} = ${qs} sen`,`Answer: <b>${RMf(q)}</b>`,`Check: ${RMf(q)} × ${d} = ${RMf(n)} ✓`];
+  return{q:`Divide:<div class="big">${RMf(n)} ÷ ${d} = ${BOX}</div>`,type:'num',money:true,a:q,steps:st,hint:'Divide the ringgit first. Change the remainder into sen (RM1 = 100 sen), then divide the sen.',wrong:[q+100,q+1,q*10]}}
+ const k=pick([10,100,1000]);const q=k===1000?amt(100,999):k===100?amt(100,9999):amt(100,99999),n=q*k;
+ return{q:`Divide:<div class="big">${RMx(n)} ÷ ${F(k)} = ${BOX}</div>`,type:'num',money:true,a:q,steps:[`÷ ${F(k)} → move the decimal point ${k===10?'one place':k===100?'two places':'three places'} to the left.`,`${F(n)} sen ÷ ${F(k)} = ${F(q)} sen`,`= <b>${RMx(q)}</b>`],hint:`÷ 10 moves the point 1 place left, ÷ 100 moves it 2 places, ÷ 1 000 moves it 3 places.`,wrong:[q*10,Math.max(1,Math.floor(q/10)),q+100]}};
+const GOODS=[['a bicycle',30000,60000],['a crash helmet',5000,20000],['a guitar',40000,90000],['a printer',30000,60000],['an electric fan',8000,25000],['a school bag',4000,12000],['a pair of shoes',5000,20000],['a rice cooker',9000,30000],['a watch',10000,40000],['a camera',50000,99000],['a storybook',1200,4500],['a football',2500,9000]];
+G.mwp=l=>{const t=R(0,4);const n=pick(NAMES);let q,a,st,money=true;
+ if(t===0){const g1=pick(GOODS),g2=pick(GOODS.filter(x=>x!==g1));const c1=amt(g1[1],g1[2]),c2=l===1?0:amt(g2[1],g2[2]);const tot=c1+c2;const pay=pick([1000,5000,10000,50000,100000,200000].filter(x=>x>tot))||Math.ceil(tot/10000)*10000;a=pay-tot;
+  q=`${n} buys ${g1[0]} for ${RMx(c1)}${c2?` and ${g2[0]} for ${RMx(c2)}`:''}. ${n} pays ${RMx(pay)}. What is the <b>balance</b>?`;st=c2?[`Total cost: ${RMx(c1)} + ${RMx(c2)} = ${RMx(tot)}`,`Balance: ${RMx(pay)} − ${RMx(tot)} = <b>${RMx(a)}</b>`]:[`Balance = money paid − price`,`${RMx(pay)} − ${RMx(c1)} = <b>${RMx(a)}</b>`]}
+ else if(t===1){const x=amt(20000,90000),d=amt(1000,x-5000);const more=R(0,1);a=more?x+d:x-d;const m2=pick(NAMES.filter(z=>z!==n));
+  q=`${n} has savings of ${RMx(x)}. ${m2}'s savings is ${RMx(d)} <b>${more?'more':'less'}</b> than ${n}'s. How much are ${m2}'s savings?`;st=[`"${more?'More':'Less'}" → ${more?'add':'subtract'}.`,`${RMx(x)} ${more?'+':'−'} ${RMx(d)} = <b>${RMx(a)}</b>`]}
+ else if(t===2){const g=pick(GOODS);const p=amt(g[1],g[2]);const k=l===1?R(2,5):R(3,9);a=p*k;q=`The price of ${g[0]} is ${RMx(p)}. What is the total cost of <b>${k}</b> of them?`;st=[`${k} × ${RMx(p)}`,`= <b>${RMx(a)}</b>`]}
+ else if(t===3){const k=R(2,9);const each=l===1?R(10,999)*100:amt(1000,200000);const tot=each*k;a=each;q=`${pick(['Father','Mother','Encik Zaki','Puan Sim'])} shares ${RMx(tot)} equally among ${k} people. How much does each person get?`;st=['"Shares equally" → divide.',`${RMx(tot)} ÷ ${k} = <b>${RMx(a)}</b>`,`Check: ${RMx(a)} × ${k} = ${RMx(tot)} ✓`]}
+ else{const note=pick([5,10]);const k=R(2,9);const pay=pick([10000,20000,50000]);const price=pay-k*note*100;money=false;a=k;
+  q=`${n} pays ${RMx(pay)} for an item that costs ${RMx(price)}. The balance is given in RM${note} notes only. How many RM${note} notes does ${n} get?`;st=[`Balance: ${RMx(pay)} − ${RMx(price)} = RM${k*note}`,`RM${k*note} ÷ RM${note} = <b>${k}</b> notes`]}
+ return money?{q,type:'num',money:true,a,steps:st,wrong:[a+1000,a+100,a-100]}:{q,type:'num',unit:'notes',a,steps:st,wrong:[a+1,a*2,a+5]}};
+/* currencies & literacy */
+const CUR=[['Malaysia','ringgit'],['Singapore','dollar'],['Thailand','baht'],['Indonesia','rupiah'],['Philippines','peso'],['Brunei','dollar'],['Vietnam','dong'],['Laos','kip'],['Cambodia','riel'],['Myanmar','kyat'],['Japan','yen'],['Saudi Arabia','riyal'],['Great Britain','pound'],['United States of America','dollar'],['Australia','dollar']];
+const RATE=[['Singapore','dollar','0.34'],['Thailand','baht','8.22'],['Indonesia','rupiah','3 551.59'],['Philippines','peso','13.18'],['Brunei','dollar','0.34'],['Vietnam','dong','5 706.76'],['Laos','kip','2 083.18'],['Cambodia','riel','1 003.82'],['Myanmar','kyat','352.42']];
+G.cur=l=>{const t=l===1?R(0,1):R(0,2);
+ if(t===0){const c=pick(CUR);const names=[...new Set(CUR.map(x=>x[1]))].filter(x=>x!==c[1]);const ch=shuf([c[1],...shuf(names).slice(0,3)]);return{q:`What is the currency of <b>${c[0]}</b>?`,type:'choice',choices:ch,a:ch.indexOf(c[1]),steps:[`The currency of ${c[0]} is the <b>${c[1]}</b>.`]}}
+ if(t===1){const uniq=CUR.filter(x=>CUR.filter(y=>y[1]===x[1]).length===1&&x[0]!=='Malaysia');const c=pick(uniq);const ch=shuf([c[0],...shuf(CUR.filter(x=>x!==c).map(x=>x[0])).slice(0,3)]);return{q:`<b>${c[1][0].toUpperCase()+c[1].slice(1)}</b> is the currency of which country?`,type:'choice',choices:ch,a:ch.indexOf(c[0]),steps:[`${c[0]} uses the <b>${c[1]}</b>.`]}}
+ const rows=[];for(const x of shuf(RATE))if(!rows.some(y=>y[2]===x[2])&&rows.length<4)rows.push(x);const c=rows[0];const ch=shuf(rows.map(x=>x[2]+' '+x[1]));
+ return{q:`Look at the table (value of RM1, July 2018).<table class="tbl"><tr><th>Country</th><th>Currency</th><th>Same value as RM1</th></tr>${shuf(rows).map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</table>RM1 has the same value as how much money in <b>${c[0]}</b>?`,type:'choice',choices:ch,a:ch.indexOf(c[2]+' '+c[1]),steps:[`Find ${c[0]} in the table.`,`RM1 = <b>${c[2]} ${c[1]}</b>`]}};
+const NEEDS=['rice','school uniform','a house to live in','drinking water','vegetables','clothes for daily use','bread','a blanket'];
+const WANTS=['a toy car','a video game','a new smartwatch','a holiday trip abroad','a robot toy','a big chocolate cake','a sticker album','a second bicycle'];
+const LIT=[
+ {q:'What should we spend our money on <b>first</b>?',c:['Needs','Wants','Toys','Holidays'],a:0,e:'Needs (food, clothes, a place to live) come first.'},
+ {q:'Which is a good reason to <b>save</b> money?',c:['To pay for studies in the future','To spend it all today','To buy more toys every day','To be in debt'],a:0,e:'Savings help us plan for the future, such as education.'},
+ {q:'Which is an example of an <b>investment</b>?',c:['Money for a child\'s education','Buying sweets','Losing money','Buying a toy you do not need'],a:0,e:'Investing in education helps the future.'},
+ {q:'Donating clothes to flood victims shows…',c:['social responsibility','spending on wants','saving money','being in debt'],a:0,e:'Donations help people in need.'},
+ {q:'Where can we save money safely?',c:['In a bank account','Under the pillow at school','In a paper bag outside','We should not save'],a:0,e:'A bank keeps money safe and gives interest.'},
+ {q:'Needs are things we…',c:['must have to live','would like to have','play with','see in adverts'],a:0,e:'Needs are things we cannot live without: food, clothes, a place to live.'},
+ {q:'Wants make our lives…',c:['more comfortable','impossible','shorter','unsafe'],a:0,e:'Wants improve the comfort and quality of life, but are not a must.'},
+ {q:'Spending should be based on…',c:['the money that we have','what our friends buy','the adverts we see','nothing'],a:0,e:'Spend wisely, within the money you own, to avoid debt.'}];
+G.needs=l=>{if(R(0,2)===0){const x=pick(LIT);const ch=shuf(x.c);return{q:x.q,type:'choice',choices:ch,a:ch.indexOf(x.c[0]),steps:[x.e]}}
+ const need=R(0,1);const it=pick(need?NEEDS:WANTS);return{q:`Is <b>${it}</b> a need or a want?`,type:'choice',choices:['Need','Want'],a:need?0:1,steps:[need?`${it[0].toUpperCase()+it.slice(1)} is something we must have to live → <b>need</b>.`:`${it[0].toUpperCase()+it.slice(1)} is nice to have, but we can live without it → <b>want</b>.`,'Needs: food, clothes, a place to live. Wants: things that make life more comfortable.']}};
+
+/* ===================== PAIRS OF UNITS (time & measurement) ===================== */
+const TH={B:'hours',S:'minutes',b1:'hour',s1:'minute',f:60,sh:['h','min'],cb:99,cs:999,sr:()=>R(1,59),mb:12};
+const TM={B:'minutes',S:'seconds',b1:'minute',s1:'second',f:60,sh:['min','s'],cb:99,cs:999,sr:()=>R(1,59),mb:59};
+const LEN={B:'m',S:'cm',f:100,sh:['m','cm'],cb:999,cs:999,sr:()=>R(0,1)?R(1,19)*5:R(1,99),mb:60};
+const MASS={B:'kg',S:'g',f:1000,sh:['kg','g'],cb:99,cs:9999,sr:()=>pick([R(1,99)*10,R(1,999),R(1,19)*50]),mb:40};
+const VOL={B:'ℓ',S:'mℓ',f:1000,sh:['ℓ','mℓ'],cb:99,cs:9999,sr:()=>pick([R(1,99)*10,R(1,19)*50,R(1,999)]),mb:20};
+const nm=(n,u,u1)=>`${F(n)} ${n===1&&u1?u1:u}`;
+const PU=(p,K)=>p[0]&&p[1]?nm(p[0],K.B,K.b1)+' '+nm(p[1],K.S,K.s1):p[0]?nm(p[0],K.B,K.b1):nm(p[1],K.S,K.s1);
+const toS=(p,K)=>p[0]*K.f+p[1];const fromS=(t,K)=>[Math.floor(t/K.f),t%K.f];
+const sUnit=(K,b)=>b?K.B:K.S;
+function pairQ(q,ans,K,steps,extra){return Object.assign({q,type:'pair',a:ans,K,steps,wrong:[[ans[0]+1,ans[1]],[ans[0],(ans[1]+K.f/2)%K.f],[Math.max(0,ans[0]-1),ans[1]]]},extra||{})}
+function pAddSteps(ps,K){const s=ps.reduce((a,p)=>a+p[1],0),b=ps.reduce((a,p)=>a+p[0],0);const st=[`<b>${K.S}</b>: ${ps.map(p=>p[1]).join(' + ')} = ${F(s)} ${K.S}`];
+ const c=Math.floor(s/K.f);if(c)st.push(`${F(s)} ${K.S} is ${F(K.f)} ${K.S} or more. ${F(c*K.f)} ${K.S} = ${nm(c,K.B,K.b1)}. Keep <b>${F(s%K.f)}</b> ${K.S} and add ${c} to the ${K.B}.`);
+ st.push(`<b>${K.B}</b>: ${ps.map(p=>p[0]).join(' + ')}${c?' + '+c:''} = <b>${F(b+c)}</b>`);st.push(`Answer: <b>${PU([b+c,s%K.f],K)}</b>`);return st}
+function pSubSteps(x,y,K){const st=[];let [a,b]=x;if(b<y[1]){st.push(`${nm(b,K.S,K.s1)} is smaller than ${nm(y[1],K.S,K.s1)}. Change 1 ${K.b1||K.B} into ${F(K.f)} ${K.S}: ${nm(a,K.B,K.b1)} ${nm(b,K.S,K.s1)} → ${nm(a-1,K.B,K.b1)} ${F(b+K.f)} ${K.S}.`);a--;b+=K.f}
+ st.push(`<b>${K.S}</b>: ${F(b)} − ${F(y[1])} = ${F(b-y[1])}`,`<b>${K.B}</b>: ${F(a)} − ${F(y[0])} = ${F(a-y[0])}`,`Answer: <b>${PU([a-y[0],b-y[1]],K)}</b>`);return st}
+function pMulSteps(n,p,K){const s=p[1]*n,b=p[0]*n,c=Math.floor(s/K.f);const st=[`<b>${K.S}</b>: ${n} × ${F(p[1])} = ${F(s)} ${K.S}`];
+ if(c)st.push(`${F(s)} ${K.S} = ${nm(c,K.B,K.b1)} ${F(s%K.f)} ${K.S}. Carry ${c} to the ${K.B}.`);
+ st.push(`<b>${K.B}</b>: ${n} × ${F(p[0])} = ${F(b)}${c?` + ${c} = ${F(b+c)}`:''}`,`Answer: <b>${PU([b+c,s%K.f],K)}</b>`);return st}
+function pDivSteps(p,n,K){const qa=Math.floor(p[0]/n),ra=p[0]%n,sm=ra*K.f+p[1],qs=sm/n;const st=[`<b>${K.B}</b>: ${F(p[0])} ÷ ${n} = ${F(qa)}`+(ra?` remainder ${ra}`:'')];
+ if(ra)st.push(`Change the remainder ${nm(ra,K.B,K.b1)} into ${F(ra*K.f)} ${K.S}. Add the ${F(p[1])} ${K.S} → ${F(sm)} ${K.S}.`);
+ st.push(`<b>${K.S}</b>: ${F(sm)} ÷ ${n} = ${F(qs)}`,`Answer: <b>${PU([qa,qs],K)}</b>`,`Check: ${n} × ${PU([qa,qs],K)} = ${PU(p,K)} ✓`);return st}
+const pr=(K,lo,hi,nz)=>[R(lo,hi),nz===false?0:K.sr()];
+function pConv(K,l){const t=l===1?R(0,1):l===2?R(2,3):R(0,5);let q,st;
+ const mul=`1 ${K.b1||K.B} = ${F(K.f)} ${K.S}`;
+ if(t===0){const n=R(2,l===3?K.mb:10);return{q:`Convert:<div class="big">${nm(n,K.B,K.b1)} = ${BOX} ${K.S}</div>`,type:'num',unit:K.S,a:n*K.f,steps:[mul,`To change ${K.B} to ${K.S}, <b>multiply by ${F(K.f)}</b>.`,`${n} × ${F(K.f)} = <b>${F(n*K.f)}</b> ${K.S}`],hint:`${mul}. Multiply by ${F(K.f)}.`,wrong:[n*K.f/10,n*K.f*10,n+K.f]}}
+ if(t===1){const n=R(2,l===3?K.mb:10);return{q:`Convert:<div class="big">${F(n*K.f)} ${K.S} = ${BOX} ${K.B}</div>`,type:'num',unit:K.B,a:n,steps:[mul,`To change ${K.S} to ${K.B}, <b>divide by ${F(K.f)}</b>.`,`${F(n*K.f)} ÷ ${F(K.f)} = <b>${n}</b> ${K.B}`],hint:`Divide by ${F(K.f)}.`,wrong:[n*10,n+1,n*K.f/100]}}
+ if(t===2||t===4){const p=t===4&&K.f>60?[R(1,K.mb),R(1,K.f===100?9:pick([9,99]))]:pr(K,1,l===3?K.mb:9);const v=toS(p,K);return{q:`Convert:<div class="big">${PU(p,K)} = ${BOX} ${K.S}</div>`,type:'num',unit:K.S,a:v,steps:[`${nm(p[0],K.B,K.b1)} = ${p[0]} × ${F(K.f)} = ${F(p[0]*K.f)} ${K.S}`,`${F(p[0]*K.f)} + ${F(p[1])} = <b>${F(v)}</b> ${K.S}`],hint:`Change the ${K.B} to ${K.S} first, then add the ${K.S}.`,wrong:[Number(String(p[0])+String(p[1])),v+K.f,p[0]*K.f*10+p[1]]}}
+ const p=t===5&&K.f>60?[R(1,K.mb),R(1,K.f===100?9:pick([9,99]))]:pr(K,1,l===3?K.mb:9);const v=toS(p,K);
+ return pairQ(`Convert to ${K.B} and ${K.S}:<div class="big">${F(v)} ${K.S} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,p,K,[`Find the biggest whole number of ${F(K.f)}s in ${F(v)}: ${F(p[0]*K.f)} ${K.S} = ${nm(p[0],K.B,K.b1)}.`,`${F(v)} − ${F(p[0]*K.f)} = ${F(p[1])} ${K.S} left.`,`Answer: <b>${PU(p,K)}</b>`],{hint:`${mul}. Take out as many ${F(K.f)}s as you can.`})}
+function pAdd(K,l){if(l===1){const b=R(0,1);const k=R(2,3);const top=b?Math.min(K.cb,99):Math.min(K.cs,K.f===60?59:999);const nums=Array.from({length:k},()=>R(5,top));return colQ(nums,'+',nums.reduce((a,c)=>a+c,0),{unit:sUnit(K,b),hint:'Add the ones, then the tens. Carry when 10 or more.'},K.sh[b?0:1])}
+ if(l===2){let p1,p2;do{p1=pr(K,1,K.mb);p2=pr(K,1,K.mb)}while(p1[1]+p2[1]>=K.f);return pairQ(`Add:<div class="big">${PU(p1,K)} + ${PU(p2,K)} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,[p1[0]+p2[0],p1[1]+p2[1]],K,pAddSteps([p1,p2],K),{hint:`Add the ${K.S}, then add the ${K.B}.`})}
+ const t=R(0,2);if(t===2){const k=3;const ss=Array.from({length:k},()=>R(Math.ceil(K.f/4),K.f-1));const tot=ss.reduce((a,b)=>a+b,0);const ans=fromS(tot,K);
+  return pairQ(`Add. Give the answer in ${K.B} and ${K.S}:<div class="big">${ss.map(s=>nm(s,K.S,K.s1)).join(' + ')} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,ans,K,[`${ss.join(' + ')} = ${F(tot)} ${K.S}`,`${F(tot)} ${K.S} = ${F(ans[0]*K.f)} + ${F(ans[1])} = <b>${PU(ans,K)}</b>`],{hint:`Add first, then change every ${F(K.f)} ${K.S} into 1 ${K.b1||K.B}.`})}
+ let ps;do{ps=Array.from({length:t?3:2},()=>pr(K,1,Math.floor(K.mb/(t?2:1))))}while(ps.reduce((a,p)=>a+p[1],0)<K.f);const tot=ps.reduce((a,p)=>a+toS(p,K),0);
+ return pairQ(`Add:<div class="big">${ps.map(p=>PU(p,K)).join(' + ')} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,fromS(tot,K),K,pAddSteps(ps,K),{hint:`If the ${K.S} add up to ${F(K.f)} or more, change ${F(K.f)} ${K.S} into 1 ${K.b1||K.B}.`})}
+function pSub(K,l){if(l===1){const b=R(0,1);const top=b?Math.min(K.cb,99):Math.min(K.cs,K.f===60?99:999);const a=R(20,top),c=R(5,a-1);return colQ([a,c],'−',a-c,{unit:sUnit(K,b),hint:'If the top digit is smaller, regroup.'},K.sh[b?0:1])}
+ let x,y;if(l===2){do{x=pr(K,2,K.mb);y=pr(K,1,x[0]-1)}while(y[1]>x[1])}
+ else if(R(0,2)===0){x=[R(2,K.mb),0];y=pr(K,1,x[0]-1)}
+ else{do{x=pr(K,2,K.mb);y=pr(K,1,x[0]-1)}while(y[1]<=x[1])}
+ return pairQ(`Subtract:<div class="big">${PU(x,K)} − ${PU(y,K)} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,fromS(toS(x,K)-toS(y,K),K),K,pSubSteps(x,y,K),{hint:`Not enough ${K.S}? Change 1 ${K.b1||K.B} into ${F(K.f)} ${K.S}.`})}
+function pMix(K,l){if(l<3){const b=R(0,1),u=sUnit(K,b),top=b?40:K.f===60?59:400;const a=R(10,top),c=R(5,top);const t=R(0,1);let d,q,ans,st;
+  if(t===0){d=R(1,a+c-1);ans=a+c-d;q=`${F(a)} ${u} + ${F(c)} ${u} − ${F(d)} ${u}`;st=[`Add first: ${F(a)} + ${F(c)} = ${F(a+c)}`,`Then subtract: ${F(a+c)} − ${F(d)} = <b>${F(ans)}</b> ${u}`]}
+  else{d=R(1,a-1);ans=a-d+c;q=`${F(a)} ${u} − ${F(d)} ${u} + ${F(c)} ${u}`;st=[`Subtract first: ${F(a)} − ${F(d)} = ${F(a-d)}`,`Then add: ${F(a-d)} + ${F(c)} = <b>${F(ans)}</b> ${u}`]}
+  return{q:`Calculate:<div class="big">${q} = ${BOX} ${u}</div>`,type:'num',unit:u,a:ans,steps:st,hint:'Work from left to right.',wrong:[a+c+d,ans+10,ans-1]}}
+ let x,y,z;do{x=pr(K,2,K.mb);y=pr(K,1,K.mb);z=pr(K,1,K.mb)}while(toS(x,K)+toS(y,K)-toS(z,K)<=0);const s1=toS(x,K)+toS(y,K),ans=fromS(s1-toS(z,K),K);
+ return pairQ(`Calculate:<div class="big">${PU(x,K)} + ${PU(y,K)} − ${PU(z,K)} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,ans,K,[`Add first: ${PU(x,K)} + ${PU(y,K)} = ${PU(fromS(s1,K),K)}`,...pSubSteps(fromS(s1,K),z,K)],{hint:'Add first, then subtract. Regroup when needed.'})}
+function pMul(K,l){if(l===1){const b=R(0,1);const n=R(2,9);const v=R(11,b?Math.min(99,Math.floor(K.cb*3/n)):Math.min(K.cs,K.f===60?199:999));return colQ([v,n],'×',v*n,{unit:sUnit(K,b),hint:`Use the ${n} times table.`},K.sh[b?0:1])}
+ const n=R(2,l===2?5:9);let p;
+ if(l===2){do{p=pr(K,1,Math.floor(K.mb/n))}while(p[1]*n>=K.f);return pairQ(`Multiply:<div class="big">${n} × ${PU(p,K)} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,[p[0]*n,p[1]*n],K,pMulSteps(n,p,K),{hint:`Multiply the ${K.S}, then the ${K.B}.`})}
+ if(R(0,2)===0){const v=R(Math.ceil(K.f/2),K.f-1);const tot=v*n;const ans=fromS(tot,K);return pairQ(`Multiply. Give the answer in ${K.B} and ${K.S}:<div class="big">${n} × ${nm(v,K.S,K.s1)} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,ans,K,[`${n} × ${v} = ${F(tot)} ${K.S}`,`${F(tot)} ${K.S} = ${F(ans[0]*K.f)} ${K.S} + ${F(ans[1])} ${K.S} = <b>${PU(ans,K)}</b>`],{hint:`Multiply, then change every ${F(K.f)} ${K.S} into 1 ${K.b1||K.B}.`})}
+ do{p=pr(K,1,Math.max(1,Math.floor(K.mb/n)))}while(p[1]*n<K.f);return pairQ(`Multiply:<div class="big">${n} × ${PU(p,K)} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,fromS(toS(p,K)*n,K),K,pMulSteps(n,p,K),{hint:`If the ${K.S} come to ${F(K.f)} or more, regroup into ${K.B}.`})}
+function pDiv(K,l){if(l===1){const b=R(0,1);const n=R(2,9);const qv=R(2,b?(K.f===60?20:30):(K.f===60?59:200));return{q:`Divide:<div class="big">${nm(qv*n,sUnit(K,b))} ÷ ${n} = ${BOX} ${sUnit(K,b)}</div>`,type:'num',unit:sUnit(K,b),a:qv,steps:divSteps(qv*n,n),hint:`Use the ${n} times table.`,wrong:[qv+1,qv*2,qv+10]}}
+ const n=R(2,9);
+ if(l===2){let a,qs;do{a=R(1,Math.floor(K.mb/n))*n;qs=R(1,Math.floor((K.f-1)/n));}while(a/n>K.mb);const p=[a,qs*n];return pairQ(`Divide:<div class="big">${PU(p,K)} ÷ ${n} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,[a/n,qs],K,pDivSteps(p,n,K),{hint:`Divide the ${K.B}, then divide the ${K.S}.`})}
+ if(R(0,2)===0&&K.f>=60){const d=pick([2,4,5,8]);let w;do{w=R(1,9)}while((w*K.f)%d);const ans=w*K.f/d;
+  return{q:`Divide. Give the answer in ${K.S}:<div class="big">${nm(w,K.B,K.b1)} ÷ ${d} = ${BOX} ${K.S}</div>`,type:'num',unit:K.S,a:ans,steps:[`Change to ${K.S} first: ${nm(w,K.B,K.b1)} = ${F(w*K.f)} ${K.S}.`,`${F(w*K.f)} ÷ ${d} = <b>${F(ans)}</b> ${K.S}`],hint:`Change ${K.B} to ${K.S} first (× ${F(K.f)}).`,wrong:[ans*10,ans+d,w*d]}}
+ let qp,tot,p;do{qp=pr(K,0,Math.max(1,Math.floor(K.mb/n)));tot=toS(qp,K)*n;p=fromS(tot,K)}while(p[0]%n===0||toS(qp,K)===0||qp[1]===0);
+ return pairQ(`Divide:<div class="big">${PU(p,K)} ÷ ${n} = ${BOX} ${K.B} ${BOX} ${K.S}</div>`,qp,K,pDivSteps(p,n,K),{hint:`Divide the ${K.B}. Change the remainder into ${K.S}, add, then divide.`})}
+/* bind to units */
+for(const [k,K] of [['th',TH],['tm',TM],['len',LEN],['mass',MASS],['vol',VOL]]){G[k+'Conv']=l=>pConv(K,l);G[k+'Add']=l=>pAdd(K,l);G[k+'Sub']=l=>pSub(K,l);G[k+'Mul']=l=>pMul(K,l);G[k+'Div']=l=>pDiv(K,l);G[k+'Mix']=l=>pMix(K,l)}
+G.tAdd=l=>G[pick(['thAdd','tmAdd'])](l);G.tSub=l=>G[pick(['thSub','tmSub'])](l);G.tMix=l=>G[pick(['thMix','tmMix'])](l);G.tMul=l=>G[pick(['thMul','tmMul'])](l);G.tDiv=l=>G[pick(['thDiv','tmDiv'])](l);
+G.tConv=l=>{if(l===3&&R(0,2)===0){const t=R(0,2);if(t===0)return{q:'How many <b>seconds</b> are there in 1 hour?',type:'num',unit:'seconds',a:3600,steps:['1 hour = 60 minutes','1 minute = 60 seconds','60 × 60 = <b>3 600</b> seconds'],wrong:[600,360,6000]};
+  if(t===1){const n=R(2,5);return{q:`The second hand moves <b>${n}</b> complete circles. How many minutes is that?`,type:'num',unit:'minutes',a:n,steps:['1 complete circle of the second hand = 60 seconds = 1 minute.',`${n} circles = <b>${n}</b> minutes`],wrong:[n*60,n*12]}}
+  const h=R(1,3);return{q:`How many seconds are there in ${h} hour${h>1?'s':''} and a half minute?`,type:'num',unit:'seconds',a:h*3600+30,steps:[`${h} hour${h>1?'s':''} = ${F(h*3600)} seconds`,'Half a minute = 30 seconds',`${F(h*3600)} + 30 = <b>${F(h*3600+30)}</b> seconds`],wrong:[h*60+30,h*3600+60]}}
+ return pConv(pick([TH,TM]),l)};
+/* time word problems */
+G.twp=l=>{const t=R(0,4);const n=pick(NAMES);
+ if(t===0){const a=pr(TH,1,8),b=pr(TH,1,5);return pairQ(`${n} flies from Kuala Lumpur to ${pick(['Sydney','Tokyo','Mumbai','Seoul'])} for ${PU(a,TH)}. Then ${n} takes another flight for ${PU(b,TH)}. What is the total time taken?`,fromS(toS(a,TH)+toS(b,TH),TH),TH,['"Total" → add.',...pAddSteps([a,b],TH)])}
+ if(t===1){const a=R(25,59),b=R(5,a-5);return{q:`${n} reads a storybook for ${a} minutes and watches television for ${b} minutes. What is the <b>difference</b> in time?`,type:'num',unit:'minutes',a:a-b,steps:['"Difference" → subtract.',`${a} − ${b} = <b>${a-b}</b> minutes`],wrong:[a+b,a-b+10]}}
+ if(t===2){const d=R(3,7),each=R(8,59);const ans=fromS(d*each,TH);return pairQ(`It takes ${each} minutes to bake one cake. How long does it take to bake <b>${d}</b> cakes, one after another? Give the answer in hours and minutes.`,ans,TH,[`${d} × ${each} = ${d*each} minutes`,`${d*each} minutes = <b>${PU(ans,TH)}</b>`])}
+ if(t===3){const d=pick([5,6,7]),q=R(40,150);return{q:`${n} plays badminton ${d} days a week. The total time is ${q*d} minutes. How many minutes does ${n} play every day?`,type:'num',unit:'minutes',a:q,steps:['"Every day" → share equally → divide.',`${q*d} ÷ ${d} = <b>${q}</b> minutes`],wrong:[q*d-d,q+d]}}
+ const base=[R(3,6),R(0,5)*10];const s1=R(10,30),s2=R(10,25);const ans=fromS(toS(base,TH)+s1+s2,TH);
+ return pairQ(`A car takes ${PU(base,TH)} to travel non-stop from Johor Bahru to Kuala Lumpur. Mr Tan stops for ${s1} minutes at Pagoh and ${s2} minutes at Ayer Keroh. What is his total travelling time?`,ans,TH,[`Add the stops: ${s1} + ${s2} = ${s1+s2} minutes`,...pAddSteps([base,[0,s1+s2]],TH)])};
+/* schedule & calendar */
+const ACTS=['Jungle trekking','First-aid activity','Kayaking','Doa recital','Headmaster\'s speech','Prize giving','Sports quiz','Story telling','Art and craft','Treasure hunt','Science quiz','Gotong-royong','Reading time','Telematch'];
+const tw=m=>{const h=Math.floor(m/60),mi=m%60;const hh=h>12?h-12:h;const per=h<12?'in the morning':h<19?'in the afternoon':'in the evening';return`${hh}:${pad2(mi)} ${per}`};
+G.sched=l=>{const k=5;const acts=shuf(ACTS).slice(0,k);let t=R(7*4,9*4)*15;const times=[];for(let i=0;i<k;i++){times.push(t);t+=pick([15,30,45,60,90,120,150])}if(t>21*60)return G.sched(l);const tbl=`<table class="tbl"><tr><th>Time</th><th>Activity</th></tr>${acts.map((a,i)=>`<tr><td>${tw(times[i])}</td><td>${a}</td></tr>`).join('')}</table>`;
+ const i=R(0,k-2);const ty=R(0,2);let q,right,others;
+ if(ty===0){q=`When does <b>${acts[i]}</b> start?`;right=tw(times[i]);others=times.filter((_,j)=>j!==i).map(tw)}
+ else if(ty===1){q=`Which activity starts at <b>${tw(times[i+1])}</b>?`;right=acts[i+1];others=acts.filter((_,j)=>j!==i+1)}
+ else{q=`<b>${acts[i]}</b> ends when the next activity starts. When does ${acts[i]} end?`;right=tw(times[i+1]);others=times.filter((_,j)=>j!==i+1).map(tw)}
+ const ch=shuf([right,...shuf(others).slice(0,3)]);return{q:`Look at the programme.${tbl}${q}`,type:'choice',choices:ch,a:ch.indexOf(right),steps:['Find the row in the programme.',`Answer: <b>${right}</b>`]}};
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MDAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+G.cal=l=>{const t=l===1?R(0,2):R(0,5);
+ if(t===0){const m=R(0,11);return{q:`How many days are there in <b>${MONTHS[m]}</b> 2019?`,type:'num',unit:'days',a:MDAYS[m],steps:[`${MONTHS[m]} has <b>${MDAYS[m]}</b> days.`,'30 days: April, June, September, November. February 2019: 28 days. The rest: 31 days.'],wrong:[30,31,28,29].filter(x=>x!==MDAYS[m])}}
+ if(t===1){const m=R(0,10);const ch=shuf([MONTHS[m+1],...shuf(MONTHS.filter((_,j)=>j!==m+1&&j!==m)).slice(0,3)]);return{q:`Which month comes <b>after</b> ${MONTHS[m]}?`,type:'choice',choices:ch,a:ch.indexOf(MONTHS[m+1]),steps:[`January, February, March, April, May, June, July, August, September, October, November, December.`,`After ${MONTHS[m]} comes <b>${MONTHS[m+1]}</b>.`]}}
+ if(t===2){const w=R(2,l===1?5:9);return{q:`Convert:<div class="big">${w} weeks = ${BOX} days</div>`,type:'num',unit:'days',a:w*7,steps:['1 week = 7 days',`${w} × 7 = <b>${w*7}</b> days`],hint:'Use the 7 times table.',wrong:[w*7+7,w*5,w+7]}}
+ if(t===3){const w=R(2,9),d=R(0,6);if(d===0)return{q:`Convert:<div class="big">${w*7} days = ${BOX} weeks</div>`,type:'num',unit:'weeks',a:w,steps:['1 week = 7 days',`${w*7} ÷ 7 = <b>${w}</b> weeks`],wrong:[w+1,w*7/10|0||1]};
+  return{q:`Convert:<div class="big">${w} weeks ${d} day${d>1?'s':''} = ${BOX} days</div>`,type:'num',unit:'days',a:w*7+d,steps:[`${w} weeks = ${w} × 7 = ${w*7} days`,`${w*7} + ${d} = <b>${w*7+d}</b> days`],wrong:[w*10+d,w*7]}}
+ if(t===4){const y=R(2,6);return R(0,1)?{q:`Convert:<div class="big">${y} years = ${BOX} months</div>`,type:'num',unit:'months',a:y*12,steps:['1 year = 12 months',`${y} × 12 = <b>${y*12}</b> months`],wrong:[y*10,y*12+12]}:{q:`Convert:<div class="big">${y*12} months = ${BOX} years</div>`,type:'num',unit:'years',a:y,steps:['12 months = 1 year',`${y*12} ÷ 12 = <b>${y}</b> years`],wrong:[y+1,y*2]}}
+ const d0=R(0,6),m=R(0,11),k=R(2,20);const ans=DAYS[(d0+k)%7];const ch=shuf([ans,...shuf(DAYS.filter(x=>x!==ans)).slice(0,3)]);
+ return{q:`1 ${MONTHS[m]} is a <b>${DAYS[d0]}</b>. What day is ${1+k} ${MONTHS[m]}?`,type:'choice',choices:ch,a:ch.indexOf(ans),steps:[`From the 1st to the ${1+k}th is ${k} days.`,`Every 7 days it is ${DAYS[d0]} again. ${k} = ${Math.floor(k/7)} × 7 + ${k%7}.`,`Count on ${k%7} day${k%7===1?'':'s'} from ${DAYS[d0]} → <b>${ans}</b>`]}};
+
+/* measurement word problems */
+const MCTX={len:[['ribbon','ribbons'],['cloth','cloth'],['rope','rope']],mass:[['flour','flour'],['rice','rice'],['durians','durians']],vol:[['orange juice','juice'],['water','water'],['cocoa drink','cocoa drink']]};
+function mWp(K,key,l){const c=pick(MCTX[key]);const n=pick(NAMES);const t=R(0,3);
+ if(t===0){const a=pr(K,1,Math.floor(K.mb/2)),b=pr(K,0,Math.floor(K.mb/3));if(!b[0]&&!b[1])b[1]=K.sr();return pairQ(`${n} has ${PU(a,K)} of ${c[0]}. Then ${n} gets another ${PU(b,K)}. What is the <b>total</b>?`,fromS(toS(a,K)+toS(b,K),K),K,['"Total" → add.',...pAddSteps([a,b],K)])}
+ if(t===1){let a,b;do{a=pr(K,2,K.mb);b=pr(K,0,a[0]-1)}while(toS(b,K)===0);return pairQ(`${n} has ${PU(a,K)} of ${c[0]}. ${n} uses ${PU(b,K)}. How much is <b>left</b>?`,fromS(toS(a,K)-toS(b,K),K),K,['"Left" → subtract.',...pSubSteps(a,b,K)])}
+ if(t===2){const k=R(2,l===1?4:6);const p=pr(K,1,Math.floor(K.mb/k/2)+1);const ONE={len:['One roll has','rolls'],mass:['One bag has','bags'],vol:['One bottle has','bottles']}[key];return pairQ(`${ONE[0]} ${PU(p,K)} of ${c[0]}. How much do <b>${k}</b> ${ONE[1]} have altogether?`,fromS(toS(p,K)*k,K),K,[`${k} × ${PU(p,K)}`,...pMulSteps(k,p,K)])}
+ const k=R(2,8);let qp;do{qp=pr(K,0,Math.max(1,Math.floor(K.mb/k)))}while(toS(qp,K)===0);const tot=fromS(toS(qp,K)*k,K);
+ return pairQ(`${PU(tot,K)} of ${c[0]} is shared equally into ${k} parts. How much is in <b>each</b> part?`,qp,K,['"Shared equally" → divide.',...pDivSteps(tot,k,K)])}
+G.lenWp=l=>mWp(LEN,'len',l);G.massWp=l=>mWp(MASS,'mass',l);G.volWp=l=>mWp(VOL,'vol',l);
+G.mxWp=l=>{const t=R(0,3);
+ if(t===0){const p=R(600,999),j=[R(2,6),R(1,99)*10];const tot=toS(j,MASS)+p;const two=R(0,1);if(two)return pairQ(`A pineapple has a mass of ${p} g. A jackfruit has a mass of ${PU(j,MASS)}. What is their <b>total</b> mass?`,fromS(tot,MASS),MASS,[`${PU(j,MASS)} = ${F(toS(j,MASS))} g`,`${F(toS(j,MASS))} + ${p} = ${F(tot)} g`,`= <b>${PU(fromS(tot,MASS),MASS)}</b>`]);
+  return pairQ(`A pineapple has a mass of ${p} g. A jackfruit has a mass of ${PU(j,MASS)}. How much heavier is the jackfruit?`,fromS(toS(j,MASS)-p,MASS),MASS,[`${PU(j,MASS)} = ${F(toS(j,MASS))} g`,`${F(toS(j,MASS))} − ${p} = ${F(toS(j,MASS)-p)} g`,`= <b>${PU(fromS(toS(j,MASS)-p,MASS),MASS)}</b>`])}
+ if(t===1){const k=pick([4,5,6,8]);const each=R(150,450);const tot=each*k;const d=fromS(tot,VOL);return{q:`${pick(NAMES)} made ${PU(d,VOL)} of cocoa drink and poured it equally into ${k} cups. What is the volume of cocoa in each cup, in mℓ?`,type:'num',unit:'mℓ',a:each,steps:[`${PU(d,VOL)} = ${F(tot)} mℓ`,`${F(tot)} ÷ ${k} = <b>${each}</b> mℓ`],wrong:[each+10,each*2,each-k]}}
+ if(t===2){const y=[1,R(10,95)];const k=R(2,5);return pairQ(`A yellow hose is ${PU(y,LEN)} long. A green hose is ${k} times as long. What is the length of the green hose?`,fromS(toS(y,LEN)*k,LEN),LEN,[`${k} × ${PU(y,LEN)}`,...pMulSteps(k,y,LEN)])}
+ const a=R(25,40),d=R(2,6);return{q:`Lily's mass is ${a} kg. Her mass is ${d} kg <b>more</b> than Akmal's mass. What is Akmal's mass?`,type:'num',unit:'kg',a:a-d,steps:['Lily is heavier, so Akmal = Lily − the difference.',`${a} − ${d} = <b>${a-d}</b> kg`],wrong:[a+d,a]}};
+G.mUnit=l=>{const items=[['the length of a pencil','cm'],['the height of a building','m'],['the height of a door','m'],['the mass of a watermelon','kg'],['the mass of a sweet','g'],['the volume of water in a bathtub','ℓ'],['the volume of medicine in a spoon','mℓ'],['the length of a football field','m'],['the mass of a letter','g'],['the petrol in a car tank','ℓ']];
+ const it=pick(items);const all=['cm','m','g','kg','mℓ','ℓ'];const ch=shuf([it[1],...shuf(all.filter(x=>x!==it[1])).slice(0,3)]);return{q:`Which unit is best to measure <b>${it[0]}</b>?`,type:'choice',choices:ch,a:ch.indexOf(it[1]),steps:['Length: cm, m. Mass: g, kg. Volume of liquid: mℓ, ℓ.','Small things use the smaller unit.',`Answer: <b>${it[1]}</b>`]}};
+
+/* ===================== SHAPES ===================== */
+const S3={cube:'cube (square prism)',cuboid:'cuboid (rectangular prism)',tri:'triangular prism',cyl:'cylinder',cone:'cone',sph:'sphere',pyr:'pyramid'};
+const S3N={cube:'cube',cuboid:'cuboid',tri:'triangular prism',cyl:'cylinder',cone:'cone',sph:'sphere',pyr:'pyramid'};
+const PRISM=['cube','cuboid','tri'];
+const SFACT={cube:[6,8,12],cuboid:[6,8,12],tri:[5,6,9],pyr:[5,5,8]};
+G.prism=l=>{const k=pick(Object.keys(S3));const t=R(0,1);
+ if(t===0){const isP=PRISM.includes(k);return{q:'Is this shape a <b>prism</b> or a <b>non-prism</b>?',pic:{k:'s3',s:k},type:'choice',choices:['Prism','Non-prism'],a:isP?0:1,steps:[`This is a <b>${S3N[k]}</b>.`,isP?'It has flat surfaces only, and 2 opposite surfaces (bases) of the same shape and size → <b>prism</b>.':k==='pyr'?'A pyramid has flat surfaces, but no 2 opposite surfaces of the same shape → <b>non-prism</b>.':'It has a curved surface → <b>non-prism</b>.']}}
+ const ch=shuf([S3N[k],...shuf(Object.values(S3N).filter(x=>x!==S3N[k])).slice(0,3)]);return{q:'What is the name of this shape?',pic:{k:'s3',s:k},type:'choice',choices:ch,a:ch.indexOf(S3N[k]),steps:[`It is a <b>${S3[k]}</b>.`]}};
+G.pfacts=l=>{const k=pick(Object.keys(SFACT));const i=R(0,2);const w=['flat surfaces','vertices','edges'][i];if(l>1&&R(0,2)===0){const why=[['cylinder','It has curved surfaces.'],['cone','It has a curved surface and no 2 opposite surfaces of the same shape.'],['sphere','It has a curved surface.'],['pyramid','It has no 2 opposite surfaces of the same shape.']];const x=pick(why);const wr=['It has 6 flat surfaces.','It has 2 opposite surfaces of the same shape and size.','It has no curved surfaces.','It has 5 or more flat surfaces.'].filter(z=>!(x[0]==='pyramid'&&z==='It has no curved surfaces.')&&!(x[0]==='pyramid'&&z==='It has 5 or more flat surfaces.'));const ch=shuf([x[1],...shuf(wr).slice(0,3)]);
+  return{q:`Why is a <b>${x[0]}</b> a non-prism?`,pic:{k:'s3',s:{cylinder:'cyl',cone:'cone',sphere:'sph',pyramid:'pyr'}[x[0]]},type:'choice',choices:ch,a:ch.indexOf(x[1]),steps:['A prism has 5 or more flat surfaces, 2 opposite surfaces (bases) of the same shape and size, and no curved surfaces.',`A ${x[0]}: ${x[1]}`]}}
+ return{q:`How many <b>${w}</b> does this ${S3N[k]} have?`,pic:{k:'s3',s:k},type:'num',a:SFACT[k][i],steps:[`A ${S3N[k]} has ${SFACT[k][0]} flat surfaces, ${SFACT[k][1]} vertices and ${SFACT[k][2]} edges.`,`Answer: <b>${SFACT[k][i]}</b>`],hint:'Vertex = corner. Edge = line where two surfaces meet.',wrong:SFACT[k].filter((_,j)=>j!==i).concat([SFACT[k][i]+2])}};
+const PNAME={3:'triangle',4:'square',5:'pentagon',6:'hexagon',7:'heptagon',8:'octagon'};
+G.poly=l=>{const t=l===1?R(0,1):R(0,3);const n=R(l===1?5:3,8);
+ if(t===0){const ch=shuf([PNAME[n],...shuf(Object.values(PNAME).filter(x=>x!==PNAME[n])).slice(0,3)]);return{q:'Name this regular polygon.',pic:{k:'poly',n},type:'choice',choices:ch,a:ch.indexOf(PNAME[n]),steps:[`Count the straight sides: <b>${n}</b>.`,`${n} equal sides → <b>${PNAME[n]}</b>.`]}}
+ if(t===1){const w=R(0,1)?'straight sides':'corners';return{q:`How many <b>${w}</b> does a regular <b>${PNAME[n]}</b> have?`,type:'num',a:n,steps:[`A ${PNAME[n]} has ${n} straight sides and ${n} corners.`],wrong:[n+1,n-1,n*2]}}
+ if(t===2){const opts=[{h:`<svg viewBox="0 0 80 80" width="64" class="pics">${polySVG(n,40,40,34)}</svg>`,ok:1},{h:`<svg viewBox="0 0 80 80" width="64" class="pics">${polySVG(R(5,7),40,40,34,0.35)}</svg>`,ok:0},{h:`<svg viewBox="0 0 80 80" width="64" class="pics"><path d="M8 60 Q40 0 72 60 Z" class="shp edge"/></svg>`,ok:0},{h:`<svg viewBox="0 0 80 80" width="64" class="pics"><rect x="6" y="22" width="68" height="36" class="shp edge"/></svg>`,ok:0}];
+  const ch=shuf(opts);return{q:'Which shape is a <b>regular polygon</b>?',type:'choice',choices:ch.map(x=>x.h),a:ch.findIndex(x=>x.ok),steps:['A regular polygon has 3 or more straight sides of <b>equal length</b> and no curved sides.','A rectangle\'s sides are not all equal; a shape with a curved side is not a polygon.']}}
+ const m=R(5,8),d=pick([1,2]);const tgt=m+d;if(tgt>8)return G.poly(l);const ch=shuf([PNAME[tgt],...shuf(Object.values(PNAME).filter(x=>x!==PNAME[tgt])).slice(0,3)]);
+ return{q:`A shape has <b>${d}</b> corner${d>1?'s':''} more than a ${PNAME[m]}. All its sides are equal. What is the shape?`,type:'choice',choices:ch,a:ch.indexOf(PNAME[tgt]),steps:[`A ${PNAME[m]} has ${m} corners.`,`${m} + ${d} = ${tgt} corners → <b>${PNAME[tgt]}</b>`]}};
+const SYMS=[['square',4],['rectangle',2],['equilateral triangle',3],['regular pentagon',5],['regular hexagon',6],['regular octagon',8],['heart',1],['house',1],['isosceles triangle',1]];
+G.sym=l=>{const t=l===1?0:R(0,1);
+ if(t===0){const s=pick(SYMS);return{q:`How many <b>axes of symmetry</b> does this ${s[0]} have?`,pic:{k:'symc',s:s[0]},type:'num',a:s[1],steps:['An axis of symmetry divides a shape into two equal parts that overlap exactly when folded.',s[0].startsWith('regular')||s[0]==='square'||s[0]==='equilateral triangle'?`A regular polygon has as many axes of symmetry as sides: <b>${s[1]}</b>.`:`The ${s[0]} has <b>${s[1]}</b> axis${s[1]>1?'es':''} of symmetry.`],hint:'Imagine folding the shape so both halves match.',wrong:[s[1]+1,Math.max(0,s[1]-1),s[1]*2]}}
+ const cases=[['square','diag',1],['square','vert',1],['rectangle','diag',0],['rectangle','vert',1],['rectangle','horiz',1],['heart','vert',1],['heart','horiz',0],['equilateral triangle','vert',1],['house','vert',1],['house','horiz',0],['regular hexagon','vert',1],['isosceles triangle','horiz',0]];const c=pick(cases);
+ return{q:`Is the dashed blue line an <b>axis of symmetry</b>?`,pic:{k:'symc',s:c[0],line:c[1]},type:'choice',choices:['Yes','No'],a:c[2]?0:1,steps:[c[2]?'If you fold along the line, the two parts overlap exactly → <b>Yes</b>.':'If you fold along the line, the two parts do <b>not</b> overlap exactly → <b>No</b>.',c[0]==='rectangle'&&c[1]==='diag'?'A rectangle\'s diagonal is NOT an axis of symmetry (a square\'s is!).':'']}};
+
+/* ===================== LOCATION ===================== */
+const LOCI=[['🐘','elephant'],['🦒','giraffe'],['🐅','tiger'],['🦓','zebra'],['🐒','monkey'],['🦜','parrot'],['🐊','crocodile'],['🦛','hippo'],['🐼','panda'],['🐢','tortoise'],['🦩','flamingo'],['🐧','penguin']];
+const COLS='ABCDE';
+function mkGrid(k=6,rows=4){const cells=shuf([...Array(5*rows).keys()]).slice(0,k);const it=shuf(LOCI).slice(0,k);return it.map((x,i)=>({e:x[0],n:x[1],c:cells[i]%5,r:Math.floor(cells[i]/5)+1})).concat([]).map(o=>Object.assign(o,{rows}))}
+const lab=o=>COLS[o.c]+o.r;
+G.locAt=l=>{const g=mkGrid(6);const o=pick(g);const ch=shuf([o.n,...shuf(g.filter(x=>x!==o).map(x=>x.n)).slice(0,3)]);return{q:`Which animal is at <b>${lab(o)}</b>?`,pic:{k:'loc',g},type:'choice',choices:ch,a:ch.indexOf(o.n),steps:[`Go along the horizontal axis to column <b>${COLS[o.c]}</b>, then up the vertical axis to row <b>${o.r}</b>.`,`The ${o.n} is at ${lab(o)}.`]}};
+G.locWhere=l=>{const g=mkGrid(6);const o=pick(g);const wr=[COLS[o.c]+(o.r%4+1),(o.r<=5?String(o.r)+COLS[o.c]:''),COLS[(o.c+1)%5]+o.r,COLS[o.r-1]+(o.c+1)].filter(x=>x&&x!==lab(o));
+ return{q:`Where is the <b>${o.n}</b>? Type the column letter, then the row number (e.g. B3).`,pic:{k:'loc',g},type:'txt',a:lab(o),steps:['Write the <b>horizontal</b> axis (column letter) first, then the <b>vertical</b> axis (row number).',`The ${o.n} is at column ${COLS[o.c]}, row ${o.r} → <b>${lab(o)}</b>`],hint:'Letter first (column), then number (row).',wrong:wr}};
+G.locMove=l=>{const g=mkGrid(6);let a,b,g2=0;do{[a,b]=shuf(g)}while((a.c===b.c||a.r===b.r)&&g2++<20);const dx=b.c-a.c,dy=b.r-a.r;const t=l===1?0:R(0,1);
+ const h=dx>0?'to the right':'to the left',v=dy>0?'to the top':'to the bottom';
+ if(t===0){const ch=shuf([b.n,...shuf(g.filter(x=>x!==b&&x!==a).map(x=>x.n)).slice(0,3)]);return{q:`Start at the <b>${a.n}</b>. Move ${Math.abs(dx)} square${Math.abs(dx)===1?'':'s'} ${h}${dy?` and ${Math.abs(dy)} square${Math.abs(dy)===1?'':'s'} ${v}`:''}. Which animal do you reach?`,pic:{k:'loc',g},type:'choice',choices:ch,a:ch.indexOf(b.n),steps:[`The ${a.n} is at ${lab(a)}.`,`${Math.abs(dx)} ${h} → column ${COLS[b.c]}; ${Math.abs(dy)} ${v} → row ${b.r}.`,`At ${lab(b)} is the <b>${b.n}</b>.`]}}
+ return{q:`From the <b>${a.n}</b> to the <b>${b.n}</b>: how many squares <b>${h}</b> and how many squares <b>${v}</b>?`,pic:{k:'loc',g},type:'pair',a:[Math.abs(dx),Math.abs(dy)],K:{B:'squares '+h,S:'squares '+v,f:0,sh:['',''],lab:[h,v]},steps:[`${a.n}: ${lab(a)}. ${b.n}: ${lab(b)}.`,`Columns ${COLS[a.c]} → ${COLS[b.c]}: <b>${Math.abs(dx)}</b> ${h}.`,`Rows ${a.r} → ${b.r}: <b>${Math.abs(dy)}</b> ${v}.`],wrong:[[Math.abs(dy),Math.abs(dx)],[Math.abs(dx)+1,Math.abs(dy)]]}};
+G.locLine=l=>{const g=mkGrid(7);const pairs=[];g.forEach(x=>g.forEach(y=>{if(x!==y&&(x.c===y.c||x.r===y.r))pairs.push([x,y])}));if(!pairs.length)return G.locLine(l);const [x,y]=pick(pairs);const col=x.c===y.c;
+ const others=g.filter(z=>z!==x&&(col?z.c!==x.c:z.r!==x.r));if(others.length<3)return G.locLine(l);const ch=shuf([y.n,...shuf(others.map(z=>z.n)).slice(0,3)]);
+ return{q:`Which animal is in the same <b>${col?'column':'row'}</b> as the ${x.n}?`,pic:{k:'loc',g},type:'choice',choices:ch,a:ch.indexOf(y.n),steps:[`The ${x.n} is at ${lab(x)}: ${col?'column '+COLS[x.c]:'row '+x.r}.`,`The <b>${y.n}</b> (${lab(y)}) is also in ${col?'column '+COLS[x.c]:'row '+x.r}.`]}};
+
+/* ===================== DATA ===================== */
+const DSETS=[['Colours of cars',['white','red','blue','black']],['Favourite fruits',['apple','orange','mango','kiwi']],['Favourite juice',['orange','apple','grape','mango']],['Favourite colours',['purple','red','green','yellow']],['Favourite kuih',['seri muka','onde-onde','kuih lapis','apam']],['Favourite games',['spinning tops','batu seremban','marbles','congkak']]];
+function mkData(tot){let ds,v;const d=pick(DSETS);for(let g=0;g<50;g++){v=d[1].map(()=>R(1,9));if(new Set(v).size===4&&(!tot||true))break}return{title:d[0],labels:d[1],v}}
+G.tally=l=>{const D=mkData();const t=R(0,2);
+ if(t===0){const list=shuf(D.labels.flatMap((x,i)=>Array(D.v[i]).fill(x)));const i=R(0,3);return{q:`${D.title} (raw data):<div class="raw">${list.join(', ')}</div>How many times does <b>${D.labels[i]}</b> appear?`,type:'num',a:D.v[i],steps:['Tick or tally each word as you count it, so you do not count twice.',`${D.labels[i]}: <b>${D.v[i]}</b>`],hint:'Make a tally: |||| for each 5.',wrong:[D.v[i]+1,D.v[i]-1]}}
+ if(t===1){const n=R(3,l===1?10:19);return{q:'How many does this tally show?',pic:{k:'tally',n},type:'num',a:n,steps:['Each bundle of |||| with a line across = 5.',`${Math.floor(n/5)} bundle${Math.floor(n/5)===1?'':'s'} × 5 = ${Math.floor(n/5)*5}, + ${n%5} = <b>${n}</b>`],wrong:[n+1,n-1,Math.floor(n/5)*4+n%5]}}
+ const most=R(0,1);const tgt=D.v.indexOf(most?Math.max(...D.v):Math.min(...D.v));const ch=shuf(D.labels.slice());
+ return{q:`${D.title}:<table class="tbl"><tr><th>Item</th><th>Number</th></tr>${D.labels.map((x,i)=>`<tr><td>${x}</td><td>${D.v[i]}</td></tr>`).join('')}</table>Which is the <b>${most?'most':'least'}</b>?`,type:'choice',choices:ch,a:ch.indexOf(D.labels[tgt]),steps:[`Compare the numbers: ${D.v.join(', ')}.`,`The ${most?'biggest':'smallest'} is ${D.v[tgt]} → <b>${D.labels[tgt]}</b>`]}};
+G.pie=l=>{const D=mkData();const t=l===1?R(0,1):R(0,3);const pic={k:'pie',d:D};
+ if(t===0){const i=R(0,3);return{q:`${D.title}: how many chose <b>${D.labels[i]}</b>?`,pic,type:'num',a:D.v[i],steps:[`Find ${D.labels[i]} in the key, then read the number in its part.`,`Answer: <b>${D.v[i]}</b>`],wrong:D.v.filter((_,j)=>j!==i)}}
+ if(t===1){const most=R(0,1);const tgt=D.v.indexOf(most?Math.max(...D.v):Math.min(...D.v));const ch=D.labels.slice();return{q:`Which is the <b>${most?'most':'least'}</b>?`,pic,type:'choice',choices:ch,a:tgt,steps:[`The ${most?'largest':'smallest'} part of the pie chart shows ${D.v[tgt]}.`,`Answer: <b>${D.labels[tgt]}</b>`]}}
+ if(t===2){const tot=D.v.reduce((a,b)=>a+b,0);return{q:`What is the <b>total</b> number shown in the pie chart?`,pic,type:'num',a:tot,steps:[`Add all the parts: ${D.v.join(' + ')} = <b>${tot}</b>`],wrong:[tot+1,tot-2]}}
+ let i,j;do{i=R(0,3);j=R(0,3)}while(D.v[i]<=D.v[j]);return{q:`How many <b>more</b> chose ${D.labels[i]} than ${D.labels[j]}?`,pic,type:'num',a:D.v[i]-D.v[j],steps:[`${D.labels[i]}: ${D.v[i]}, ${D.labels[j]}: ${D.v[j]}`,`${D.v[i]} − ${D.v[j]} = <b>${D.v[i]-D.v[j]}</b>`],wrong:[D.v[i]+D.v[j],D.v[i]]}};
+G.chart3=l=>{const D=mkData();const k=pick(['picto','bar','pie']);const pic={k,d:D};const t=R(0,2);const nm2={picto:'pictograph',bar:'bar chart',pie:'pie chart'}[k];
+ if(t===0){const i=R(0,3);return{q:`Read the ${nm2}. How many chose <b>${D.labels[i]}</b>?`,pic,type:'num',a:D.v[i],steps:[k==='picto'?'Count the symbols. Each symbol is 1.':k==='bar'?'Read the top of the bar on the vertical axis.':'Read the number in that part.',`Answer: <b>${D.v[i]}</b>`],wrong:D.v.filter((_,j)=>j!==i)}}
+ if(t===1){const tgt=D.v.indexOf(Math.max(...D.v));const ch=D.labels.slice();const how={picto:'has the most symbols',bar:'has the highest bar',pie:'has the largest part'}[k];return{q:`In this ${nm2}, which item is the most?`,pic,type:'choice',choices:ch,a:tgt,steps:[`The most ${how}.`,`Answer: <b>${D.labels[tgt]}</b>`]}}
+ const qs=[['Which chart uses symbols to show data?','pictograph'],['Which chart shows data as bars?','bar chart'],['Which chart shows data as parts of a circle?','pie chart']];const x=pick(qs);const ch=['pictograph','bar chart','pie chart','tally table'];
+ return{q:x[0],type:'choice',choices:ch,a:ch.indexOf(x[1]),steps:['Pictograph → symbols. Bar chart → bars. Pie chart → parts of a circle.',`Answer: <b>${x[1]}</b>`]}};
+G.dwp=l=>{const D=mkData();const t=R(0,1);
+ if(t===0){const tot=D.v.reduce((a,b)=>a+b,0);const i=R(0,3);const hid=Object.assign({},D,{hide:i});return{q:`${tot} pupils were asked. One number is hidden. How many chose <b>${D.labels[i]}</b>?`,pic:{k:'pie',d:hid},type:'num',a:D.v[i],steps:[`Add the numbers you can see: ${D.v.filter((_,j)=>j!==i).join(' + ')} = ${tot-D.v[i]}`,`${tot} − ${tot-D.v[i]} = <b>${D.v[i]}</b>`],wrong:[tot-D.v[i],D.v[i]+1]}}
+ const i=R(0,3),j=(i+R(1,3))%4;return{q:`How many chose <b>${D.labels[i]}</b> and <b>${D.labels[j]}</b> altogether?`,pic:{k:pick(['bar','picto','pie']),d:D},type:'num',a:D.v[i]+D.v[j],steps:[`${D.labels[i]}: ${D.v[i]}, ${D.labels[j]}: ${D.v[j]}`,`${D.v[i]} + ${D.v[j]} = <b>${D.v[i]+D.v[j]}</b>`],wrong:[Math.abs(D.v[i]-D.v[j]),D.v[i]+D.v[j]+1]}};
+
+/* ===================== PICTURES (pure SVG strings) ===================== */
+const CHC=['#3b4cc0','#e0703a','#178a4c','#d4a017','#7b3fa0','#0f7c86'];
+function polySVG(n,cx,cy,r,jit){let pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;const rr=jit?r*(1-jit*((i*37%7)/7)):r;pts.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1))}return`<polygon points="${pts.join(' ')}" class="shp edge"/>`}
+function s3SVG(k){const E='class="edge"',H='class="edge" stroke-dasharray="5 4"',S='class="shp" stroke="none"';
+ switch(k){
+ case'cube':return`<path d="M30 60h70v70h-70z" ${S}/><path d="M30 60l30-30h70l-30 30zM100 60l30-30v70l-30 30z" class="shp2" stroke="none"/><path d="M30 60h70v70h-70zM30 60l30-30h70l-30 30M130 30v70l-30 30" ${E}/><path d="M60 30v70h70M60 100l-30 30" ${H}/>`;
+ case'cuboid':return`<path d="M15 70h110v60h-110z" ${S}/><path d="M15 70l35-30h110l-35 30zM125 70l35-30v60l-35 30z" class="shp2" stroke="none"/><path d="M15 70h110v60h-110zM15 70l35-30h110l-35 30M160 40v60l-35 30" ${E}/><path d="M50 40v60h110M50 100l-35 30" ${H}/>`;
+ case'tri':return`<path d="M20 130l40-80 40 80z" ${S}/><path d="M60 50l80-25 40 80-80 25z" class="shp2" stroke="none"/><path d="M20 130l40-80 40 80zM60 50l80-25 40 80-80 25" ${E}/><path d="M20 130l80-25 40-80" ${H}/>`;
+ case'cyl':return`<path d="M40 40v90a50 14 0 0 0 100 0v-90z" ${S}/><ellipse cx="90" cy="40" rx="50" ry="14" class="shp2 edge"/><path d="M40 40v90M140 40v90M40 130a50 14 0 0 0 100 0" ${E}/><path d="M40 130a50 14 0 0 1 100 0" ${H}/>`;
+ case'cone':return`<path d="M90 20L40 125a50 14 0 0 0 100 0z" ${S}/><path d="M90 20L40 125M90 20l50 105M40 125a50 14 0 0 0 100 0" ${E}/><path d="M40 125a50 14 0 0 1 100 0" ${H}/>`;
+ case'sph':return`<circle cx="90" cy="80" r="58" ${S}/><circle cx="90" cy="80" r="58" ${E}/><path d="M32 80a58 16 0 0 0 116 0" ${E}/><path d="M32 80a58 16 0 0 1 116 0" ${H}/>`;
+ case'pyr':return`<path d="M25 120l50 20 70-25-55-95z" ${S}/><path d="M25 120l50 20 70-25M25 120l65-100 55 95M75 140l15-120" ${E}/><path d="M25 120l65-15 55 10M90 105V20" ${H}/>`}}
+function symSVG(s,line){let body='';const W=160,Hh=140;
+ if(s==='square')body=`<rect x="35" y="25" width="90" height="90" class="shp edge"/>`;
+ else if(s==='rectangle')body=`<rect x="15" y="35" width="130" height="70" class="shp edge"/>`;
+ else if(s==='equilateral triangle')body=polySVG(3,80,78,62);
+ else if(s==='isosceles triangle')body=`<path d="M80 12L120 128H40z" class="shp edge"/>`;
+ else if(s==='regular pentagon')body=polySVG(5,80,74,60);
+ else if(s==='regular hexagon')body=polySVG(6,80,70,60);
+ else if(s==='regular octagon')body=polySVG(8,80,70,60);
+ else if(s==='heart')body=`<path d="M80 125C20 85 10 45 40 30c18-9 34 0 40 16c6-16 22-25 40-16c30 15 20 55-40 95z" class="shp edge"/>`;
+ else if(s==='house')body=`<path d="M30 65L80 20l50 45v65H30z" class="shp edge"/><rect x="68" y="92" width="24" height="38" class="emp edge"/>`;
+ let ln='';const L=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#2f7fe0" stroke-width="3.5" stroke-dasharray="8 6"/>`;
+ if(line==='vert')ln=L(80,4,80,136);else if(line==='horiz')ln=L(4,s==='rectangle'?70:s==='heart'?70:s==='house'?80:70,156,s==='rectangle'?70:s==='heart'?70:s==='house'?80:70);else if(line==='diag')ln=s==='square'?L(25,15,135,125):L(8,28,152,112);
+ return`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" class="pics">${body}${ln}</svg>`}
+function locSVG(g){const rows=g[0]?g[0].rows:4,c=58,ox=34,oy=8;let s='';
+ for(let r=0;r<rows;r++)for(let k=0;k<5;k++)s+=`<rect x="${ox+k*c}" y="${oy+r*c}" width="${c}" height="${c}" class="emp" stroke="currentColor" stroke-width="1.5"/>`;
+ for(let k=0;k<5;k++)s+=`<text x="${ox+k*c+c/2}" y="${oy+rows*c+22}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${COLS[k]}</text>`;
+ for(let r=1;r<=rows;r++)s+=`<text x="${ox-14}" y="${oy+(rows-r)*c+c/2+6}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${r}</text>`;
+ g.forEach(o=>{s+=`<text x="${ox+o.c*c+c/2}" y="${oy+(rows-o.r)*c+c/2+13}" text-anchor="middle" font-size="36">${o.e}</text>`});
+ const W=ox+5*c+6,Hh=oy+rows*c+30;return`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" class="pics" role="img" aria-label="grid">${s}</svg>`}
+function tallySVG(n){let s='',x=6;for(let b=0;b<Math.ceil(n/5);b++){const k=Math.min(5,n-b*5);for(let i=0;i<Math.min(4,k);i++)s+=`<path d="M${x+i*12} 10v44" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`;if(k===5)s+=`<path d="M${x-6} 46L${x+44} 18" stroke="#d62839" stroke-width="4" stroke-linecap="round"/>`;x+=70}return`<svg viewBox="0 0 ${x} 64" width="${x}">${s}</svg>`}
+function pieChartSVG(D){const tot=D.v.reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';const cx=90,cy=90,r=82;
+ D.v.forEach((v,i)=>{const a1=a0+v/tot*2*Math.PI;const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);s+=`<path d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${CHC[i]}" stroke="#fff" stroke-width="2"/>`;const am=(a0+a1)/2;s+=`<text x="${(cx+r*0.62*Math.cos(am)).toFixed(1)}" y="${(cy+r*0.62*Math.sin(am)+7).toFixed(1)}" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">${D.hide===i?'?':v}</text>`;a0=a1});
+ const key=D.labels.map((x,i)=>`<rect x="200" y="${30+i*30}" width="18" height="18" rx="3" fill="${CHC[i]}"/><text x="226" y="${45+i*30}" font-size="16" fill="currentColor">${x}</text>`).join('');
+ return`<svg viewBox="0 0 360 185" width="360" role="img" aria-label="pie chart"><text x="200" y="16" font-size="14" font-weight="800" fill="currentColor">Key:</text>${s}${key}</svg>`}
+function barChartSVG(D){const mx=Math.max(...D.v,5),top=mx+1,H=150,ox=34,bw=50,gap=22;let s='';
+ for(let y=0;y<=top;y++){const yy=10+H-y/top*H;s+=`<path d="M${ox} ${yy}H${ox+4*(bw+gap)+10}" stroke="currentColor" stroke-opacity=".18"/><text x="${ox-8}" y="${yy+5}" text-anchor="end" font-size="12" fill="currentColor">${y}</text>`}
+ D.v.forEach((v,i)=>{const x=ox+12+i*(bw+gap),h=v/top*H;s+=`<rect x="${x}" y="${10+H-h}" width="${bw}" height="${h}" fill="${CHC[i]}"/><text x="${x+bw/2}" y="${H+28}" text-anchor="middle" font-size="12" fill="currentColor">${D.labels[i]}</text>`});
+ s+=`<path d="M${ox} 10V${10+H}H${ox+4*(bw+gap)+10}" stroke="currentColor" stroke-width="2" fill="none"/>`;
+ return`<svg viewBox="0 0 ${ox+4*(bw+gap)+20} ${H+40}" width="${ox+4*(bw+gap)+20}" role="img" aria-label="bar chart">${s}</svg>`}
+function pictoSVG(D){let s='';const rowH=32;D.labels.forEach((x,i)=>{s+=`<text x="120" y="${24+i*rowH}" text-anchor="end" font-size="14" fill="currentColor">${x}</text>`;for(let k=0;k<D.v[i];k++)s+=`<circle cx="${140+k*24}" cy="${19+i*rowH}" r="9" fill="${CHC[i]}"/>`});
+ s+=`<circle cx="140" cy="${22+4*rowH}" r="9" fill="#888"/><text x="156" y="${27+4*rowH}" font-size="13" fill="currentColor">represents 1</text>`;
+ return`<svg viewBox="0 0 370 ${30+4*rowH+10}" width="370" role="img" aria-label="pictograph">${s}</svg>`}
+
+
+/* ===== Unit content from the textbook (Part 2) ===== */
+const CHAPTERS=['Chapter 4 · Money','Chapter 5 · Time','Chapter 6 · Length, Mass and Volume of Liquid','Chapter 7 · Shapes','Chapter 8 · Location','Chapter 9 · Data'];
+const UNITS=[
+/* ---------------- CHAPTER 4 MONEY ---------------- */
+{id:'madd',ch:0,t:'Add & Subtract Money',s:'Up to RM10 000, ringgit and sen',pg:'pp. 2–8',
+ skills:[['madd','Add money'],['msub','Subtract money'],['mmiss','Missing amount'],['mmix','Add & subtract']],
+ notes:{dz:'money',br:[
+  ['Line up!',['Write RM under RM','Line up the <b>decimal points</b>','Start adding from the <b>sen</b>']],
+  ['100 sen = RM1',['5 sen + 60 sen + 75 sen = 140 sen','140 sen = <b>RM1.40</b>','Carry 1 to the ringgit']],
+  ['Subtract',['Top digit too small? <b>Regroup</b>','RM700.00 − RM638.80: regroup from the hundreds','Check by adding back']],
+  ['Missing amount',['RM3 480 + ? = RM7 500','→ RM7 500 − RM3 480 = RM4 020','Use the <b>opposite</b> operation']]],
+  ex:['Worked example','RM296.45 − RM187.60',['sen: 5 − 0 = 5','10 sen: 4 &lt; 6 → regroup: 14 − 6 = 8','RM: 5 − 7? regroup → 15 − 7 = 8, then 8 − 8 = 0, 2 − 1 = 1','Answer: <b>RM108.85</b>']]},
+ quiz:[
+  {q:'RM361 + RM125 + RM79 = ?',c:['RM565','RM486','RM555','RM465'],a:0,e:'RM361 + RM125 = RM486. RM486 + RM79 = RM565.'},
+  {q:'RM2 073.05 + RM948.60 + RM1 329.75 = ?',c:['RM4 351.40','RM4 350.40','RM4 251.40','RM3 351.40'],a:0,e:'5 + 60 + 75 = 140 sen = RM1.40. The total is RM4 351.40.'},
+  {q:'RM3 800 − RM760 = ?',c:['RM3 040','RM3 140','RM3 060','RM2 040'],a:0,e:'RM800 − RM760 = RM40, plus RM3 000 = RM3 040.'},
+  {q:'Asif has RM1 020. He saves RM280 more, then takes out RM400. What is his balance?',c:['RM900','RM1 700','RM1 300','RM860'],a:0,e:'RM1 020 + RM280 = RM1 300. RM1 300 − RM400 = RM900.'},
+  {q:'? − RM2 158.90 = RM437.60',c:['RM2 596.50','RM1 721.30','RM2 586.50','RM2 596.40'],a:0,e:'Add to find the start: RM2 158.90 + RM437.60 = RM2 596.50.'},
+  {q:'How many sen are there in RM1?',c:['100','10','1 000','50'],a:0,e:'RM1 = 100 sen.'}],
+ cards:[['RM1 = ? sen','100 sen'],['140 sen','RM1.40'],['Adding money','Line up the decimal points. Start from the sen.'],['RM3 480 + ? = RM7 500','RM7 500 − RM3 480 = RM4 020'],['"Cheaper" or "less"','Subtract'],['"More expensive" or "more"','Add']],
+ mc:[
+  {q:'Encik Zaki pays RM700 for a book set that costs RM638.80 and a pencil that costs 95 sen. What is his balance (in RM)?',type:'num',a:60.25,hint:'Subtract RM638.80 first, then 95 sen (RM0.95).',sol:['RM700.00 − RM638.80 = RM61.20','RM61.20 − RM0.95 = <b>RM60.25</b>']},
+  {q:'Model A costs RM3 460.80. Model B is RM680.90 cheaper than A. Model C is RM1 027.60 more expensive than B. What is the price of model C (in RM)?',type:'num',a:3807.5,hint:'Cheaper → subtract. More expensive → add.',sol:['B: RM3 460.80 − RM680.90 = RM2 779.90','C: RM2 779.90 + RM1 027.60 = <b>RM3 807.50</b>']},
+  {q:'Add RM5 108.50 to the difference between RM3 168.90 and RM4 508.70. (Answer in RM)',type:'num',a:6448.3,hint:'Find the difference first.',sol:['RM4 508.70 − RM3 168.90 = RM1 339.80','RM1 339.80 + RM5 108.50 = <b>RM6 448.30</b>']}]},
+
+{id:'mmul',ch:0,t:'Multiply & Divide Money',s:'× and ÷ by 1 digit, 10, 100, 1 000',pg:'pp. 9–13',
+ skills:[['mmul','Multiply money'],['mdiv','Divide money']],
+ notes:{dz:'mmul',br:[
+  ['Multiply',['Multiply the <b>sen</b> first','9 × 80 sen = 720 sen = RM7.20','Write 20 sen, carry RM7']],
+  ['× 10, 100, 1 000',['10 × RM76 = RM760','100 × RM76 = RM7 600','1 000 × RM9 = RM9 000']],
+  ['Divide',['Divide the <b>ringgit</b> first','Remainder RM? → change to sen','RM8 ÷ 5 = 800 sen ÷ 5 = 160 sen = RM1.60']],
+  ['÷ 10, 100, 1 000',['Move the decimal point to the <b>left</b>','RM9 020.50 ÷ 10 = RM902.05','RM3 650 ÷ 1 000 = RM3.65']]],
+  ex:['Worked example','RM1 008.40 ÷ 8',['RM1 008 ÷ 8 = RM126 remainder RM0','40 sen ÷ 8 = 5 sen','Answer: <b>RM126.05</b>','Check: 8 × RM126.05 = RM1 008.40 ✓']]},
+ quiz:[
+  {q:'3 × RM82.30 = ?',c:['RM246.90','RM246.60','RM240.90','RM256.90'],a:0,e:'3 × 30 sen = 90 sen. 3 × RM82 = RM246. Total RM246.90.'},
+  {q:'9 × RM317.80 = ?',c:['RM2 860.20','RM2 853.20','RM2 860.00','RM2 760.20'],a:0,e:'9 × 80 sen = 720 sen = RM7.20. 9 × RM317 = RM2 853. RM2 853 + RM7.20 = RM2 860.20.'},
+  {q:'100 × RM76 = ?',c:['RM7 600','RM760','RM76 000','RM7 060'],a:0,e:'× 100 → add two zeros: RM7 600.'},
+  {q:'RM10 000 ÷ 100 = ?',c:['RM100','RM1 000','RM10','RM1'],a:0,e:'Remove two zeros: RM100.'},
+  {q:'5 mangoes cost RM8. What is the price of 1 mango?',c:['RM1.60','RM1.50','RM1.06','RM3'],a:0,e:'RM8 = 800 sen. 800 ÷ 5 = 160 sen = RM1.60.'},
+  {q:'50 sen ÷ 10 = ?',c:['5 sen','50 sen','RM5','RM0.50'],a:0,e:'50 ÷ 10 = 5 sen (RM0.05).'}],
+ cards:[['10 × RM148.25','RM1 482.50'],['720 sen','RM7.20'],['RM3 650 ÷ 1 000','RM3.65'],['Dividing money','Divide the ringgit first, then change the remainder into sen'],['÷ 10 / 100 / 1 000','Move the decimal point 1 / 2 / 3 places to the left'],['RM8 ÷ 5','RM1.60']],
+ mc:[
+  {q:'A family of 6 pays RM8 268 for a tour. How much does one person pay (in RM)?',type:'num',a:1378,hint:'Share equally → divide by 6.',sol:['RM8 268 ÷ 6','= <b>RM1 378</b>','Check: 6 × RM1 378 = RM8 268 ✓']},
+  {q:'A laptop costs 3 times as much as a printer. The printer costs RM429.99. What is the price of the laptop (in RM)?',type:'num',a:1289.97,hint:'3 × RM429.99',sol:['3 × 99 sen = 297 sen = RM2.97','3 × RM429 = RM1 287','RM1 287 + RM2.97 = <b>RM1 289.97</b>']},
+  {q:'8 oranges cost RM10. What is the price of 1 orange (in RM)?',type:'num',a:1.25,hint:'RM10 = 1 000 sen.',sol:['1 000 sen ÷ 8 = 125 sen','= <b>RM1.25</b>']}]},
+
+{id:'curr',ch:0,t:'Currencies & Money Literacy',s:'ASEAN currencies, needs, wants, saving',pg:'pp. 14–19',
+ skills:[['cur','Currencies'],['needs','Needs, wants & saving']],
+ notes:{dz:'cur',br:[
+  ['ASEAN currencies',['Malaysia → <b>ringgit</b>','Singapore & Brunei → dollar','Thailand → baht · Indonesia → rupiah','Philippines → peso · Vietnam → dong','Laos → kip · Cambodia → riel · Myanmar → kyat']],
+  ['Other countries',['Japan → yen','Saudi Arabia → riyal','Great Britain → pound','USA & Australia → dollar']],
+  ['Value of currency',['RM1 = 8.22 baht','RM1 = 3 551.59 rupiah','RM1 = 0.34 Singapore dollar','(rates on 18 July 2018)']],
+  ['Needs & wants',['<b>Needs</b>: food, clothes, a place to live','<b>Wants</b>: things that make life more comfortable','Use money for needs <b>first</b>']],
+  ['Save & invest',['Save in a bank','Invest in education','Donate to people in need','Spend wisely, avoid debt']]],
+  ex:['Think about it','Ali has RM20. He needs a school uniform belt (RM8) and wants a toy (RM15). What should he do?',['Needs come first → buy the belt: RM20 − RM8 = RM12','RM12 is not enough for the toy','Save the RM12 and buy the toy later']]},
+ quiz:[
+  {q:'What is the currency of Thailand?',c:['baht','rupiah','peso','kip'],a:0,e:'Thailand uses the baht.'},
+  {q:'Rupiah is the currency of…',c:['Indonesia','Vietnam','Laos','Myanmar'],a:0,e:'Indonesia uses the rupiah.'},
+  {q:'Which two ASEAN countries use the dollar?',c:['Singapore and Brunei','Thailand and Laos','Malaysia and Brunei','Vietnam and Singapore'],a:0,e:'Singapore and Brunei both use the dollar.'},
+  {q:'Which one is a <b>need</b>?',c:['Food','A video game','A toy car','A holiday abroad'],a:0,e:'Food is a need. The rest are wants.'},
+  {q:'The currency of Japan is…',c:['yen','riyal','pound','dong'],a:0,e:'Japan uses the yen.'},
+  {q:'Why do we save money?',c:['To plan for the future','To spend it all quickly','To be in debt','To buy every toy we see'],a:0,e:'Savings help us in the future, e.g. for education.'}],
+ cards:[['Malaysia','ringgit'],['Vietnam','dong'],['Philippines','peso'],['Cambodia','riel'],['Myanmar','kyat'],['Laos','kip'],['Needs','food, clothes, a place to live'],['Wants','things that make life more comfortable']],
+ mc:[
+  {q:'RM1 = 8.22 baht. How many baht is the same value as RM10?',type:'num',a:82.2,hint:'10 × 8.22',sol:['10 × 8.22 = <b>82.2</b> baht']},
+  {q:'How many ASEAN countries (out of the 10 in the textbook map) use a currency called <b>dollar</b>?',type:'num',a:2,hint:'Look for dollar in the ASEAN list.',sol:['Singapore → dollar','Brunei → dollar','Answer: <b>2</b>']},
+  {q:'Siti has RM50. She spends RM18 on food (a need) and saves half of what is left. How much does she save (in RM)?',type:'num',a:16,hint:'Find what is left first.',sol:['RM50 − RM18 = RM32','Half of RM32 = <b>RM16</b>']}]},
+
+{id:'mprob',ch:0,t:'Money Problems',s:'Balance, more/less, total cost, sharing',pg:'pp. 20–23',
+ skills:[['mwp','Word problems'],['mmix','Two-step sums'],['mmiss','Missing amount']],
+ notes:{dz:'mix',br:[
+  ['Read carefully',['<b>Given</b>: write what you know','<b>Find</b>: what is asked?','<b>Method</b>: draw a bar model']],
+  ['Key words',['total, altogether → <b>+</b>','balance, difference, cheaper, less → <b>−</b>','times, each (many) → <b>×</b>','share equally, one person → <b>÷</b>']],
+  ['Balance',['Balance = money paid − cost','Pay RM2 000 for RM1 975 → balance RM25']],
+  ['Check',['Estimate first','Check × with repeated addition','Check ÷ with ×']]],
+  ex:['Worked example','A camera costs RM980. A bag is RM275 cheaper. Total cost?',['Bag: RM980 − RM275 = RM705','Total: RM705 + RM980 = <b>RM1 685</b>']]},
+ quiz:[
+  {q:'Zara has RM369.80. Aisya has RM154.10 less than Zara. How much does Aisya have?',c:['RM215.70','RM523.90','RM215.80','RM225.70'],a:0,e:'Less → subtract: RM369.80 − RM154.10 = RM215.70.'},
+  {q:'Father buys 5 air conditioners of the same type for RM4 944. What is the price of one?',c:['RM988.80','RM988.00','RM998.80','RM24 720'],a:0,e:'RM4 944 ÷ 5 = RM988.80.'},
+  {q:'Mother pays RM2 000 for a cabinet that costs RM1 975. What is her balance?',c:['RM25','RM35','RM125','RM75'],a:0,e:'RM2 000 − RM1 975 = RM25.'},
+  {q:'A watch costs RM218.50. A trader buys 9 watches. Total cost?',c:['RM1 966.50','RM1 966.00','RM1 956.50','RM227.50'],a:0,e:'9 × RM218.50 = RM1 966.50.'},
+  {q:'"Share equally" tells us to…',c:['divide','add','multiply','subtract'],a:0,e:'Sharing equally means dividing.'}],
+ cards:[['Balance','money paid − cost'],['"less than", "cheaper"','subtract'],['"times", "each" (many items)','multiply'],['"share equally"','divide'],['Given · Find · Method','The 3 steps for solving problems'],['Check a division','Multiply back']],
+ mc:[
+  {q:'Zarif\'s mother has RM5 000. She buys a camera for RM980 and a leather bag that is RM275 cheaper than the camera. What is her balance (in RM)?',type:'num',a:3315,hint:'Bag = RM980 − RM275. Then find the total.',sol:['Bag: RM980 − RM275 = RM705','Total: RM980 + RM705 = RM1 685','Balance: RM5 000 − RM1 685 = <b>RM3 315</b>']},
+  {q:'Tim\'s mother pays RM2 000 for a cabinet that costs RM1 975. Her balance is one RM5 note and some RM10 notes. How many notes does she get altogether?',type:'num',a:3,hint:'Balance first. Then RM25 = RM5 + RM10 + RM10.',sol:['Balance: RM25','RM25 = RM5 + RM10 + RM10','<b>3</b> notes']},
+  {q:'Father divides RM6 152.40 equally among his 6 children. How much does each child get (in RM)?',type:'num',a:1025.4,hint:'RM6 152.40 ÷ 6',sol:['RM6 152 ÷ 6 = RM1 025 remainder RM2','RM2.40 = 240 sen ÷ 6 = 40 sen','<b>RM1 025.40</b>']}]},
+
+/* ---------------- CHAPTER 5 TIME ---------------- */
+{id:'cal',ch:1,t:'Time & Calendar',s:'Programmes, days, weeks, months, years',pg:'pp. 25–29',
+ skills:[['sched','Read a programme'],['cal','Calendar']],
+ notes:{dz:'cal',br:[
+  ['Say the time',['8:00 <b>in the morning</b>','1:00 <b>in the afternoon</b>','9:00 <b>in the evening</b>']],
+  ['Programmes',['Read the time and the activity','An activity ends when the next one starts','Before · during · after']],
+  ['Calendar',['1 week = <b>7 days</b>','1 year = <b>12 months</b>','Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday']],
+  ['Days in a month',['30 days: April, June, September, November','February 2019: 28 days','All the rest: 31 days']]],
+  ex:['Worked example','1 May 2019 is a Wednesday. What day is 15 May?',['15 − 1 = 14 days later','14 = 2 weeks exactly','So it is also a <b>Wednesday</b>']]},
+ quiz:[
+  {q:'How many months are there in 1 year?',c:['12','7','10','52'],a:0,e:'1 year = 12 months.'},
+  {q:'How many days are there in 1 week?',c:['7','5','10','12'],a:0,e:'1 week = 7 days.'},
+  {q:'How many days are there in February 2019?',c:['28','29','30','31'],a:0,e:'February 2019 has 28 days.'},
+  {q:'Which month has 30 days?',c:['April','January','March','August'],a:0,e:'April, June, September and November have 30 days.'},
+  {q:'The first month of the year is…',c:['January','December','March','February'],a:0,e:'January is the first month. It has 31 days.'},
+  {q:'Kayaking is at 3:15 in the afternoon. Which time is this?',c:['3:15 after 12 noon','3:15 before sunrise','3:15 at midnight','3:15 in the morning'],a:0,e:'"In the afternoon" means after 12 noon.'}],
+ cards:[['1 week','7 days'],['1 year','12 months'],['Months with 30 days','April, June, September, November'],['February 2019','28 days'],['The day after Saturday','Sunday'],['The last month','December']],
+ mc:[
+  {q:'1 January 2019 was a Tuesday. January has 31 days. How many Tuesdays were there in January 2019?',type:'num',a:5,hint:'List them: 1, 8, …',sol:['Tuesdays: 1, 8, 15, 22, 29','Answer: <b>5</b>']},
+  {q:'Hilmi trains every Monday, Wednesday, Friday and Sunday. How many days does he train in 4 weeks?',type:'num',a:16,hint:'4 days each week.',sol:['4 days × 4 weeks = <b>16</b> days']},
+  {q:'How many days are there in March, April and May altogether?',type:'num',a:92,hint:'31 + 30 + 31',sol:['March 31 + April 30 + May 31','= <b>92</b> days']}]},
+
+{id:'tconv',ch:1,t:'Convert Units of Time',s:'Hours, minutes and seconds',pg:'pp. 30–33',
+ skills:[['thConv','Hours ↔ minutes'],['tmConv','Minutes ↔ seconds'],['tConv','Mixed & tricky']],
+ notes:{dz:'clock',br:[
+  ['Minutes & seconds',['1 minute = <b>60 seconds</b>','The second hand goes round once = 1 minute','Half a minute = 30 seconds']],
+  ['Hours & minutes',['1 hour = <b>60 minutes</b>','2 hours = 120 minutes','Use the 6 times table: 6, 12, 18, 24…']],
+  ['Big → small',['Multiply by 60','4 minutes = 4 × 60 = 240 seconds']],
+  ['Small → big',['Take out 60s','200 s = 180 s + 20 s = 3 min 20 s','140 min = 2 h 20 min']]],
+  ex:['Worked example','290 minutes = ? hours ? minutes',['4 hours = 240 minutes','290 − 240 = 50','Answer: <b>4 hours 50 minutes</b>']]},
+ quiz:[
+  {q:'4 minutes = ? seconds',c:['240','400','24','160'],a:0,e:'4 × 60 = 240 seconds.'},
+  {q:'360 seconds = ? minutes',c:['6','36','60','3'],a:0,e:'360 ÷ 60 = 6 minutes.'},
+  {q:'200 seconds = ?',c:['3 minutes 20 seconds','2 minutes 0 seconds','3 minutes 2 seconds','20 minutes'],a:0,e:'180 seconds = 3 minutes, plus 20 seconds.'},
+  {q:'1 hour = ? seconds',c:['3 600','60','360','6 000'],a:0,e:'60 minutes × 60 seconds = 3 600 seconds.'},
+  {q:'140 minutes = ?',c:['2 hours 20 minutes','1 hour 40 minutes','14 hours','2 hours 40 minutes'],a:0,e:'120 minutes = 2 hours, plus 20 minutes.'},
+  {q:'Half a minute is…',c:['30 seconds','50 seconds','15 seconds','60 seconds'],a:0,e:'60 ÷ 2 = 30 seconds.'}],
+ cards:[['1 minute','60 seconds'],['1 hour','60 minutes'],['1 hour in seconds','3 600 seconds'],['Big unit → small unit','multiply by 60'],['Small unit → big unit','divide by 60 (take out 60s)'],['5 hours','300 minutes']],
+ mc:[
+  {q:'Mother boils eggs for 4 minutes and steams buns for 150 seconds. How many seconds altogether?',type:'num',a:390,hint:'Change 4 minutes to seconds first.',sol:['4 minutes = 240 seconds','240 + 150 = <b>390</b> seconds']},
+  {q:'I do revision for 2 hours every day. How many minutes is that in 3 days?',type:'num',a:360,hint:'2 hours = 120 minutes.',sol:['2 hours = 120 minutes','3 × 120 = <b>360</b> minutes']},
+  {q:'How many seconds are in 3 minutes 20 seconds?',type:'num',a:200,hint:'3 × 60, then add 20.',sol:['3 × 60 = 180','180 + 20 = <b>200</b> seconds']}]},
+
+{id:'tadd',ch:1,t:'Add & Subtract Time',s:'Hours, minutes, seconds with regrouping',pg:'pp. 34–39',
+ skills:[['tAdd','Add time'],['tSub','Subtract time'],['tMix','Add & subtract']],
+ notes:{dz:'tadd',br:[
+  ['Add',['Add the <b>small unit</b> first','79 seconds ≥ 60 → 79 − 60 = 19 s, + 1 minute','9 h 15 min + 4 h 30 min = 13 h 45 min']],
+  ['Subtract',['Not enough minutes? Change <b>1 hour → 60 minutes</b>','15 min 0 s − 10 s → 14 min 60 s − 10 s = 14 min 50 s']],
+  ['Mixed',['Work from <b>left to right</b>','7 h + 6 h − 4 h = 9 h']],
+  ['Remember',['Regroup with <b>60</b>, not 100!','60 seconds = 1 minute','60 minutes = 1 hour']]],
+  ex:['Worked example','6 h 40 min − 1 h 15 min',['minutes: 40 − 15 = 25','hours: 6 − 1 = 5','Answer: <b>5 hours 25 minutes</b>']]},
+ quiz:[
+  {q:'12 min 35 s + 20 min 25 s + 21 min 19 s = ?',c:['54 min 19 s','53 min 79 s','53 min 19 s','54 min 79 s'],a:0,e:'79 s = 1 min 19 s, so 53 + 1 = 54 min 19 s.'},
+  {q:'42 seconds − 39 seconds = ?',c:['3 seconds','13 seconds','81 seconds','2 seconds'],a:0,e:'42 − 39 = 3.'},
+  {q:'3 hours 15 minutes + 2 hours 55 minutes = ?',c:['6 hours 10 minutes','5 hours 70 minutes','5 hours 10 minutes','6 hours 70 minutes'],a:0,e:'15 + 55 = 70 min = 1 h 10 min. 3 + 2 + 1 = 6 hours.'},
+  {q:'300 minutes − 180 minutes = ?',c:['120 minutes','180 minutes','220 minutes','100 minutes'],a:0,e:'300 − 180 = 120.'},
+  {q:'40 min − 9 min + 28 min = ?',c:['59 minutes','77 minutes','3 minutes','49 minutes'],a:0,e:'40 − 9 = 31, 31 + 28 = 59.'}],
+ cards:[['70 minutes','1 hour 10 minutes'],['79 seconds','1 minute 19 seconds'],['Not enough minutes to subtract?','Change 1 hour into 60 minutes'],['Regroup time with…','60 (not 100)'],['Mixed + and −','Work from left to right'],['8 h 15 min + 3 h 11 min','11 h 26 min']],
+ mc:[
+  {q:'Sali flies for 2 h 20 min, then rides a boat for 2 h 30 min. How many <b>minutes</b> does the journey take in total?',type:'num',a:290,hint:'Add, then change to minutes.',sol:['2 h 20 min + 2 h 30 min = 4 h 50 min','4 × 60 + 50 = <b>290</b> minutes']},
+  {q:'A car trip takes 5 h 30 min without stopping. Mr Tan stops for 20 min and 15 min. How many <b>minutes</b> longer than 6 hours is his total travel time?',type:'num',a:5,hint:'Total = 5 h 30 min + 35 min.',sol:['5 h 30 min + 35 min = 6 h 5 min','6 h 5 min − 6 h = <b>5</b> minutes']},
+  {q:'15 minutes − 10 seconds − 12 minutes 30 seconds = ? seconds (give the whole answer in seconds)',type:'num',a:140,hint:'Answer is 2 min 20 s.',sol:['15 min − 10 s = 14 min 50 s','14 min 50 s − 12 min 30 s = 2 min 20 s','2 × 60 + 20 = <b>140</b> seconds']}]},
+
+{id:'tmul',ch:1,t:'Multiply & Divide Time',s:'× and ÷ time, time problems',pg:'pp. 40–47',
+ skills:[['tMul','Multiply time'],['tDiv','Divide time'],['twp','Word problems']],
+ notes:{dz:'tmul',br:[
+  ['Multiply',['Multiply the <b>small unit</b> first','3 × 9 min 12 s = 27 min 36 s','4 × 48 min = 192 min = 3 h 12 min']],
+  ['Divide',['Divide the <b>big unit</b> first','Remainder? Change to the small unit (× 60)','5 h 45 min ÷ 5 = 1 h 9 min']],
+  ['Check',['Check ÷ by multiplying','16 × 8 = 128 ✓']],
+  ['Problems',['Given · Find · Method','Draw a bar model','"Every day", "each" → ÷']]],
+  ex:['Worked example','7 hours 56 minutes ÷ 7',['hours: 7 ÷ 7 = 1','minutes: 56 ÷ 7 = 8','Answer: <b>1 hour 8 minutes</b>']]},
+ quiz:[
+  {q:'4 × 12 hours = ?',c:['48 hours','16 hours','42 hours','412 hours'],a:0,e:'4 × 12 = 48.'},
+  {q:'6 × 53 minutes = ?',c:['318 minutes','308 minutes','59 minutes','300 minutes'],a:0,e:'6 × 53 = 318.'},
+  {q:'2 × 3 hours 10 minutes = ?',c:['6 hours 20 minutes','5 hours 20 minutes','6 hours 10 minutes','3 hours 20 minutes'],a:0,e:'2 × 10 min = 20 min, 2 × 3 h = 6 h.'},
+  {q:'128 minutes ÷ 8 = ?',c:['16 minutes','15 minutes','18 minutes','120 minutes'],a:0,e:'8 × 16 = 128.'},
+  {q:'56 min 32 s ÷ 4 = ?',c:['14 min 8 s','14 min 32 s','13 min 8 s','14 min 80 s'],a:0,e:'56 ÷ 4 = 14 min, 32 ÷ 4 = 8 s.'}],
+ cards:[['3 × 9 min 12 s','27 min 36 s'],['4 × 48 min','3 h 12 min'],['28 hours ÷ 2','14 hours'],['364 seconds ÷ 7','52 seconds'],['Dividing time','Divide the big unit first, regroup the remainder'],['Multiplying time','Multiply the small unit first, regroup 60s']],
+ mc:[
+  {q:'Hasni\'s father takes 1 h 8 min to stamp one batik cloth. How many cloths can he complete in 204 minutes?',type:'num',a:3,hint:'1 h 8 min = 68 min.',sol:['1 h 8 min = 68 minutes','204 ÷ 68 = <b>3</b> cloths']},
+  {q:'Encik Azhar takes 3 h 15 min to complete one batik pattern. How many <b>minutes</b> does he need for 3 patterns?',type:'num',a:585,hint:'3 × 3 h 15 min = 9 h 45 min.',sol:['3 × 3 h 15 min = 9 h 45 min','9 × 60 + 45 = <b>585</b> minutes']},
+  {q:'Siew May practises piano for 10 hours 50 minutes over 5 days, the same time each day. How many <b>minutes</b> does she practise each day?',type:'num',a:130,hint:'Divide, then change to minutes.',sol:['10 h 50 min ÷ 5 = 2 h 10 min','2 × 60 + 10 = <b>130</b> minutes']}]},
+
+/* ---------------- CHAPTER 6 MEASUREMENT ---------------- */
+{id:'len',ch:2,t:'Length',s:'m and cm: convert, + − × ÷',pg:'pp. 50–59',
+ skills:[['lenConv','Convert m ↔ cm'],['lenAdd','Add'],['lenSub','Subtract'],['lenMul','Multiply'],['lenDiv','Divide'],['lenWp','Word problems']],
+ notes:{dz:'len',br:[
+  ['1 m = 100 cm',['m → cm: <b>× 100</b>','cm → m: <b>÷ 100</b>','9 m 20 cm = 900 cm + 20 cm = 920 cm']],
+  ['cm → m and cm',['150 cm = 100 cm + 50 cm','= 1 m 50 cm']],
+  ['Add & subtract',['Work on cm, then m','100 cm or more → change 100 cm into 1 m','Not enough cm → change 1 m into 100 cm']],
+  ['× and ÷',['6 × 6 m 80 cm: 480 cm = 4 m 80 cm','17 m 40 cm ÷ 3: remainder 2 m = 200 cm']]],
+  ex:['Worked example','30 m 58 cm − 23 m 77 cm',['58 &lt; 77 → change 1 m to 100 cm: 158 cm','158 − 77 = 81 cm','29 − 23 = 6 m','Answer: <b>6 m 81 cm</b>']]},
+ quiz:[
+  {q:'3 m = ? cm',c:['300','30','3 000','103'],a:0,e:'3 × 100 = 300 cm.'},
+  {q:'400 cm = ? m',c:['4','40','400','0.4'],a:0,e:'400 ÷ 100 = 4 m.'},
+  {q:'7 m 23 cm = ? cm',c:['723','7 023','730','7 230'],a:0,e:'700 + 23 = 723 cm.'},
+  {q:'54 cm + 97 cm + 83 cm = ?',c:['2 m 34 cm','2 m 43 cm','1 m 34 cm','234 m'],a:0,e:'234 cm = 2 m 34 cm.'},
+  {q:'What is the difference in height between Mount Murud (2 423 m) and Mount Ledang (1 276 m)?',c:['1 147 m','1 247 m','3 699 m','1 157 m'],a:0,e:'2 423 − 1 276 = 1 147 m.'},
+  {q:'960 cm ÷ 8 = ?',c:['1 m 20 cm','1 m 2 cm','12 m','120 m'],a:0,e:'960 ÷ 8 = 120 cm = 1 m 20 cm.'}],
+ cards:[['1 m','100 cm'],['m → cm','× 100'],['cm → m','÷ 100'],['808 cm','8 m 8 cm'],['4 m 20 cm','420 cm'],['2 m ÷ 4','50 cm']],
+ mc:[
+  {q:'The distance from the first pole to the fifth pole is shown. The poles are 15 m apart. What is the distance from the first to the fifth pole (m)?',type:'num',a:60,hint:'From pole 1 to pole 5 there are 4 gaps.',sol:['Gaps: 5 − 1 = 4','4 × 15 m = <b>60 m</b>']},
+  {q:'A row of 6 terrace houses: each house is 6 m 80 cm wide. What is the length of the row in <b>cm</b>?',type:'num',a:4080,hint:'6 × 680 cm',sol:['6 m 80 cm = 680 cm','6 × 680 = <b>4 080</b> cm']},
+  {q:'6 m − 3 m 24 cm − 96 cm = ? cm',type:'num',a:180,hint:'Change everything to cm.',sol:['600 − 324 = 276','276 − 96 = <b>180</b> cm']}]},
+
+{id:'mass',ch:2,t:'Mass',s:'kg and g: convert, + − × ÷',pg:'pp. 60–69',
+ skills:[['massConv','Convert kg ↔ g'],['massAdd','Add'],['massSub','Subtract'],['massMul','Multiply'],['massDiv','Divide'],['massWp','Word problems']],
+ notes:{dz:'mass',br:[
+  ['1 kg = 1 000 g',['kg → g: <b>× 1 000</b>','g → kg: <b>÷ 1 000</b>','Half a kg = 500 g']],
+  ['Watch the zeros!',['6 kg 8 g = 6 <b>008</b> g','9 010 g = 9 kg 10 g','2 kg 500 g = 2 500 g']],
+  ['Add & subtract',['1 000 g or more → 1 kg','Not enough g → change 1 kg into 1 000 g','7 kg 90 g − 5 kg 780 g = 1 kg 310 g']],
+  ['× and ÷',['9 × 2 kg 300 g = 18 kg 2 700 g = 20 kg 700 g','8 kg 400 g ÷ 7 = 1 kg 200 g']]],
+  ex:['Worked example','2 kg 450 g + 1 kg 950 g + 2 kg 780 g',['g: 450 + 950 + 780 = 2 180 g','2 180 g = 2 kg 180 g','kg: 2 + 1 + 2 + 2 = 7','Answer: <b>7 kg 180 g</b>']]},
+ quiz:[
+  {q:'4 kg = ? g',c:['4 000','400','40','4 100'],a:0,e:'4 × 1 000 = 4 000 g.'},
+  {q:'1 400 g = ?',c:['1 kg 400 g','14 kg','1 kg 40 g','140 kg'],a:0,e:'1 000 g = 1 kg, plus 400 g.'},
+  {q:'6 kg 8 g = ? g',c:['6 008','6 800','68','6 080'],a:0,e:'6 000 + 8 = 6 008 g.'},
+  {q:'685 g + 975 g = ?',c:['1 kg 660 g','1 kg 560 g','1 660 kg','16 kg 60 g'],a:0,e:'1 660 g = 1 kg 660 g.'},
+  {q:'5 kg ÷ 8 = ? g',c:['625','600','650','58'],a:0,e:'5 000 ÷ 8 = 625 g.'},
+  {q:'4 × 1 250 g = ?',c:['5 kg','4 kg 250 g','50 kg','500 g'],a:0,e:'5 000 g = 5 kg.'}],
+ cards:[['1 kg','1 000 g'],['Half a kilogram','500 g'],['kg → g','× 1 000'],['g → kg','÷ 1 000'],['9 010 g','9 kg 10 g'],['7 × 482 g','3 374 g']],
+ mc:[
+  {q:'Three tins on a scale weigh 350 g each. Which weights balance them? First find their total mass in grams.',type:'num',a:1050,hint:'3 × 350',sol:['3 × 350 g = <b>1 050 g</b>','1 050 g = 1 kg 50 g → use the 1 kg and the 50 g weights']},
+  {q:'30 kg 612 g ÷ 6 = ? g',type:'num',a:5102,hint:'Change to grams first: 30 612 g.',sol:['30 kg 612 g = 30 612 g','30 612 ÷ 6 = <b>5 102 g</b>','= 5 kg 102 g']},
+  {q:'Subtract 4 201 g from 9 kg 60 g. Give the answer in grams.',type:'num',a:4859,hint:'9 kg 60 g = 9 060 g.',sol:['9 060 − 4 201 = <b>4 859 g</b>']}]},
+
+{id:'vol',ch:2,t:'Volume of Liquid',s:'ℓ and mℓ: convert, + − × ÷',pg:'pp. 70–79',
+ skills:[['volConv','Convert ℓ ↔ mℓ'],['volAdd','Add'],['volSub','Subtract'],['volMul','Multiply'],['volDiv','Divide'],['volWp','Word problems']],
+ notes:{dz:'vol',br:[
+  ['1 ℓ = 1 000 mℓ',['ℓ → mℓ: <b>× 1 000</b>','mℓ → ℓ: <b>÷ 1 000</b>','2 ℓ = 2 000 mℓ']],
+  ['Mixed units',['4 ℓ 360 mℓ = 4 360 mℓ','2 350 mℓ = 2 ℓ 350 mℓ','5 ℓ 93 mℓ = 5 <b>093</b> mℓ']],
+  ['Add & subtract',['1 000 mℓ or more → 1 ℓ','Not enough mℓ → change 1 ℓ into 1 000 mℓ']],
+  ['× and ÷',['7 × 650 mℓ = 4 550 mℓ = 4 ℓ 550 mℓ','11 ℓ ÷ 8 = 1 ℓ 375 mℓ']]],
+  ex:['Worked example','5 ℓ 720 mℓ + 2 ℓ 80 mℓ + 980 mℓ',['mℓ: 720 + 80 + 980 = 1 780 mℓ = 1 ℓ 780 mℓ','ℓ: 5 + 2 + 1 = 8','Answer: <b>8 ℓ 780 mℓ</b>']]},
+ quiz:[
+  {q:'2 ℓ = ? mℓ',c:['2 000','200','20','2 100'],a:0,e:'2 × 1 000 = 2 000 mℓ.'},
+  {q:'8 000 mℓ = ? ℓ',c:['8','80','800','0.8'],a:0,e:'8 000 ÷ 1 000 = 8 ℓ.'},
+  {q:'670 mℓ + 340 mℓ = ?',c:['1 ℓ 10 mℓ','1 ℓ 100 mℓ','910 mℓ','10 ℓ 10 mℓ'],a:0,e:'1 010 mℓ = 1 ℓ 10 mℓ.'},
+  {q:'10 ℓ − 4 095 mℓ = ? mℓ',c:['5 905','6 095','5 095','6 905'],a:0,e:'10 000 − 4 095 = 5 905 mℓ.'},
+  {q:'4 × 250 mℓ = ?',c:['1 ℓ','100 mℓ','10 ℓ','2 ℓ 50 mℓ'],a:0,e:'1 000 mℓ = 1 ℓ.'},
+  {q:'24 ℓ of water is poured equally into 3 pails. How much is in each pail?',c:['8 ℓ','6 ℓ','72 ℓ','21 ℓ'],a:0,e:'24 ÷ 3 = 8 ℓ.'}],
+ cards:[['1 ℓ','1 000 mℓ'],['ℓ → mℓ','× 1 000'],['mℓ → ℓ','÷ 1 000'],['3 070 mℓ','3 ℓ 70 mℓ'],['2 ℓ 3 mℓ','2 003 mℓ'],['8 × 2 ℓ 450 mℓ','19 ℓ 600 mℓ']],
+ mc:[
+  {q:'A beaker has 1 ℓ 350 mℓ of water. How much more water, in mℓ, is needed to make it 2 ℓ?',type:'num',a:650,hint:'2 000 − 1 350',sol:['2 ℓ = 2 000 mℓ','2 000 − 1 350 = <b>650 mℓ</b>']},
+  {q:'A 4 kg watermelon has about 3 600 mℓ of water. About how many mℓ of water are in a 1 kg watermelon?',type:'num',a:900,hint:'4 kg → 1 kg: divide by 4.',sol:['3 600 ÷ 4 = <b>900 mℓ</b>']},
+  {q:'5 bottles of shampoo each hold 1 ℓ 200 mℓ. What is the total volume in ℓ?',type:'num',a:6,hint:'5 × 1 200 mℓ',sol:['5 × 1 200 = 6 000 mℓ','= <b>6 ℓ</b>']}]},
+
+{id:'mprob2',ch:2,t:'Measurement Problems',s:'Two-step problems, choosing units',pg:'pp. 80–83',
+ skills:[['mxWp','Two-step problems'],['mUnit','Choose the unit'],['massWp','Mass problems'],['volWp','Volume problems']],
+ notes:{dz:'bar',br:[
+  ['Units',['Length: <b>cm, m, km</b>','Mass: <b>g, kg</b>','Volume of liquid: <b>mℓ, ℓ</b>']],
+  ['Same units first',['Change to the same unit before you calculate','235 cm + 84 cm = 319 cm = 3 m 19 cm']],
+  ['Bar model',['Lily 32 kg is 3 kg more than Akmal','Akmal = 32 − 3 = 29 kg']],
+  ['Answer in the unit asked',['"in mℓ" → write mℓ','"in m and cm" → regroup']]],
+  ex:['Worked example','Barley drink: 3 ℓ 400 mℓ. Bandung is 5 times as much. Poured into 8 jugs. How much in each jug?',['Bandung: 5 × 3 ℓ 400 mℓ = 17 ℓ','17 ℓ ÷ 8 = 2 ℓ remainder 1 ℓ','1 ℓ = 1 000 mℓ, and 1 000 ÷ 8 = 125 mℓ','Answer: <b>2 ℓ 125 mℓ</b> in each jug']]},
+ quiz:[
+  {q:'235 cm + 84 cm = ?',c:['3 m 19 cm','2 m 19 cm','3 m 91 cm','319 m'],a:0,e:'319 cm = 3 m 19 cm.'},
+  {q:'Lily is 32 kg. She is 3 kg heavier than Akmal. Akmal\'s mass is…',c:['29 kg','35 kg','30 kg','26 kg'],a:0,e:'32 − 3 = 29 kg.'},
+  {q:'Which unit is best for the mass of a durian?',c:['kg','mℓ','cm','ℓ'],a:0,e:'Mass uses g or kg; a durian is heavy → kg.'},
+  {q:'2 ℓ 520 mℓ of cocoa is poured equally into 8 cups. How much in each cup?',c:['315 mℓ','320 mℓ','300 mℓ','2 ℓ 65 mℓ'],a:0,e:'2 520 ÷ 8 = 315 mℓ.'},
+  {q:'A yellow hose is 1 m 35 cm. A green hose is 4 times as long. Its length is…',c:['5 m 40 cm','4 m 140 cm','5 m 4 cm','4 m 35 cm'],a:0,e:'4 × 135 cm = 540 cm = 5 m 40 cm.'}],
+ cards:[['Units of length','cm, m, km'],['Units of mass','g, kg'],['Units of volume','mℓ, ℓ'],['Before you add different units…','change to the same unit'],['3 × 250 g','750 g'],['1 ℓ 200 mℓ ÷ 4','300 mℓ']],
+ mc:[
+  {q:'Barley drink is 3 ℓ 400 mℓ. Bandung drink is 5 times as much. How many ℓ of bandung drink are there?',type:'num',a:17,hint:'5 × 3 400 mℓ',sol:['5 × 3 400 = 17 000 mℓ','= <b>17 ℓ</b>']},
+  {q:'A pineapple is 983 g and a jackfruit is 4 kg 450 g. How many grams heavier is the jackfruit?',type:'num',a:3467,hint:'4 kg 450 g = 4 450 g.',sol:['4 450 − 983 = <b>3 467 g</b>']},
+  {q:'Aishah buys 15 m of white cloth and 28 m of printed cloth. She uses 9 m. How many metres are left?',type:'num',a:34,hint:'Total first.',sol:['15 + 28 = 43 m','43 − 9 = <b>34 m</b>']}]},
+
+/* ---------------- CHAPTER 7 SHAPES ---------------- */
+{id:'prism',ch:3,t:'Prisms & Non-prisms',s:'Cube, cuboid, triangular prism…',pg:'pp. 85–88',
+ skills:[['prism','Prism or not?'],['pfacts','Surfaces, vertices, edges']],
+ notes:{dz:'prism',br:[
+  ['A prism has…',['5 or more <b>flat surfaces</b>','2 opposite surfaces (<b>bases</b>) of the same shape and size','<b>no</b> curved surfaces']],
+  ['Prisms',['Cube = <b>square prism</b>','Cuboid = <b>rectangular prism</b>','Triangular prism','Named by the shape of the base']],
+  ['Count them',['Cube / cuboid: 6 surfaces, 8 vertices, 12 edges','Triangular prism: 5 surfaces, 6 vertices, 9 edges']],
+  ['Non-prisms',['Sphere, cone, cylinder → curved surfaces','Pyramid → no 2 equal opposite surfaces']]],
+  ex:['Think about it','Is a cylinder a prism?',['It has 2 equal opposite surfaces (circles) ✓','But it has a <b>curved</b> surface ✗','So a cylinder is a <b>non-prism</b>']]},
+ quiz:[
+  {q:'A cube is also called a…',c:['square prism','triangular prism','pyramid','rectangular prism'],a:0,e:'A cube has square bases → square prism.'},
+  {q:'How many edges does a cuboid have?',c:['12','8','6','9'],a:0,e:'A cuboid has 12 edges, 8 vertices and 6 flat surfaces.'},
+  {q:'How many flat surfaces does a triangular prism have?',c:['5','6','3','9'],a:0,e:'2 triangles + 3 rectangles = 5.'},
+  {q:'Which shape is a prism?',c:['Cuboid','Cone','Sphere','Pyramid'],a:0,e:'A cuboid is a rectangular prism.'},
+  {q:'Why is a pyramid a non-prism?',c:['It has no 2 opposite surfaces of the same shape','It has a curved surface','It has no flat surfaces','It is too small'],a:0,e:'A pyramid has flat surfaces, but no 2 equal opposite surfaces.'},
+  {q:'A prism is named by the shape of its…',c:['base','height','colour','edges'],a:0,e:'A triangular prism has triangle bases.'}],
+ cards:[['Cube','square prism: 6 surfaces, 8 vertices, 12 edges'],['Cuboid','rectangular prism'],['Triangular prism','5 surfaces, 6 vertices, 9 edges'],['Vertex','a corner'],['Edge','where two surfaces meet'],['Non-prisms','sphere, cone, cylinder, pyramid']],
+ mc:[
+  {q:'How many vertices do a cube and a triangular prism have <b>altogether</b>?',type:'num',a:14,hint:'Cube 8, triangular prism 6.',sol:['8 + 6 = <b>14</b>']},
+  {q:'A cake shaped like a cuboid is cut straight across. How many flat surfaces does <b>each</b> piece have?',type:'num',a:6,hint:'When a prism is cut, it keeps the same shape.',sol:['Each piece is still a cuboid','A cuboid has <b>6</b> flat surfaces']},
+  {q:'How many more edges does a cube have than a triangular prism?',type:'num',a:3,hint:'12 and 9',sol:['12 − 9 = <b>3</b>']}]},
+
+{id:'poly',ch:3,t:'Polygons & Symmetry',s:'Regular polygons, patterns, axes',pg:'pp. 89–95',
+ skills:[['poly','Regular polygons'],['sym','Axis of symmetry']],
+ notes:{dz:'poly',br:[
+  ['Regular polygon',['3 or more <b>straight sides</b> of <b>equal length</b>','1 flat surface','No curved sides']],
+  ['Names',['5 sides → <b>pentagon</b>','6 sides → <b>hexagon</b>','7 sides → <b>heptagon</b>','8 sides → <b>octagon</b>']],
+  ['Axis of symmetry',['A straight line that divides a shape into 2 equal parts','Fold → both parts overlap exactly']],
+  ['How many axes?',['Regular polygon: as many as its sides','Pentagon 5 · hexagon 6 · octagon 8','Rectangle 2 · square 4']]],
+  ex:['Worked example','A shape has 2 corners more than a pentagon. Name it.',['Pentagon: 5 corners','5 + 2 = 7 corners','→ <b>heptagon</b>']]},
+ quiz:[
+  {q:'A regular polygon with 6 sides is a…',c:['hexagon','pentagon','heptagon','octagon'],a:0,e:'Hexagon = 6 sides.'},
+  {q:'How many corners does an octagon have?',c:['8','6','7','10'],a:0,e:'Octagon: 8 sides and 8 corners.'},
+  {q:'How many axes of symmetry does a regular pentagon have?',c:['5','1','2','10'],a:0,e:'A regular polygon has as many axes as sides.'},
+  {q:'Six equal triangles put together make a regular…',c:['hexagon','pentagon','octagon','square'],a:0,e:'Six triangles meeting at the centre make a hexagon.'},
+  {q:'Which is NOT a regular polygon?',c:['A rectangle','A square','A regular hexagon','An equilateral triangle'],a:0,e:'A rectangle\'s sides are not all equal.'},
+  {q:'How many axes of symmetry does a rectangle have?',c:['2','4','1','0'],a:0,e:'Down the middle and across the middle. Its diagonals are not axes.'}],
+ cards:[['Pentagon','5 sides, 5 corners'],['Hexagon','6 sides, 6 corners'],['Heptagon','7 sides, 7 corners'],['Octagon','8 sides, 8 corners'],['Axis of symmetry','a line that splits a shape into 2 equal parts'],['Axes in a regular hexagon','6']],
+ mc:[
+  {q:'How many sides do a pentagon, a hexagon and an octagon have altogether?',type:'num',a:19,hint:'5 + 6 + 8',sol:['5 + 6 + 8 = <b>19</b>']},
+  {q:'A flower pattern uses 6 pentagons. How many straight sides are there altogether?',type:'num',a:30,hint:'6 × 5',sol:['6 × 5 = <b>30</b> sides']},
+  {q:'How many axes of symmetry do a square and a regular octagon have altogether?',type:'num',a:12,hint:'4 + 8',sol:['Square 4, octagon 8','4 + 8 = <b>12</b>']}]},
+
+/* ---------------- CHAPTER 8 LOCATION ---------------- */
+{id:'loc',ch:4,t:'Location',s:'Columns, rows, directions on a grid',pg:'pp. 97–105',
+ skills:[['locAt','What is at…?'],['locWhere','Where is…?'],['locMove','Moving on the grid'],['locLine','Same column / row']],
+ notes:{dz:'loc',br:[
+  ['Axes',['<b>Horizontal axis</b> → columns A, B, C…','<b>Vertical axis</b> → rows 1, 2, 3…']],
+  ['Write a location',['Column letter <b>first</b>, then row number','Marbles at column D, row 4 → <b>D4</b>']],
+  ['Directions',['to the right = <b>east</b>','to the top = <b>north</b>','to the left = west · to the bottom = south']],
+  ['Reference point',['Say where something is <b>from</b> another object','3 squares to the right and 1 square to the top from the hut']]],
+  ex:['Worked example','The bus stops at C2. Where is that?',['Go along to column <b>C</b>','Go up to row <b>2</b>','Location: <b>C2</b> (not 2C!)']]},
+ quiz:[
+  {q:'A location is written using…',c:['the horizontal axis first, then the vertical axis','the vertical axis first','only the row','only the column'],a:0,e:'Column letter first, then row number, e.g. D4.'},
+  {q:'"To the right" is the same as…',c:['east','north','west','south'],a:0,e:'On a compass, east is to the right.'},
+  {q:'"To the top" is the same as…',c:['north','south','east','west'],a:0,e:'North is to the top.'},
+  {q:'The marbles station is at column D, row 4. Its location is…',c:['D4','4D','D','4'],a:0,e:'Letter first, then number: D4.'},
+  {q:'Columns run along the…',c:['horizontal axis','vertical axis','diagonal','compass'],a:0,e:'Columns A–E are on the horizontal axis.'}],
+ cards:[['Horizontal axis','columns (A, B, C…)'],['Vertical axis','rows (1, 2, 3…)'],['Write the location','letter first, then number (e.g. B2)'],['East','to the right'],['North','to the top'],['Reference point','the object you start from']],
+ mc:[
+  {q:'Start at A1. Move 3 squares to the right and 2 squares to the top. What is the <b>row number</b> you reach?',type:'num',a:3,hint:'Row 1 + 2.',sol:['3 to the right: A → D','2 to the top: row 1 → 3','You reach <b>D3</b>; row 3']},
+  {q:'From B4 to E1: how many squares do you move to the right?',type:'num',a:3,hint:'B → C → D → E',sol:['B → E is <b>3</b> squares to the right (and 3 squares down)']},
+  {q:'On a grid with columns A–E and rows 1–5, how many squares are there altogether?',type:'num',a:25,hint:'5 columns × 5 rows',sol:['5 × 5 = <b>25</b> squares']}]},
+
+/* ---------------- CHAPTER 9 DATA ---------------- */
+{id:'tally',ch:5,t:'Collect, Sort & Pie Charts',s:'Tally, tables, reading a pie chart',pg:'pp. 107–109',
+ skills:[['tally','Tally & tables'],['pie','Read a pie chart']],
+ notes:{dz:'tally',br:[
+  ['Collect',['Observe, ask (questionnaire), interview','Example: colours of cars passing by']],
+  ['Classify & sort',['Group the same items','Count with a <b>tally</b> or ticks','|||| with a line across = 5']],
+  ['Pie chart',['Data shown as <b>parts of a circle</b>','Has a <b>title</b> and a <b>key</b>','Largest part = most · smallest part = least']],
+  ['Read it',['Find the item in the key','Read the number in its part','Add all parts → total']]],
+  ex:['Worked example','Cars: white 12, red 9, blue 3, black 6',['Most: white (12)','Least: blue (3)','Total: 12 + 9 + 3 + 6 = <b>30</b> cars']]},
+ quiz:[
+  {q:'In a tally, |||| with a line across stands for…',c:['5','4','6','10'],a:0,e:'4 lines plus the line across = 5.'},
+  {q:'In a pie chart, the largest part shows the…',c:['most','least','title','key'],a:0,e:'The biggest part has the biggest number.'},
+  {q:'What helps us know which colour stands for which item in a pie chart?',c:['The key','The title','The tally','The axis'],a:0,e:'The key tells what each colour means.'},
+  {q:'White cars 12, red 9, blue 3, black 6. How many cars altogether?',c:['30','27','12','36'],a:0,e:'12 + 9 + 3 + 6 = 30.'},
+  {q:'Which is a way to collect data?',c:['Asking questions (questionnaire)','Guessing','Copying a friend','Rounding off'],a:0,e:'We can observe, use questionnaires or interview.'}],
+ cards:[['Tally bundle','|||| with a line across = 5'],['Pie chart','data shown as parts of a circle'],['Key','tells what each colour means'],['Largest part','the most'],['Smallest part','the least'],['Ways to collect data','observation, questionnaire, interview']],
+ mc:[
+  {q:'A pie chart shows birth months: March 10, April 8, June 5, August 13. How many more pupils were born in August than in June?',type:'num',a:8,hint:'13 − 5',sol:['13 − 5 = <b>8</b>']},
+  {q:'A tally shows |||| |||| |||| ||. How many is that?',type:'num',a:17,hint:'Each bundle is 5.',sol:['3 bundles × 5 = 15','15 + 2 = <b>17</b>']},
+  {q:'100 pupils: 25 like Maths, 15 Science, 10 English and the rest like Bahasa Melayu. How many like Bahasa Melayu?',type:'num',a:50,hint:'100 − (25 + 15 + 10)',sol:['25 + 15 + 10 = 50','100 − 50 = <b>50</b>']}]},
+
+{id:'charts',ch:5,t:'Pictograph, Bar & Pie Chart',s:'Same data, three charts; problems',pg:'pp. 110–115',
+ skills:[['chart3','Read any chart'],['dwp','Data problems']],
+ notes:{dz:'charts',br:[
+  ['Pictograph',['Uses <b>symbols</b>','Read the key: 1 symbol = ?','Most symbols = most']],
+  ['Bar chart',['Uses <b>bars</b>','Read the top of the bar on the vertical axis','Highest bar = most']],
+  ['Pie chart',['Uses <b>parts of a circle</b>','Largest part = most']],
+  ['Same data',['All three can show the <b>same</b> information','Same title, same items, same numbers']]],
+  ex:['Worked example','Doughnuts: chocolate 4, strawberry 2, peanut 3, vanilla 1. Which is eaten most?',['Pictograph: most symbols → chocolate','Bar chart: highest bar → chocolate','Pie chart: largest part → <b>chocolate</b>']]},
+ quiz:[
+  {q:'A bar chart shows data using…',c:['bars','symbols','parts of a circle','tallies only'],a:0,e:'Bar chart → bars.'},
+  {q:'In a pictograph, each symbol represents 1 fruit. Mangoes have 7 symbols. How many mangoes?',c:['7','1','14','8'],a:0,e:'7 × 1 = 7.'},
+  {q:'The highest bar in a bar chart shows the…',c:['most','least','key','title'],a:0,e:'The highest bar is the biggest number.'},
+  {q:'A pictograph, a bar chart and a pie chart can show…',c:['the same data','only different data','no numbers','only time'],a:0,e:'They are different ways to show the same data.'},
+  {q:'Spinning tops 7, batu seremban 3, marbles 4, congkak 6. Most favoured game?',c:['Spinning tops','Congkak','Marbles','Batu seremban'],a:0,e:'7 is the biggest.'}],
+ cards:[['Pictograph','data shown with symbols'],['Bar chart','data shown with bars'],['Pie chart','data shown as parts of a circle'],['Most (pictograph)','most symbols'],['Most (bar chart)','highest bar'],['Most (pie chart)','largest part']],
+ mc:[
+  {q:'Balloon colours: orange 4, yellow 8, blue 5, red 3. How many balloons are not yellow?',type:'num',a:12,hint:'Add the others.',sol:['4 + 5 + 3 = <b>12</b>']},
+  {q:'Fruits sold: apple 4, orange 4, kiwi 2, mangosteen 3, mango 7. How many fruits were sold altogether?',type:'num',a:20,hint:'Add all five.',sol:['4 + 4 + 2 + 3 + 7 = <b>20</b>']},
+  {q:'16 children chose ice cream: chocolate 7, vanilla 4 and the rest strawberry. How many chose strawberry?',type:'num',a:5,hint:'16 − 7 − 4',sol:['7 + 4 = 11','16 − 11 = <b>5</b>']}]}
+];
+/* ===== App ===== */
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('mt3p2:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mt3p2:'+k,JSON.stringify(v))}catch(e){}}};
+const COLORS=['#3b4cc0','#178a4c','#c0392b','#b7791f','#7b3fa0','#0f7c86'];
+
+/* ---------- pictures ---------- */
+function picHTML(p){if(!p)return'';let svg;
+ if(p.k==='s3')svg=`<svg viewBox="0 0 190 150" width="190" class="pics" role="img" aria-label="${S3N[p.s]}">${s3SVG(p.s)}</svg>`;
+ else if(p.k==='poly')svg=`<svg viewBox="0 0 150 150" width="150" class="pics" role="img" aria-label="polygon">${polySVG(p.n,75,78,66)}</svg>`;
+ else if(p.k==='symc')svg=symSVG(p.s,p.line);
+ else if(p.k==='loc')svg=locSVG(p.g);
+ else if(p.k==='tally')svg=tallySVG(p.n);
+ else if(p.k==='pie')svg=pieChartSVG(p.d);
+ else if(p.k==='bar')svg=barChartSVG(p.d);
+ else if(p.k==='picto')svg=pictoSVG(p.d);
+ const ttl=(p.k==='pie'||p.k==='bar'||p.k==='picto')&&p.d?`<div class="ctitle">${p.d.title}</div>`:'';
+ return`<div class="pic" style="color:var(--ink)">${ttl}${svg}</div>`}
+
+/* ---------- doodles for notes ---------- */
+const T=(x,y,t,c='',sz=20,a='middle')=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="${a}" class="${c}">${t}</text>`;
+const AH=`<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+const note=(x,y,w,v,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${w*.5}" rx="6" class="f${c} s${c}" stroke-width="2.5"/>`+T(x+w/2,y+w*.33,v,'t'+c,w*.2);
+const DZ={
+ money:()=>[`<svg viewBox="0 0 440 190" class="dzs">${T(175,30,'1   1','t1',18)}${T(320,30,'1','t1',18)}${T(330,70,'2 0 7 3 . 0 5','',30,'end')}${T(330,108,'9 4 8 . 6 0','',30,'end')}${T(330,146,'1 3 2 9 . 7 5','',30,'end')}${T(60,146,'+  RM','t2',26)}${T(60,70,'RM','',26)}${T(60,108,'RM','',26)}<path d="M40 158H345" class="ink" stroke-width="3"/>${T(330,184,'4 3 5 1 . 4 0','t0',30,'end')}${T(60,184,'RM','t0',26)}<path d="M262 50V170" class="s3" stroke-width="2" stroke-dasharray="4 4"/>${T(395,110,'points','t3',18)}${T(395,130,'in a line','t3',18)}</svg>`,'Line up the decimal points · 140 sen = RM1.40'],
+ mmul:()=>[`<svg viewBox="0 0 440 170" class="dzs">${T(220,40,'9 × RM317.80','',30)}${T(120,90,'9 × 80 sen = 720 sen','t2',22)}${T(120,120,'= RM7.20','t2',22)}${T(330,90,'9 × RM317','t1',22)}${T(330,120,'= RM2 853','t1',22)}${T(220,160,'RM2 853 + RM7.20 = RM2 860.20','t0',22)}</svg>`,'Multiply the sen, then the ringgit'],
+ cur:()=>{const c=[['MYS','ringgit'],['THA','baht'],['IDN','rupiah'],['SGP','dollar'],['VNM','dong'],['PHL','peso']];let s='';c.forEach((x,i)=>{const X=20+(i%3)*140,Y=14+Math.floor(i/3)*80;s+=`<rect x="${X}" y="${Y}" width="124" height="62" rx="10" class="f${i%4} s${i%4}" stroke-width="2.5"/>`+T(X+62,Y+27,x[0],'',16)+T(X+62,Y+50,x[1],'t'+(i%4),22)});return[`<svg viewBox="0 0 440 180" class="dzs">${s}</svg>`,'Every country has its own currency']},
+ mix:()=>[`<svg viewBox="0 0 460 170" class="dzs"><rect x="20" y="30" width="250" height="44" rx="6" class="f2 s2" stroke-width="2.5"/><rect x="270" y="30" width="170" height="44" rx="6" class="f3 s3" stroke-width="2.5"/>${T(145,60,'camera RM980','',20)}${T(355,60,'bag RM705','',20)}<path d="M20 90H440" class="ink" stroke-width="2"/>${T(230,112,'paid RM5 000','',22)}<rect x="20" y="124" width="200" height="34" rx="6" class="f1 s1" stroke-width="2.5"/><rect x="220" y="124" width="220" height="34" rx="6" class="f0 s0" stroke-width="2.5"/>${T(120,148,'cost RM1 685','',18)}${T(330,148,'balance ?','t0',20)}</svg>`,'Bar model: find the total cost, then the balance'],
+ cal:()=>{let s='';const d=['S','M','T','W','T','F','S'];d.forEach((x,i)=>{s+=`<rect x="${20+i*58}" y="40" width="54" height="30" class="f${i===3?3:2} s2" stroke-width="2"/>`+T(47+i*58,62,x,'',18)});for(let k=1;k<=14;k++){const i=(k+2)%7,r=Math.floor((k+2)/7);s+=T(47+i*58,98+r*36,k,k===1||k===8?'t1':'',22)}
+  s+=`<path d="M195 80Q250 120 195 130" fill="none" class="s1" stroke-width="2.5"/>`+T(300,180,'+7 days → same weekday','t1',20);return[`<svg viewBox="0 0 440 190" class="dzs"><rect x="20" y="8" width="402" height="30" rx="6" class="f0 s0" stroke-width="2"/>${T(221,30,'MAY 2019','t0',20)}${s}</svg>`,'1 week = 7 days · 1 year = 12 months']},
+ clock:()=>{let s=`<circle cx="100" cy="95" r="78" fill="none" class="ink" stroke-width="3"/>`;for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`<path d="M${100+70*Math.sin(a)} ${95-70*Math.cos(a)}L${100+78*Math.sin(a)} ${95-78*Math.cos(a)}" class="ink" stroke-width="3"/>`;s+=T(100+58*Math.sin(a),95-58*Math.cos(a)+6,i?i*5:60,'',13)}
+  s+=`<path d="M100 95L100 30" class="s1" stroke-width="3"/><path d="M100 95L140 95" class="ink" stroke-width="5"/><path d="M160 40A80 80 0 0 1 175 100" fill="none" class="s1" stroke-width="3" marker-end="url(#ah)"/>`;
+  return[`<svg viewBox="0 0 440 190" class="dzs">${AH}${s}${T(320,70,'60 s = 1 min','t1',26)}${T(320,115,'60 min = 1 h','t2',26)}${T(320,160,'× 60  /  ÷ 60','t0',22)}</svg>`,'One full turn of the second hand = 1 minute']},
+ tadd:()=>[`<svg viewBox="0 0 440 180" class="dzs">${T(80,30,'min','t2',18)}${T(200,30,'s','t1',18)}<text x="60" y="66" font-size="28" class="">12</text><text x="180" y="66" font-size="28">35</text><text x="60" y="100" font-size="28">20</text><text x="180" y="100" font-size="28">25</text><text x="60" y="134" font-size="28">21</text><text x="180" y="134" font-size="28">19</text>${T(30,134,'+','t2',28)}<path d="M25 146H240" class="ink" stroke-width="3"/><text x="60" y="176" font-size="28" class="t0">54</text><text x="180" y="176" font-size="28" class="t0">19</text>${T(345,80,'79 s ≥ 60 s','t1',22)}${T(345,110,'79 − 60 = 19 s','t1',20)}${T(345,140,'+ 1 min','t1',20)}</svg>`,'Regroup with 60, not 100!'],
+ tmul:()=>[`<svg viewBox="0 0 440 170" class="dzs">${T(220,40,'4 × 48 min = 192 min','',28)}${T(220,90,'192 = 180 + 12','t2',24)}${T(220,140,'= 3 h 12 min','t0',30)}</svg>`,'Multiply, then change minutes to hours'],
+ len:()=>[`<svg viewBox="0 0 440 170" class="dzs">${AH}<rect x="40" y="30" width="110" height="56" rx="12" class="f2 s2" stroke-width="2.5"/>${T(95,68,'m','t2',32)}<rect x="290" y="30" width="110" height="56" rx="12" class="f0 s0" stroke-width="2.5"/>${T(345,68,'cm','t0',32)}<path d="M160 45Q220 10 282 45" fill="none" class="s1" stroke-width="3" marker-end="url(#ah)"/>${T(220,22,'× 100','t1',22)}<path d="M282 75Q220 110 160 75" fill="none" class="s3" stroke-width="3" marker-end="url(#ah)"/>${T(220,118,'÷ 100','t3',22)}${T(220,160,'1 m = 100 cm','',26)}</svg>`,'m → cm × 100 · cm → m ÷ 100'],
+ mass:()=>[`<svg viewBox="0 0 440 170" class="dzs">${AH}<rect x="40" y="30" width="110" height="56" rx="12" class="f2 s2" stroke-width="2.5"/>${T(95,68,'kg','t2',32)}<rect x="290" y="30" width="110" height="56" rx="12" class="f0 s0" stroke-width="2.5"/>${T(345,68,'g','t0',32)}<path d="M160 45Q220 10 282 45" fill="none" class="s1" stroke-width="3" marker-end="url(#ah)"/>${T(220,22,'× 1 000','t1',22)}<path d="M282 75Q220 110 160 75" fill="none" class="s3" stroke-width="3" marker-end="url(#ah)"/>${T(220,118,'÷ 1 000','t3',22)}${T(220,160,'1 kg = 1 000 g','',26)}</svg>`,'kg → g × 1 000 · g → kg ÷ 1 000'],
+ vol:()=>{let s=`<path d="M60 40V150Q60 165 75 165H145Q160 165 160 150V40" fill="none" class="ink" stroke-width="3"/><path d="M62 90H158V150Q158 163 145 163H75Q62 163 62 150Z" class="f2"/>`;for(let i=0;i<5;i++)s+=`<path d="M62 ${60+i*20}H80" class="ink" stroke-width="2"/>`;
+  return[`<svg viewBox="0 0 440 180" class="dzs">${s}${T(110,30,'1 ℓ','',22)}${T(300,70,'1 ℓ = 1 000 mℓ','t2',28)}${T(300,115,'4 ℓ 360 mℓ','',24)}${T(300,150,'= 4 360 mℓ','t0',24)}</svg>`,'ℓ → mℓ × 1 000 · mℓ → ℓ ÷ 1 000']},
+ bar:()=>[`<svg viewBox="0 0 460 150" class="dzs"><rect x="20" y="20" width="300" height="40" rx="6" class="f2 s2" stroke-width="2.5"/>${T(170,47,'Lily 32 kg','',22)}<rect x="20" y="80" width="260" height="40" rx="6" class="f0 s0" stroke-width="2.5"/>${T(150,107,'Akmal ?','t0',22)}<path d="M282 100H320" class="s1" stroke-width="3" stroke-dasharray="5 4"/>${T(385,107,'3 kg more','t1',20)}${T(230,145,'32 − 3 = 29 kg','',22)}</svg>`,'Draw a bar model to see what to do'],
+ prism:()=>[`<svg viewBox="0 0 560 200" class="dzs pics" style="color:var(--pen)"><g transform="translate(0,0)">${s3SVG('cube')}</g><g transform="translate(180,0)">${s3SVG('tri')}</g><g transform="translate(380,0)">${s3SVG('cyl')}</g>${T(85,175,'square','t0',26)}${T(85,198,'prism','t0',22)}${T(275,175,'triangular','t0',26)}${T(275,198,'prism','t0',22)}${T(470,180,'non-prism','t1',26)}</svg>`,'Prisms: flat surfaces, 2 equal opposite bases'],
+ poly:()=>{let s='';[5,6,7,8].forEach((n,i)=>{s+=`<g transform="translate(${i*110},0)">${polySVG(n,55,62,46)}<path d="M55 8V118" stroke="#2f7fe0" stroke-width="2.5" stroke-dasharray="6 5"/></g>`+T(55+i*110,145,PNAME[n],'t'+i,18)});return[`<svg viewBox="0 0 440 155" class="dzs pics" style="color:var(--pen)">${s}</svg>`,'5, 6, 7, 8 equal sides · dashed line = an axis of symmetry']},
+ loc:()=>{const g=[{e:'🛖',n:'hut',c:0,r:1,rows:4},{e:'🌾',n:'paddy',c:3,r:2,rows:4},{e:'⛵',n:'boat',c:2,r:4,rows:4}];return[`<div style="color:var(--pen);display:flex;justify-content:center">${locSVG(g)}</div>`,'Paddy: 3 squares to the right and 1 to the top from the hut → D2']},
+ tally:()=>[`<div style="color:var(--pen);display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center">${tallySVG(12)}<span style="font:400 22px 'Patrick Hand'">= 12</span></div>`,'Each bundle of 5 has a line across'],
+ charts:()=>{const D={title:'Doughnuts eaten',labels:['chocolate','strawberry','peanut','vanilla'],v:[4,2,3,1]};return[`<div style="color:var(--pen);display:grid;gap:8px;justify-items:center">${pictoSVG(D)}${barChartSVG(D)}</div>`,'Same data · most symbols = highest bar = largest part']}
+};
+
+/* ---------- formatting & checking ---------- */
+const parseNum=s=>{s=String(s).replace(/[\s,%]/g,'').replace(/^RM/i,'').replace('−','-');if(s===''||isNaN(+s))return null;return +s};
+const fmtVal=(q,v)=>q.money?RMx(v):(q.pre||'')+(q.dec?String(Math.round(v*100)/100):F(v))+(q.unit==='%'?'%':'');
+function ansText(q){if(q.type==='choice')return q.choices[q.a];if(q.type==='pair')return PU(q.a,q.K);if(q.type==='txt')return q.a;
+ return fmtVal(q,q.a)+(q.unit&&q.unit!=='%'?' '+q.unit:'')}
+
+/* ---------- input widgets ---------- */
+function colExp(q,W){const dp=q.col.dp||0;let s=String(q.a);if(dp)s=s.padStart(dp+1,'0');return s.padStart(W,' ')}
+function colW(q){const{nums,op,dp}=q.col;const L=Math.max(...nums.map(n=>String(n).length));const al=String(q.a).length;
+ if(dp)return Math.max(dp+1,op==='−'?L:Math.max(L,al));return op==='−'?L:Math.max(Math.min(4,L+1),al)}
+function colHTML(q){const{nums,op,dp,head,mon}=q.col;const W=colW(q);const exp=colExp(q,W);
+ // column order left→right: index W-1 … 0, with a dot column after index dp (between dp and dp-1)
+ const order=[];for(let i=W-1;i>=0;i--){order.push(i);if(dp&&i===dp)order.push('dot')}
+ const tmpl=`28px `+order.map(o=>o==='dot'?'10px':'var(--cw)').join(' ');
+ const hd=dp?['s','10s','1','10','100','1 000','10 000']:['O','T','H','Th','TTh','HTh'];
+ const cell=(c,cls='')=>`<div class="c ${cls}">${c}</div>`;
+ let h=`<div class="colscroll"><div class="colw${dp?' dp':''}" style="grid-template-columns:${tmpl}">`;
+ h+=cell(head||'','hd hu');for(const o of order)h+=o==='dot'?cell('','hd'):cell(hd[o],'hd');
+ if(op!=='−'){h+=cell('');for(const o of order)h+=o==='dot'||o===W-1?cell(''):`<div class="c"><input class="cin" maxlength="1" inputmode="numeric" aria-label="carry"></div>`}
+ nums.forEach((n,k)=>{const isM=dp&&(!mon||mon[k]);let s=String(n);if(isM)s=s.padStart(dp+1,'0');s=s.padStart(W,' ');h+=cell(k===nums.length-1?op:'','opc');
+  for(const o of order){if(o==='dot'){h+=cell(isM?'.':'','dot');continue}const ch=s[W-1-o];h+=cell(ch===' '?'':ch)}});
+ h+=`<div class="ln"></div>`+cell('');for(const o of order){if(o==='dot'){h+=cell('.','dot');continue}h+=`<div class="c"><input class="din" maxlength="1" inputmode="numeric" aria-label="answer digit"></div>`}
+ return h+`</div></div><div class="colhelp">Type from the <b>right</b> (${dp?'sen':'ones'} first). The cursor moves left by itself.${op!=='−'?' Small dashed boxes are for your carries.':''}${dp?' Fill the 0 before the point if there is no ringgit.':''}</div>`}
+function colFmt(q,n,k){const{dp,mon}=q.col;if(dp&&(!mon||mon[k]))return RMf(n);return(k===0||q.col.op!=='×')&&q.pre?q.pre+F(n):F(n)}
+function colStatic(q){const{nums,op}=q.col;const u=q.unit?' '+q.unit:'';return`<div class="cst">${nums.map((n,k)=>`<div><span>${k===nums.length-1?op:''}</span>${colFmt(q,n,k)}${op==='×'&&k===1?'':u}</div>`).join('')}</div>`}
+function wireCol(root){const ds=[...root.querySelectorAll('.din')];ds.forEach((el,i)=>{
+ el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&i>0)ds[i-1].focus()});
+ el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&i<ds.length-1){e.preventDefault();ds[i+1].value='';ds[i+1].focus()}else if(e.key==='ArrowLeft'&&i>0)ds[i-1].focus();else if(e.key==='ArrowRight'&&i<ds.length-1)ds[i+1].focus()})});
+ root.querySelectorAll('.cin').forEach(el=>el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1)}));
+ setTimeout(()=>ds[ds.length-1]&&ds[ds.length-1].focus({preventScroll:true}),30)}
+function inputHTML(q){
+ if(q.type==='col')return colHTML(q);
+ if(q.type==='pair'){const K=q.K;const l0=K.lab?K.lab[0]:K.B,l1=K.lab?K.lab[1]:K.S;return`<div class="ansin pairin"><span class="pp"><input class="ni sm2" id="aP0" inputmode="numeric" aria-label="${l0}" placeholder="?"><span class="unitlab">${l0}</span></span><span class="pp"><input class="ni sm2" id="aP1" inputmode="numeric" aria-label="${l1}" placeholder="?"><span class="unitlab">${l1}</span></span></div>`}
+ if(q.type==='txt')return`<div class="ansin"><input class="ni" id="aT" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="answer" placeholder="e.g. B3" style="width:140px"></div>`;
+ const pre=q.money||q.pre?`<span class="unitlab">RM</span>`:'';
+ return`<div class="ansin">${pre}<input class="ni" id="aV" inputmode="decimal" autocomplete="off" aria-label="answer" placeholder="?">${q.unit?`<span class="unitlab">${q.unit}</span>`:''}</div>`}
+function readAndCheck(q,root){
+ if(q.type==='col'){const ds=[...root.querySelectorAll('.din')];const vals=ds.map(d=>d.value);const first=vals.findIndex(v=>v!=='');if(first<0)return{empty:true};
+  if(vals.slice(first).some(v=>v===''))return{msg:'Fill every box from the first digit to the end.',empty:true};
+  const exp=colExp(q,ds.length);let ok=true;ds.forEach((d,i)=>{d.classList.remove('ok','no');const e=exp[i].trim();if(d.value===''&&e==='')return;const good=d.value===e;if(!good)ok=false;d.classList.add(good?'ok':'no')});
+  if(!q.col.dp){const v=+vals.slice(first).join('');ok=v===q.a}
+  return{ok,msg:!ok&&q.col.dp&&+vals.slice(first).join('')===q.a?'Fill the 0 before the decimal point.':undefined}}
+ if(q.type==='pair'){const a=parseNum(root.querySelector('#aP0').value),b=parseNum(root.querySelector('#aP1').value);if(a==null&&b==null)return{empty:true};const x=a||0,y=b||0;
+  if(x===q.a[0]&&y===q.a[1])return{ok:true};
+  if(q.K.f&&x*q.K.f+y===q.a[0]*q.K.f+q.a[1])return{ok:false,msg:`Right amount, but ${F(y)} ${q.K.S} is ${F(q.K.f)} or more. Regroup ${F(q.K.f)} ${q.K.S} into 1 ${q.K.b1||q.K.B}!`};
+  return{ok:false}}
+ if(q.type==='txt'){const v=root.querySelector('#aT').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!v)return{empty:true};if(v===q.a)return{ok:true};if(v===q.a.slice(1)+q.a[0])return{ok:false,msg:'Write the column letter first, then the row number.'};return{ok:false}}
+ const v=parseNum(root.querySelector('#aV').value);if(v==null)return{empty:true};
+ if(q.money)return{ok:Math.abs(Math.round(v*100)-q.a)<1e-6&&Math.abs(v*100-q.a)<1e-6};
+ return{ok:Math.abs(v-q.a)<1e-9}}
+function markInputs(root,ok){root.querySelectorAll('.ni').forEach(el=>{el.classList.remove('ok','no');el.classList.add(ok?'ok':'no')})}
+function fillAnswer(q,root){if(q.type==='col'){const ds=[...root.querySelectorAll('.din')];const s=colExp(q,ds.length);ds.forEach((d,i)=>{d.value=s[i].trim();d.classList.remove('no');if(d.value)d.classList.add('ok')})}}
+
+/* ---------- MCQ conversion ---------- */
+function toMCQ(q){if(q.type==='choice')return{q:q.q,pic:q.pic,c:q.choices,a:q.a,e:q.steps.join(' ')};
+ let right,wr=[];const qq=q.type==='col'?`${q.col.op==='+'?'Add':q.col.op==='−'?'Subtract':'Multiply'}:`+colStatic(q):q.q;
+ if(q.type==='pair'){right=PU(q.a,q.K);const f=q.K.f||100;const alts=[...(q.wrong||[]),[q.a[0]+1,q.a[1]],[q.a[0],(q.a[1]+10)%f],[Math.max(0,q.a[0]-1),q.a[1]],[q.a[0],q.a[1]+f]];wr=alts.filter(x=>x[0]>=0&&x[1]>=0&&(x[0]||x[1])).map(x=>PU(x,q.K))}
+ else if(q.type==='txt'){right=q.a;wr=(q.wrong||[]).slice();const L='ABCDE';let k=0;while(wr.length<4&&k++<20)wr.push(pick(L.split(''))+R(1,4))}
+ else{right=ansText(q);const base=q.dec?[...(q.wrong||[]),q.a+0.1,q.a-0.01,q.a+0.01].filter(x=>x>0).map(x=>Math.round(x*100)/100):nearWrong(q.a,(q.wrong||[]).filter(x=>Number.isInteger(x)));wr=base.map(v=>fmtVal(q,v)+(q.unit&&q.unit!=='%'?' '+q.unit:''))}
+ wr=[...new Set(wr)].filter(x=>x!==right);const ch=shuf([right,...shuf(wr).slice(0,3)]);
+ return{q:qq,t:q.type==='col'?q.col.nums.map((n,k)=>colFmt(q,n,k)).join(` ${q.col.op} `):null,pic:q.pic,c:ch,a:ch.indexOf(right),e:q.steps.filter(Boolean).join(' ')}}
+function genMCQ(unit,l=2){const sk=pick(unit.skills)[0];return toMCQ(G[sk](l))}
+
+/* ---------- navigation ---------- */
+let cur=null,tab='prac';
+const thm=$('#thm');function setThm(){const d=document.documentElement.dataset.theme==='dark';thm.textContent=d?'Light mode':'Dark mode'}
+thm.onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';store.set('theme',r.dataset.theme);setThm()};setThm();
+$('#homeBtn').onclick=()=>showHome();
+function showHome(){cur=null;clearInterval(S.iv);$('#home').hidden=false;$('#unit').hidden=true;$('#solo').hidden=true;$('#homeBtn').hidden=true;$('#hTitle').textContent='Maths Revision · Year 3';$('#hSub').textContent='DLP Textbook Part 2 · practice, quizzes, flashcards and notes for every topic';renderHome();window.scrollTo(0,0)}
+function renderHome(){const best=store.get('best',{}),ps=store.get('pstat',{});let h='';
+ CHAPTERS.forEach((c,ci)=>{h+=`<h2 class="tj">${c}</h2><div class="grid">`;UNITS.forEach((u,i)=>{if(u.ch!==ci)return;const done=u.skills.reduce((a,[k])=>a+((ps[k]||{}).c||0),0);
+  h+=`<button class="u" data-u="${i}"><span class="num">${i+1}</span><div><h3>${u.t}</h3><small>${u.s}</small><small>${best[u.id]!=null?`<span class="best">Quiz best ${best[u.id]}/10</span> · `:''}${done?`${done} practised`:'Not started'}</small></div></button>`});h+='</div>'});
+ $('#units').innerHTML=h;$('#units').querySelectorAll('.u').forEach(b=>b.onclick=()=>openUnit(+b.dataset.u))}
+function openUnit(i,t){cur=UNITS[i];clearInterval(S.iv);$('#home').hidden=true;$('#solo').hidden=true;$('#unit').hidden=false;$('#homeBtn').hidden=false;$('#hTitle').textContent=`${i+1}. ${cur.t}`;$('#hSub').textContent=`${CHAPTERS[cur.ch].split(' · ')[0]} · Textbook ${cur.pg}`;setTab(t||'prac');window.scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({prac:renderPrac,quiz:startQuiz,flash:renderFlash,mc:renderMC,notes:renderNotes})[t]()}
+
+/* ---------- PRACTICE ---------- */
+const LV=['Easy','Medium','Hard'];
+let P={};
+function renderPrac(){const u=cur;const pref=store.get('lvl',{});P={sk:'mix',lv:pref[u.id]||1,ok:0,n:0,streak:0,q:null,tries:0};drawPracShell();nextPrac()}
+function drawPracShell(){const u=cur,ps=store.get('pstat',{});
+ $('#stage').innerHTML=`<div class="lab2">Choose a skill</div><div class="seg" id="skS"><button data-k="mix" aria-pressed="${P.sk==='mix'}">Mix of all</button>${u.skills.map(([k,n])=>`<button data-k="${k}" aria-pressed="${P.sk===k}">${n}${(ps[k]||{}).c?`<small>✓${ps[k].c}</small>`:''}</button>`).join('')}</div>
+ <div class="lab2">Level</div><div class="seg lv" id="lvS">${LV.map((n,i)=>`<button data-l="${i+1}" aria-pressed="${P.lv===i+1}">${n}</button>`).join('')}</div>
+ <div class="stat"><span class="pill">✔ ${P.ok} / ${P.n}</span><span class="pill fire">Streak ${P.streak}</span></div><div id="pq"></div>`;
+ $('#skS').querySelectorAll('button').forEach(b=>b.onclick=()=>{P.sk=b.dataset.k;drawPracShell();nextPrac()});
+ $('#lvS').querySelectorAll('button').forEach(b=>b.onclick=()=>{P.lv=+b.dataset.l;const p=store.get('lvl',{});p[cur.id]=P.lv;store.set('lvl',p);drawPracShell();nextPrac()})}
+function updStat(){const s=$('#stage .stat');if(s)s.innerHTML=`<span class="pill">✔ ${P.ok} / ${P.n}</span><span class="pill fire">Streak ${P.streak}</span>`}
+function nextPrac(){const k=P.sk==='mix'?pick(cur.skills)[0]:P.sk;P.k=k;P.q=G[k](P.lv);P.tries=0;P.done=false;drawQ($('#pq'),P.q,{onResult:pracResult,label:cur.skills.find(s=>s[0]===k)[1]})}
+function pracResult(ok,first){if(ok||!first){P.n++;if(ok&&first){P.ok++;P.streak++}else P.streak=0;
+  const ps=store.get('pstat',{});const s=ps[P.k]||{c:0,t:0};s.t++;if(ok&&first)s.c++;ps[P.k]=s;store.set('pstat',ps);updStat();
+  if(P.streak>0&&P.streak%5===0){const m=$('#pq .fb');if(m)m.insertAdjacentHTML('beforeend',P.lv<3?`<p style="margin:8px 0 0"><b>${P.streak} in a row!</b> Ready to try <b>${LV[P.lv]}</b>? Tap the level above.</p>`:`<p style="margin:8px 0 0"><b>${P.streak} in a row on Hard!</b> Excellent work.</p>`)}}}
+
+/* generic typed question renderer with 2 tries */
+function drawQ(box,q,opt){opt=opt||{};let tries=0,finished=false;
+ if(q.type==='choice'){box.innerHTML=`<div class="card"><div class="meta"><span>${opt.label||''}</span><span>${LV[(P.lv||2)-1]||''}</span></div><div class="q">${q.q}</div>${picHTML(q.pic)}<div class="opts">${q.choices.map((c,i)=>`<button class="opt" data-i="${i}"><b class="k">${'ABCD'[i]}</b><span>${c}</span></button>`).join('')}</div><div id="fbx"></div><div class="row" id="nx"></div></div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(finished)return;const i=+b.dataset.i;tries++;const ok=i===q.a;
+   if(ok||tries>=2||q.choices.length<=2){finished=true;box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');showFb(box,q,ok,tries===1);opt.onResult&&opt.onResult(ok,ok?tries===1:false)}
+   else{b.classList.add('no','shake');b.disabled=true;box.querySelector('#fbx').innerHTML=`<div class="fb bad"><strong>Not quite — try once more.</strong>${q.hint?q.hint:'Read the question again carefully.'}</div>`}});return}
+ box.innerHTML=`<div class="card"><div class="meta"><span>${opt.label||''}</span><span>${LV[(P.lv||2)-1]||''}</span></div><div class="q">${q.q||''}</div>${picHTML(q.pic)}<form id="af" autocomplete="off">${inputHTML(q)}<div class="row"><button class="btn" type="submit" id="chk">Check</button>${q.hint?`<button class="btn alt" type="button" id="hb">Hint</button>`:''}</div></form><div id="hbx"></div><div id="fbx"></div><div class="row" id="nx"></div></div>`;
+ if(q.type==='col')wireCol(box);else setTimeout(()=>{const f=box.querySelector('.ni');f&&f.focus({preventScroll:true})},30);
+ const hb=box.querySelector('#hb');if(hb)hb.onclick=()=>{box.querySelector('#hbx').innerHTML=`<div class="hintbox">💡 ${q.hint}</div>`;hb.disabled=true};
+ box.querySelector('#af').onsubmit=e=>{e.preventDefault();if(finished){opt.next?opt.next():nextPrac();return}const r=readAndCheck(q,box);
+  if(r.empty){box.querySelector('#fbx').innerHTML=`<div class="fb">${r.msg||'Type your answer first.'}</div>`;return}
+  tries++;if(q.type!=='col')markInputs(box,r.ok);
+  if(r.ok||tries>=2){finished=true;if(!r.ok)fillAnswer(q,box);showFb(box,q,r.ok,tries===1,r.msg);box.querySelector('#chk').textContent=opt.nextLabel||'Next question →';box.querySelector('#chk').focus({preventScroll:true});opt.onResult&&opt.onResult(r.ok,tries===1)}
+  else{box.querySelector('#fbx').innerHTML=`<div class="fb bad"><strong>${r.msg?'Almost!':'Not quite — try once more.'}</strong>${r.msg||(q.type==='col'?'Red boxes are wrong. Check those columns again.':(q.hint||'Check your working.'))}</div>`;const c=box.querySelector('.card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}}}
+function showFb(box,q,ok,first){box.querySelector('#fbx').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${ok?(first?pick(['Correct! ✓','Well done! ✓','Great job! ✓','Excellent! ✓']):'Correct on the second try ✓'):'The answer is '+ansText(q)}</strong>${ok&&first?'<details><summary style="cursor:pointer;font-weight:700">See the steps</summary>':''}<ol class="steps">${q.steps.filter(Boolean).map(s=>`<li>${s}</li>`).join('')}</ol>${ok&&first?'</details>':''}</div>`;
+ if(q.type==='choice'){box.querySelector('#nx').innerHTML=`<button class="btn" id="nb">Next question →</button>`;box.querySelector('#nb').onclick=()=>nextPrac()}}
+
+/* ---------- QUIZ ---------- */
+let Z={};
+function startQuiz(){const u=cur;const au=shuf(u.quiz).slice(0,5);const gq=[];let g=0;while(gq.length<5&&g++<50){const m=genMCQ(u,2);if(!gq.some(x=>x.q===m.q))gq.push(m)}
+ Z={list:shuf([...au,...gq]),i:0,score:0,log:[],id:u.id,solo:false};drawQuiz()}
+function startMixed(){const list=[];const us=shuf(UNITS);for(let i=0;i<20;i++){const u=us[i%us.length];list.push(R(0,2)?genMCQ(u,2):pick(u.quiz))}
+ Z={list:shuf(list),i:0,score:0,log:[],id:'_mix',solo:true};showSolo('Mixed Test',`20 questions from all ${UNITS.length} topics`);drawQuiz()}
+function stageEl(){return Z.solo?$('#solostage'):$('#stage')}
+function drawQuiz(){const st=stageEl();const n=Z.list.length;if(Z.i>=n)return quizEnd();const it=Z.list[Z.i];
+ st.innerHTML=`<div class="bar"><i style="width:${Z.i/n*100}%"></i></div><div class="meta"><span>Question ${Z.i+1} / ${n}</span><span>Score ${Z.score}</span></div><div class="card"><div class="q">${it.q}</div>${picHTML(it.pic)}<div class="opts">${it.c.map((c,i)=>`<button class="opt" data-i="${i}"><b class="k">${'ABCD'[i]}</b><span>${c}</span></button>`).join('')}</div><div id="zf"></div></div>`;
+ st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===it.a;if(ok)Z.score++;Z.log.push({q:it.t||it.q,ok,ans:it.c[it.a]});
+  st.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+  st.querySelector('#zf').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${ok?'Correct!':'Not quite.'}</strong>${it.e}</div><div class="row"><button class="btn" id="zn">${Z.i+1<n?'Next →':'See my score'}</button></div>`;st.querySelector('#zn').onclick=()=>{Z.i++;drawQuiz()};st.querySelector('#zn').focus({preventScroll:true})})}
+function quizEnd(){const st=stageEl();const n=Z.list.length;const best=store.get('best',{});const prev=best[Z.id];if(prev==null||Z.score>prev){best[Z.id]=Z.score;store.set('best',best)}
+ const pct=Z.score/n;st.innerHTML=`<div class="card score"><div class="big">${Z.score}/${n}</div><p><b>${pct===1?'Perfect score!':pct>=.8?'Excellent!':pct>=.5?'Good effort — practise the ones you missed.':'Keep practising — try the Practice tab first.'}</b></p><p class="tip">${prev!=null?`Previous best: ${prev}/${n}`:''}</p><div class="row"><button class="btn" id="again">Try a new quiz</button>${Z.solo?'':'<button class="btn alt" id="toP">Go to Practice</button>'}</div>
+ <div class="rev">${Z.log.filter(l=>!l.ok).map(l=>`<div>${String(l.q).replace(/<table[\s\S]*?<\/table>/g,' [table] ').replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<\/div>\s*<div>/g,'; ').replace(/<[^>]+>/g,' ')}<br><em>Answer: ${String(l.ans).replace(/<svg[\s\S]*?<\/svg>/g,'(shape)')}</em></div>`).join('')}</div></div>`;
+ st.querySelector('#again').onclick=()=>Z.solo?startMixed():startQuiz();const tp=st.querySelector('#toP');if(tp)tp.onclick=()=>setTab('prac')}
+
+/* ---------- FLASHCARDS ---------- */
+let FC={};
+function renderFlash(){FC={list:cur.cards.slice(),i:0,back:false};drawFlash()}
+function drawFlash(){const c=FC.list[FC.i],n=FC.list.length;$('#stage').innerHTML=`<div class="meta"><span>Card ${FC.i+1} / ${n}</span><span>Tap the card to flip</span></div><button class="flash ${FC.back?'back':''}" id="fl"><span class="lab">${FC.back?'ANSWER':'QUESTION'}</span><span class="face">${FC.back?c[1]:c[0]}</span></button><div class="row"><button class="btn alt" id="fp" ${FC.i?'':'disabled'}>← Back</button><button class="btn alt" id="fs">Shuffle</button><button class="btn" id="fn">${FC.i<n-1?'Next →':'Start again'}</button></div>`;
+ $('#fl').onclick=()=>{FC.back=!FC.back;drawFlash()};$('#fp').onclick=()=>{FC.i--;FC.back=false;drawFlash()};$('#fn').onclick=()=>{FC.i=(FC.i+1)%n;FC.back=false;drawFlash()};$('#fs').onclick=()=>{FC.list=shuf(FC.list);FC.i=0;FC.back=false;drawFlash()}}
+
+/* ---------- MIND CHALLENGE ---------- */
+function renderMC(){const u=cur;$('#stage').innerHTML=`<p class="tip" style="text-align:left;margin:0 0 12px">Higher-order (KBAT) questions like the textbook's <b>Mind Challenge</b>. Think first, use a hint if you need it, then check. Type numbers only.</p>`+u.mc.map((m,i)=>`<div class="card mc" data-i="${i}"><span class="no">CHALLENGE ${i+1}</span><div class="qq">${m.q}</div><form autocomplete="off"><div class="ansin"><input class="ni" inputmode="decimal" aria-label="answer" placeholder="?"><button class="btn" style="flex:0 1 auto">Check</button></div></form><button class="hint" type="button">💡 Hint</button><div class="out"></div></div>`).join('');
+ $('#stage').querySelectorAll('.mc').forEach(el=>{const m=u.mc[+el.dataset.i];let tries=0;const inp=el.querySelector('.ni');
+  el.querySelector('.hint').onclick=e=>{e.target.outerHTML=`<div class="hintbox">💡 ${m.hint}</div>`};
+  el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=parseNum(inp.value);if(v==null)return;tries++;const ok=Math.abs(v-m.a)<1e-6;inp.classList.remove('ok','no');inp.classList.add(ok?'ok':'no');
+   const out=el.querySelector('.out');if(ok||tries>=2)out.innerHTML=`<div class="model"><strong>${ok?'Correct! ✓ Here is the working:':'Here is how to solve it:'}</strong><ol>${m.sol.map(s=>`<li>${s}</li>`).join('')}</ol></div>`;else out.innerHTML=`<div class="fb bad"><strong>Not yet — try again.</strong>Use the hint if you are stuck.</div>`}})}
+
+/* ---------- NOTES ---------- */
+function renderNotes(){const u=cur,n=u.notes;const d=DZ[n.dz]();
+ $('#stage').innerHTML=`<div class="mmwrap"><div class="mmc">${u.t}<small>${u.s}</small></div><figure class="dz">${d[0]}<figcaption>${d[1]}</figcaption></figure><div class="mmg">${n.br.map((b,i)=>`<div class="br" style="--c:${COLORS[i%COLORS.length]};--r:${[-.6,.5,-.3,.7,-.5][i%5]}deg"><h3>${b[0]}</h3><ul>${b[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+ <div class="wex"><h3>✎ ${n.ex[0]}</h3><div class="wq">${n.ex[1]}</div><ol>${n.ex[2].map(x=>`<li>${x}</li>`).join('')}</ol></div><p class="mmfoot">Read the notes, then go to <b>Practice</b> ✏️</p></div>`}
+
+/* ---------- CONVERSION SPRINT ---------- */
+let S={};
+const SPF={time:[['minutes','seconds',60],['hours','minutes',60]],len:[['m','cm',100]],mass:[['kg','g',1000]],vol:[['ℓ','mℓ',1000]],cal:[['weeks','days',7],['years','months',12]]};
+const SPN={time:'Time (h, min, s)',len:'Length (m, cm)',mass:'Mass (kg, g)',vol:'Volume (ℓ, mℓ)',cal:'Calendar (weeks, years)'};
+function showSolo(t,s){clearInterval(S.iv);$('#home').hidden=true;$('#unit').hidden=true;$('#solo').hidden=false;$('#homeBtn').hidden=false;$('#hTitle').textContent=t;$('#hSub').textContent=s;window.scrollTo(0,0)}
+function sprintSetup(){showSolo('Conversion Sprint','Convert as many as you can in 60 seconds');const sel=store.get('sprintT',['time','len','mass','vol']);
+ $('#solostage').innerHTML=`<div class="card"><div class="lab2">Which units?</div><div class="seg" id="tbS">${Object.keys(SPN).map(t=>`<button data-t="${t}" aria-pressed="${sel.includes(t)}">${SPN[t]}</button>`).join('')}</div><p class="tip" style="text-align:left">Questions like <b>3 m = ? cm</b> and <b>4 000 g = ? kg</b>. Best score: <b>${store.get('sprintBest',0)}</b></p><div class="row"><button class="btn" id="go">Start! ⏱</button></div></div>`;
+ $('#tbS').querySelectorAll('button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+ $('#go').onclick=()=>{let t=[...$('#tbS').querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.t);if(!t.length)t=['time','len','mass','vol'];store.set('sprintT',t);runSprint(t)}}
+function runSprint(fams){S={fams,score:0,miss:[],end:Date.now()+60000};
+ $('#solostage').innerHTML=`<div class="card sp"><div class="timer" id="tm">60 s</div><div class="bar"><i id="tbar" style="width:100%"></i></div><div class="fact" id="fact"></div><form id="sf" autocomplete="off"><input class="ni" id="si" inputmode="numeric" aria-label="answer"> <span class="unitlab" id="su"></span></form><div class="last" id="last"></div><div class="pill" style="display:inline-block;margin-top:8px" id="ss">Score 0</div></div>`;
+ const newQ=()=>{const [B,Sm,f]=pick(SPF[pick(S.fams)]);const n=R(2,f===7||f===12?9:10);const up=R(0,1);S.q=up?{t:`${F(n)} ${B} = ?`,u:Sm,a:n*f}:{t:`${F(n*f)} ${Sm} = ?`,u:B,a:n};$('#fact').textContent=S.q.t;$('#su').textContent=S.q.u;$('#si').value='';$('#si').focus()};
+ $('#sf').onsubmit=e=>{e.preventDefault();const v=parseNum($('#si').value);if(v==null)return;const full=S.q.t.replace('?',F(S.q.a)+' '+S.q.u);if(v===S.q.a){S.score++;$('#last').innerHTML='<span class="oknote">✓</span>'}else{S.miss.push(full);$('#last').innerHTML=`<span class="badnote">✗ ${full}</span>`}$('#ss').textContent='Score '+S.score;newQ()};
+ newQ();clearInterval(S.iv);S.iv=setInterval(()=>{const left=Math.max(0,S.end-Date.now());const tm=$('#tm');if(!tm){clearInterval(S.iv);return}tm.textContent=Math.ceil(left/1000)+' s';$('#tbar').style.width=(left/600)+'%';if(left<=0){clearInterval(S.iv);sprintEnd()}},200)}
+function sprintEnd(){const b=store.get('sprintBest',0);if(S.score>b)store.set('sprintBest',S.score);
+ $('#solostage').innerHTML=`<div class="card score"><div class="big">${S.score}</div><p><b>${S.score>b?'New best score! 🎉':'conversions correct in 60 seconds'}</b></p><p class="tip">Best: ${Math.max(b,S.score)}</p><div class="row"><button class="btn" id="ag">Go again</button><button class="btn alt" id="ch">Change units</button></div>${S.miss.length?`<div class="rev"><div><b>Learn these:</b></div>${[...new Set(S.miss)].map(m=>`<div><em>${m}</em></div>`).join('')}</div>`:''}<div class="rev"><div><b>Remember:</b> 1 min = 60 s · 1 h = 60 min · 1 m = 100 cm · 1 kg = 1 000 g · 1 ℓ = 1 000 mℓ · 1 week = 7 days · 1 year = 12 months</div></div></div>`;
+ $('#ag').onclick=()=>runSprint(S.fams);$('#ch').onclick=sprintSetup}
+
+$('#mixBtn').onclick=startMixed;$('#sprintBtn').onclick=sprintSetup;
+showHome();
+</script><script>try{localStorage.setItem("moh:last:mt3p2",Date.now());localStorage.setItem("moh:lastApp","mt3p2")}catch(e){}</script><script src="../../assets/moh-loader.js"></script></body></html>
