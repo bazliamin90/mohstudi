@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moh Studi!</title>
-<meta name="claude:search" content="Moh Studi! is a simple pixel-art home page for nine primary-school revision apps: Tahun 4 Sejarah, Bahasa Arab, Pendidikan Islam and Sains, and Tahun 3 Bahasa Arab, Pendidikan Islam, Sains and Mathematics Parts 1 and 2. Pupils pick their year, then tap a chunky retro game-style button to open a subject. Looks like an 8-bit video game menu with little pixel book sprites.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b1f4b">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moh Studi!">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="claude:search" content="Moh Studi! is a simple pixel-art home page for nine primary-school revision apps, installable as a web app with a version label and an install button: Tahun 4 Sejarah, Bahasa Arab, Pendidikan Islam and Sains, and Tahun 3 Bahasa Arab, Pendidikan Islam, Sains and Mathematics Parts 1 and 2. Pupils pick their year, then tap a chunky retro game-style button to open a subject. Looks like an 8-bit video game menu with little pixel book sprites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
@@ -32,6 +40,7 @@ a,button{font:inherit;color:inherit;cursor:pointer}
 .top svg{width:96px;height:auto;display:block;margin:0 auto 14px;shape-rendering:crispEdges}
 h1{font:700 clamp(44px,12vw,64px)/1 "Pixelify Sans",system-ui,sans-serif;margin:0;letter-spacing:1px}
 .top p{margin:12px 0 0}
+.top .ver{margin:6px 0 0;font:400 10px/1 "Press Start 2P",monospace;opacity:.7;letter-spacing:1px}
 </style>
 <style>
 .thm{margin:0 4px 18px auto;border:0;background:var(--panel);color:var(--ink);font:700 15px/1 "Pixelify Sans",sans-serif;padding:10px 12px;min-height:44px;display:flex;align-items:center;gap:8px}
@@ -44,6 +53,7 @@ body{position:relative}
 <header class="top">
  <svg id="logo" viewBox="0 0 16 12" aria-hidden="true"></svg>
  <h1>Moh Studi!</h1>
+ <p class="ver" id="ver">v1.0</p>
  <p>Pilih tahun, kemudian pilih subjek.</p>
 </header>
 
@@ -55,6 +65,21 @@ body{position:relative}
 .yr button{border:0;background:var(--panel);font:400 14px/1 "Press Start 2P",monospace;padding:16px 8px;min-height:52px}
 .yr button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 </style>
+<style>
+.upd{display:flex;align-items:flex-start;gap:12px;background:#2a9d8f;color:#fff;padding:12px 12px 12px 16px;margin:0 4px 24px;font-weight:700}
+.upd[hidden],.inst[hidden],.ihelp[hidden]{display:none}
+.upd p{margin:0;flex:1;align-self:center}
+.x{flex:none;border:0;background:#1b1f4b;color:#fff;font:400 12px/1 "Press Start 2P",monospace;width:44px;height:44px}
+.inst{display:flex;justify-content:center;align-items:center;gap:10px;width:calc(100% - 8px);border:0;background:var(--panel);font-weight:700;padding:12px 16px;margin:0 4px 24px;min-height:52px}
+.inst svg{width:22px;height:22px;shape-rendering:crispEdges}
+.ihelp{position:relative;background:var(--panel);padding:14px 60px 14px 16px;margin:-8px 4px 26px;font-size:16px}
+.ihelp b:first-child{display:block;margin-bottom:6px}
+.ihelp ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.ihelp .x{position:absolute;top:10px;right:10px}
+</style>
+<div class="upd px" id="upd" role="status" hidden><p id="updTxt"></p><button class="x" id="updX" aria-label="Tutup notis">X</button></div>
+<button class="inst px" id="inst" hidden><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="3" y="0" width="2" height="4" fill="currentColor"/><rect x="1" y="3" width="6" height="1" fill="currentColor"/><rect x="2" y="4" width="4" height="1" fill="currentColor"/><rect x="3" y="5" width="2" height="1" fill="currentColor"/><rect x="0" y="7" width="8" height="1" fill="currentColor"/></svg>Pasang aplikasi ke peranti</button>
+<div class="ihelp px" id="instHelp" hidden><b>Cara pasang Moh Studi!</b><ol id="instSteps"></ol><button class="x" id="instX" aria-label="Tutup panduan">X</button></div>
 <a class="cont px moh-go" id="cont" href="#" hidden><span class="blink">▶</span> Sambung: <span id="contName"></span></a>
 <nav class="yr" role="tablist" aria-label="Pilih tahun">
  <button class="px" role="tab" aria-selected="true" data-y="4">TAHUN 4</button>
@@ -118,5 +143,7 @@ show(get('moh:year')||(last?last.y:4));
 }
 </script>
 <script src="assets/moh-loader.js"></script>
+<script src="version.js"></script>
+<script src="assets/moh-pwa.js"></script>
 </body>
 </html>
