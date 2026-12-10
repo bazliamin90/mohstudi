@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Year 4 Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: cheerful, clear revision buddy for a Year 4 pupil
+   IDEA: the textbook's sky-blue pages with coral unit badges; notes as hand-drawn sticky cards
+   COLOUR/TYPE: textbook blue field, coral badges, sunny yellow accent; Baloo 2 + Nunito, Kalam for doodle labels
+   LAYOUT: blue band header, unit cards grouped by Tema, one-column practice view */
+:root{color-scheme:light dark;--bg:light-dark(#f2f7fc,#0a1626);--card:light-dark(#fff,#13233a);--ink:light-dark(#14263f,#eaf2fb);--mute:light-dark(#53657f,#a3b4ca);--blue:#1667a8;--blue2:light-dark(#e3eefa,#1a3150);--coral:#e8553e;--yel:#ffc93c;--red:#d23a3a;--grn:#15885a;--line:light-dark(#d3e1ef,#24405f);--pen:light-dark(#1d2540,#e6ecf7);--hl:light-dark(#ffe28a,#7a6420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bi4:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>.tbar{flex-wrap:wrap}.mohHome{margin-right:auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:#ffc93c;color:#1b1f4b;font:800 15px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.2)}.mohHome:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
+<style id="mohScroll">html{overflow-y:scroll;scrollbar-gutter:stable}::-webkit-scrollbar{width:14px;height:14px;-webkit-appearance:none}::-webkit-scrollbar-track{background:#e9e6f5}::-webkit-scrollbar-thumb{background:#1b1f4b;border:3px solid #e9e6f5;border-radius:0;min-height:40px}::-webkit-scrollbar-thumb:hover{background:#3b4cc0}:root[data-theme=dark] ::-webkit-scrollbar-track{background:#14122a}:root[data-theme=dark] ::-webkit-scrollbar-thumb{background:#ffc93c;border-color:#14122a}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:auto;scrollbar-color:#1b1f4b #e9e6f5}}</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:20px 0 24px;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:var(--coral);opacity:.9}
+.top::after{content:"";position:absolute;right:70px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:var(--yel);opacity:.55}
+.top .wrap{position:relative;z-index:1}
+.top h1{font-size:clamp(28px,6vw,42px)}
+.top p{margin:6px 0 0;opacity:.92;font-size:15px}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.pill{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;min-height:40px}
+.thm{margin-left:auto}
+.home{padding-block:20px 40px}
+.bigrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+@media(max-width:560px){.bigrow{grid-template-columns:1fr}}
+.mix{display:flex;gap:12px;align-items:center;border:0;border-radius:18px;padding:16px 18px;width:100%;text-align:left;font-weight:800;font-size:17px}
+.mix span{font-weight:600;display:block;font-size:14px}
+.mix svg{width:44px;height:44px;flex:none}
+.mix.y{background:var(--yel);color:#3a2a00;box-shadow:0 3px 0 #c99a10}
+.mix.c{background:var(--coral);color:#fff;box-shadow:0 3px 0 #a83322}
+.tj{margin:24px 0 10px;font-size:15px;color:var(--mute);font-weight:800;display:flex;align-items:center;gap:8px}
+.tj b{background:var(--coral);color:#fff;border-radius:8px;padding:1px 8px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.u{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;text-align:left;display:flex;gap:12px;align-items:center;min-height:80px}
+.u:hover{border-color:var(--blue)}
+.num.sm{font-size:16px}.num{flex:none;width:48px;height:48px;border-radius:14px;background:var(--coral);color:#fff;display:grid;place-items:center;font:800 21px "Baloo 2",sans-serif;box-shadow:3px 3px 0 var(--blue)}
+.u h3{font-size:17px}
+.u small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.best{color:var(--grn);font-weight:800}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+.unit{padding-block:16px 48px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:4px 0 18px;background:var(--blue2);padding:5px;border-radius:22px}
+.tabs button{font-size:15px;border:0;background:none;border-radius:999px;padding:10px 4px;font-weight:800;min-height:44px;white-space:nowrap}
+@media(max-width:420px){.tabs button{font-size:13.5px}}
+.tabs button[hidden]{display:none}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 4px 0 var(--line)}
+.card+.card{margin-top:14px}
+.q{font:700 19px/1.45 "Baloo 2",Nunito,sans-serif;margin-bottom:16px}
+.q u{text-decoration:none;border-bottom:3px solid var(--coral);display:inline-block;min-width:2.4em}
+.ghint{display:inline-block;margin-top:8px;font:600 15px Nunito,sans-serif;color:var(--mute)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 14px;min-height:54px;font-weight:600}
+.opt>b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);font-weight:800}
+.opt:not(:disabled):hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--grn);background:light-dark(#e1f5ea,#0f3424)}.opt.ok>b{background:var(--grn);color:#fff}
+.opt.no{border-color:var(--red);background:light-dark(#fde6e6,#3b1515)}.opt.no>b{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--blue2);font-size:15px}
+.fb strong{display:block;font-size:16px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue);color:#fff;flex:1}
+.btn.alt{background:var(--blue2);color:var(--ink)}
+.btn.cor{background:var(--coral)}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center}
+.score .big{font:800 clamp(56px,14vw,84px)/1 "Baloo 2",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .score .big{color:var(--yel)}
+.rev{text-align:left;margin-top:18px}
+.rev div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev em{color:var(--grn);font-style:normal;font-weight:800}
+.flash{min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:0 4px 0 var(--line)}
+.flash .lab{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:8px;letter-spacing:.5px}
+.flash .fr{font:800 clamp(24px,6vw,34px)/1.25 "Baloo 2",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .flash .fr{color:var(--yel)}
+.flash .bk{font-size:19px;font-weight:700;max-width:34ch}
+.flash.back{background:light-dark(#fff7dc,#2b2511)}
+.tip{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-weight:800;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#3a2a00}
+.lead{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding:12px;border:2px dashed var(--line);border-radius:14px}
+.chip{border:1.5px solid var(--blue);background:var(--blue2);border-radius:12px;padding:6px 12px;min-height:40px;font-weight:700}
+.chip.used{opacity:.4}
+.sent{margin:0;padding:10px 0;border-top:1px solid var(--line);line-height:2.2}
+.sent:first-of-type{border-top:0}
+.sent input{font:inherit;font-weight:700;width:9.5em;max-width:100%;border:0;border-bottom:3px dashed var(--blue);background:var(--blue2);border-radius:8px 8px 0 0;padding:2px 8px;color:var(--ink)}
+.sent input.ok{border-bottom:3px solid var(--grn);background:light-dark(#e1f5ea,#0f3424)}
+.sent input.no{border-bottom:3px solid var(--red);background:light-dark(#fde6e6,#3b1515)}
+.fix{font-size:13px;color:var(--grn);font-weight:800;margin-left:6px}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mt .col{display:flex;flex-direction:column;gap:8px}
+.it{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 10px;min-height:54px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px}
+.it.sel{border-color:var(--blue);outline:3px solid var(--yel)}
+.it.ok{border-color:var(--grn);background:light-dark(#e1f5ea,#0f3424)}
+.it.no{border-color:var(--red);background:light-dark(#fde6e6,#3b1515)}
+.it:disabled{cursor:default}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.golink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px dashed var(--coral);background:light-dark(#fff1ee,#2e1712);border-radius:16px;padding:12px 14px;margin-top:14px;font-weight:800}
+.golink small{display:block;font-weight:600;color:var(--mute)}
+/* notes */
+.nhead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.nhead .dd{width:78px;height:78px;flex:none}
+.nhead h2{font-size:24px}
+.nhead small{display:block;color:var(--mute);font-weight:700}
+.ink{fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hl{fill:var(--hl)}
+.ph{margin:0 0 16px;background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:10px 10px 8px;box-shadow:0 6px 14px rgba(0,0,0,.08);transform:rotate(-1deg);max-width:420px}
+.ph img{width:100%;height:auto;display:block;border-radius:3px;max-height:300px;object-fit:cover}
+.ph figcaption{font:400 16px/1.3 Kalam,cursive;margin-top:6px}
+.nsec{position:relative;border-radius:6px 6px 18px 6px;padding:16px 16px 12px;margin-bottom:16px;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.nsec:nth-child(odd){transform:rotate(-.4deg)}.nsec:nth-child(even){transform:rotate(.4deg)}
+.nsec.baca{background:light-dark(#e6f1fc,#132b45)}.nsec.tata{background:light-dark(#fff4cf,#2f2810)}.nsec.seni{background:light-dark(#ffe5ef,#3a1826)}.nsec.nilai{background:light-dark(#e3f6ea,#11301f)}
+.nsec h3{font:700 19px/1.2 Kalam,"Baloo 2",cursive;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.nsec h3 svg{width:30px;height:30px;flex:none}
+.nsec ul{margin:0;padding-left:20px}.nsec li{margin:5px 0}
+.nsec b{background:linear-gradient(transparent 55%,var(--hl) 55%);padding:0 2px}
+.cred{font-size:12.5px;color:var(--mute);margin-top:8px}.cred a{color:inherit}
+/* gim */
+.gsk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.gb{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;min-height:66px}
+.gb:hover{border-color:var(--coral)}
+.gb i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--coral);color:#fff;display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif;font-style:normal}
+.gb b{display:block;font-size:15.5px}.gb small{display:block;color:var(--mute);font-size:12.5px}
+.gb.all i{background:var(--blue)}
+.streak{font-weight:800;color:var(--coral)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:9}
+</style>
+<header class="top"><div class="wrap">
+<div class="tbar"><a class="mohHome moh-go" href="../../index.html" aria-label="Back to the Moh Studi! home page">🏠 Moh Studi!</a><button class="pill" id="homeBtn" hidden>← All units</button><button class="pill thm" id="thm" aria-label="Switch light or dark mode">Dark mode</button></div>
+<h1 id="hTitle">English Year 4 Revision</h1>
+<p id="hSub">Get Smart Plus 4: notes, quizzes, flashcards and practice for 10 modules and 5 stories</p>
+</div></header>
+
+<main id="home" class="home wrap">
+<div class="bigrow">
+<button class="mix c" id="gimBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20v8M12 14v20M36 14v20M42 20v8M12 24h24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><div>English Games<span>Unlimited practice: grammar, vocabulary, phonics and spelling</span></div></button>
+<button class="mix y" id="mixBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h8l14 20h10M8 34h8l4-6M30 14h10M36 8l6 6-6 6M36 28l6 6-6 6" fill="none" stroke="#3a2a00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Mixed Quiz<span>20 random questions from all units</span></div></button>
+</div>
+<div id="units"></div>
+<p class="note">Based on the KSSR Year 4 English textbook <i>Get Smart Plus 4</i> (KPM / MM Publications 2019). All notes and questions are written for revision. Photos from Wikimedia Commons (credits in Notes). Best scores are saved in this browser only.</p>
+</main>
+
+<main id="unit" class="unit wrap" hidden>
+<div class="tabs" role="tablist"><button role="tab" id="tNote">Notes</button><button role="tab" id="tQuiz">Quiz</button><button role="tab" id="tFlash">Flashcards</button><button role="tab" id="tPrac">Practice</button></div>
+<div id="stage"></div>
+</main>
+
+<main id="gim" class="unit wrap" hidden><div id="gstage"></div></main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=t=>esc(t).replace(/\*([^*]+)\*/g,"<b>$1</b>");
+const store={get(k){try{return JSON.parse(localStorage.getItem("bi4:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("bi4:"+k,k==="theme"?v:JSON.stringify(v))}catch(e){}}};
+const GOOD=["Correct!","Well done!","Great job!","Excellent!","Brilliant!"],BAD=["Not quite.","Almost!","Think again.","Never mind, keep going!"];
+
+const U=[
+{t:1,k:"Module 1",bd:"1",n:"Where are you from?",ic:"flag",
+nt:[
+["baca","Vocabulary",["*Countries → nationalities*: Malaysia → *Malaysian*, Mexico → *Mexican*, Brazil → *Brazilian*, the US → *American*, the UK → *British*, Korea → *Korean*, China → *Chinese*.","*Leisure activities*: ice-skate, play chess, play baseball, play volleyball, do karate, play badminton, go swimming, play computer games.","*Places*: ice-skating rink, chess club, park, museum.","In the story, Greg and Anna meet *Carlos* (Mexican) and *Sandy* (Korean) on a school trip to the museum."]],
+["tata","Grammar",["Ask about a country: *Where are you from?* → *I'm from Mexico. I'm Mexican.*","*Present Simple* for habits: I/You/We/They *play*; He/She/It *plays*.","Adverbs of frequency go *before* the main verb: *always* (100%) → *usually* → *sometimes* → *never* (0%). Example: *He sometimes plays chess.*","*Present Continuous* for now: *What is he doing? He's reading.* (am/is/are + verb-ing)"]],
+["seni","Phonics & Writing",["Ending *-s* has three sounds: */s/* paints, claps · */z/* reads, swims · */ɪz/* teaches, washes.","Writing an *email to a pen pal*: begin with *Hi!* or *Hello!*, write about you, your family and your hobbies, end with your name.","Story time: *Charlie* loves the actor *Bruce Chang*, who does karate every day after breakfast."]],
+["nilai","Values",["Respect other cultures.","Embrace new friends.","Engage in hobbies for a healthy mind and body."]]],
+q:[
+["Carlos is from Mexico. He is…",["Mexican","Mexico","Mexicish","Mexian"],"Mexico → Mexican."],
+["What is the nationality for someone from the UK?",["British","English-ish","Ukish","Britain"],"The UK → British."],
+["Sandy is from Korea. She is…",["Korean","Korea","Koreish","Korese"],"Korea → Korean."],
+["Choose the correct sentence.",["He sometimes plays chess.","He plays sometimes chess.","He sometimes play chess.","Sometimes he play chess."],"The adverb comes before the main verb, and he/she/it takes -s: plays."],
+["Which word means 'every time'?",["always","never","sometimes","usually"],"Always = 100% of the time."],
+["Which word means 'not at all'?",["never","always","usually","often"],"Never = 0% of the time."],
+["Megan ___ goes to bed at eight o'clock.",["always","is always","always is","alwayses"],"Megan always goes to bed at eight o'clock."],
+["What is he doing? He's ___.",["reading","read","reads","to read"],"Present Continuous: is + verb-ing → He's reading."],
+["They ___ never play volleyball.",["They never play volleyball.","They never plays volleyball.","They plays never volleyball.","Never they play volleyball."],"With they, the verb has no -s, and never comes before the verb."],
+["Which ending sounds like /ɪz/?",["washes","reads","claps","swims"],"Washes ends with /ɪz/. Claps = /s/, reads and swims = /z/."],
+["How should you begin an email to a new pen pal?",["Hi! or Hello!","Goodbye!","Yours sincerely","The end"],"Start a friendly email with Hi! or Hello!"],
+["Pablo goes to the ___ club after school.",["chess","ice-skating","swimming","football"],"Pablo is a chess player. He always goes to the chess club after school."],
+["A person from Brazil is…",["Brazilian","Brazilish","Brazil","Brazilese"],"Brazil → Brazilian."]],
+f:[["Malaysia","Malaysian"],["Mexico","Mexican"],["Brazil","Brazilian"],["the US","American"],["the UK","British"],["Korea","Korean"],["China","Chinese"],["always","every time (100%)"],["usually","most of the time"],["sometimes","some of the time"],["never","not at all (0%)"],["ice-skating rink","a place where people ice-skate"],["pen pal","a friend you write to"]],
+b:[["Where are you ___? I'm from Malaysia.","from"],["I'm from Mexico. I'm ___.","Mexican"],["She ___ watches TV after dinner. (some of the time)","sometimes"],["He ___ chess every day.","plays"],["What is she doing? She's ___ a book.","reading"],["I ___ go to bed late. (not at all)","never"]],
+p:[["Malaysia","Malaysian"],["the UK","British"],["the US","American"],["China","Chinese"],["Korea","Korean"],["Brazil","Brazilian"]]},
+
+{t:1,k:"Module 2",bd:"2",n:"My week",ic:"clock",
+nt:[
+["baca","Vocabulary",["*School subjects*: Maths, Science, Art, Music, PE, English, Social Studies, Health.","*Housework*: set the table, clear the table, take out the rubbish, rake leaves, shovel snow, make the bed, feed the fish, do the washing-up, water the plants, wash the car, go shopping."]],
+["tata","Grammar",["*What's your favourite subject?* → *My favourite subject is English.*","*How often do you have PE?* → *once* a week, *twice* a week, *three times* a week, *every day*.","*have to* = it is necessary: I/You/We/They *have to* rake leaves. He/She *has to* go shopping.","Negative: *don't have to* / *doesn't have to*. Question: *What do you have to do? What does he have to do?*"]],
+["seni","Phonics & Maths link",["The sound */eə/*: wh*ere*, th*ere*, h*air*, ch*air*, p*ear*, b*ear*.","Maths: show survey results in a *bar chart* (e.g. how many pupils have to clear the table).","Story time: Charlie's parents planned a surprise. Bruce Chang came to his birthday party!"]],
+["nilai","Values",["Enjoy learning.","Be responsible.","Help out with the housework.","Believe in your dream to make it come true."]]],
+q:[
+["How often do you have Art? I have Art ___ a week, on Mondays and Wednesdays.",["twice","once","three times","every day"],"Two days a week = twice a week."],
+["'Once a week' means…",["one time every week","two times every week","every day","never"],"Once = one time."],
+["She ___ go shopping on Saturday.",["has to","have to","haves to","is have to"],"He/She/It + has to."],
+["They ___ shovel snow. It's summer!",["don't have to","doesn't have to","hasn't to","not have to"],"I/You/We/They + don't have to."],
+["What does he have to do? He has to ___ the car.",["wash","washes","washing","washed"],"After has to, use the base verb: wash."],
+["Which job do you do BEFORE dinner?",["set the table","clear the table","do the washing-up","take out the rubbish"],"We set the table before dinner and clear it after dinner."],
+["You use a rake to…",["rake leaves","shovel snow","feed the fish","make your bed"],"A rake collects fallen leaves."],
+["Which is a school subject?",["Social Studies","Shovel snow","Ice-skating rink","Barbecue"],"Social Studies is a school subject."],
+["Which word has the /eə/ sound?",["chair","cheese","chick","child"],"Ch-air has the /eə/ sound, like bear and pear."],
+["Which chart can show how many pupils do each job at home?",["a bar chart","a map","a timetable","a calendar"],"The project uses a bar chart to show survey results."],
+["What's your favourite subject? — ___",["My favourite subject is Maths.","I have Maths twice.","Yes, I do.","It's Monday."],"Answer with: My favourite subject is…"],
+["Mark has to ___ leaves in the autumn.",["rake","shovel","feed","set"],"In autumn, leaves fall, so he rakes them."]],
+f:[["once a week","one time every week"],["twice a week","two times every week"],["three times a week","three days every week"],["every day","Monday to Sunday"],["set the table","put plates and spoons on the table"],["clear the table","take plates away after a meal"],["take out the rubbish","put the rubbish outside"],["rake leaves","collect fallen leaves"],["shovel snow","move snow with a shovel"],["do the washing-up","wash the dishes"],["have to","must do (it is necessary)"],["PE","Physical Education (sport at school)"]],
+b:[["How ___ do you have PE? Four times a week.","often"],["I have Music ___ a week. (one time)","once"],["He ___ to feed the fish every morning.","has"],["We don't have ___ go to school on Sunday.","to"],["After dinner, I clear the ___.","table"],["My favourite ___ is Science.","subject"]],
+p:[["set the table","before a meal"],["clear the table","after a meal"],["rake","leaves"],["shovel","snow"],["feed","the fish"],["take out","the rubbish"]]},
+
+{t:1,k:"Let's Read 1",bd:"R1",n:"The Emperor's Nightingale",ic:"book",
+nt:[
+["baca","The story",["The *Emperor of China* lived in a beautiful *palace* with a big forest around it.","He read in a book that a *nightingale* sang in his forest. His men found it, and it sang for him every day.","The *Emperor of Japan* sent a *mechanical nightingale* covered in *diamonds*. Everyone loved it, so the real bird was sad and flew away.","Years later the toy stopped singing. The emperor became *ill*. The real nightingale came back and sang, and the emperor was happy again."]],
+["tata","Story words",["*emperor*: a very powerful ruler, like a king.","*palace*: the big house of a king or emperor.","*nightingale*: a small bird with a beautiful song.","*mechanical*: made of metal parts; a machine.","*ill*: sick, not well."]],
+["seni","Reading skills",["Put events in *order* to make a summary: learns about the bird → men find it → it sings daily → toy bird arrives → real bird flies away → toy stops → emperor ill → real bird returns.","Ask: *Why did the nightingale come back?* It still cared about the emperor."]],
+["nilai","Value",["Appreciate the beauty of nature.","Real things from nature can be more precious than shiny things."]]],
+q:[
+["Where did the emperor live?",["in a beautiful palace","in a small hut","on a ship","in a cave"],"He lived in a beautiful palace with a large forest around it."],
+["How did the emperor learn about the nightingale?",["from a book","from his men","from the Emperor of Japan","from a song on the radio"],"He read about it in a new book about his palace."],
+["Who found the nightingale?",["the emperor's men","the emperor","a little girl","the Emperor of Japan"],"His men went into the forest and found it sitting in a tree."],
+["What did the Emperor of Japan send?",["a mechanical nightingale","a real nightingale","a box of gold","a new palace"],"He sent a mechanical nightingale with diamonds on it."],
+["Why did the real nightingale leave?",["It was sad because everyone loved the new bird.","It was angry with the forest.","It was ill.","It wanted diamonds."],"Everyone loved the mechanical bird, so the real nightingale was sad and left."],
+["What happened to the mechanical nightingale one day?",["It stopped singing.","It flew away.","It sang louder.","It turned into gold."],"One day it stopped singing."],
+["How did the emperor feel when the toy bird stopped?",["very sad, and he became ill","happy","angry with Japan","sleepy"],"He was very sad and became ill."],
+["A 'mechanical' bird is…",["a machine","a baby bird","a sick bird","a wild bird"],"Mechanical means it is made of machine parts."],
+["The value of this story is…",["Appreciate the beauty of nature.","Always buy new toys.","Never sing.","Stay at home."],"The real bird from nature was more precious."],
+["What did the real nightingale do at the end?",["came back and sang for the emperor","stayed in Japan","built a nest in the palace","stole the diamonds"],"It heard the emperor was ill and came back to sing."]],
+f:[["emperor","a very powerful ruler"],["palace","the big house of a king or emperor"],["nightingale","a small bird with a beautiful song"],["mechanical","made of machine parts"],["diamond","a very hard, shiny, precious stone"],["ill","sick, not well"],["forest","a big area with many trees"]],
+b:[["The emperor lived in a beautiful ___.","palace"],["A nightingale is a small ___ with a lovely song.","bird"],["The new bird was ___. It was a machine.","mechanical"],["It had shiny ___ on it.","diamonds"],["The emperor became very ___.","ill|sick"],["The real nightingale came ___ to the palace.","back"]],
+p:[["Emperor of China","lived in a palace"],["Emperor of Japan","sent a toy bird"],["real nightingale","flew away sadly"],["mechanical nightingale","stopped singing"],["the men","found the bird"],["the end","the emperor is happy"]]}
+,
+{t:2,k:"Module 3",bd:"3",n:"In the past",ic:"crown",
+nt:[
+["baca","Vocabulary",["*Egypt*: mummy, pyramid, tomb, treasure, gold, desert, camel, bandages, wig.","*Actions*: wash, wrap, dry, paint, bite, die, find, see, teach, draw, wake up, do a project.","*Insects*: mosquito.","Facts: Egyptians *washed* the body first, *dried* it for 40 days and *wrapped* it in *bandages* to make a mummy. They also made *cat mummies*.","*Tutankhamun* was an *18-year-old king*. In *1922* Howard Carter and Lord Carnarvon opened his tomb. A *mosquito bit* Lord Carnarvon and he died. Was it the curse?"]],
+["tata","Grammar: Past Simple",["Regular verbs add *-ed*: wash → washed, paint → painted, wrap → wrapped, dry → dried.","Irregular verbs change: do → *did*, draw → *drew*, teach → *taught*, wake up → *woke up*, go → *went*, find → *found*, see → *saw*, bite → *bit*.","Question: *Did you wake up at 10:00?* → *Yes, I did.* / *No, I didn't.* (after did, use the base verb)","*How old was he?* He was 18. *How did he die?* A mosquito bit him. *What was his name?*"]],
+["seni","Phonics & Writing",["Past *-ed* has three sounds: */t/* watched, walked · */d/* smelled, listened · */ɪd/* invented, painted.","Writing about a trip: use the *past tense*, adjectives for feelings (*scary, interesting*), *and* for similar ideas, *but* for different ideas.","Story time: Selva and Nora saw the mummy of *Prince Nebi* at the museum. A snake bit him when he was 12."]],
+["nilai","Values",["Appreciate the history of other civilisations.","Don't believe everything others tell you.","Be inquisitive."]]],
+q:[
+["To make a mummy, the Egyptians first ___ the body.",["washed","painted","drew","bit"],"First they washed the body, then dried and wrapped it."],
+["Mummies were wrapped in…",["bandages","paper","leaves","gold coins"],"They wrapped mummies in bandages."],
+["Which is the past tense of 'teach'?",["taught","teached","teaches","tought"],"Teach → taught (irregular)."],
+["Which is the past tense of 'wake up'?",["woke up","waked up","wakes up","woken up"],"Wake up → woke up."],
+["Did you draw a picture yesterday? — Yes, I ___.",["did","do","drew","didn't"],"Short answer: Yes, I did."],
+["Did she ___ at 10 yesterday?",["wake up","woke up","wakes up","waking up"],"After did, use the base verb: wake up."],
+["How old was Tutankhamun when he died?",["18","12","40","3,000"],"Tutankhamun was an 18-year-old king."],
+["In which year did Carter and Carnarvon open the tomb?",["1922","1822","2022","1492"],"They went to the Valley of the Kings in 1922."],
+["How did Lord Carnarvon die?",["A mosquito bit him.","A snake bit him.","He fell in the tomb.","A camel kicked him."],"A mosquito bit him and he died."],
+["Which -ed word ends with the /ɪd/ sound?",["painted","walked","listened","watched"],"Paint-ed has /ɪd/. Walked/watched = /t/, listened = /d/."],
+["Choose the correct past sentence.",["We saw mummies at the museum.","We see mummies at the museum yesterday.","We seed mummies at the museum.","We did saw mummies."],"See → saw."],
+["We use 'but' to join…",["different ideas","similar ideas","two names","numbers"],"They were scary, but they were interesting."],
+["A snake bit Prince Nebi. How old was he?",["12","18","9","30"],"Miss Anita said Prince Nebi was 12 years old."]],
+f:[["mummy","a dead body kept safe and wrapped in bandages"],["pyramid","a huge stone building with a pointed top"],["tomb","a place where a dead person is buried"],["treasure","gold, jewels and precious things"],["mosquito","a small insect that bites"],["bit","past of bite"],["found","past of find"],["saw","past of see"],["taught","past of teach"],["drew","past of draw"],["woke up","past of wake up"],["went","past of go"]],
+b:[["The Egyptians ___ the body in bandages. (wrap)","wrapped"],["Did you ___ your homework? Yes, I did.","do"],["A mosquito ___ him. (bite)","bit"],["How old ___ he? He was 18.","was"],["Carter's men ___ the tomb in 1922. (find)","found"],["My brother ___ me how to play the game. (teach)","taught"]],
+p:[["go","went"],["see","saw"],["find","found"],["bite","bit"],["teach","taught"],["draw","drew"]]},
+
+{t:2,k:"Module 4",bd:"4",n:"Celebrations",ic:"star",
+nt:[
+["baca","Vocabulary",["*Ordinal numbers*: 1st first, 2nd second, 3rd third, 4th fourth, 5th fifth, 8th eighth, 9th ninth, 12th twelfth, 20th twentieth, 21st twenty-first, 22nd twenty-second, 30th thirtieth, 31st thirty-first.","*Celebrations*: New Year's Day, Independence Day, Mother's Day, Lunar New Year, birthday, parade, costume, fireworks, barbecue, decorate, stay up.","Dress up as: *nurse, soldier, police officer, scout*."]],
+["tata","Grammar: be going to",["Dates: *What's the date today? It's 3 November.* *When's your birthday? It's on 13 September.*","Future plans: *I'm going to* have a party. *He's going to* dress up as a soldier. *We're going to* watch fireworks.","Negative: I'm *not* going to go to bed early. She *isn't* going to watch TV. They *aren't* going to decorate.","Question: *Is he going to watch TV?* Yes, he is. / No, he isn't. *Are they going to swim?* Yes, they are. / No, they aren't."]],
+["seni","Phonics & Writing",["The sound */ɔɪ/*: c*oi*n, b*oi*l, t*oy*s, b*oy*.","A *diary page* begins with *Dear diary,* and tells your feelings and plans.","Mother's Day in the US is on the *second Sunday of May*; in Mexico it is on *10 May*. Malaysia's Independence Day is *31 August*.","Story time: On Independence Day, Selva and Nora helped catch the man wearing *Prince Nebi's ring*!"]],
+["nilai","Values",["Enjoy special days.","Honour your national history.","Appreciate the traditions and history of other cultures.","Always do the right thing."]]],
+q:[
+["21st is written in words as…",["twenty-first","twenty-one","twentieth-first","twenty-oneth"],"21st = twenty-first."],
+["Which ordinal is spelled correctly?",["twelfth","twelveth","twelvth","twelfe"],"12th = twelfth."],
+["December is the ___ month of the year.",["twelfth","tenth","eleventh","second"],"December is the 12th month."],
+["What's the date today? — ___",["It's 3 November.","It's Monday.","It's three o'clock.","It's my birthday cake."],"A date gives the day number and month."],
+["I ___ going to have a party.",["am","is","are","be"],"I + am going to."],
+["She ___ going to watch TV. She's going to go out.",["isn't","aren't","am not","don't"],"She + isn't going to."],
+["Are they going to swim? — Yes, ___",["they are","they do","they is","they going"],"Short answer: Yes, they are."],
+["What is Layla going to dress up as?",["a nurse","a soldier","a pilot","a scout"],"Layla said she was going to be a nurse."],
+["On New Year's Eve Lin is going to ___ to watch the fireworks.",["stay up","go to bed early","go shopping","rake leaves"],"She isn't going to go to bed early. She's going to stay up."],
+["Which word has the /ɔɪ/ sound?",["boil","bowl","ball","bell"],"B-oi-l has /ɔɪ/, like coin, toys and boy."],
+["When is Malaysia's Independence Day?",["31 August","1 January","25 December","3 November"],"Malaysia celebrates Independence Day on 31 August."],
+["A diary page usually starts with…",["Dear diary,","Hi John!","The end.","Yours faithfully,"],"Sabrina begins her diary with 'Dear diary,'."],
+["We're going to ___ the house with red lanterns.",["decorate","decorating","decorates","decorated"],"After going to, use the base verb."]],
+f:[["1st","first"],["2nd","second"],["3rd","third"],["5th","fifth"],["9th","ninth"],["12th","twelfth"],["20th","twentieth"],["31st","thirty-first"],["parade","people marching in the street to celebrate"],["costume","special clothes to dress up as someone"],["fireworks","bright explosions in the night sky"],["stay up","go to bed late"],["barbecue","cooking food outdoors on a grill"]],
+b:[["When's your ___? It's on 13 September.","birthday"],["I'm going to dress ___ as a soldier.","up"],["We ___ going to have a barbecue.","are|'re"],["He isn't going ___ watch TV.","to"],["June is the ___ month of the year.","sixth|6th"],["On New Year's Eve we watch the ___.","fireworks"]],
+p:[["1st","first"],["3rd","third"],["8th","eighth"],["12th","twelfth"],["22nd","twenty-second"],["30th","thirtieth"]]},
+
+{t:2,k:"Let's Read 2",bd:"R2",n:"The Wishing Fish",ic:"fish",
+nt:[
+["baca","The story",["*Omar*'s father had sheep, but Omar *didn't like working*.","One morning Omar went to the river with his new *fishing rod*. Something *pulled* on the *line*. He caught a *Wishing Fish*!","The fish said, 'Let me go and I can make your wish come true.' Omar wished for all the *sheep to go away* so he never had to work again.","The next day it was very *hot*. It didn't rain, and many sheep died because there wasn't any water. The family had *no wool to sell* and *no money*.","Omar was sad. 'This is my fault!' He wanted to catch the Wishing Fish again."]],
+["tata","Story words",["*fishing rod*: a long stick with a line for catching fish.","*line*: the string on a fishing rod.","*pull*: to move something towards you.","*think → thought*: Omar thought about his wish.","*wool*: the soft hair of sheep, used to make clothes."]],
+["seni","Reading skills",["*Cause and effect*: Many sheep died *because* there wasn't any water. The family had no money *because* they had no wool to sell.","A good *summary* tells only the main events, in order."]],
+["nilai","Value",["Be careful what you wish for.","Hard work is better than wishing for easy ways out."]]],
+q:[
+["What did Omar take to the river?",["a new fishing rod","a net","a bucket","his sheep"],"He went to the river with his new fishing rod."],
+["What did Omar catch?",["a Wishing Fish","a small crab","an old shoe","a frog"],"He caught a Wishing Fish."],
+["What was Omar's wish?",["Make all the sheep go away.","Give me lots of gold.","Make it rain.","Let me fly."],"He wished the sheep would go away so he never had to work."],
+["What was the weather like the next day?",["very hot","very cold","rainy","snowy"],"The next day it was very hot."],
+["Why did many sheep die?",["There wasn't any water.","It was too cold.","The fish ate them.","A wolf came."],"It didn't rain for many days, so there wasn't any water."],
+["Why did the family have no money?",["They had no more wool to sell.","Omar lost his wallet.","The shop was closed.","They gave it away."],"No sheep means no wool, and no wool means no money."],
+["How did Omar feel at the end?",["sad","excited","proud","bored"],"Omar was very sad. He said it was his fault."],
+["Which is the best title for this story?",["The Wishing Fish","Omar's Day by the River","The Fish and the Sheep","A Cold Day"],"The textbook's title is The Wishing Fish."],
+["The value of the story is…",["Be careful what you wish for.","Always go fishing.","Sheep are lazy.","Never eat fish."],"Omar's wish went wrong."],
+["Omar ___ about his wish. (think)",["thought","thinked","thinks","thinked up"],"Think → thought."]],
+f:[["fishing rod","a long stick for catching fish"],["line","the string on a fishing rod"],["pull","move something towards you"],["wish","something you want to happen"],["wool","the soft hair of sheep"],["thought","past of think"],["fault","when something bad is because of you"]],
+b:[["Omar went to the river with his new fishing ___.","rod"],["Something pulled on the ___.","line"],["Omar caught a ___ Fish.","Wishing"],["Many sheep died ___ there wasn't any water.","because"],["They had no more ___ to sell.","wool"],["'This is my ___!' said Omar.","fault"]],
+p:[["Omar","didn't like working"],["Wishing Fish","makes wishes come true"],["no rain","sheep died"],["no wool","no money"],["the wish","sheep go away"],["the end","Omar is sad"]]}
+,
+{t:3,k:"Module 5",bd:"5",n:"Eating right",ic:"apple",
+nt:[
+["baca","Vocabulary",["*Food*: apple, pear, peach, kiwi, pineapple, butter, flour, sugar, eggs, cheese, cereal, peanuts, nuts.","*Containers*: a *bag* of crisps, a *carton* of milk, a *piece* of cake, a *box* of cereal, a *can* of lemonade, a *bottle* of water, a *cup* of tea, a *bar* of chocolate, a *glass* of milk.","*Tableware*: bowl, plate, spoon, fork, knife.","A healthy day: about *60 minutes* of exercise and *10 hours* of sleep. Food groups: grains, vegetables, fruit, milk, meat and beans."]],
+["tata","Grammar",["*a / an* with one thing: *an* apple, *a* pear. *some* with many or uncountable things in positive sentences: *some eggs, some sugar*.","*any* in questions and negatives: *Have you got any cereal? There isn't any juice. There aren't any biscuits.*","*How many* + countable: *How many meals do you eat every day?*","*How much* + uncountable: *How much water do you drink every day?*"]],
+["seni","Phonics & Restaurant talk",["The sound */aʊ/*: t*ow*n, br*ow*n, m*ou*se, h*ou*se.","Waiter: *Ready to order? Would you like anything to drink?* Customer: *A table for two, please. I'd like a pizza, please. Can I have a knife, please?*","MIGF = *Malaysia International Gastronomy Festival* in Kuala Lumpur, a food festival with food from Malaysia's best restaurants."]],
+["nilai","Values",["Be aware of what's in your food.","Be thankful for what you have.","Be aware of healthy habits.","Learn about important festivals in your country."]]],
+q:[
+["I want ___ apple.",["an","a","some","any"],"Apple starts with a vowel sound, so use an."],
+["We need ___ eggs for the cake.",["some","an","any","a"],"Positive sentence, many eggs → some."],
+["Have you got ___ cereal?",["any","some","a","an"],"In questions we use any."],
+["There isn't ___ juice in the carton.",["any","some","a","an"],"Negative sentence → any."],
+["a ___ of chocolate",["bar","carton","bowl","can"],"We say a bar of chocolate."],
+["a ___ of milk",["carton","bar","piece","bag"],"Milk comes in a carton (or a glass)."],
+["a ___ of crisps",["bag","bottle","cup","bar"],"Crisps come in a bag."],
+["How ___ water do you drink every day?",["much","many","often","old"],"Water is uncountable → How much."],
+["How ___ meals do you eat every day?",["many","much","long","often"],"Meals are countable → How many."],
+["You want to cut a piece of cheese. You need a…",["knife","spoon","bowl","cup"],"We cut with a knife."],
+["Who says 'Ready to order?'",["the waiter","the customer","the chef's mum","the bus driver"],"The waiter asks if you are ready to order."],
+["Which word has the /aʊ/ sound?",["mouse","moose","most","mess"],"M-ou-se has /aʊ/, like town and brown."],
+["How many hours should a child sleep every night (healthy table)?",["10 hours","4 hours","15 hours","2 hours"],"The healthy table says sleep 10 hours every night."]],
+f:[["a carton of","milk, juice"],["a bar of","chocolate"],["a bag of","crisps"],["a can of","lemonade"],["a bottle of","water"],["a cup of","tea, coffee"],["a piece of","cake"],["a box of","cereal, biscuits"],["How many…?","for things you can count"],["How much…?","for things you cannot count"],["some","in positive sentences"],["any","in questions and negatives"],["MIGF","Malaysia International Gastronomy Festival"]],
+b:[["There are ___ biscuits in the box.","some"],["Is there ___ milk in the fridge?","any"],["I'd like ___ orange, please.","an"],["How ___ sugar do we need?","much"],["How ___ eggs do we need? Three.","many"],["Can I have a ___, please? I want to eat my soup.","spoon"]],
+p:[["a bar of","chocolate"],["a carton of","milk"],["a bag of","crisps"],["a can of","lemonade"],["a cup of","tea"],["a piece of","cake"]]},
+
+{t:3,k:"Module 6",bd:"6",n:"Getting around",ic:"road",
+nt:[
+["baca","Vocabulary",["*Street safety*: seat belt, helmet, handlebars, pavement, zebra crossing, window.","*Travel*: bus, car, bike, train, plane, taxi, motorbike, ticket, tourist, on foot.","*Means of transport around the world*: *tuk-tuk* (Thailand, three wheels, fun and fast), *gondola* (long slow boat in Venice, Italy), *snowmobile* (no wheels, has skis, very fast on snow).","*Money*: RM2.50 = two ringgit and fifty sen. cheap ↔ expensive."]],
+["tata","Grammar",["Safety rules use *imperatives*: *Fasten* your seat belt. *Wear* a helmet. *Don't* stick your head out of the window. *Don't* play in the street.","*How are we going to get there?* By bus / car / bike / train / plane. *On foot.*","*How long does it take?* Twenty minutes.","*What time does the bus leave / arrive?* It leaves at 10:10. (he/she/it + -s)","*How much is it?* It's RM2.50. *How much are they?* They're RM6.50."]],
+["seni","Phonics & Story",["Two sounds of *ow*: */əʊ/* in *slow, pillow* and */aʊ/* in *cow, down*.","Gerund as subject: *Riding in tuk-tuks is fun!*","Story time: *The lost boy*. Amin and Kelly cycled to the park. Amin's mum reminded them: keep both hands on the handlebars and watch out for cars."]],
+["nilai","Values",["Always follow street safety rules.","Appreciate the benefits of school trips.","Understand different cultures."]]],
+q:[
+["In a car you should always ___ your seat belt.",["fasten","stick","ride","cross"],"Fasten your seat belt."],
+["On a bike, keep both hands on the…",["handlebars","pavement","seat belt","window"],"Keep both hands on the handlebars."],
+["Where should you walk?",["on the pavement","in the middle of the road","on the zebra crossing all day","on the handlebars"],"Walk on the pavement."],
+["Before you cross the road you should…",["look both ways","run fast","close your eyes","play"],"Look both ways, then cross at the crossing."],
+["How are you going to get there? — ___",["On foot.","At 10:10.","Twenty minutes.","RM2.50."],"How = the way you travel."],
+["How long does it take? — ___",["Forty minutes.","By bus.","It's cheap.","On Monday."],"How long asks about the time it takes."],
+["The bus leaves at 10:10 and the trip takes 40 minutes. It arrives at…",["10:50","10:40","11:10","10:30"],"10:10 + 40 minutes = 10:50."],
+["What time ___ the bus leave?",["does","do","is","are"],"What time does the bus leave?"],
+["Which has three wheels and is popular in Thailand?",["tuk-tuk","gondola","snowmobile","plane"],"A tuk-tuk looks like a motorbike with three wheels."],
+["Which has got skis instead of wheels?",["snowmobile","tuk-tuk","taxi","train"],"Snowmobiles have skis, not wheels."],
+["A gondola is a long ___ from Venice, Italy.",["boat","bus","bike","plane"],"Gondolas are long, slow boats."],
+["RM2.50 is…",["two ringgit and fifty sen","twenty-five ringgit","two ringgit and five sen","two fifty ringgit"],"RM2.50 = two ringgit and fifty sen."],
+["The ticket is only RM1. It's…",["cheap","expensive","heavy","slow"],"A low price is cheap."],
+["Which word has the same 'ow' sound as slow?",["pillow","cow","down","now"],"Slow and pillow have /əʊ/. Cow, down and now have /aʊ/."]],
+f:[["seat belt","a belt that keeps you safe in a car"],["helmet","a hard hat for cycling"],["handlebars","the part of a bike you hold"],["pavement","the path at the side of the road"],["zebra crossing","black and white stripes to cross the road"],["tuk-tuk","three-wheeled taxi in Thailand"],["gondola","long slow boat in Venice, Italy"],["snowmobile","fast vehicle with skis for snow"],["on foot","walking"],["tourist","a person visiting a place on holiday"],["cheap","low price"],["expensive","high price"]],
+b:[["Fasten your seat ___.","belt"],["Wear a ___ when you ride a bike.","helmet"],["Don't stick your head out of the ___.","window"],["I go to school ___ foot.","on"],["How long does it ___? Twenty minutes.","take"],["The bus ___ at 10:10. (leave)","leaves"]],
+p:[["tuk-tuk","Thailand"],["gondola","Venice, Italy"],["snowmobile","snow"],["helmet","head"],["seat belt","car"],["zebra crossing","cross the road"]]},
+
+{t:3,k:"Let's Read 3",bd:"R3",n:"Mowgli (The Jungle Book)",ic:"leaf",
+nt:[
+["baca","The story",["*Mowgli* lives in the jungle with *Mother Wolf* and *Father Wolf*. His friends are *Baloo* the bear and *Bagheera* the panther.","Mowgli made friends with the *Monkey-People*. They said he must be their leader. Baloo and Bagheera were angry: the monkeys don't care about anyone!","At night the monkeys *took Mowgli* and jumped from tree to tree. Mowgli was scared.","*Chil* the bird told Baloo and Bagheera. They were *worried* and went to ask *Kaa the python* for help."]],
+["tata","Story words",["*jungle*: a thick tropical forest.","*panther*: a big black wild cat.","*python*: a very big snake.","*worried*: afraid that something bad will happen.","*shout*: to say something very loudly.","*leader*: the person who is in charge of a group."]],
+["seni","Reading skills: Fact or Opinion",["*Fact*: something true that we can check. *Baloo and Bagheera are Mowgli's friends.* *The monkeys jump from tree to tree.*","*Opinion*: what someone thinks or feels. *The monkeys are scary.* *The Monkey-People don't care about anyone.*","The author of The Jungle Book is *Rudyard Kipling*."]],
+["nilai","Value",["Choose your friends carefully.","Listen to friends who really care about you."]]],
+q:[
+["Who does Mowgli live with?",["Mother Wolf and Father Wolf","the Monkey-People","Kaa the python","a family in the village"],"Mowgli lives in the jungle with Mother Wolf and Father Wolf."],
+["What kind of animal is Baloo?",["a bear","a panther","a snake","a bird"],"Baloo is a bear."],
+["What kind of animal is Bagheera?",["a panther","a bear","a wolf","a monkey"],"Bagheera is a panther."],
+["Kaa is a…",["python","parrot","panda","penguin"],"Kaa is a python, a very big snake."],
+["What did the Monkey-People want?",["Mowgli to be their leader","to eat Mowgli","Baloo's honey","to leave the jungle"],"They said Mowgli had to be their leader."],
+["What happened when Mowgli was sleeping?",["The monkeys took him.","Baloo sang to him.","It rained.","He went home."],"At night the monkeys came and took Mowgli."],
+["Who told Baloo and Bagheera that Mowgli needed help?",["Chil, the bird","Kaa, the python","Mother Wolf","a monkey"],"Chil the bird found Baloo and Bagheera."],
+["'The monkeys are scary.' This is…",["an opinion","a fact","a question","a title"],"It is what Mowgli feels, so it is an opinion."],
+["'The monkeys jump from tree to tree.' This is…",["a fact","an opinion","a wish","a rule"],"It is something that happens, so it is a fact."],
+["The value of this story is…",["Choose your friends carefully.","Monkeys are funny.","Never sleep.","Snakes are bad."],"Mowgli's new 'friends' did not care about him."],
+["Who wrote The Jungle Book?",["Rudyard Kipling","Omar","Ali Baba","the Emperor of China"],"The Jungle Book was written by Rudyard Kipling."]],
+f:[["jungle","a thick tropical forest"],["panther","a big black wild cat"],["python","a very big snake"],["worried","afraid something bad will happen"],["shout","say something very loudly"],["leader","the person in charge of a group"],["fact","something true that we can check"],["opinion","what someone thinks or feels"]],
+b:[["Mowgli lives in the ___.","jungle"],["Baloo is a ___.","bear"],["Bagheera is a ___.","panther"],["The monkeys wanted Mowgli to be their ___.","leader"],["Baloo and Bagheera were very ___.","worried"],["Kaa is a ___.","python|snake"]],
+p:[["Mowgli","the jungle boy"],["Baloo","the bear"],["Bagheera","the panther"],["Kaa","the python"],["Chil","the bird"],["Monkey-People","take Mowgli"]]},
+{t:4,k:"Module 7",bd:"7",n:"Helping out",ic:"hands",
+nt:[
+["baca","Vocabulary",["*Helping*: help, carry bags, pick up rubbish, give someone a hand.","*Camping*: tent, sleeping bag, torch, peanuts, squirrel.","*Recycling*: paper, metal, glass, plastic, recycling bin, can, jar, carton.","*Recycling* means using something you don't need any more to *make something new*. It helps the Earth because we make less rubbish. Old plastic bottles can become new bottles, shoes and clothes."]],
+["tata","Grammar",["Object pronouns: I → *me*, you → *you*, he → *him*, she → *her*, it → *it*, we → *us*, they → *them*. *Help me take out the rubbish. Help her carry the bags.*","Possessive pronouns: my → *mine*, your → *yours*, his → *his*, her → *hers*, our → *ours*, their → *theirs*.","*Whose jacket is this? It's my jacket. It's mine.* *Whose sleeping bags are these? They're ours.*","*someone, something, everyone, everything*: There is someone at the door. Everyone can recycle.","*no one, nothing* (positive verb) and *anyone, anything* (negative verb): There's *nothing* on the table. There *isn't anything* in the fridge."]],
+["seni","Phonics & Craft",["The sound */eɪ/*: pl*ay*, r*ai*n. The sound */aɪ/*: r*i*ce, p*ie*.","Craft: change an old jam jar into a *pencil holder*. Wash it, then paint flowers or birds on it.","Story time: *The lost boy 2*. Amin and Kelly found little *Adam* behind a tree. They took him to the police station, and his cat *Tiger* was safe at home!"]],
+["nilai","Values",["Helping others is good for the whole community.","Always help your friends.","Help protect the environment.","Be helpful to others."]]],
+q:[
+["Help ___ carry the bags. (Anna)",["her","she","hers","his"],"After a verb, use the object pronoun: her."],
+["Can you help ___? (my friends and I)",["us","we","our","ours"],"We → us."],
+["Whose torch is this? It's Carlos's. It's ___.",["his","him","he","hers"],"Carlos → his."],
+["This sleeping bag isn't ___. My sleeping bag is green.",["mine","my","me","I"],"Use mine without a noun after it."],
+["Girls, is that cat ___?",["yours","your","you","yous"],"Your cat → yours."],
+["This isn't our car. It's ___.",["theirs","their","them","they"],"Their car → theirs."],
+["___ can recycle. (all people)",["Everyone","No one","Anything","Something"],"Everyone = all people."],
+["There isn't ___ in the fridge. It's empty.",["anything","nothing","something","everyone"],"With isn't, use anything."],
+["There's ___ on the bus. It's empty.",["no one","anyone","everyone","someone else's"],"With a positive verb (There's), use no one."],
+["Recycling means…",["making new things from old things","throwing everything away","buying new things","burning rubbish"],"Recycling is using things you don't need to make something new."],
+["Which can we make from old plastic bottles?",["new bottles, shoes and clothes","glass jars","paper","metal cans"],"Old plastic bottles can become bottles, shoes and clothes."],
+["Which word has the /aɪ/ sound?",["pie","play","pea","pay"],"P-ie has /aɪ/, like rice."],
+["Whose is the cat Tiger?",["Adam's","Kelly's","Amin's","the police officer's"],"Tiger is little Adam's cat."]],
+f:[["me","object of I"],["him","object of he"],["her","object of she"],["us","object of we"],["them","object of they"],["mine","my thing"],["yours","your thing"],["ours","our thing"],["theirs","their thing"],["recycle","use old things to make new things"],["torch","a small light you carry"],["sleeping bag","a warm bag to sleep in when camping"],["no one","not any person"]],
+b:[["Whose jacket is this? It's ___. (my)","mine"],["Help ___ pick up the rubbish. (they)","them"],["There is ___ at the door. Who is it?","someone"],["We can't recycle ___. Some things go in the rubbish.","everything"],["Is this Mary's tent? Yes, it's ___.","hers"],["There isn't ___ on the bus.","anyone"]],
+p:[["my","mine"],["your","yours"],["her","hers"],["our","ours"],["their","theirs"],["his","his"]]},
+
+{t:4,k:"Module 8",bd:"8",n:"Amazing animals",ic:"sprout",
+nt:[
+["baca","Vocabulary",["*Animals*: gorilla, snail, panda, rhino, camel (hump), elephant, ostrich, tortoise, kitten, bunny, cub, chick.","*Dinosaurs*: *T. rex* (big carnivore, short arms, strong teeth), *Utahraptor* (more dangerous than T. rex), *Troodon* (very intelligent), *Diplodocus* (herbivore, as long as two buses and a car), *Gallimimus* (omnivore, looked like an ostrich).","*carnivore* eats animals · *herbivore* eats plants · *omnivore* eats both.","*Adjectives*: big, small, heavy, strong, fast, intelligent, dangerous, cute, scary, pretty, tall."]],
+["tata","Grammar: Comparatives",["Short adjectives add *-er … than*: strong → *stronger than*; big → *bigger*; heavy → *heavier*.","Long adjectives use *more … than*: *more dangerous than*, *more intelligent than*.","Irregular: much/many → *more*.","*as … as* = the same: *Its head was as big as a small car.*","*Why do you like giraffes? Because they're tall and pretty.*"]],
+["seni","Phonics & Writing",["*Silent gh*: ni*gh*t, strai*gh*t. *Silent k*: *k*nee, *k*nife.","Writing about your favourite animal: Where does it live? What does it look like? What does it eat? Why do you like it? Use *because* to give reasons.","*Malayan tigers* live in forests in Malaysia. They are orange with black stripes and love to swim.","Story time: *Tiny and Leo*. Leo the lion saved Tiny the mouse from a dangerous snake."]],
+["nilai","Values",["Know about the animal kingdom.","Investigate the world around you.","Learn about creatures of the past."]]],
+q:[
+["Elephants are ___ than rhinos.",["bigger","more big","biger","biggest"],"Big → bigger (double g)."],
+["Pandas are ___ than monkeys.",["heavier","heavyer","more heavy","heavyest"],"Heavy → heavier (y → i)."],
+["Utahraptor was ___ than T. rex.",["more dangerous","dangerouser","most dangerous","dangerous"],"Long adjective → more dangerous than."],
+["Troodon was more ___ than T. rex.",["intelligent","intelligenter","intelligents","intelligently"],"Troodon was more intelligent than T. rex."],
+["Diplodocus was ___ long as two buses and a car.",["as","so","than","more"],"as long as = the same length."],
+["A herbivore eats…",["plants","animals","plants and animals","rocks"],"Herbivores eat plants."],
+["An omnivore eats…",["plants and animals","only plants","only animals","only fish"],"Omnivores eat both."],
+["Which dinosaur looked like an ostrich?",["Gallimimus","Diplodocus","T. rex","Troodon"],"Gallimimus had a beak and long neck like an ostrich."],
+["A baby cat is a…",["kitten","cub","chick","bunny"],"Kitten = baby cat."],
+["A baby lion or bear is a…",["cub","kitten","chick","calf"],"Cub = baby lion, tiger or bear."],
+["Which word has a silent k?",["knife","kite","kangaroo","kick"],"In knife, the k is silent."],
+["Why do you like giraffes? — ___",["Because they're tall and pretty.","Giraffes is tall.","Yes, I do.","They are a giraffe."],"Use because to give a reason."],
+["Where do Malayan tigers live?",["in forests in Malaysia","in the desert","in the sea","in snowy mountains"],"Malayan tigers live in forests in Malaysia and parts of Thailand."]],
+f:[["bigger","more big (big → bigger)"],["heavier","heavy → heavier"],["more dangerous","long adjective comparative"],["as … as","the same"],["carnivore","eats animals"],["herbivore","eats plants"],["omnivore","eats plants and animals"],["kitten","baby cat"],["cub","baby lion, tiger or bear"],["chick","baby bird"],["bunny","baby rabbit"],["T. rex","big carnivore with short arms"],["Diplodocus","as long as two buses and a car"]],
+b:[["A gorilla is ___ than a monkey. (big)","bigger"],["Rhinos are ___ than hippos. (strong)","stronger"],["Troodon was ___ intelligent than T. rex.","more"],["Bunnies are as cute ___ kittens.","as"],["A ___ eats only plants.","herbivore"],["I like tigers ___ they are strong.","because"]],
+p:[["kitten","cat"],["cub","lion"],["chick","hen"],["bunny","rabbit"],["herbivore","plants"],["carnivore","meat"]]},
+
+{t:4,k:"Let's Read 4",bd:"R4",n:"The King of the Crocodiles",ic:"crown",
+nt:[
+["baca","The story (a Malaysian folk tale)",["*Badang* was a doctor who helped many people.","One day an *old man* near a *bamboo* field asked him to save his ill *daughter* at the palace. He promised lots of *gold*.","The old man *turned into a crocodile*! Badang was scared: he had no *medicine* for crocodiles and he couldn't swim.","Badang rode on the crocodile's back to the palace and *saved the princess*. The king gave him gold and a *jewelled sword*, but said: *promise to keep our secret*.","Badang promised, but in his *village* he told his friend *Tabiko*, who wanted the gold too."]],
+["tata","Story words",["*bamboo*: a tall, hard grass with hollow stems.","*medicine*: something that helps a sick person get better.","*princess*: the daughter of a king.","*sword*: a long, sharp metal weapon.","*village*: a small place in the countryside.","*promise*: to say you will surely do (or not do) something."]],
+["seni","Reading skills",["Find the *wrong sentences* in a summary by checking each one with the story. (Badang could NOT swim. He did NOT ask for more gold.)","Predict: Is the crocodile king going to find out that Badang *broke his promise*?"]],
+["nilai","Value",["Keep your promises.","Don't let greed for gold change you."]]],
+q:[
+["What was Badang's job?",["a doctor","a fisherman","a king","a farmer"],"Badang was a doctor and helped many people."],
+["What did the old man turn into?",["a crocodile","a tiger","a bird","a snake"],"The old man turned into a crocodile."],
+["Why did Badang say yes to the old man?",["He wanted the gold.","He wanted a sword.","He was bored.","He loved crocodiles."],"He wanted the gold, so he said he could help."],
+["How did Badang feel when the man became a crocodile?",["scared","happy","bored","sleepy"],"Badang was scared."],
+["How did Badang get to the palace?",["on the crocodile's back","by boat","he swam","by bus"],"He sat on the crocodile's back."],
+["Who did Badang save?",["the princess","the king","Tabiko","a fish"],"The king's daughter, the princess, was very ill. Badang saved her."],
+["What did the king give Badang?",["gold and a jewelled sword","a crown","a new house","a horse"],"He gave gold and a jewelled sword."],
+["What did Badang promise?",["to keep the secret","to come back every day","to bring medicine","to teach swimming"],"He promised to keep the crocodiles' secret."],
+["Who did Badang tell?",["his friend Tabiko","his wife","the police","nobody"],"In his village, he told his friend Tabiko."],
+["Which sentence from the summary is WRONG?",["Badang knows how to swim.","The crocodile king is the old man.","Badang saves the princess.","Tabiko wants the gold."],"Badang said 'I can't swim!', so that sentence is wrong."],
+["The value of this story is…",["Keep your promises.","Crocodiles are kind.","Swords are useful.","Live near rivers."],"Badang broke his promise to the king."]],
+f:[["bamboo","a tall hard grass with hollow stems"],["medicine","helps a sick person get better"],["princess","the daughter of a king"],["sword","a long sharp metal weapon"],["village","a small place in the countryside"],["promise","say you will surely do something"],["secret","something you must not tell others"]],
+b:[["Badang was a ___ and helped many people.","doctor"],["The old man turned into a ___.","crocodile"],["'I can't ___!' said Badang.","swim"],["Badang saved the ___.","princess"],["The king gave him a jewelled ___.","sword"],["You must ___ to keep our secret.","promise"]],
+p:[["Badang","a doctor"],["the old man","the crocodile king"],["the princess","was very ill"],["Tabiko","Badang's friend"],["the reward","gold and a sword"],["the promise","keep the secret"]]}
+,
+{t:5,k:"Module 9",bd:"9",n:"Get active!",ic:"trophy",
+nt:[
+["baca","Vocabulary",["*Sports*: ice-skating, tennis, swimming, cycling, football, gymnastics, basketball, high jump, javelin, race, running, ice hockey, cricket, table tennis, squash.","*Equipment*: skates, gloves, helmets, kneepads, sticks (ice hockey), bats (table tennis, cricket), net, rackets, pads.","Popular sports: *ice hockey* in Russia (6 players a team, on a rink), *table tennis* in China (2 or 4 players), *cricket* in Australia (11 players a team).","*Nicol David* is a famous Malaysian *squash* player. Her nickname is 'Duracell Bunny'."]],
+["tata","Grammar: Superlatives",["*like / love / enjoy / hate / don't like* + verb-*ing*: *I enjoy swimming. I hate doing gymnastics.*","Give a reason: *I like basketball because it's fun.*","Superlatives: strong → stronger → *the strongest*; easy → easier → *the easiest*.","Irregular: good → better → *the best*; bad → worse → *the worst*.","Long adjectives: *the most popular, the most exciting, the most boring*. *Table tennis is one of the most popular sports in China.*","*good at*: I'm *very good at* basketball. He's *good at* football. She's *not good at* tennis."]],
+["seni","Phonics & Writing",["*/ɔː/* b*o*ring, *or*ca · */ɑː/* j*ar*, f*ar* · */ə/* broth*er*, jump*er*.","Writing about a famous person: name, what they do, where they're from, what they're good at, what you think of them.","Story time: *Tiny and Leo 2*. Leo became the fastest lion, but got caught in a hunters' net. Tiny climbed up and cut the rope with his teeth!"]],
+["nilai","Values",["Lead an active life.","Believe in yourself.","No act of kindness, no matter how small, is ever wasted."]]],
+q:[
+["I enjoy ___.",["swimming","swim","to swims","swims"],"enjoy + verb-ing."],
+["I hate ___ gymnastics because it's boring.",["doing","do","does","did"],"hate + verb-ing."],
+["Carlos is the ___ boy in the school.",["strongest","stronger","most strong","strong"],"Strong → the strongest."],
+["This is the ___ race of all.",["easiest","easyest","most easy","easier"],"Easy → the easiest (y → i)."],
+["She is the ___ high jumper in our school.",["best","goodest","better","most good"],"Good → better → the best."],
+["Tom came last. He's the ___ runner.",["worst","baddest","worse","most bad"],"Bad → worse → the worst."],
+["Cricket is the ___ interesting sport of all.",["most","more","best","much"],"Long adjective: the most interesting."],
+["Which sport is very popular in Russia?",["ice hockey","cricket","table tennis","squash"],"Natasha says ice hockey is one of the most popular sports in Russia."],
+["How many players are in a cricket team?",["eleven","six","two","four"],"Each cricket team has eleven players."],
+["You play table tennis on a table with a…",["net","rink","goal","pool"],"There is a net across the table."],
+["Nicol David is a famous Malaysian ___ player.",["squash","football","badminton","cricket"],"Nicol David is a famous squash player."],
+["I'm not very ___ at basketball.",["good","well","best","better"],"good at + sport."],
+["Which word has the /ɑː/ sound?",["jar","jaw","jump","June"],"J-ar has /ɑː/, like far."]],
+f:[["the strongest","strong → stronger → the strongest"],["the easiest","easy → easier → the easiest"],["the best","good → better → the best"],["the worst","bad → worse → the worst"],["the most popular","long adjective superlative"],["champion","the winner of a competition"],["javelin","a long spear you throw in sports"],["high jump","jumping over a high bar"],["kneepads","pads that protect your knees"],["ice hockey","popular in Russia, played on a rink"],["cricket","popular in Australia, 11 players a team"],["good at","able to do something well"]],
+b:[["I like cycling ___ it's easy and fun.","because"],["Sue is the ___ high jumper in our school. (good)","best"],["Football is one of the most ___ sports in the world.","popular"],["I'm very good ___ swimming.","at"],["He loves ___ football. (play)","playing"],["John can throw the javelin the farthest. He's the javelin ___.","champion"]],
+p:[["good","the best"],["bad","the worst"],["easy","the easiest"],["strong","the strongest"],["exciting","the most exciting"],["popular","the most popular"]]},
+
+{t:5,k:"Module 10",bd:"10",n:"What's the matter?",ic:"health",
+nt:[
+["baca","Vocabulary",["*Illnesses*: headache, stomach ache, earache, toothache, sore throat, cough, fever, cut, burn, sunburn.","*Help*: medicine, plaster, cast, sunscreen, hospital.","*Safety at home*: oven, hob, socket, matches, knives, stairs, cleaning products.","*Germs* are tiny living things. You can see them only through a *microscope*. They like *warm, wet and dark* places and enter through the eyes, mouth, nose and cuts. Germs hate *soap and water*."]],
+["tata","Grammar: should / shouldn't",["*What's the matter?* → *I've got a headache.*","Advice: *You should take some medicine. He should clean his cut.*","*shouldn't* = it's not a good idea: *You shouldn't play with matches. She shouldn't run on the stairs.*","Question: *Should I eat more sweets?* → *Yes, you should.* / *No, you shouldn't.*","After should/shouldn't, use the *base verb* (no -s): *She should sleep.*"]],
+["seni","Phonics & Project",["The sound */ɜː/*: b*ir*d, g*ir*l, h*ur*t, p*ur*ple.","Project: make a *Beach Safety* poster. You should wear sunscreen. You shouldn't swim near jellyfish."]],
+["nilai","Values",["Remember that your behaviour affects your health.","Look after your friends.","Always follow safety rules at home."]]],
+q:[
+["What's the matter? — ___",["I've got a headache.","I should sleep.","Yes, I am.","It's Monday."],"Answer with the problem: I've got…"],
+["I ate ten pancakes. Now I've got a…",["stomach ache","earache","toothache","sunburn"],"Too much food gives you a stomach ache."],
+["Greg has got a fever. He ___ take some medicine.",["should","shouldn't","is","has"],"Good advice: he should take medicine."],
+["You ___ play with matches.",["shouldn't","should","must to","are"],"Matches are dangerous."],
+["You ___ touch the oven when it's hot.",["shouldn't","should","can","do"],"A hot oven can burn you."],
+["She ___ clean her cut and put a plaster on it.",["should","shouldn't","shoulds","should to"],"That is good advice."],
+["Should I eat more sweets? — No, you ___.",["shouldn't","don't","aren't","should"],"Short answer: No, you shouldn't."],
+["He should ___ lots of water.",["drink","drinks","drinking","to drink"],"After should, use the base verb."],
+["At the beach you should wear ___ so you don't get sunburn.",["sunscreen","a cast","a plaster","kneepads"],"Sunscreen protects you from sunburn."],
+["Germs like places that are…",["warm, wet and dark","cold, dry and bright","clean and sunny","icy"],"Germs like warm, wet and dark places."],
+["You can see germs only through a…",["microscope","telescope","window","torch"],"Germs are so tiny you need a microscope."],
+["Germs hate…",["soap and water","sweets","warm places","dark places"],"Wash your hands with soap and water."],
+["Which word has the /ɜː/ sound?",["girl","goal","gold","gate"],"G-ir-l has /ɜː/, like bird and hurt."]],
+f:[["headache","pain in your head"],["toothache","pain in your tooth"],["sore throat","pain in your throat"],["fever","your body is too hot"],["cough","a noise to clear your throat"],["plaster","a small sticker for a cut"],["cast","hard cover for a broken bone"],["sunscreen","cream that stops sunburn"],["should","it's a good idea"],["shouldn't","it's not a good idea"],["germs","tiny living things that can make you ill"],["socket","where you plug in electric things"]],
+b:[["I've got a sore ___. I can't talk.","throat"],["You ___ take some medicine. (good idea)","should"],["You ___ run on the stairs. (bad idea)","shouldn't|should not"],["Put a ___ on the cut.","plaster"],["Wash your hands with ___ and water.","soap"],["What's the ___? I've got earache.","matter"]],
+p:[["headache","take medicine"],["cut","clean it, put a plaster on"],["sunburn","wear sunscreen"],["toothache","go to the dentist"],["fever","sleep and drink water"],["very tired","sleep more"]]},
+
+{t:5,k:"Let's Read 5",bd:"R5",n:"Ali Baba and the Forty Thieves",ic:"coin",
+nt:[
+["baca","The story",["Long ago in *Persia*, *Ali Baba* was a *poor* man. He cut *wood* and sold it to buy food for his wife and three children.","His brother *Cassim* was *rich*, but he always wanted more money.","In the forest Ali Baba saw *forty thieves* with bags of treasure outside a *cave* with a big *rock* door. Their leader said *'Open Sesame'* and the door opened.","When they left, Ali Baba went in and took only *two small bags*. He told his wife and Cassim.","Cassim went to the cave and filled his bags. But he *forgot the words* to open the door. He couldn't get out, and later the thieves found him."]],
+["tata","Story words",["*poor* ↔ *rich*.","*cave*: a big hole in the side of a hill or rock.","*thief* (one) → *thieves* (many): people who steal.","*greedy*: always wanting more than you need.","Superlative in the story: *'I'm the richest man in town!'* said Cassim."]],
+["seni","Reading skills",["*Compare* the brothers: Ali Baba took a little and was careful. Cassim was greedy and took too much.","Correct mistakes in a summary: Cassim was Ali Baba's *brother* (not cousin); there were *forty* thieves (not four); Ali Baba took *two small* bags."]],
+["nilai","Value",["Don't be greedy.","Be happy with what you have."]]],
+q:[
+["What was Ali Baba's job?",["He cut wood and sold it.","He was a thief.","He was a king.","He sold fish."],"Ali Baba cut wood and sold it to buy food."],
+["Who was Cassim?",["Ali Baba's brother","Ali Baba's cousin","the leader of the thieves","Ali Baba's son"],"Cassim was Ali Baba's rich brother."],
+["How many thieves were there?",["forty","four","fourteen","four hundred"],"Ali Baba and the Forty Thieves."],
+["What words opened the cave door?",["Open Sesame","Open Door","Hello Cave","Please Open"],"The leader said 'Open Sesame'."],
+["How much treasure did Ali Baba take?",["two small bags","many big bags","all of it","none"],"He took only two small bags."],
+["Cassim was rich, but he…",["always wanted more money","gave everything away","was very kind","didn't like gold"],"Cassim was greedy."],
+["What did Cassim forget?",["how to open the door","where the cave was","his bags","his name"],"He couldn't remember what to say to open the door."],
+["The opposite of 'poor' is…",["rich","sad","old","kind"],"Poor ↔ rich."],
+["One thief, two ___",["thieves","thiefs","thiefes","thief"],"Thief → thieves."],
+["The value of this story is…",["Don't be greedy.","Always take more.","Caves are fun.","Never cut wood."],"Cassim's greed got him into trouble."]],
+f:[["poor","having very little money"],["rich","having a lot of money"],["cave","a big hole in a hill or rock"],["thieves","people who steal (one thief)"],["greedy","always wanting more than you need"],["Open Sesame","the magic words to open the cave"],["Persia","where the story happened, long ago"]],
+b:[["Ali Baba was a ___ man. He had little money.","poor"],["Cassim was ___ but he wanted more.","rich"],["The thieves put their treasure in a ___.","cave"],["The leader said 'Open ___'.","Sesame"],["Cassim was the ___ man in town. (rich)","richest"],["Don't be ___.","greedy"]],
+p:[["Ali Baba","poor but careful"],["Cassim","rich but greedy"],["forty thieves","hid treasure in a cave"],["Open Sesame","opens the rock door"],["two small bags","what Ali Baba took"],["forgot the words","Cassim was trapped"]]}
+];
+
+const TJ={"1": "Modules 1–2 · Let's Read 1", "2": "Modules 3–4 · Let's Read 2", "3": "Modules 5–6 · Let's Read 3", "4": "Modules 7–8 · Let's Read 4", "5": "Modules 9–10 · Let's Read 5"};
+const PH={"1": {"src": "../../tahun-3/sains/img/earth.jpg", "w": 480, "h": 480, "cap": "Planet Earth, home to people from many countries", "page": "https://commons.wikimedia.org/wiki/File:Earth_Eastern_Hemisphere.jpg", "art": "NASA", "lic": "Public domain", "mod": false}, "2": {"src": "../bahasa-melayu/img/clock.jpg", "w": 351, "h": 480, "cap": "A clock helps us plan our week", "page": "https://commons.wikimedia.org/wiki/File:Pendulum_clock_by_Jacob_Kock,_antique_furniture_photography,_IMG_0931_edit.jpg", "art": "Christoph Braun", "lic": "CC0", "mod": false}, "3": {"src": "../../tahun-3/sains/img/forest.jpg", "w": 480, "h": 320, "cap": "A forest, like the one around the emperor's palace", "page": "https://commons.wikimedia.org/wiki/File:Taman_Negara,_Malaysia,_Tropical_rainforest.jpg", "art": "Vyacheslav Argenberg", "lic": "CC BY 4.0", "mod": false}, "6": {"src": "../bahasa-melayu/img/sheep.jpg", "w": 316, "h": 480, "cap": "Sheep give us wool, like the sheep in Omar's story", "page": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg", "art": "Keith Weller", "lic": "Public domain", "mod": false}, "7": {"src": "../bahasa-melayu/img/fruits.jpg", "w": 480, "h": 480, "cap": "Fresh fruit: a healthy snack", "page": "https://commons.wikimedia.org/wiki/File:A_basket_of_fruits.jpg", "art": "Suyash Dwivedi", "lic": "CC BY-SA 4.0", "mod": false}, "8": {"src": "../bahasa-melayu/img/police.jpg", "w": 480, "h": 320, "cap": "Traffic police help us stay safe on the road", "page": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Traffic-police-05.jpg", "art": "CEphoto, Uwe Aranas", "lic": "CC BY-SA 4.0", "mod": false}, "9": {"src": "../../tahun-3/sains/img/wolf.jpg", "w": 385, "h": 480, "cap": "A wolf: Mowgli lived with Mother Wolf and Father Wolf", "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_a_resting_Canis_lupus_ssp.jpg", "art": "Gary Kramer", "lic": "Public domain", "mod": false}, "11": {"src": "../../tahun-3/sains/img/bat.webp", "w": 500, "h": 375, "cap": "A fruit bat: the animal kingdom is amazing!", "page": "https://commons.wikimedia.org/wiki/File:Fruit_bat_flying_(35883279984).jpg", "art": "Mike's Birds from Riverside, CA, US", "lic": "CC BY-SA 2.0", "mod": false}, "12": {"src": "../bahasa-melayu/img/keris.webp", "w": 467, "h": 560, "cap": "A Malay keris. The king gave Badang a jewelled sword", "page": "https://commons.wikimedia.org/wiki/File:Malay_Keris.jpg", "art": "Zamwan", "lic": "CC BY-SA 4.0", "mod": true}, "14": {"src": "../bahasa-melayu/img/soap.jpg", "w": 480, "h": 386, "cap": "Germs hate soap and water!", "page": "https://commons.wikimedia.org/wiki/File:Aleppo_soap_01.jpg", "art": "Bernard Gagnon", "lic": "CC BY-SA 3.0", "mod": false}, "15": {"src": "../../tahun-3/sains/img/wood.jpg", "w": 480, "h": 320, "cap": "Wood: Ali Baba cut wood and sold it", "page": "https://commons.wikimedia.org/wiki/File:Pine_log_cross-sections,_Teutendorf,_2016-09-17.jpg", "art": "Radomianin", "lic": "CC BY-SA 4.0", "mod": false}};
+const DD={"house": "M8 24 24 10l16 14M12 21v17h24V21M20 38V28h8v10", "heart": "M24 40S8 30 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22z", "book": "M24 12c-5-3-11-3-16-1v27c5-2 11-2 16 1 5-3 11-3 16-1V11c-5-2-11-2-16 1zM24 12v27", "health": "M19 8h10v11h11v10H29v11H19V29H8V19h11z", "leaf": "M10 38C10 18 22 9 40 8c0 20-10 30-30 30zM10 38 28 20", "apple": "M24 15c-6-4-15-1-15 9 0 9 6 16 10 16 2 0 3-1 5-1s3 1 5 1c4 0 10-7 10-16 0-10-9-13-15-9zM24 15c0-4 2-7 5-8", "shield": "M24 6 39 12v11c0 9-6 16-15 19C15 39 9 32 9 23V12zM17 24l5 5 9-10", "star": "M24 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z", "road": "M17 6 9 42M31 6l8 36M24 8v6M24 20v6M24 32v6", "drum": "M10 16c0-3 6-6 14-6s14 3 14 6-6 6-14 6-14-3-14-6zM10 16v16c0 3 6 6 14 6s14-3 14-6V16M6 6l10 8M42 6 32 14", "craft": "M8 36 30 14l4 4-22 22H8zM30 14l4-4 4 4-4 4M20 8l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z", "needle": "M10 38 36 12M34 10a3 3 0 1 1 4 4M14 30c4 6 14 10 22 2", "crown": "M8 34 6 14l10 9 8-13 8 13 10-9-2 20zM10 40h28", "flag": "M12 42V6M12 8h24l-5 7 5 7H12", "card": "M6 12h36v24H6zM6 19h36M12 29h10", "rocket": "M24 6c7 6 9 14 7 24H17c-2-10 0-18 7-24zM17 30l-6 7h8M31 30l6 7h-8M21 36l3 6 3-6M24 16a3 3 0 1 0 0 .1", "phone": "M16 6h16a2 2 0 0 1 2 2v32a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM21 37h6", "robot": "M12 16h24v20H12zM24 16V9M24 7a2 2 0 1 0 0 .1M18 24v3M30 24v3M19 31h10M12 24H7M36 24h5", "drone": "M18 22h12v6H18zM18 25H8M30 25h10M8 25v-5M40 25v-5M3 19h10M35 19h10M21 28l-3 5M27 28l3 5", "sprout": "M24 42V22M24 24c0-8-6-12-14-12 0 8 6 12 14 12zM24 20c0-7 5-11 13-11 0 7-5 11-13 11zM12 42h24", "fish": "M6 24c6-8 16-10 26-4l8-6v20l-8-6c-10 6-20 4-26-4zM14 22a1 1 0 1 0 0 .1", "coin": "M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM28 18c-1-2-3-3-5-3-3 0-5 2-5 4 0 5 11 3 11 8 0 2-2 4-6 4-2 0-4-1-5-3M23 12v4M23 31v4", "shop": "M6 18 10 8h28l4 10zM6 18c0 3 3 5 6 5s6-2 6-5c0 3 3 5 6 5s6-2 6-5c0 3 3 5 6 5s6-2 6-5M9 23v17h30V23M20 40V30h8v10", "wallet": "M8 14h30v24H8zM8 14l22-6 2 6M30 22h10v8H30zM34 26h1", "hands": "M6 28l8-8h8l8 6M14 28l6 6c2 2 4 2 6 0l12-12M42 20l-6-6h-6M30 26l-4 4", "clock": "M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM24 14v10l7 5", "trophy": "M16 8h16v10a8 8 0 0 1-16 0zM16 12H9c0 6 3 9 8 9M32 12h7c0 6-3 9-8 9M24 26v8M17 40h14M19 34h10v6"};
+const SECI={baca:"M8 12h12a4 4 0 0 1 4 4v22a4 4 0 0 0-4-4H8zM40 12H28a4 4 0 0 0-4 4v22a4 4 0 0 1 4-4h12z",tata:"M10 38l3-11 21-21 8 8-21 21zM13 27l8 8M30 10l8 8",seni:"M24 8C14 8 7 15 7 24s7 16 15 16c3 0 3-3 2-5s0-4 3-4h5c5 0 9-3 9-8C41 14 33 8 24 8zM16 20h.1M22 15h.1M30 16h.1M34 23h.1",nilai:"M24 38S8 28 8 18a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 10-16 20-16 20z"};
+const doodle=(p,cls)=>`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#wob)"><circle cx="29" cy="29" r="15" class="hl"/><path d="${p}" class="ink"/></g></svg>`;
+
+/* ===== English Games: generated practice (unlimited) ===== */
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const RN=(a,n)=>shuf(a).slice(0,n);
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const BL='<u>&nbsp;&nbsp;&nbsp;&nbsp;</u>';
+const blank=s=>esc(s).replace("___",BL);
+function mk(q,ok,w,e){const o=[ok];for(const x of shuf(w))if(!o.includes(x)&&o.length<4)o.push(x);return {q,o,e}}
+const NAMES=["Ali","Mei Ling","Kumar","Aina","Greg","Anna","Hadif","Siti","Rajiv","Zara","Selva","Nora","Amin","Kelly"];
+const BOYS=["Ali","Kumar","Greg","Hadif","Rajiv","Selva","Amin","Carlos"],GIRLS=["Mei Ling","Aina","Anna","Siti","Zara","Nora","Kelly","Sandy"];
+const he=n=>BOYS.includes(n)?"he":"she";
+
+/* 1 nationalities */
+const NAT=[["Malaysia","Malaysian"],["Mexico","Mexican"],["Brazil","Brazilian"],["the US","American"],["the UK","British"],["Korea","Korean"],["China","Chinese"],["Japan","Japanese"],["Thailand","Thai"],["Italy","Italian"],["Egypt","Egyptian"],["Australia","Australian"],["Russia","Russian"],["Indonesia","Indonesian"]];
+function gNation(){
+  const [c,n]=R(NAT),wr=NAT.filter(x=>x[0]!==c);
+  if(Math.random()<.5){const p=R(NAMES);return mk(`${p} is from ${c}. ${cap1(he(p))} is ${BL}.`,n,wr.map(x=>x[1]).concat([c.replace("the ","")+"ish"]),`${c} → ${n}.`)}
+  return mk(`Someone who is <b>${n}</b> is from…`,c,wr.map(x=>x[0]),`${n} people come from ${c}.`);
+}
+
+/* 2 present simple + frequency */
+const VB=[["play","plays","chess"],["watch","watches","TV after dinner"],["go","goes","to bed at nine"],["do","does","karate"],["read","reads","comics"],["wash","washes","the car"],["ride","rides","a bike to school"],["eat","eats","breakfast at seven"],["swim","swims","on Saturdays"],["study","studies","English"],["have","has","Maths twice a week"],["fly","flies","a kite"]];
+const ADV=[["always","100%: every time"],["usually","most of the time"],["sometimes","some of the time"],["never","0%: not at all"]];
+function gPres(){
+  const t=Math.random();
+  if(t<.4){const [b,s,o]=R(VB),pl=Math.random()<.4,subj=pl?R(["I","You","We","They"]):R(NAMES.concat(["He","She"]));const ok=pl?b:s;
+    return mk(`${subj} ${BL} ${o}. (${b})`,ok,[pl?s:b,b+"ing",b+"ed"],pl?`With ${subj}, use the base verb: ${b}.`:`He/she/it (one person) adds -s/-es: ${s}.`)}
+  if(t<.7){const [a,m]=R(ADV);return mk(`Which word means <b>"${m}"</b>?`,a,ADV.map(x=>x[0]),`${cap1(a)} = ${m}.`)}
+  const [b,s,o]=R(VB),a=R(ADV)[0],n=R(NAMES);
+  return mk(`Choose the correct sentence.`,`${n} ${a} ${s} ${o}.`,[`${n} ${s} ${a} ${o}.`,`${n} ${a} ${b} ${o}.`,`${cap1(a)} ${n} ${b} ${o}.`],`The adverb of frequency goes before the main verb, and ${n} takes ${s}.`);
+}
+
+/* 3 present continuous */
+const ING=[["read","reading","a book"],["swim","swimming","in the pool"],["run","running","in the park"],["write","writing","an email"],["play","playing","badminton"],["dance","dancing","at the party"],["ride","riding","a bike"],["sit","sitting","on a chair"],["make","making","a cake"],["cut","cutting","the paper"],["skate","skating","at the rink"],["draw","drawing","a picture"]];
+function gCont(){
+  const [b,g,o]=R(ING);
+  if(Math.random()<.5){const subj=R([["I","am"],["He","is"],["She","is"],["We","are"],["They","are"],["You","are"]]);
+    return mk(`${subj[0]} ${BL} ${g} ${o} now.`,subj[1],["am","is","are","be"].filter(x=>x!==subj[1]).concat(["do"]),`${subj[0]} + ${subj[1]} + verb-ing.`)}
+  const bad=[b+"ing",b+b.slice(-1)+"ing",b.replace(/e$/,"")+"eing",b+"s"].filter(x=>x!==g);
+  return mk(`What is ${R(NAMES)} doing? ${cap1(R(["he","she"]))}'s ${BL} ${o}.`,g,bad,`${b} → ${g}.${/e$/.test(b)?" Drop the e, then add -ing.":g.length>b.length+3?" Double the last letter, then add -ing.":""}`);
+}
+
+/* 4 have to / has to */
+const JOBS=["set the table","clear the table","take out the rubbish","rake leaves","feed the fish","make the bed","do the washing-up","water the plants","wash the car","go shopping","do homework"];
+function gHave(){
+  const j=R(JOBS),t=Math.random();
+  if(t<.35){const s=R([["I","have"],["You","have"],["We","have"],["They","have"],["He","has"],["She","has"],[R(NAMES),"has"]]);
+    return mk(`${s[0]} ${BL} to ${j}.`,s[1],["has","have","haves","having"].filter(x=>x!==s[1]),`I/you/we/they + have to. He/she/one person + has to.`)}
+  if(t<.7){const s=R([["I","don't"],["They","don't"],["We","don't"],["He","doesn't"],["She","doesn't"],[R(NAMES),"doesn't"]]);
+    return mk(`${s[0]} ${BL} have to ${j}.`,s[1],["don't","doesn't","isn't","aren't","haven't"].filter(x=>x!==s[1]),`Negative: ${s[1]} have to.`)}
+  const n=R(NAMES);return mk(`What ${BL} ${n} have to do? ${cap1(he(n))} has to ${j}.`,"does",["do","is","has"],`What does + he/she/one person + have to do?`);
+}
+
+/* 5 past simple */
+const PAST=[["go","went"],["see","saw"],["find","found"],["bite","bit"],["teach","taught"],["draw","drew"],["wake up","woke up"],["do","did"],["eat","ate"],["swim","swam"],["take","took"],["ride","rode"],["buy","bought"],["have","had"],["speak","spoke"],["think","thought"],["catch","caught"],["break","broke"],["give","gave"],["run","ran"],["sleep","slept"],["fly","flew"],["get","got"],["make","made"],["sit","sat"],["come","came"],["throw","threw"],["hear","heard"],["say","said"],["write","wrote"]];
+const REG=[["wash","washed"],["paint","painted"],["wrap","wrapped"],["dry","dried"],["play","played"],["watch","watched"],["listen","listened"],["invent","invented"],["walk","walked"],["study","studied"],["stop","stopped"],["live","lived"],["carry","carried"],["help","helped"],["clean","cleaned"],["cry","cried"]];
+function regWrong(b,p){const s=new Set([b+"ed",b+"d",b.replace(/y$/,"ied"),b+b.slice(-1)+"ed",b.replace(/e$/,"")+"ed"]);s.delete(p);return [...s].filter(x=>x!==b)}
+function gPast(){
+  if(Math.random()<.6){const [b,p]=R(PAST);const w=[b.replace(/( up)?$/,"ed$1"),b.replace(/( up)?$/,"s$1"),R(PAST.filter(x=>x[0]!==b))[1]];
+    return mk(`The past tense of <b>${b}</b> is…`,p,w,`${b} → ${p} (irregular verb).`)}
+  const [b,p]=R(REG);return mk(`The past tense of <b>${b}</b> is…`,p,regWrong(b,p).concat([b+"s"]),`${b} → ${p}.${/ied$/.test(p)?" Consonant + y → ied.":/(.)\1ed$/.test(p)?" Double the last letter.":""}`);
+}
+
+/* 6 Did questions */
+function gDid(){
+  const [b,p]=R(PAST.concat(REG)),n=R(NAMES),pr=he(n),t=Math.random();
+  if(t<.4)return mk(`Did ${n} ${BL} yesterday?`,b,[p,b+"s",b+"ing"],`After Did, use the base verb: ${b}.`);
+  if(t<.7){const y=Math.random()<.5;return mk(`Did ${n} ${b} yesterday? — ${y?"Yes":"No"}, ${pr} ${BL}.`,y?"did":"didn't",["did","didn't","does","doesn't","was"].filter(x=>x!==(y?"did":"didn't")),`Short answer: ${y?"Yes, "+pr+" did":"No, "+pr+" didn't"}.`)}
+  return mk(`${n} didn't ${BL} yesterday.`,b,[p,b+"s",b+"ed"].filter(x=>x!==b),`After didn't, use the base verb: ${b}.`);
+}
+
+/* 7 ordinal numbers & dates */
+const ORDW=["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth","fifteenth","sixteenth","seventeenth","eighteenth","nineteenth","twentieth"];
+const TENS={20:"twenty",30:"thirty"};
+function ordW(n){if(n<=20)return ORDW[n-1];if(n===30)return "thirtieth";const t=Math.floor(n/10)*10;return TENS[t]+"-"+ORDW[n-t-1]}
+function ordN(n){const s=(n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th");return n+s}
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function gOrd(){
+  const t=Math.random();
+  if(t<.45){const n=1+Math.floor(Math.random()*31),ok=ordW(n);const w=new Set([ordN(n).replace(/\d+/,"")==="st"?"":""]);
+    const near=[n+1,n-1,n+10,n-10].filter(x=>x>=1&&x<=31).map(ordW);    const bad={1:"oneth",2:"twoth",3:"threeth",5:"fiveth",8:"eightth",9:"nineth",12:"twelveth"}[n%10===0?0:n>20?n%10:n];
+    return mk(`<b>${ordN(n)}</b> in words is…`,ok,(bad?[n>20?TENS[Math.floor(n/10)*10]+"-"+bad:bad]:[]).concat(near),`${ordN(n)} = ${ok}.`)}
+  if(t<.75){const m=Math.floor(Math.random()*12);return mk(`${MON[m]} is the ${BL} month of the year.`,ordW(m+1),[m>0?ordW(m):ordW(m+3),m<11?ordW(m+2):ordW(m-2),ordW(((m+5)%12)+1)],`${MON[m]} is month number ${m+1}: the ${ordW(m+1)} month.`)}
+  const m=Math.floor(Math.random()*12),ok=MON[m];return mk(`Which month is the <b>${ordW(m+1)}</b> month of the year?`,ok,[MON[(m+1)%12],MON[(m+11)%12],MON[(m+6)%12]],`The ${ordW(m+1)} month is ${ok}.`);
+}
+
+/* 8 be going to */
+const PLANS=["have a party","decorate the house","watch the fireworks","dress up as a soldier","go to the parade","have a barbecue","stay up late","visit Grandma","bake a cake","go swimming"];
+const BE=[["I","am","'m not"],["He","is","isn't"],["She","is","isn't"],["We","are","aren't"],["They","are","aren't"],["You","are","aren't"]];
+function gGoing(){
+  const [s,b,n]=R(BE),p=R(PLANS),t=Math.random();
+  if(t<.35)return mk(`${s} ${BL} going to ${p} tomorrow.`,b,["am","is","are","do","be"].filter(x=>x!==b),`${s} + ${b} + going to.`);
+  if(t<.55)return mk(`${s} ${b} going ${BL} ${p}.`,"to",["for","at","on"],"be going to + base verb.");
+  if(t<.8){const neg=s==="I"?"am not":n;return mk(`${s} ${BL} going to ${p}. (negative)`,neg,["am not","isn't","aren't","don't","doesn't"].filter(x=>x!==neg),`Negative: ${s} ${neg} going to…`)}
+  const q=R([["he","Is","he is","he isn't"],["she","Is","she is","she isn't"],["they","Are","they are","they aren't"],["you","Are","I am","I'm not"]]),y=Math.random()<.5;
+  return mk(`${q[1]} ${q[0]} going to ${p}? — ${y?"Yes":"No"}, ${BL}.`,y?q[2]:q[3],[y?q[0]+" does":q[0]+" don't",y?q[0]+" do":q[0]+" doesn't",y?q[3]:q[2],y?q[0]+" going":q[0]+" not"],`Short answer: ${y?"Yes":"No"}, ${y?q[2]:q[3]}.`);
+}
+
+/* 9 a / an / some / any */
+const CNT=["apple","orange","egg","pear","banana","onion","umbrella","peach","ice cream","kiwi","sandwich","egg tart"];
+const PLU=["biscuits","eggs","peaches","apples","onions","books","pens","bananas","kiwis"];
+const UNC=["milk","juice","sugar","flour","butter","cheese","bread","water","cereal","rice"];
+function gSome(){
+  const t=Math.random();
+  if(t<.3){const w=R(CNT),an=/^[aeiou]/.test(w);return mk(`I want ${BL} ${w}.`,an?"an":"a",[an?"a":"an","some","any"],`${w} starts with a ${an?"vowel":"consonant"} sound, so use ${an?"an":"a"}.`)}
+  const w=Math.random()<.5?R(PLU):R(UNC),pl=PLU.includes(w),ty=R(["pos","neg","q"]);
+  if(ty==="pos")return mk(`There ${pl?"are":"is"} ${BL} ${w} in the kitchen.`,"some",["any","a","an"],`Positive sentence → some.`);
+  if(ty==="neg")return mk(`There ${pl?"aren't":"isn't"} ${BL} ${w} in the fridge.`,"any",["some","a","an"],`Negative sentence → any.`);
+  return mk(`Have you got ${BL} ${w}?`,"any",["some","a","an"],`Question → any.`);
+}
+
+/* 10 food containers */
+const CON=[["carton","milk",1],["carton","orange juice",1],["can","lemonade",1],["can","soft drink",1],["bottle","water",1],["cup","tea",1],["cup","coffee",1],["glass","milk",1],["bar","chocolate",0],["bag","crisps",0],["piece","cake",0],["box","cereal",0],["box","biscuits",0],["slice","bread",0],["slice","pizza",0],["bowl","soup",0]];
+const LIQ=["carton","can","bottle","cup","glass"],SOL=["bar","bag","piece","box","slice"];
+function gCon(){
+  const [c,f,liq]=R(CON);
+  if(Math.random()<.6)return mk(`a ${BL} of ${f}`,c,liq?SOL:LIQ,`We say a ${c} of ${f}.`);
+  const others=CON.filter(x=>x[2]!==liq).map(x=>x[1]);return mk(`a ${c} of ${BL}`,f,others,`We say a ${c} of ${f}.`);
+}
+
+/* 11 how much / how many */
+const HM=[["meals","eat every day"],["glasses of milk","drink every day"],["hours","sleep every night"],["apples","eat every week"],["bars of chocolate","eat every week"],["minutes","exercise every day"],["brothers","have got"],["books","read every month"],["sweets","eat every day"]];
+const HU=[["water","drink every day"],["milk","drink every day"],["juice","drink every day"],["sugar","need for the cake"],["time","spend on homework"],["money","have got"],["rice","eat every day"],["cheese","need"]];
+function gMuch(){
+  if(Math.random()<.5){const [n,v]=R(HM);return mk(`How ${BL} ${n} do you ${v}?`,"many",["much","often","long"],`${cap1(n)} can be counted → How many.`)}
+  const [n,v]=R(HU);return mk(`How ${BL} ${n} do you ${v}?`,"much",["many","often","old"],`${cap1(n)} cannot be counted → How much.`);
+}
+
+/* 12 time & travel */
+const pad=n=>String(n).padStart(2,"0");
+const tm=m=>`${Math.floor(m/60)}:${pad(m%60)}`;
+function gTravel(){
+  const t=Math.random();
+  if(t<.45){const s=(7+Math.floor(Math.random()*5))*60+5*Math.floor(Math.random()*12),d=5*(2+Math.floor(Math.random()*11)),a=s+d,v=R(["bus","train","taxi","boat"]);
+    return mk(`The ${v} leaves at <b>${tm(s)}</b>. The trip takes <b>${d} minutes</b>. What time does it arrive?`,tm(a),[tm(a+5),tm(a-10),tm(s+d+60),tm(a+10)],`${tm(s)} + ${d} minutes = ${tm(a)}.`)}
+  if(t<.7){const Q=[["How are you going to get there?","By train.",["Forty minutes.","At 10:10.","It's RM5."]],["How long does it take?","Twenty minutes.",["By bike.","At half past seven.","It's cheap."]],["What time does the bus leave?","It leaves at 9:15.",["On foot.","Twenty minutes.","It's RM2.50."]],["How much is the ticket?","It's RM6.50.",["By plane.","At 6:30.","Thirty minutes."]]];
+    const [q,ok,w]=R(Q);return mk(`${q}`,ok,w,`${q.split(" ").slice(0,2).join(" ")}… asks about ${ok.startsWith("By")?"the way you travel":ok.startsWith("It's RM")?"the price":ok.includes("minutes")?"how long it takes":"the time"}.`)}
+  if(t<.85){const rm=1+Math.floor(Math.random()*9),sen=R([10,20,30,50,80,90]);const NUMS=["zero","one","two","three","four","five","six","seven","eight","nine"];
+    return mk(`How do you say <b>RM${rm}.${sen}</b>?`,`${NUMS[rm]} ringgit and ${sen} sen`,[`${NUMS[rm]}${sen>=20?"":""} ringgit and ${sen/10} sen`,`${rm}${sen} ringgit`,`${sen} ringgit and ${NUMS[rm]} sen`],`RM${rm}.${sen} = ${NUMS[rm]} ringgit and ${sen} sen.`)}
+  const s=R(["The bus","The train","The plane","It"]);return mk(`What time ${BL} the bus arrive?`,"does",["do","is","are"],`What time does + it/the bus + base verb.`);
+}
+
+/* 13 pronouns */
+const PRO=[["I","me","my","mine"],["you","you","your","yours"],["he","him","his","his"],["she","her","her","hers"],["we","us","our","ours"],["they","them","their","theirs"]];
+const PRN=[["Anna","she"],["Greg","he"],["my brother","he"],["my mum","she"],["Ali and I","we"],["the children","they"],["Kelly and Amin","they"],["me","I"]];
+function gPron(){
+  const t=Math.random();
+  if(t<.4){const [w,s]=R(PRN.filter(x=>x[1]!=="I")),r=PRO.find(x=>x[0]===s);return mk(`Help ${BL} carry the bags. (${w})`,r[1],PRO.map(x=>x[1]).concat([s,r[2]]).filter(x=>x!==r[1]),`${cap1(s)} → ${r[1]} (after a verb).`)}
+  const r=R(PRO),obj=R(["jacket","tent","torch","sleeping bag","cat"]);
+  if(t<.75)return mk(`It's ${r[2]} ${obj}. It's ${BL}.`,r[3],PRO.map(x=>x[3]).concat([r[2],r[1]]).filter(x=>x!==r[3]),`${r[2]} ${obj} → ${r[3]}.`);
+  return mk(`${BL} ${obj} is this? It's Alex's.`,"Whose",["Who","Who's","Which"],`Whose asks who something belongs to.`);
+}
+
+/* 14 someone / anything / nothing */
+const TH=[["There is ___ at the door. Who is it?","someone",["anyone","everything","nothing"],"A person we don't know, positive sentence → someone."],["There is ___ on the table. What is it?","something",["anyone","everyone","no one"],"A thing we don't know, positive sentence → something."],["___ can recycle. All of us!","Everyone",["Anything","No one","Something"],"All people → everyone."],["We can't recycle ___.","everything",["no one","someone","anyone"],"Not all things → can't recycle everything."],["There's ___ in the house. It's empty.","no one",["anyone","everyone","something"],"Positive verb (There's) + no people → no one."],["There's ___ on the table. It's empty.","nothing",["anything","something","everyone"],"Positive verb (There's) + no things → nothing."],["There isn't ___ on the bus.","anyone",["no one","nothing","everyone"],"Negative verb (isn't) → anyone."],["There isn't ___ in the fridge.","anything",["nothing","no one","everything"],"Negative verb (isn't) → anything."],["Is there ___ in the box? Yes, a toy!","anything",["nothing","no one","everyone"],"In questions → anything."],["Is there ___ in the classroom? No, everyone went home.","anyone",["no one","nothing","everything"],"In questions about people → anyone."],["I ate ___! The whole cake is gone.","everything",["nothing","anything","no one"],"All things → everything."]];
+function gThing(){const [q,ok,w,e]=R(TH);return mk(blank(q),ok,w,e)}
+
+/* 15 comparatives */
+const ADJ=[["big","bigger","the biggest"],["small","smaller","the smallest"],["tall","taller","the tallest"],["fast","faster","the fastest"],["strong","stronger","the strongest"],["heavy","heavier","the heaviest"],["long","longer","the longest"],["easy","easier","the easiest"],["hot","hotter","the hottest"],["cute","cuter","the cutest"],["funny","funnier","the funniest"],["slow","slower","the slowest"],["noisy","noisier","the noisiest"],["rich","richer","the richest"],["good","better","the best"],["bad","worse","the worst"],["dangerous","more dangerous","the most dangerous"],["intelligent","more intelligent","the most intelligent"],["beautiful","more beautiful","the most beautiful"],["exciting","more exciting","the most exciting"],["popular","more popular","the most popular"],["boring","more boring","the most boring"],["expensive","more expensive","the most expensive"],["comfortable","more comfortable","the most comfortable"]];
+const PAIRS=[["Elephants","rhinos","big"],["A rhino","a goat","heavy"],["A cheetah","a snail","fast"],["A giraffe","a zebra","tall"],["Utahraptor","a chicken","dangerous"],["Troodon","T. rex","intelligent"],["A plane","a bus","fast"],["A taxi","a bus ticket","expensive"],["A gorilla","a monkey","strong"],["Diplodocus","T. rex","long"],["Kittens","rhinos","cute"],["A tortoise","a rabbit","slow"]];
+function cmpWrong(a){const [b,c,s]=a;const w=c.startsWith("more")?[b.replace(/e$/,"")+"er","most "+b,s]:[`more ${b}`,b+"est",s.replace("the ","")];if(b==="good")return ["gooder","more good","best"];if(b==="bad")return ["badder","more bad","worst"];return w.filter(x=>x!==c)}
+function gComp(){
+  if(Math.random()<.6){const [x,y,b]=R(PAIRS),a=ADJ.find(z=>z[0]===b);return mk(`${x} ${/s$/.test(x)&&!/us$/.test(x)?"are":"is"} ${BL} than ${y}. (${b})`,a[1],cmpWrong(a),`${b} → ${a[1]}.${a[1].startsWith("more")?" Long adjectives use more.":/ier$/.test(a[1])?" y → ier.":/(.)\1er$/.test(a[1])?" Double the last letter.":""}`)}
+  const a=R(ADJ);return mk(`The comparative of <b>${a[0]}</b> is…`,a[1],cmpWrong(a).concat([a[2]]),`${a[0]} → ${a[1]} → ${a[2]}.`);
+}
+
+/* 16 superlatives */
+const SUPS=[["Ice hockey is","the ___ sport of all. (exciting)","exciting"],["Carlos is","the ___ boy in the school. (strong)","strong"],["This is","the ___ race of all. (easy)","easy"],["Stella is","the ___ high jumper in our team. (good)","good"],["Leo was","the ___ lion in the forest. (fast)","fast"],["'I'm","the ___ man in town!' said Cassim. (rich)","rich"],["Table tennis is","one of the ___ sports in China. (popular)","popular"],["Yesterday was","the ___ day of my life. (bad)","bad"],["The elephant is","the ___ animal in the zoo. (big)","big"],["Utahraptor was","the ___ dinosaur in the book. (dangerous)","dangerous"],["That was","the ___ film I've seen. (funny)","funny"],["The giraffe is","the ___ animal here. (tall)","tall"],["Gymnastics is","the ___ sport for me. (boring)","boring"]];
+function supWrong(a){const [b,c,s]=a;if(b==="good")return ["the goodest","the most good","better"];if(b==="bad")return ["the baddest","the most bad","worse"];return (s.includes("most")?["the "+b+"est","the more "+b,c]:["the most "+b,"the "+b+"est",c]).filter(x=>x!==s)}
+function gSup(){
+  if(Math.random()<.6){const [pre,t,b]=R(SUPS),a=ADJ.find(z=>z[0]===b);
+    return mk(`${pre} ${blank(t.replace("the ___","___"))}`,a[2],supWrong(a),`${b} → ${a[1]} → ${a[2]}.`)}
+  const a=R(ADJ);return mk(`The superlative of <b>${a[0]}</b> is…`,a[2],supWrong(a),`${a[0]} → ${a[1]} → ${a[2]}.`);
+}
+
+/* 17 like + -ing, good at */
+const SPV=[["swim","swimming"],["cycle","cycling"],["play","playing football"],["do","doing gymnastics"],["skate","ice-skating"],["run","running"],["dance","dancing"],["read","reading comics"],["ride","riding my bike"],["jump","jumping"]];
+function gLikes(){
+  const t=Math.random();
+  if(t<.45){const [b,g]=R(SPV),v=R(["I enjoy","I love","I hate","I don't like","She likes","He enjoys"]),gw=g.split(" ")[0],rest=g.split(" ").slice(1).join(" ");
+    const bad=gw==="ice-skating"?["ice-skate","ice-skates","to ice-skating"]:[b+(rest?"":""),b+"s",gw.replace("ing","ed")];
+    return mk(`${v} ${BL}${rest?" "+rest:""}.`,gw,bad,`like / love / enjoy / hate + verb-ing.`)}
+  if(t<.75){const s=R(["basketball","football","tennis","swimming","running"]);return mk(`I'm very good ${BL} ${s}.`,"at",["in","on","for"],`We say good at.`)}
+  const r=R([["fun","I like table tennis because it's"],["boring","I hate doing gymnastics because it's"],["easy","I enjoy cycling because it's"],["hard","I don't like the high jump because it's"]]);
+  return mk(`${r[1]} ${BL}.`,r[0],["fun","boring","easy","hard"].filter(x=>x!==r[0]).slice(0,3),`Like → a good reason (fun, easy). Hate / don't like → a bad reason (boring, hard).`);
+}
+
+/* 18 should / shouldn't */
+const ADV2=[["I've got a headache.","take some medicine","play loud music"],["I've got a fever.","sleep and drink lots of water","go swimming"],["I've got toothache.","go to the dentist","eat more sweets"],["I've got a sore throat.","drink some hot tea","eat ice cream"],["I've got a cut.","clean it and put a plaster on it","play in the mud"],["I'm very tired.","sleep more","stay up late"],["I've got a stomach ache.","eat a light dinner","eat ten pancakes"],["I'm going to the beach.","wear sunscreen","forget your hat"]];
+const SAFE=[["play with matches",false],["touch the oven when it's hot",false],["run on the stairs",false],["play with sockets",false],["touch cleaning products",false],["jump on your bed",false],["wash your hands before you eat",true],["be careful with knives",true],["walk up and down the stairs",true],["wear a helmet on your bike",true],["eat fruit and vegetables",true],["brush your teeth every day",true]];
+function gShould(){
+  const t=Math.random();
+  if(t<.45){const [p,g,b]=R(ADV2);const g2=R(ADV2.filter(x=>x[0]!==p))[1];return mk(`${esc(p)} What should I do?`,`You should ${g}.`,[`You should ${b}.`,`You shouldn't ${g}.`,`You should ${b}s.`.replace("s.",".")].concat([`You should ${g2}.`]).slice(0,3),`Good advice for "${p}": ${g}.`)}
+  if(t<.85){const [a,ok]=R(SAFE),w=ok?"should":"shouldn't";return mk(`You ${BL} ${a}.`,w,[ok?"shouldn't":"should","shoulds","should to"],ok?"That is a good, safe habit.":"That is dangerous, so you shouldn't.")}
+  const v=R(["take","drink","sleep","eat"]);return mk(`He should ${BL} some medicine.`.replace("some medicine",v==="take"?"some medicine":v==="drink"?"some water":v==="sleep"?"early":"fruit"),v,[v+"s",v+"ing","to "+v],`After should, use the base verb (no -s).`);
+}
+
+/* 19 phonics */
+const SOUND={s:["claps","paints","walks","jumps","eats","sits","cooks","likes","drinks","helps"],z:["reads","swims","plays","rides","runs","flies","sings","calls","draws","cleans"],iz:["teaches","washes","watches","catches","dances","kisses","brushes","fixes","closes","uses"]};
+const PSND={t:["watched","walked","washed","jumped","danced","helped","cooked","talked","kicked","fixed"],d:["smelled","listened","played","cleaned","lived","opened","rained","called","moved","tried"],id:["invented","painted","wanted","needed","visited","waited","started","shouted","planted","decided"]};
+const VOW=[["/eə/","where, there, hair, chair, pear, bear",["chair","hair","pear","bear","there","fair"],["chain","here","peach","beer","cheer"]],["/ɔɪ/","coin, boil, toys, boy",["coin","boil","toy","boy","point","enjoy"],["corn","bowl","town","bay","pin"]],["/aʊ/","town, brown, mouse, house, cow",["town","brown","mouse","house","cow","down"],["tone","grown","moose","horse","coat"]],["/əʊ/","slow, pillow",["slow","pillow","snow","window","grow","boat"],["cow","now","how","town","shoe"]],["/eɪ/","play, rain",["play","rain","day","train","say","paint"],["pie","ran","pea","pen","rice"]],["/aɪ/","rice, pie",["rice","pie","kite","night","bike","fly"],["race","pea","kit","rain","bake"]],["/ɔː/","boring, orca",["boring","orca","horse","sport","fork","short"],["bowl","car","hot","word","shirt"]],["/ɑː/","jar, far",["jar","far","car","star","park","arm"],["jaw","fur","bear","war","cat"]],["/ɜː/","bird, girl, hurt, purple",["bird","girl","hurt","purple","nurse","shirt"],["bread","goal","heart","pear","board"]]];
+const SILENT=[["knife","k"],["knee","k"],["know","k"],["knock","k"],["night","gh"],["straight","gh"],["light","gh"],["high","gh"],["daughter","gh"],["eight","gh"]];
+function gPhon(){
+  const t=Math.random();
+  if(t<.3){const k=R(["s","z","iz"]),w=R(SOUND[k]),lab={s:"/s/ like claps",z:"/z/ like reads",iz:"/ɪz/ like teaches"};
+    return mk(`The <b>-s</b> ending in <b>${w}</b> sounds like…`,lab[k],Object.values(lab),`${w}: ${lab[k]}.`)}
+  if(t<.55){const k=R(["t","d","id"]),w=R(PSND[k]),lab={t:"/t/ like watched",d:"/d/ like listened",id:"/ɪd/ like painted"};
+    return mk(`The <b>-ed</b> ending in <b>${w}</b> sounds like…`,lab[k],Object.values(lab),`${w}: ${lab[k]}.${k==="id"?" Verbs ending in t or d add the /ɪd/ sound.":""}`)}
+  if(t<.85){const [s,ex,yes,no]=R(VOW),ok=R(yes);return mk(`Which word has the sound <b>${s}</b> (as in ${ex.split(", ").slice(0,2).join(", ")})?`,ok,RN(no,3),`${ok} has the ${s} sound, like ${ex}.`)}
+  const [w,l]=R(SILENT);return mk(`Which letters are silent in <b>${w}</b>?`,l,["k","gh","w","t","e"].filter(x=>x!==l),`In ${w}, ${l} is silent.`);
+}
+
+/* 20 word groups */
+const GR={"a country":["Mexico","Brazil","Korea","China","Malaysia","Egypt"],"a school subject":["Maths","Science","Art","Music","PE","Social Studies"],"housework":["rake leaves","set the table","feed the fish","take out the rubbish","shovel snow","do the washing-up"],"something from Ancient Egypt":["mummy","pyramid","tomb","bandages","wig","treasure"],"a celebration":["parade","fireworks","barbecue","New Year's Day","Independence Day","birthday party"],"tableware":["bowl","plate","spoon","fork","knife","cup"],"a means of transport":["taxi","motorbike","gondola","tuk-tuk","train","snowmobile"],"for street safety":["seat belt","helmet","handlebars","pavement","zebra crossing"],"for camping":["tent","sleeping bag","torch","peanuts"],"recycling material":["paper","metal","glass","plastic"],"a baby animal":["kitten","cub","chick","bunny"],"a dinosaur":["T. rex","Utahraptor","Troodon","Diplodocus","Gallimimus"],"a sport":["ice hockey","cricket","javelin","high jump","table tennis","gymnastics","squash"],"an illness":["headache","toothache","sore throat","fever","cough","earache","stomach ache"],"dangerous at home":["matches","socket","hot oven","cleaning products","knives"]};
+const GK=Object.keys(GR);
+function gVocab(){
+  const k=R(GK),ok=R(GR[k]),w=RN(GK.filter(x=>x!==k),3).map(x=>R(GR[x]));
+  if(Math.random()<.5)return mk(`Which one is <b>${k}</b>?`,ok,w,`${ok} is ${k}.`);
+  const odd=R(GR[R(GK.filter(x=>x!==k))]),same=RN(GR[k],3);return {q:`Which is the <b>odd one out</b>?`,o:[odd,...same],e:`${same.join(", ")} are all ${k}. ${odd} is not.`};
+}
+
+/* 21 spelling */
+const SPW=["Mexican","Brazilian","British","Chinese","Korean","Malaysian","subject","Science","rubbish","nightingale","emperor","palace","mummy","pyramid","treasure","mosquito","celebration","fireworks","costume","parade","twelfth","eighth","ninth","cereal","biscuits","chocolate","breakfast","helmet","handlebars","pavement","ticket","expensive","comfortable","torch","squirrel","recycle","plastic","gorilla","dinosaur","dangerous","intelligent","giraffe","javelin","champion","gymnastics","popular","headache","stomach","medicine","fever","plaster","sunscreen","thieves","greedy","promise","crocodile","princess","village","favourite","diamond"];
+function misspell(w){const s=new Set(),L=w.length;
+  const ops=[x=>x.replace(/(.)\1/,"$1"),x=>x.replace(/([^aeiou])([aeiou])([^aeiou])/,"$1$2$3$3"),x=>x.replace(/ie/,"ei"),x=>x.replace(/ei/,"ie"),x=>x.replace(/ph/,"f"),x=>x.replace(/c(?=[ei])/,"s"),x=>x.replace(/ck/,"k"),x=>x.replace(/e$/,""),x=>x.replace(/ou/,"o"),x=>x.replace(/our/,"or"),x=>x.replace(/i/,"e"),x=>x.replace(/a/,"e"),x=>x.replace(/gh/,"g"),x=>x.replace(/th$/,"f"),x=>x.slice(0,-2)+x.slice(-1)+x.slice(-2,-1),x=>{const i=1+Math.floor(Math.random()*(L-2));return x.slice(0,i)+x[i+1]+x[i]+x.slice(i+2)}];
+  for(const f of shuf(ops)){const m=f(w);if(m!==w&&m.length>2)s.add(m);if(s.size>=3)break}return [...s]}
+function gSpell(){const w=R(SPW);return mk(`Choose the correct spelling.`,w,misspell(w),`The correct spelling is ${w}.`)}
+
+const SK=[["nation","Countries & Nationalities","Mexico → Mexican",gNation],["pres","Present Simple & How often","plays, always, never",gPres],["cont","Present Continuous","He's reading.",gCont],["have","have to / has to","She has to rake leaves.",gHave],["past","Past Simple Verbs","go → went, wash → washed",gPast],["did","Did…? Questions","Did you…? Yes, I did.",gDid],["ord","Ordinal Numbers & Dates","1st first, 12th twelfth",gOrd],["going","be going to","We're going to have a party.",gGoing],["some","a / an / some / any","some eggs, any milk?",gSome],["con","Food Containers","a carton of milk",gCon],["much","How much / How many","How many meals…?",gMuch],["travel","Time, Travel & Money","leaves at 10:10, RM2.50",gTravel],["pron","Pronouns","me, him, mine, theirs",gPron],["thing","someone / anything / nothing","There isn't anyone…",gThing],["comp","Comparatives","bigger, more dangerous",gComp],["sup","Superlatives","the best, the most exciting",gSup],["likes","like / love / hate + -ing","I enjoy swimming.",gLikes],["should","should / shouldn't","You should take medicine.",gShould],["phon","Phonics Sounds","/s/ /z/ /ɪz/, silent k",gPhon],["vocab","Word Groups","Which one is a sport?",gVocab],["spell","Spelling Bee","Choose the correct spelling",gSpell]];
+const UG={1:["nation","pres","cont"],2:["have","pres","phon"],3:["past","spell"],4:["past","did","phon"],5:["ord","going"],6:["past","spell"],7:["some","con","much"],8:["travel","vocab"],9:["thing","spell"],10:["pron","thing"],11:["comp","phon"],12:["past","vocab"],13:["sup","likes","comp"],14:["should","vocab"],15:["sup","spell"]};
+
+
+
+const thm=$("thm");
+function setTheme(t){document.documentElement.dataset.theme=t;thm.textContent=t==="dark"?"Light mode":"Dark mode";store.set("theme",t)}
+thm.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+thm.textContent=document.documentElement.dataset.theme==="dark"?"Light mode":"Dark mode";
+
+function show(id){for(const m of ["home","unit","gim"])$(m).hidden=m!==id;$("homeBtn").hidden=id==="home";window.scrollTo(0,0)}
+function home(){
+  show("home");$("hTitle").textContent="English Year 4 Revision";$("hSub").textContent="Get Smart Plus 4: notes, quizzes, flashcards and practice for 10 modules and 5 stories";
+  let h="",last=0;
+  U.forEach((u,i)=>{
+    if(u.t!==last){if(last)h+="</div>";h+=`<h2 class="tj"><b>Part ${u.t}</b>${TJ[u.t]}</h2><div class="grid">`;last=u.t}
+    const b=store.get("best"+(i+1));
+    h+=`<button class="u" data-u="${i+1}"><div class="num${u.bd.length>2?" sm":""}">${u.bd}</div><div><h3>${esc(u.n)}</h3><small>${esc(u.k)} · ${u.q.length} questions${b!=null?` · <span class="best">Best ${b}/${u.q.length}</span>`:""}</small></div></button>`;
+  });
+  $("units").innerHTML=h+"</div>";
+}
+$("units").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(b)location.hash="unit-"+b.dataset.u});
+$("homeBtn").addEventListener("click",()=>{location.hash=""});
+$("mixBtn").addEventListener("click",()=>{location.hash="mix"});
+$("gimBtn").addEventListener("click",()=>{location.hash="gim"});
+
+let S=null,mode="note";
+function openSet(key){
+  let qs,title,sub;
+  if(key==="mix"){qs=shuf(U.flatMap((u,i)=>u.q.map(q=>({q,u:i+1})))).slice(0,20);title="Mixed Quiz";sub="20 random questions from all 15 units"}
+  else{const u=U[key-1];qs=u.q.map(q=>({q,u:key}));title=`${u.k}: ${u.n}`;sub=`Part ${u.t}: ${TJ[u.t]}`}
+  S={key,all:qs};show("unit");
+  $("hTitle").textContent=title;$("hSub").textContent=sub;
+  ["tNote","tPrac"].forEach(t=>$(t).hidden=key==="mix");
+  if(key==="mix"&&!["quiz","flash"].includes(mode))mode="quiz";
+  setMode(mode);
+}
+const TABS={note:"tNote",quiz:"tQuiz",flash:"tFlash",prac:"tPrac"};
+function setMode(m){mode=m;for(const k in TABS)$(TABS[k]).setAttribute("aria-selected",k===m);({note:drawNote,quiz:()=>startQuiz(),flash:startFlash,prac:()=>drawPrac()})[m]()}
+for(const k in TABS)$(TABS[k]).addEventListener("click",()=>setMode(k));
+
+function drawNote(){
+  const u=U[S.key-1],p=PH[S.key];
+  $("stage").innerHTML=`<div class="nhead">${doodle(DD[u.ic]||DD.star,"dd")}<div><h2>${esc(u.n)}</h2><small>${esc(u.k)} · Part ${u.t}: ${esc(TJ[u.t])}</small></div></div>
+  ${p?`<figure class="ph"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="${esc(p.cap)}"><figcaption>${esc(p.cap)}</figcaption></figure>`:""}
+  <div>${u.nt.map(s=>`<section class="nsec ${s[0]}"><h3>${doodle(SECI[s[0]],"")}${esc(s[1])}</h3><ul>${s[2].map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></section>`).join("")}</div>
+  ${p?`<p class="cred">Photo: <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.art)}</a>, ${esc(p.lic)}, Wikimedia Commons${p.mod?" (cropped)":""}.</p>`:""}
+  <div class="row"><button class="btn" data-go="quiz">Test yourself: Quiz →</button><button class="btn alt" data-go="flash">Flashcards</button></div>`;
+  $("stage").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.go)));
+}
+
+let Q=null;
+function startQuiz(list){
+  const items=shuf(list||S.all).map(x=>({...x,opts:shuf(x.q[1].map((t,i)=>({t,ok:i===0})))}));
+  Q={items,i:0,score:0,wrong:[],done:false};drawQ();
+}
+function drawQ(){
+  const it=Q.items[Q.i],n=Q.items.length,L="ABCD";
+  $("stage").innerHTML=`<div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
+  <div class="meta"><span>Question ${Q.i+1} / ${n}</span><span>Score: ${Q.score}</span></div>
+  <div class="card"><div class="q">${esc(it.q[0])}</div>${S.key==="mix"?`<div class="meta" style="margin:-8px 0 12px">${esc(U[it.u-1].k)}: ${esc(U[it.u-1].n)}</div>`:""}
+  <div class="opts">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o.t)}</span></button>`).join("")}</div>
+  <div id="fb"></div></div>`;
+  $("stage").querySelector(".opts").addEventListener("click",answer);
+}
+function answer(e){
+  const b=e.target.closest(".opt");if(!b||Q.done)return;Q.done=true;
+  const it=Q.items[Q.i],k=+b.dataset.k,ok=it.opts[k].ok;
+  document.querySelectorAll("#stage .opt").forEach((x,j)=>{x.disabled=true;if(it.opts[j].ok)x.classList.add("ok")});
+  if(!ok){b.classList.add("no");Q.wrong.push(it)}else Q.score++;
+  const last=Q.i===Q.items.length-1;
+  $("fb").innerHTML=`<div class="fb"><strong>${ok?pick(GOOD):pick(BAD)}</strong>${esc(it.q[2])}</div>
+  <div class="row"><button class="btn" id="nx">${last?"See results":"Next question →"}</button></div>`;
+  $("nx").addEventListener("click",()=>{if(last)result();else{Q.i++;Q.done=false;drawQ();window.scrollTo({top:0})}});
+  $("nx").focus({preventScroll:true});
+}
+function result(){
+  const n=Q.items.length,p=Math.round(Q.score/n*100);
+  if(S.key!=="mix"&&n===S.all.length){const k="best"+S.key,b=store.get(k);if(b==null||Q.score>b)store.set(k,Q.score)}
+  const msg=p===100?"Excellent! All correct.":p>=80?"Well done! Almost perfect.":p>=50?"Good, keep trying!":"Read the Notes and Flashcards, then try again.";
+  $("stage").innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="card score">
+  <div class="big">${Q.score}/${n}</div><h2 style="margin:8px 0 4px">${msg}</h2><div class="meta" style="justify-content:center">${p}% correct</div>
+  <div class="row"><button class="btn" id="again">Try again</button>${Q.wrong.length?`<button class="btn alt" id="redo">Redo ${Q.wrong.length} wrong answers</button>`:""}</div>
+  ${Q.wrong.length?`<div class="rev"><h3>Check the answers you missed</h3>${Q.wrong.map(w=>`<div>${esc(w.q[0])}<br><em>✓ ${esc(w.q[1][0])}</em></div>`).join("")}</div>`:""}</div>`;
+  $("again").addEventListener("click",()=>startQuiz());
+  const r=$("redo");if(r){const w=Q.wrong;r.addEventListener("click",()=>startQuiz(w))}
+  window.scrollTo({top:0});
+}
+
+let F=null;
+function startFlash(){
+  const cards=S.key==="mix"?shuf(U.flatMap((u,i)=>u.f.map(f=>({f,u:i+1})))).slice(0,24):U[S.key-1].f.map(f=>({f,u:S.key}));
+  F={items:cards,i:0,back:false};drawF();
+}
+function drawF(){
+  const it=F.items[F.i],n=F.items.length;
+  $("stage").innerHTML=`<div class="bar"><i style="width:${(F.i+1)/n*100}%"></i></div>
+  <div class="meta"><span>Card ${F.i+1} / ${n}${S.key==="mix"?" · "+U[it.u-1].k:""}</span><button class="chip" id="sh">Shuffle</button></div>
+  <button class="flash${F.back?" back":""}" id="fc" aria-live="polite">${F.back?`<div class="lab">MEANING / ANSWER</div><div class="bk">${esc(it.f[1])}</div>`:`<div class="lab">WORD</div><div class="fr">${esc(it.f[0])}</div>`}</button>
+  <p class="tip">Tap the card to ${F.back?"see the word":"see the answer"} · use the ← → arrow keys</p>
+  <div class="row"><button class="btn alt" id="pv" ${F.i===0?"disabled":""}>← Back</button><button class="btn" id="nv">${F.i===n-1?"Start again":"Next →"}</button></div>`;
+  $("fc").addEventListener("click",()=>{F.back=!F.back;drawF();$("fc").focus()});
+  $("pv").addEventListener("click",()=>move(-1));$("nv").addEventListener("click",()=>move(1));
+  $("sh").addEventListener("click",()=>{F.items=shuf(F.items);F.i=0;F.back=false;drawF()});
+}
+function move(d){const n=F.items.length;F.i=d>0&&F.i===n-1?0:Math.max(0,F.i+d);F.back=false;drawF()}
+document.addEventListener("keydown",e=>{if($("unit").hidden||mode!=="flash"||!F)return;if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1)});
+
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9 -]/g,"").replace(/\s+/g," ").trim();
+let PS="b";
+function drawPrac(sub){
+  if(sub)PS=sub;
+  const lab={b:"Fill in the blanks",p:"Match"};
+  const gs=(UG[S.key]||[]).map(id=>SK.find(s=>s[0]===id)).filter(Boolean);
+  $("stage").innerHTML=`<div class="seg">${Object.keys(lab).map(k=>`<button data-s="${k}" aria-pressed="${k===PS}">${lab[k]}</button>`).join("")}</div><div id="ps"></div>
+  ${gs.map(s=>`<button class="golink" data-g="${s[0]}">${doodle(DD.star,"ic").replace('class="ic"','class="ic" width="34" height="34"')}<span>Unlimited practice: ${esc(s[1])}<small>${esc(s[2])} · new questions every time</small></span></button>`).join("")}`;
+  $("stage").querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)drawPrac(b.dataset.s)});
+  $("stage").querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{location.hash="gim-"+b.dataset.g}));
+  ({b:drawBlanks,p:drawMatch})[PS]();
+}
+function drawBlanks(){
+  const d=shuf(U[S.key-1].b),bank=shuf(d.map(x=>x[1].split("|")[0]));let last=null;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Type the answer, or tap a blank and then tap a word in the word bank.</p>
+  <div class="bank">${bank.map(w=>`<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+  ${d.map((x,i)=>{const [a,b]=x[0].split("___");return `<p class="sent">${esc(a)}<input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${i+1}">${esc(b)}</p>`}).join("")}
+  <div id="bres"></div><div class="row"><button class="btn" id="bchk">Check answers</button><button class="btn alt" id="bnew">Try again</button></div></div>`;
+  const ins=[...$("ps").querySelectorAll(".sent input")];
+  ins.forEach(n=>n.addEventListener("focus",()=>last=n));
+  $("ps").querySelector(".bank").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;
+    const t=last&&!last.disabled?last:ins.find(n=>!n.value&&!n.disabled);if(!t)return;t.value=c.dataset.w;c.classList.add("used");
+    const nx=ins.find(n=>!n.value&&!n.disabled);last=nx||t;if(nx)nx.focus({preventScroll:true})});
+  $("bchk").addEventListener("click",()=>{let ok=0;ins.forEach(n=>{const x=d[+n.dataset.i],good=x[1].split("|").map(norm).includes(norm(n.value));
+    n.classList.toggle("ok",good);n.classList.toggle("no",!good);n.nextElementSibling?.classList.contains("fix")&&n.nextElementSibling.remove();
+    if(good)ok++;else n.insertAdjacentHTML("afterend",`<span class="fix">✓ ${esc(x[1].split("|")[0])}</span>`)});
+    $("bres").innerHTML=`<div class="fb"><strong>${ok}/${d.length} correct</strong>${ok===d.length?"Excellent! All correct.":"Look at the green answers next to the wrong blanks, then press Try again."}</div>`});
+  $("bnew").addEventListener("click",drawBlanks);
+}
+function drawMatch(){
+  const d=U[S.key-1].p,L=shuf(d.map((x,i)=>i)),Rr=shuf(d.map((x,i)=>i));let sel=null,miss=0,got=0;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Tap an item on the left, then tap its match on the right.</p><div class="mt"><div class="col" id="ml">${L.map(i=>`<button class="it" data-i="${i}">${esc(d[i][0])}</button>`).join("")}</div><div class="col" id="mr">${Rr.map(i=>`<button class="it" data-i="${i}">${esc(d[i][1])}</button>`).join("")}</div></div><div id="mres"></div><div class="row"><button class="btn alt" id="mnew">Try again</button></div></div>`;
+  $("ml").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;$("ml").querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b});
+  $("mr").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;
+    if(!sel){b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);return}
+    if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok");x.disabled=true});sel=null;got++;
+      if(got===d.length)$("mres").innerHTML=`<div class="fb"><strong>${miss===0?"Brilliant! All matched with no mistakes.":"Done!"}</strong>${miss?"You made "+miss+" mistake"+(miss>1?"s":"")+". Try again for zero mistakes.":""}</div>`}
+    else{miss++;b.classList.add("no","shake");setTimeout(()=>b.classList.remove("no","shake"),500)}});
+  $("mnew").addEventListener("click",drawMatch);
+}
+
+/* ---- Gim Bahasa UI ---- */
+let G=null;
+function gimHome(){
+  show("gim");$("hTitle").textContent="English Games";$("hSub").textContent="Unlimited practice. New questions every time!";
+  $("gstage").innerHTML=`<p class="lead">Choose a skill. Every question is made at random, so you can practise as much as you like. Build a <span class="streak">🔥 streak</span> of correct answers in a row!</p>
+  <div class="gsk"><button class="gb all" data-g="all"><i>∞</i><span><b>Mix everything</b><small>All skills at random</small></span></button>
+  ${SK.map((s,i)=>{const b=store.get("gs:"+s[0]);return `<button class="gb" data-g="${s[0]}"><i>${i+1}</i><span><b>${esc(s[1])}</b><small>${esc(s[2])}${b?` · <span class="best">🔥 ${b}</span>`:""}</small></span></button>`}).join("")}</div>`;
+  $("gstage").querySelector(".gsk").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)location.hash="gim-"+b.dataset.g});
+}
+function gimStart(id){
+  const sk=id==="all"?null:SK.find(s=>s[0]===id);if(id!=="all"&&!sk){gimHome();return}
+  show("gim");$("hTitle").textContent=sk?sk[1]:"English Games: Mix";$("hSub").textContent="Unlimited practice";
+  G={id,sk,n:0,ok:0,st:0,best:store.get("gs:"+id)||0};gimNext();
+}
+function gimNext(){
+  const sk=G.sk||pick(SK),r=sk[3](),L="ABCD";
+  const right=r.o[0],opts=shuf(r.o);G.cur={r,right,opts,done:false,sk};
+  $("gstage").innerHTML=`<div class="meta"><span>Correct ${G.ok} / ${G.n}</span><span class="streak">🔥 ${G.st} · best ${G.best}</span></div>
+  <div class="card">${G.sk?"":`<div class="meta" style="margin:-4px 0 10px">${esc(sk[1])}</div>`}<div class="q">${r.q}</div>
+  <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div><div id="gfb"></div></div>
+  <div class="row"><button class="btn alt" id="gback">← Choose another skill</button></div>`;
+  $("gstage").querySelector(".opts").addEventListener("click",gimAns);
+  $("gback").addEventListener("click",()=>{location.hash="gim"});
+}
+function gimAns(e){
+  const b=e.target.closest(".opt");if(!b||G.cur.done)return;G.cur.done=true;
+  const c=G.cur,k=+b.dataset.k,ok=c.opts[k]===c.right;G.n++;
+  document.querySelectorAll("#gstage .opt").forEach((x,j)=>{x.disabled=true;if(c.opts[j]===c.right)x.classList.add("ok")});
+  if(ok){G.ok++;G.st++;if(G.st>G.best){G.best=G.st;store.set("gs:"+G.id,G.best)}}else{b.classList.add("no");G.st=0}
+  $("gfb").innerHTML=`<div class="fb"><strong>${ok?pick(GOOD)+(G.st>=5&&G.st%5===0?` 🔥 ${G.st} in a row!`:""):pick(BAD)}</strong>${esc(c.r.e)}</div><div class="row"><button class="btn cor" id="gnx">Next question →</button></div>`;
+  document.querySelector("#gstage .meta").innerHTML=`<span>Correct ${G.ok} / ${G.n}</span><span class="streak">🔥 ${G.st} · best ${G.best}</span>`;
+  $("gnx").addEventListener("click",()=>{gimNext();window.scrollTo({top:0})});$("gnx").focus({preventScroll:true});
+}
+
+function route(){
+  const h=location.hash.slice(1),m=h.match(/^unit-(\d+)$/),g=h.match(/^gim-(\w+)$/);
+  if(m&&+m[1]>=1&&+m[1]<=U.length)openSet(+m[1]);else if(h==="mix")openSet("mix");else if(h==="gim")gimHome();else if(g)gimStart(g[1]);else home();
+}
+window.addEventListener("hashchange",route);route();
+}
+</script>
+<script>try{localStorage.setItem("moh:last:bi4",Date.now());localStorage.setItem("moh:lastApp","bi4")}catch(e){}</script><script src="../../assets/moh-loader.js"></script></body>
+</html>
