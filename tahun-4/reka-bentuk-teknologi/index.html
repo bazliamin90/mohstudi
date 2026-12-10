@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulang Kaji RBT 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: cheerful, clear revision buddy for a Year 4 pupil
+   IDEA: a design-and-technology workshop notebook, units grouped by theme, cards you flip
+   COLOUR/TYPE: workshop rust-orange field, sunny amber accent, red for wrong; Baloo 2 + Nunito, hand fonts for the notes */
+:root{color-scheme:light dark;--bg:light-dark(#f1f7f9,#07171e);--card:light-dark(#fff,#0f2630);--ink:light-dark(#0f2a36,#eaf4f8);--mute:light-dark(#4a6672,#9fbcc7);--blue:#a1460f;--blue2:light-dark(#dff0f5,#15394a);--yel:#ffb703;--red:#d62839;--grn:#178a4c;--line:light-dark(#d0e3ea,#22495a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("rbt4:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>.tbar{flex-wrap:wrap}.mohHome{margin-right:auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:#ffc93c;color:#1b1f4b;font:800 15px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.2)}.mohHome:focus-visible{outline:3px solid #fff;outline-offset:2px}</style><style id="mohScroll">html{overflow-y:scroll;scrollbar-gutter:stable}::-webkit-scrollbar{width:14px;height:14px;-webkit-appearance:none}::-webkit-scrollbar-track{background:#e9e6f5}::-webkit-scrollbar-thumb{background:#1b1f4b;border:3px solid #e9e6f5;border-radius:0;min-height:40px}::-webkit-scrollbar-thumb:hover{background:#3b4cc0}@media (prefers-color-scheme:dark){::-webkit-scrollbar-track{background:#14122a}::-webkit-scrollbar-thumb{background:#ffc93c;border-color:#14122a}}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:auto;scrollbar-color:#1b1f4b #e9e6f5}}</style></head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top h1{font-size:clamp(28px,6vw,42px)}
+.top p{margin:6px 0 0;opacity:.9;font-size:15px}
+.stripes{position:absolute;right:-20px;top:-20px;bottom:-20px;width:clamp(80px,22vw,240px);opacity:.2;
+ background:radial-gradient(circle,#fff 3px,transparent 3.5px) 0 0/26px 26px,radial-gradient(circle,#fff 1.5px,transparent 2px) 13px 13px/26px 26px;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.thm{margin-left:auto;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;min-height:40px}
+.home-btn{background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:8px 14px;color:#fff;font-weight:700;min-height:40px;}
+</style>
+<header class="top"><div class="stripes"></div><div class="wrap">
+<div class="tbar"><a class="mohHome moh-go" href="../../index.html" aria-label="Kembali ke laman utama Moh Studi!">🏠 Moh Studi!</a><button class="home-btn" id="homeBtn" hidden>← Semua unit</button><button class="thm" id="thm" aria-label="Tukar mod cerah atau gelap">Mod gelap</button></div>
+<h1 id="hTitle">Ulang Kaji Reka Bentuk dan Teknologi Tahun 4</h1>
+<p id="hSub">Kuiz, kad imbas, latihan dan peta minda bagi setiap unit buku teks</p>
+</div></header>
+
+<style>
+.home{padding-block:20px 40px}
+.mix{display:flex;gap:12px;align-items:center;background:var(--yel);color:#13204a;border:0;border-radius:18px;padding:16px 18px;width:100%;text-align:left;font-weight:800;margin-bottom:22px;box-shadow:0 3px 0 #c98a00}
+.mix span{font-weight:600;display:block;font-size:14px}
+.tj{margin:22px 0 10px;font-size:15px;color:var(--mute);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.u{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;display:flex;gap:14px;align-items:center;min-height:84px}
+.u:hover{border-color:var(--blue)}
+.num{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif}
+.u h3{font-size:18px}
+.u small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.best{color:var(--grn);font-weight:800}
+:root[data-theme=dark] .best{color:#5fd39a}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+</style>
+<main id="home" class="home wrap">
+<button class="mix" id="mixBtn"><div>Kuiz Campuran<span>20 soalan rawak daripada semua unit</span></div></button>
+<div id="units"></div>
+<h2 class="tj">Latihan Tanpa Had</h2><div class="grid" id="gens"></div>
+<p class="note">Semua soalan disediakan berdasarkan kandungan buku teks Reka Bentuk dan Teknologi Tahun 4 Sekolah Kebangsaan (KPM). Markah terbaik disimpan dalam pelayar ini sahaja.</p>
+</main>
+<style>
+.unit{padding-block:16px 48px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 12px minmax(0,1.3fr);gap:4px;margin:4px 0 18px;background:var(--blue2);padding:5px;border-radius:22px}
+.tabs .tmap{grid-column:6;border:2px dashed var(--blue)!important;font-family:Kalam,"Baloo 2",cursive;font-size:17px!important}
+:root[data-theme=dark] .tabs .tmap{border-color:var(--yel)!important}
+.tabs .tmap[aria-selected=true]{border-style:solid!important}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}.tabs button{font-size:13.5px;padding:10px 2px;white-space:nowrap}.tabs .tmap{grid-column:1/-1}}
+.tabs button[hidden]{display:none}
+.tabs button{font-size:15px;border:0;background:none;border-radius:999px;padding:10px;font-weight:800;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 4px 0 var(--line)}
+.q{font:700 21px/1.4 "Baloo 2",Nunito,sans-serif;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:52px;font-weight:600}
+.opt span{flex:1;text-align:start}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);font-weight:800}
+.opt:not(:disabled):hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.opt.ok b{background:var(--grn);color:#fff}
+.opt.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}.opt.no b{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--blue2);font-size:15px}
+.fb strong{display:block;font-size:16px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue);color:#fff;flex:1}
+.btn.alt{background:var(--blue2);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{background:none;border:0;color:var(--blue);font-weight:800;padding:8px 0;margin-top:6px}
+:root[data-theme=dark] .hint{color:var(--yel)}
+.score{text-align:center}
+.score .big{font:800 clamp(56px,14vw,84px)/1 "Baloo 2",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .score .big{color:var(--yel)}
+.rev{text-align:left;margin-top:18px}
+.rev div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev em{color:var(--grn);font-style:normal;font-weight:800}
+:root[data-theme=dark] .rev em{color:#5fd39a}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:0 4px 0 var(--line)}
+.flash .lab{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:10px}
+.flash .ans{font:800 24px/1.35 "Baloo 2",sans-serif;color:var(--blue);margin-bottom:10px}
+:root[data-theme=dark] .flash .ans{color:var(--yel)}
+.flash.back{background:var(--blue2)}
+.tip{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+</style>
+<style>
+.mmwrap{position:relative;border-radius:20px;padding:22px 16px 26px;border:1.5px solid var(--line);
+ --paper:light-dark(#ffffff,#10262f);--grid:light-dark(#d9ebf1,#1c4050);--pen:light-dark(#1b2a31,#e6f1f5);
+ background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+ font-family:"Patrick Hand","Kalam",cursive;color:var(--pen)}
+.mmwrap svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mmc{position:relative;z-index:1;margin:0 auto 34px;width:fit-content;max-width:92%;text-align:center;padding:14px 26px;
+ background:var(--yel);color:#1d2540;border:3px solid #1d2540;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;
+ font:700 clamp(22px,5vw,30px)/1.15 Kalam,cursive;transform:rotate(-1.2deg);box-shadow:4px 5px 0 rgba(29,37,64,.25)}
+.mmc small{display:block;font:400 16px "Patrick Hand",cursive;margin-top:2px}
+.mmg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-left:34px}
+@media(min-width:700px){.mmg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;padding-left:0}}
+.br{--c:#0d6c86;background:var(--paper);border:2.5px solid var(--ct);padding:12px 16px 14px;
+ border-radius:255px 18px 225px 18px/18px 225px 18px 255px;transform:rotate(var(--r,0deg));box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.br{--ct:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.br h3{font:700 22px/1.15 Kalam,cursive;color:var(--ct);margin:0 0 6px;display:inline;
+ background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 22%,transparent) 58%)}
+.br ul{margin:8px 0 0;padding:0;list-style:none}
+.br li{position:relative;padding-left:20px;font-size:18.5px;line-height:1.35;margin:5px 0}
+.br li::before{content:"";position:absolute;left:3px;top:.5em;width:8px;height:8px;border:2px solid var(--ct);border-radius:50% 40% 55% 45%}
+.br li li{font-size:17px}.br li li::before{border-radius:0;height:2px;top:.65em;border-width:1px;background:var(--ct)}
+.br b{color:var(--ct);font-weight:400;text-decoration:underline wavy color-mix(in srgb,var(--c) 55%,transparent);text-underline-offset:3px}
+.dz{position:relative;z-index:1;margin:0 auto 30px;max-width:520px;background:var(--paper);border:2.5px dashed color-mix(in srgb,var(--pen) 30%,transparent);border-radius:18px;padding:12px 10px 6px;transform:rotate(.4deg)}
+.dz svg{display:block;width:100%;height:auto;overflow:visible}
+.dz figcaption{text-align:center;font:400 17px/1.3 "Patrick Hand",Kalam,cursive;color:var(--mute);margin-top:4px}
+.dzs{--d0:light-dark(#178a4c,#5fd39a);--d1:light-dark(#c0392b,#ff8a7a);--d2:light-dark(#1c5fa6,#7fb6ff);--d3:light-dark(#b7791f,#f2c062);--d4:light-dark(#7b3fa0,#d29bf2);--d5:light-dark(#0f7c86,#6fd6df)}
+.dzs .hw{font-family:"Patrick Hand",Kalam,cursive;fill:var(--pen)}
+.dzs .ink{stroke:var(--pen)}.dzs .inkf{fill:var(--pen)}
+.dzs .s0{stroke:var(--d0)}.dzs .s1{stroke:var(--d1)}.dzs .s2{stroke:var(--d2)}.dzs .s3{stroke:var(--d3)}.dzs .s4{stroke:var(--d4)}.dzs .s5{stroke:var(--d5)}
+.dzs .f0{fill:color-mix(in srgb,var(--d0) 15%,var(--paper))}.dzs .f1{fill:color-mix(in srgb,var(--d1) 15%,var(--paper))}.dzs .f2{fill:color-mix(in srgb,var(--d2) 15%,var(--paper))}.dzs .f3{fill:color-mix(in srgb,var(--d3) 18%,var(--paper))}.dzs .f4{fill:color-mix(in srgb,var(--d4) 15%,var(--paper))}.dzs .f5{fill:color-mix(in srgb,var(--d5) 15%,var(--paper))}
+.dzs .F0{fill:var(--d0)}.dzs .F1{fill:var(--d1)}.dzs .F2{fill:var(--d2)}.dzs .F3{fill:var(--d3)}.dzs .F4{fill:var(--d4)}.dzs .F5{fill:var(--d5)}
+.dzs .t0{fill:var(--d0)}.dzs .t1{fill:var(--d1)}.dzs .t2{fill:var(--d2)}.dzs .t3{fill:var(--d3)}.dzs .t4{fill:var(--d4)}.dzs .t5{fill:var(--d5)}
+.br .bi{width:26px;height:26px;color:var(--ct);vertical-align:-5px;margin-right:7px;transform:rotate(-6deg)}
+.phs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px;margin:12px 0 6px}
+.ph{position:relative;margin:0;background:#fff;border:2px solid var(--ct);border-radius:10px;padding:6px 6px 4px;transform:rotate(var(--t));box-shadow:2px 3px 0 color-mix(in srgb,var(--c) 25%,transparent)}
+.ph::before{content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;margin-left:-23px;background:color-mix(in srgb,var(--yel) 55%,transparent);transform:rotate(-4deg)}
+.ph img{display:block;width:100%;height:130px;object-fit:cover;border-radius:6px}
+.ph.dg img{object-fit:contain;height:160px}
+.ph figcaption{font:400 15px/1.2 "Patrick Hand",Kalam,cursive;color:#2b3640;text-align:center;margin-top:5px}
+.cred{margin-top:12px;font-size:13px;color:var(--mute)}.cred summary{cursor:pointer;font-weight:700;min-height:32px}.cred ul{padding-left:18px;margin:6px 0}.cred a{color:inherit}
+.mmfoot{text-align:center;font:400 17px "Patrick Hand",cursive;color:var(--mute);margin-top:14px}
+</style>
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-weight:800;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#13204a}
+.lead{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:12px;border:2px dashed var(--line);border-radius:14px}
+.chip{border:1.5px solid var(--blue);background:var(--blue2);border-radius:10px;padding:7px 12px;min-height:40px;font-weight:700}
+.chip.used{opacity:.45}
+.sent{font-size:17.5px;line-height:2.2;margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.sent:first-of-type{border-top:0}
+.sent input{font:inherit;font-size:16px;font-weight:700;width:9.5em;max-width:60vw;border:0;border-bottom:2.5px dashed var(--blue);background:var(--blue2);border-radius:8px 8px 0 0;padding:3px 8px;color:var(--ink);text-align:center}
+.sent input:focus{outline:3px solid var(--yel)}
+.sent input.ok{border-bottom:2.5px solid var(--grn);background:light-dark(#e3f6ea,#123826)}
+.sent input.no{border-bottom:2.5px solid var(--red);background:light-dark(#fde8ea,#3d1520)}
+.fix{font-size:14px;color:var(--grn);font-weight:800;margin-left:6px}
+:root[data-theme=dark] .fix{color:#5fd39a}
+.ord h3,.kb h3{font-size:19px;margin-bottom:10px}
+.pool,.ans{display:flex;flex-direction:column;gap:8px;min-height:20px}
+.pool{margin-bottom:12px}
+.ans{counter-reset:n;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:6px}
+.ans:empty::before{content:"Ketik item di atas mengikut urutan yang betul";color:var(--mute);font-size:14px;padding:4px}
+.it{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:46px;font-weight:700;display:flex;gap:10px;align-items:center}
+.ans .it{counter-increment:n;background:var(--card)}
+.ans .it::before{content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
+.it.ok{border-color:var(--grn);background:light-dark(#e3f6ea,#123826)}.it.no{border-color:var(--red);background:light-dark(#fde8ea,#3d1520)}
+.ord+.ord{margin-top:16px}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mt .col{display:flex;flex-direction:column;gap:8px}
+.mt .it{font-size:15px;justify-content:center;text-align:center}
+.mt .it.sel{border-color:var(--blue);outline:3px solid var(--yel)}
+.mt .it:disabled{cursor:default}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.kb{margin-bottom:14px}
+.kb .no{font:800 13px Nunito,sans-serif;color:var(--mute);display:block;margin-bottom:4px}
+.kb textarea{width:100%;min-height:84px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.model{margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff6d6,#2b2a17);border:1.5px solid var(--yel)}
+.model strong{display:block;margin-bottom:4px}
+.model ul{margin:0;padding-left:20px}.model li{margin:3px 0}
+.model small{display:block;color:var(--mute);margin-top:8px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rgh"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+<main id="unit" class="unit wrap" hidden>
+<div class="tabs" role="tablist"><button role="tab" id="tQuiz" aria-selected="true">Kuiz</button><button role="tab" id="tFlash" aria-selected="false">Kad Imbas</button><button role="tab" id="tPrac" aria-selected="false">Latihan</button><button role="tab" id="tKbat" aria-selected="false">KBAT</button><button role="tab" id="tMap" aria-selected="false" class="tmap">Peta Minda</button></div>
+<div id="stage"></div>
+</main>
+<script>
+{
+const U=[],X=[],MM=[];
+// ===== UNIT 1: KESELAMATAN BENGKEL =====
+U.push({t:1,n:"Keselamatan Bengkel",q:[
+["Mengapakah beg perlu ditinggalkan di luar bengkel RBT?",["Beg menghalang laluan dan menyempitkan ruang kerja","Beg akan menjadi kotor","Beg boleh dicuri oleh rakan","Guru tidak suka melihat beg"],"Beg yang dibawa masuk menghalang laluan dan menjadikan ruang kerja sempit."],
+["Apakah yang perlu dilakukan sebelum memulakan aktiviti di dalam bengkel?",["Buka semua pintu dan tingkap bengkel","Tutup semua tingkap","Matikan semua lampu","Bermain dengan alatan"],"Pintu dan tingkap dibuka supaya pengudaraan dan pencahayaan baik."],
+["Bilakah kita boleh menggunakan alatan dan bahan di dalam bengkel?",["Setelah mendapat kebenaran guru","Bila-bila masa sahaja","Apabila guru tiada","Selepas waktu sekolah"],"Alatan dan bahan hanya digunakan setelah mendapat kebenaran guru."],
+["Antara berikut, yang manakah peraturan keselamatan diri?",["Ikat rambut yang panjang","Simpan alatan di tempatnya","Bersihkan bahan yang tumpah","Laporkan alatan yang rosak"],"Mengikat rambut panjang menjaga keselamatan diri supaya rambut tidak tersangkut."],
+["Murid perempuan yang bertudung hendaklah…",["Mengikat atau memasukkan tudung ke dalam apron","Menanggalkan tudung","Membiarkan tudung terbuai","Memakai dua lapis tudung"],"Tudung diikat atau dimasukkan ke dalam apron supaya tidak tersangkut pada alatan."],
+["Apakah yang perlu dilakukan jika alatan rosak atau hilang?",["Laporkan kepada guru","Simpan dan diamkan sahaja","Buang ke dalam tong sampah","Bawa pulang ke rumah"],"Alatan yang rosak atau hilang mesti dilaporkan kepada guru."],
+["Selepas menggunakan alatan, kita hendaklah…",["Membersihkan dan menyimpannya di tempat asal","Meninggalkannya di atas meja","Membawanya pulang","Memberikannya kepada rakan"],"Alatan dibersihkan dan disimpan semula di tempatnya."],
+["Bahan yang mudah terbakar hendaklah disimpan…",["Di tempat yang selamat","Di atas meja kerja","Di dalam beg murid","Berhampiran api"],"Bahan berbahaya dan mudah terbakar disimpan di tempat yang selamat."],
+["Ali tertumpahkan minyak di atas lantai bengkel. Apakah tindakan yang betul?",["Bersihkan dengan segera","Biarkan sehingga kering","Tutup dengan kertas","Beritahu rakan supaya melompat"],"Bahan yang tumpah dibersihkan dengan segera supaya tiada orang tergelincir."],
+["Warna merah pada simbol keselamatan bermaksud…",["Larangan dan pemadam api","Zon aman","Wajib dipatuhi","Informasi umum"],"Merah menunjukkan larangan dan alat pemadam api."],
+["Warna kuning pada simbol keselamatan bermaksud…",["Perhatian, amaran, waspada dan potensi bahaya","Larangan","Pertolongan pertama","Wajib dipatuhi"],"Kuning memberi amaran tentang potensi bahaya."],
+["Warna hijau pada simbol keselamatan bermaksud…",["Zon aman dan pertolongan pertama","Larangan","Potensi bahaya","Pemadam api"],"Hijau menunjukkan zon aman dan pertolongan pertama."],
+["Warna biru pada simbol keselamatan bermaksud…",["Wajib dipatuhi","Larangan","Amaran","Zon aman"],"Biru menunjukkan arahan yang wajib dipatuhi."],
+["Warna putih pada simbol keselamatan bermaksud…",["Informasi umum","Larangan","Wajib dipatuhi","Pemadam api"],"Putih digunakan untuk informasi umum."],
+["Simbol dan tanda keselamatan ialah…",["Lambang atau pernyataan yang memberi peringatan tentang bahaya","Hiasan dinding bengkel","Nama alatan","Jadual waktu bengkel"],"Simbol dan tanda keselamatan memberi peringatan tentang bahaya yang mungkin berlaku."],
+["Langkah pertama merawat kulit yang melecur ialah…",["Siram kawasan melecur di bawah aliran air","Sapukan ubat gigi","Balut dengan kain kering terus","Tiup kawasan itu"],"Siram dengan air mengalir dahulu, kemudian sapukan krim yang sesuai dan jumpa pegawai perubatan."],
+["Jika rakan terkena renjatan elektrik, apakah tindakan pertama?",["Jangan sentuh mangsa","Tarik tangan mangsa segera","Siram mangsa dengan air","Goncang badan mangsa"],"Jangan sentuh mangsa kerana arus elektrik boleh mengalir ke badan kita."],
+["Mangsa renjatan elektrik dialihkan daripada punca renjatan menggunakan…",["Bahan penebat seperti kayu atau tali pinggang","Sudu besi","Tangan yang basah","Wayar tembaga"],"Kayu dan tali pinggang ialah penebat, iaitu tidak mengalirkan elektrik."],
+["Kulit melecur boleh berlaku kerana terkena…",["Cecair panas, objek panas atau arus elektrik","Air sejuk","Angin kipas","Cahaya lampu suluh"],"Kulit melecur berpunca daripada haba atau arus elektrik."],
+["Alat pemadam api digunakan untuk…",["Memadamkan kebakaran kecil","Memadamkan kebakaran besar sahaja","Menyejukkan bilik","Membersihkan lantai"],"Alat pemadam api sesuai untuk kebakaran kecil."],
+["Langkah pertama menggunakan alat pemadam api ialah…",["Tarik pin picu","Tekan tuas","Layangkan muncung ke kiri dan kanan","Goncang alat itu"],"Urutan: tarik pin, halakan muncung ke arah api, tekan tuas, layangkan muncung."],
+["Peti pertolongan cemas digunakan untuk…",["Merawat luka ringan","Menyimpan alatan tukang","Menyimpan bekal makanan","Memadam api"],"Ubat-ubatan dan peralatan dalam peti pertolongan cemas merawat luka ringan."],
+["Bagaimanakah cara menyelenggara gunting?",["Bersihkan kotoran dengan reja kain, kemudian titiskan minyak","Rendam di dalam air","Basuh dengan sabun dan biarkan basah","Simpan tanpa dibersihkan"],"Gunting dibersihkan dengan reja kain atau berus, kemudian ditiris minyak supaya tidak berkarat."],
+["Papan kekunci komputer dilap menggunakan…",["Kain lembut yang lembap","Kain basah yang menitis air","Berus dawai","Kertas pasir"],"Habuk dibuang dengan berus atau penyedut habuk kecil, kemudian dilap dengan kain lembut yang lembap."],
+["Apakah kesan jika tingkap dan pintu bengkel tidak dibuka?",["Pengudaraan tidak baik dan pencahayaan tidak cukup","Bengkel menjadi lebih bersih","Alatan lebih tahan lama","Murid lebih cepat siap"],"Tanpa tingkap dan pintu dibuka, udara dan cahaya tidak cukup."],
+["Apakah kesan menggunakan bahan tanpa berhemah?",["Berlaku pembaziran","Bahan menjadi lebih banyak","Produk lebih cantik","Kos menjadi murah"],"Bahan yang digunakan tanpa berhemah akan membazir."],
+["Apakah yang mungkin berlaku jika murid masuk ke bengkel tanpa kebenaran guru?",["Kecederaan atau kehilangan barang","Kerja siap lebih cepat","Bengkel lebih kemas","Tiada apa-apa berlaku"],"Tanpa pengawasan guru, kecederaan atau kehilangan barang boleh berlaku."],
+["Mengapakah kita dilarang bermain dan bergurau semasa menggunakan alatan?",["Boleh menyebabkan kemalangan","Alatan akan cepat haus","Guru akan berasa bosan","Bengkel menjadi bising sahaja"],"Bermain dan bergurau dengan alatan boleh mencederakan diri dan rakan."]
+]});
+X.push({
+b:[["Ikat rambut yang ___ semasa di dalam bengkel.","panjang"],["Gunakan alatan dan bahan setelah mendapat ___ guru.","kebenaran"],["Warna ___ pada tanda keselamatan bermaksud larangan.","merah"],["Warna ___ pada tanda keselamatan bermaksud wajib dipatuhi.","biru"],["Kulit yang melecur hendaklah disiram di bawah aliran ___.","air"],["Mangsa renjatan elektrik dialihkan menggunakan bahan ___ seperti kayu.","penebat"],["Alat ___ api digunakan untuk memadamkan kebakaran kecil.","pemadam"],["Selepas dibersihkan, gunting perlu ditiris ___.","minyak"]],
+o:[["Susun cara menggunakan alat pemadam api",["Tarik pin picu","Halakan muncung ke arah api","Tekan tuas","Layangkan muncung ke kiri dan ke kanan"]],["Susun langkah merawat luka melecur",["Siram kawasan yang melecur di bawah aliran air","Sapukan krim atau losen yang sesuai","Berjumpa dengan pegawai perubatan dengan segera"]],["Susun langkah membantu mangsa renjatan elektrik",["Jangan sentuh mangsa","Alihkan mangsa daripada punca renjatan dengan bahan penebat","Rehatkan mangsa di tempat yang selesa dan dapatkan bantuan"]]],
+p:[["Merah","Larangan, pemadam api"],["Kuning","Amaran, potensi bahaya"],["Hijau","Zon aman, pertolongan pertama"],["Biru","Wajib dipatuhi"],["Putih","Informasi umum"],["Bawa beg masuk bengkel","Laluan terhalang"],["Tidak buka tingkap","Pengudaraan tidak baik"],["Guna bahan tanpa berhemah","Pembaziran"]],
+k:[["Mengapakah terdapat pelbagai bentuk dan warna tanda keselamatan?",["Setiap warna dan bentuk membawa maksud yang berbeza","Mudah dikenal pasti walaupun dari jauh","Pengguna tahu sama ada sesuatu itu larangan, amaran atau arahan wajib","Dapat difahami tanpa perlu membaca banyak perkataan"]],["Cadangkan cara untuk memastikan tanda keselamatan bengkel dipatuhi.",["Tampal tanda di tempat yang mudah dilihat","Guru menerangkan maksud tanda sebelum aktiviti","Adakan latihan kebakaran dan kuiz keselamatan","Tegur rakan yang tidak mematuhi peraturan"]],["Apakah yang akan berlaku jika murid berlari sambil membawa alatan tajam?",["Murid boleh terjatuh","Alatan tajam boleh mencederakan diri sendiri atau rakan","Alatan juga boleh rosak","Oleh itu, berjalan dengan cermat dan halakan mata alatan ke bawah"]],["Kebakaran kecil berlaku di dalam bengkel. Apakah tindakan kamu?",["Beritahu guru dengan segera","Jika dibenarkan, gunakan alat pemadam api: tarik pin, halakan, tekan, layangkan","Keluar mengikut pelan laluan kecemasan dengan tenang","Berkumpul di kawasan berkumpul"]],["Mengapakah alatan perlu diselenggara?",["Supaya alatan tahan lama dan tidak berkarat","Alatan berfungsi dengan baik dan selamat digunakan","Menjimatkan kos membeli alatan baharu"]]]
+});
+MM.push([
+["Peraturan Bengkel",["Letak *beg* di luar, di tempat disediakan","Buka *pintu & tingkap* sebelum aktiviti","Patuhi *arahan guru* dan tanda keselamatan","Guna alatan & bahan dengan *kebenaran guru*","*Bersihkan* meja dan bengkel selepas aktiviti"]],
+["Keselamatan Diri, Alatan & Bahan",["Diri: *ikat rambut*, masukkan tudung ke dalam *apron*, pakai *kasut* sesuai","Alatan: tanya guru, guna dengan *cara betul*, laporkan yang *rosak*","Dilarang *bermain & bergurau*","Bahan: simpan bahan *mudah terbakar* di tempat selamat","Bersihkan bahan *tumpah* dengan segera"]],
+["Warna Tanda Keselamatan",["*Merah*: larangan, pemadam api","*Kuning*: perhatian, amaran, waspada, potensi bahaya","*Hijau*: zon aman, pertolongan pertama","*Biru*: wajib dipatuhi","*Putih*: informasi umum"]],
+["Apabila Berlaku Kemalangan",[["Melecur: *siram air* → sapu krim → jumpa pegawai perubatan",["Punca: cecair panas, objek panas, arus elektrik"]],"Renjatan elektrik: *jangan sentuh* mangsa → alih guna *penebat* (kayu, tali pinggang) → rehat & dapatkan bantuan","Ikut *pelan laluan kecemasan*"]],
+["Alat Pemadam Api & Peti Kecemasan",["Untuk *kebakaran kecil*","Tarik *pin* → halakan *muncung* → tekan *tuas* → layangkan kiri-kanan","*Peti pertolongan cemas* untuk luka ringan","Pastikan kedua-duanya dalam keadaan baik"]],
+["Amalan Keselamatan",["*Susun atur* dan kebersihan bengkel",["Simpan & *selenggara* alatan",["Gunting: bersihkan dengan reja kain → titis *minyak*","Papan kekunci: berus habuk → lap kain *lembap*"]],"Abaikan amalan → *kecederaan*, laluan terhalang, *pembaziran*"]]
+]);
+
+// ===== UNIT 2: PENGENALAN KEPADA REKA BENTUK =====
+U.push({t:1,n:"Pengenalan kepada Reka Bentuk",q:[
+["Reka bentuk bermaksud…",["Corak atau bentuk sesuatu produk yang direka","Harga sesuatu produk","Nama pembuat produk","Tempat produk dijual"],"Reka bentuk ialah corak atau bentuk produk yang direka."],
+["Produk ialah…",["Barang atau perkhidmatan yang dihasilkan oleh seseorang atau mesin","Lukisan di atas kertas sahaja","Wang untuk membeli barang","Kedai yang menjual barang"],"Produk boleh jadi barang, perkhidmatan dan sebagainya yang dihasilkan oleh orang atau mesin."],
+["Mengapakah pelbagai reka bentuk produk dihasilkan?",["Untuk memenuhi cita rasa pengguna yang berbeza","Supaya produk lebih mahal","Supaya produk cepat rosak","Kerana bahan tidak mencukupi"],"Setiap pengguna mempunyai cita rasa berbeza, jadi pelbagai reka bentuk dihasilkan."],
+["Antara berikut, yang manakah kepentingan reka bentuk?",["Membantu kerja dan memudahkan urusan harian","Menyusahkan pengguna","Membazirkan masa","Menghadkan pilihan"],"Reka bentuk membantu kerja, memudahkan urusan, menjimatkan masa dan memberi pilihan."],
+["Kerjaya yang mereka pakaian ialah…",["Pereka fesyen","Arkitek","Juruanimasi","Cef"],"Pereka fesyen mereka bentuk pakaian."],
+["Kerjaya yang mereka bentuk bangunan ialah…",["Arkitek","Pereka fesyen","Pereka grafik","Cef"],"Arkitek mereka bentuk bangunan."],
+["Kerjaya yang menghasilkan animasi atau kartun bergerak ialah…",["Juruanimasi","Arkitek","Cef","Pereka fesyen"],"Juruanimasi menghasilkan gambar bergerak."],
+["Apresiasi reka bentuk bermaksud…",["Penghargaan terhadap reka bentuk yang telah dihasilkan","Meniru reka bentuk orang lain","Membuang produk lama","Membeli produk yang mahal"],"Apresiasi ialah menghargai setiap reka bentuk produk di sekeliling kita."],
+["Botol air bermulut besar memudahkan kita…",["Minum dengan mudah","Membawa lebih banyak barang","Menyimpan makanan","Mencuci tangan"],"Setiap reka bentuk botol mempunyai fungsi berbeza, contohnya mulut besar memudahkan minum."],
+["Rupa ialah…",["Permukaan yang mempunyai garisan luar sebagai sempadan","Objek yang mempunyai isi padu","Tempat yang lapang","Kesan warna pada objek"],"Rupa dibatasi oleh garisan luar, contohnya rupa geometri dan rupa organik."],
+["Bentuk daun ialah contoh rupa…",["Organik","Geometri","Segi tiga","Kubus"],"Rupa organik ialah rupa semula jadi yang tidak sekata, seperti daun."],
+["Segi tiga ialah contoh rupa…",["Geometri","Organik","Tekstur","Nilai"],"Rupa geometri mempunyai sisi dan sudut yang tetap seperti segi tiga dan segi empat."],
+["Objek yang mempunyai ruang, isi padu dan lebih daripada satu permukaan dikenali sebagai…",["Bentuk","Rupa","Garisan","Nilai"],"Bentuk mempunyai ruang, isi padu dan beberapa permukaan, contohnya kubus."],
+["Kasar, licin, kesat dan berkilat ialah contoh…",["Tekstur","Warna","Saiz","Ruang"],"Tekstur dapat dilihat atau disentuh."],
+["\"Bola sepak lebih besar daripada bola tenis.\" Elemen reka bentuk apakah ini?",["Saiz","Tekstur","Nilai","Rupa"],"Saiz dilihat dengan membandingkan dua benda: besar atau kecil."],
+["Warna panas menimbulkan suasana…",["Ceria, riang dan bersemangat","Redup dan tenang","Sejuk dan sunyi","Gelap dan sedih"],"Warna panas seperti merah dan oren menimbulkan suasana ceria dan bersemangat."],
+["Warna sejuk menimbulkan suasana…",["Redup, tenang dan damai","Ceria dan bersemangat","Panas dan bising","Sempit"],"Warna sejuk seperti biru dan hijau memberi suasana tenang dan damai."],
+["Ruang yang besar dapat memberikan…",["Keselesaan","Suasana sempit","Tekstur kasar","Warna terang"],"Ruang kecil nampak sempit, ruang besar memberi keselesaan."],
+["Perubahan daripada terang kepada gelap bagi sesuatu rona warna dipanggil…",["Nilai","Tekstur","Saiz","Garisan"],"Nilai menunjukkan perubahan ton warna daripada terang ke gelap."],
+["Antara berikut, yang manakah BUKAN jenis garisan?",["Garisan berkilat","Garisan zig-zag","Garisan beralun","Garisan putus-putus"],"Jenis garisan: halus, tebal, beralun, putus-putus, berlingkar dan zig-zag."],
+["Garisan yang berbentuk seperti spring atau lingkaran dipanggil garisan…",["Berlingkar","Zig-zag","Beralun","Halus"],"Garisan berlingkar berpusing-pusing seperti spring."],
+["Antara berikut, yang manakah fungsi garisan?",["Menimbulkan rupa, bentuk, corak dan pergerakan","Menambah berat produk","Mengurangkan kos","Menukar tekstur bahan"],"Garisan menimbulkan rupa, bentuk, bayang-bayang, ton, corak dan pergerakan."],
+["Langkah pertama dalam proses penghasilan produk ialah…",["Menjanakan idea","Membuat pengiraan kos","Menghasilkan produk","Membuat pembentangan"],"Proses bermula dengan menjanakan idea, kemudian melakar."],
+["Teknik SCAMPER digunakan untuk…",["Menghasilkan idea yang baik","Mengira kos bahan","Memotong kadbod","Mengecat produk"],"SCAMPER: gantikan, gabungkan, sesuaikan, ubah suai, guna untuk fungsi lain, hilangkan, susun semula."],
+["Mengapakah lakaran perlu dianalisis?",["Untuk mengesan kelebihan dan kekurangan lakaran","Untuk menambah harga produk","Untuk membuang semua lakaran","Untuk mewarnakan lakaran"],"Analisis mengesan kelebihan dan kekurangan dari aspek elemen reka bentuk."],
+["Selepas dinilai, lakaran ditambah baik dengan cara…",["Mengubah, mengekalkan bahagian sesuai atau membuang bahagian tidak sesuai","Melukis semula tanpa berfikir","Menyalin lakaran rakan","Membiarkannya sahaja"],"Penilaian bertujuan menambah baik lakaran."],
+["Model ialah…",["Objek yang hampir atau betul-betul menyerupai objek sebenar","Lakaran pertama","Bahan kemasan","Jadual kos"],"Model menyerupai objek sebenar, contohnya model kereta daripada kadbod."],
+["Alat yang digunakan untuk mengukur dengan tepat semasa membina model ialah…",["Pembaris keluli","Gunting","Gam","Berus cat"],"Pembaris keluli digunakan untuk mengukur dan menanda."],
+["Langkah terakhir dalam proses penghasilan produk ialah…",["Membuat pembentangan produk","Menjanakan idea","Melakar","Mengira kos"],"Produk yang siap dipersembahkan kepada rakan dan guru."]
+]});
+X.push({
+b:[["Reka bentuk ialah corak atau ___ sesuatu produk yang direka.","bentuk"],["Penghargaan terhadap reka bentuk dipanggil ___ reka bentuk.","apresiasi"],["Daun mempunyai rupa ___.","organik"],["Kasar, licin dan berkilat ialah contoh ___.","tekstur"],["Perubahan terang kepada gelap bagi sesuatu warna dipanggil ___.","nilai"],["Orang yang mereka bentuk bangunan ialah ___.","arkitek"],["Objek yang hampir menyerupai objek sebenar dipanggil ___.","model"],["Teknik ___ membantu kita menjana idea yang baik.","SCAMPER"]],
+o:[["Susun proses penghasilan produk",["Menjanakan idea","Melakarkan reka bentuk produk","Menganalisis, menilai dan menambah baik lakaran","Menghasilkan produk","Membuat pembentangan produk"]],["Susun langkah umum membina model kereta",["Ukur dan tanda bahan","Potong kadbod","Cantumkan bahagian","Hias dengan bahan kemasan"]]],
+p:[["Garisan","Fungsi tersendiri: rupa, corak, pergerakan"],["Rupa","Permukaan bersempadan garisan luar"],["Bentuk","Ada ruang dan isi padu"],["Tekstur","Kasar, licin, berkilat"],["Saiz","Besar atau kecil"],["Ruang","Tempat lapang, beri keluasan"],["Nilai","Terang ke gelap"],["Warna","Panas ceria, sejuk tenang"]],
+k:[["Bolehkah kita menghasilkan reka bentuk produk yang baik tanpa membuat lakaran terlebih dahulu? Berikan alasan.",["Tidak boleh","Lakaran membantu kita melihat idea sebelum membina","Kekurangan dapat dikesan dan dibaiki awal","Menjimatkan bahan, masa dan kos"]],["Mengapakah kebanyakan orang lebih suka produk baharu berbanding produk lama?",["Reka bentuk baharu lebih menarik dan mengikut trend","Lebih mudah digunakan dan lebih berfungsi","Ada ciri tambahan yang memudahkan urusan"]],["Pilih satu produk di rumah. Terangkan fungsi reka bentuknya.",["Contoh: botol air bertutup sedut","Mudah dibawa kerana ada pemegang","Tidak perlu buka penutup, cuma sedut","Tidak tumpah kerana bertutup rapat"]],["Bagaimanakah reka bentuk boleh memenuhi pelbagai cita rasa pengguna?",["Menghasilkan pelbagai warna, saiz dan bentuk","Harga berbeza ikut kemampuan","Gaya berbeza ikut gaya hidup dan umur pengguna"]]]
+});
+MM.push([
+["Apakah Reka Bentuk?",["*Corak atau bentuk* sesuatu produk yang direka","Cth: pakaian, gelas, kuih, bangunan","*Produk*: barang/perkhidmatan yang dihasilkan","Pelbagai reka bentuk ikut *cita rasa* pengguna"]],
+["Kepentingan & Kerjaya",["Penuhi *keperluan dan kehendak*","*Memudahkan* urusan harian, *jimat masa*","Beri *pilihan* ikut cita rasa, kemampuan, gaya hidup","Kerjaya: *arkitek*, pereka fesyen, pereka grafik, juruanimasi, cef"]],
+["Apresiasi Reka Bentuk",["*Menghargai* reka bentuk yang dihasilkan","Setiap reka bentuk ada *fungsi* berbeza","Cth botol air: mudah dibawa, mudah ditutup, mulut besar"]],
+["Elemen Reka Bentuk",["*Garisan* · *rupa* (geometri/organik) · *bentuk* (isi padu)","*Tekstur*: kasar, licin, kesat, berkilat","*Saiz*: banding besar/kecil","*Warna*: panas = ceria, sejuk = tenang","*Ruang*: kecil sempit, besar selesa","*Nilai*: terang → gelap"]],
+["Jenis & Fungsi Garisan",["Halus · tebal · *beralun* · putus-putus · *berlingkar* · *zig-zag*","Menimbulkan *rupa* dan *bentuk*","Hasilkan *bayang-bayang*, ton, *corak*","Wujudkan *pergerakan*"]],
+["Proses Penghasilan Produk",["1 *Jana idea* (teknik SCAMPER)","2 *Lakar* reka bentuk","3 *Analisis, nilai, tambah baik* lakaran","4 *Hasilkan* produk / model",["5 *Bentangkan* produk",["Kira kos bila perlu"]]]]
+]);
+
+// ===== UNIT 3: PENGENALAN KEPADA TEKNOLOGI =====
+U.push({t:1,n:"Pengenalan kepada Teknologi",q:[
+["Teknologi bermaksud…",["Penggunaan pengetahuan sains dalam mereka cipta alat untuk memudahkan urusan manusia","Membeli alat baharu setiap hari","Bermain permainan video","Melukis gambar di atas kertas"],"Teknologi ialah aplikasi sains untuk mencipta alat yang memudahkan kehidupan."],
+["Antara berikut, yang manakah bidang teknologi?",["Teknologi pertanian","Teknologi bergurau","Teknologi tidur","Teknologi bermain"],"Bidang teknologi: peralatan, pengangkutan, pertanian, pembuatan, komunikasi dan makanan."],
+["Kereta api, kapal terbang dan bas ialah contoh teknologi…",["Pengangkutan","Pertanian","Makanan","Peralatan"],"Kenderaan termasuk dalam teknologi pengangkutan."],
+["Telefon dan Internet ialah contoh teknologi…",["Komunikasi","Pertanian","Pembuatan","Pengangkutan"],"Telefon dan Internet membolehkan kita berkomunikasi tanpa batasan masa."],
+["Teknologi membantu kita melaksanakan tugas dengan cepat. Ini menjimatkan…",["Masa, tenaga dan kos","Air dan elektrik sahaja","Buku dan pensel","Makanan"],"Teknologi menjimatkan masa, tenaga dan kos."],
+["Bagaimanakah teknologi memberikan peluang kerjaya?",["Ciptaan dan perkhidmatan baharu menyediakan pekerjaan baharu","Teknologi menutup semua kilang","Manusia tidak perlu bekerja lagi","Semua kerja dibuat oleh haiwan"],"Kepesatan teknologi menghasilkan ciptaan dan perkhidmatan baharu yang memerlukan pekerja."],
+["Taraf hidup meningkat dengan kepelbagaian teknologi. Ini menunjukkan teknologi…",["Menjamin kehidupan yang lebih berkualiti","Menyusahkan manusia","Membazirkan masa","Tidak penting"],"Teknologi menyumbang kepada kemajuan dan kehidupan yang berkualiti."],
+["Teknologi peralatan secara konvensional menggunakan…",["Mesin ringkas seperti pisau, tukul dan gergaji tangan","Mesin kompleks seperti pengisar","Robot dan komputer","Pen 3D"],"Konvensional = mesin ringkas yang digerakkan oleh tenaga manusia."],
+["Teknologi peralatan secara moden menggunakan…",["Mesin kompleks seperti pengisar, mesin jahit dan pembersih vakum","Lesung batu","Tukul sahaja","Gergaji tangan"],"Moden = mesin kompleks, biasanya menggunakan kuasa elektrik."],
+["Lesung batu ialah contoh teknologi peralatan…",["Konvensional","Moden","Komunikasi","Pengangkutan"],"Lesung batu digunakan dengan tenaga tangan, jadi ia konvensional."],
+["Pengisar elektrik ialah contoh teknologi peralatan…",["Moden","Konvensional","Pertanian","Pengangkutan"],"Pengisar elektrik ialah mesin kompleks yang menggunakan kuasa elektrik."],
+["Pemutar skru digunakan untuk…",["Melonggarkan dan mengetatkan skru","Memotong kayu","Mengukur panjang","Menjahit kain"],"Pemutar skru memusingkan skru untuk dilonggarkan atau diketatkan."],
+["Gergaji digunakan untuk kerja…",["Memotong","Mencantum","Mengukur","Mewarna"],"Gergaji digunakan untuk memotong bahan seperti kayu."],
+["Alat yang boleh menghasilkan kapal terbang mini dan ukiran nama ialah…",["Pen 3D","Mesin jahit tangan","Lesung batu","Pemutar skru"],"Pen 3D mengeluarkan filamen yang boleh dibentuk menjadi objek."],
+["Bekas pensel dan bantal mini boleh dihasilkan menggunakan…",["Mesin jahit tangan","Pen 3D","Gergaji","Tukul"],"Mesin jahit tangan menjahit fabrik menjadi produk."],
+["Mengapakah kita perlu menghasilkan lakaran bermaklumat?",["Supaya ukuran, bahan dan bahagian produk jelas sebelum dihasilkan","Supaya lakaran nampak cantik sahaja","Supaya tidak perlu membuat produk","Supaya kos menjadi mahal"],"Lakaran bermaklumat ada ukuran, bahan dan label, jadi produk dapat dihasilkan dengan tepat."],
+["Lakaran terbaik boleh dihasilkan dengan…",["Menggabungkan idea daripada beberapa lakaran","Memilih lakaran yang paling kecil","Membuang semua lakaran","Menyalin gambar di Internet"],"Dalam buku teks, lakaran terbaik ialah gabungan idea lakaran 1 dan lakaran 2."],
+["Filamen pen 3D berharga RM0.50 semeter. Berapakah kos 5 m filamen?",["RM2.50","RM5.50","RM0.55","RM25.00"],"RM0.50 × 5 = RM2.50."],
+["Bagaimanakah kos bahan bekas pensel dapat dikurangkan?",["Menggunakan perca kain","Membeli kain paling mahal","Menambah lebih banyak zip","Membuang kain yang dibeli"],"Perca dan bahan terpakai dapat mengurangkan kos."],
+["Kos keseluruhan diperoleh dengan…",["Menjumlahkan kos semua bahan","Mengambil harga bahan paling mahal sahaja","Menolak harga bahan","Membahagi harga dengan dua"],"Jumlah kos setiap bahan dicampurkan untuk mendapat kos keseluruhan."],
+["Mengapakah filamen pen 3D perlu disimpan di dalam bekas kedap udara?",["Supaya filamen tidak rosak","Supaya filamen berbau wangi","Supaya filamen menjadi panjang","Supaya filamen bertukar warna"],"Filamen disimpan di dalam bekas kedap udara supaya kekal elok."],
+["Produk yang siap boleh dibentangkan menggunakan…",["Pelbagai media","Lukisan di lantai sahaja","Bisikan kepada guru","Tiada cara"],"Pembentangan boleh dibuat dengan pelbagai media mengikut kreativiti."],
+["Teknologi membolehkan produk dihasilkan dalam reka bentuk yang menarik dan berinovasi. Ini memupuk nilai…",["Kreatif dan inovatif","Malas","Boros","Sombong"],"Teknologi memupuk nilai kreatif dan inovatif."]
+]});
+X.push({
+b:[["Teknologi ialah penggunaan pengetahuan ___ dalam mereka cipta alat.","sains"],["Pisau, tukul dan gergaji tangan ialah teknologi peralatan secara ___.","konvensional"],["Pengisar dan mesin jahit ialah teknologi peralatan secara ___.","moden"],["Pemutar ___ digunakan untuk mengetatkan skru.","skru"],["Kapal terbang mini dihasilkan menggunakan pen ___.","3D|tiga dimensi"],["Kos bahan dapat dikurangkan dengan menggunakan ___ kain.","perca"],["Telefon dan Internet ialah teknologi ___.","komunikasi"]],
+o:[["Susun langkah menghasilkan produk dengan teknologi",["Menjanakan idea","Melakarkan reka bentuk","Menilai lakaran dan membuat penambahbaikan","Mengira kos bahan","Menghasilkan reka bentuk produk","Membentangkan produk"]],["Susun dari teknologi paling lama ke paling moden",["Lesung batu","Pengisar ais tangan","Pengisar elektrik"]]],
+p:[["Teknologi pengangkutan","Kereta api, bas"],["Teknologi komunikasi","Telefon, Internet"],["Teknologi pertanian","Pembiakan tumbuhan"],["Teknologi pembuatan","Kilang kereta"],["Konvensional","Pisau, tukul, gergaji tangan"],["Moden","Pengisar, mesin jahit, pembersih vakum"],["Pen 3D","Kapal terbang mini"],["Mesin jahit tangan","Bekas pensel"]],
+k:[["Apakah kesan jika teknologi peralatan tidak berubah dan manusia kekal menggunakan peralatan konvensional?",["Kerja mengambil masa yang lama","Memerlukan banyak tenaga manusia","Produk dihasilkan dalam jumlah yang sedikit","Kemajuan negara menjadi perlahan"]],["Bandingkan teknologi peralatan secara konvensional dengan moden.",["Konvensional: mesin ringkas, guna tenaga manusia, cth lesung batu","Moden: mesin kompleks, biasanya guna elektrik, cth pengisar","Moden lebih cepat dan jimat tenaga","Konvensional lebih murah dan tidak perlu elektrik"]],["Nyatakan kepentingan teknologi pembuatan kereta, pembiakan tumbuhan dan komunikasi.",["Pembuatan kereta: kereta dihasilkan dengan cepat dan banyak","Pembiakan tumbuhan: hasil tanaman bertambah, makanan mencukupi","Komunikasi: berhubung dengan cepat ke seluruh dunia"]],["Mengapakah setiap murid perlu menghasilkan sekurang-kurangnya satu lakaran semasa kerja berkumpulan?",["Lebih banyak idea dapat dikumpulkan","Idea terbaik boleh digabungkan","Setiap murid berlatih melakar dan berfikir secara kreatif"]]]
+});
+MM.push([
+["Teknologi",["Guna *pengetahuan sains* untuk cipta alat","*Memudahkan* urusan harian","Bidang: *peralatan*, *pengangkutan*, *pertanian*, *pembuatan*, *komunikasi*, *makanan*"]],
+["Kepentingan Teknologi",["*Jimat* masa, tenaga, kos","*Memudahkan* urusan","Komunikasi *cepat & berkesan*","Beri *peluang kerjaya*","Pupuk nilai *kreatif & inovatif*","Kehidupan lebih *berkualiti*"]],
+["Konvensional vs Moden",[["*Konvensional*: mesin ringkas",["pisau, tukul, gergaji tangan, lesung batu"]],["*Moden*: mesin kompleks (elektrik)",["pengisar, mesin jahit, pembersih vakum"]]]],
+["Alatan Penting",["*Pemutar skru*: longgar & ketatkan skru","*Gergaji*: memotong","*Pen 3D*: kapal terbang mini, ukiran nama","*Mesin jahit tangan*: bekas pensel, bantal mini"]],
+["Lakaran Bermaklumat",["Ada *ukuran*, bahan & label","Cth kapal terbang mini: badan 8 cm, sayap 15 cm, ekor 6 cm","Gabungkan idea lakaran 1 + 2 → *lakaran terbaik*","Nilai: *sesuai / tidak sesuai* + catatan"]],
+["Kira Kos Bahan",["*Harga seunit × kuantiti* = jumlah","Campurkan semua → *kos keseluruhan*","Filamen RM0.50 × 5 m = *RM2.50*","Jimat kos: guna *perca* & bahan terpakai"]]
+]);
+
+// ===== UNIT 4: REKA BENTUK PEMBUNGKUSAN =====
+U.push({t:2,n:"Reka Bentuk Pembungkusan",q:[
+["Mengapakah reka bentuk pembungkusan diubah?",["Supaya lebih cantik dan menarik perhatian pengguna untuk membeli","Supaya produk lebih berat","Supaya produk cepat rosak","Supaya produk sukar dibuka"],"Pembungkusan yang cantik menarik perhatian pengguna."],
+["Pembungkusan tradisional lazimnya menggunakan…",["Bahan semula jadi seperti daun pisang dan daun kelapa","Plastik dan polistirena","Kotak besi","Kaca berwarna"],"Daun pisang dan daun kelapa ialah bahan semula jadi berasaskan tumbuhan."],
+["Nasi lemak dibungkus dengan daun pisang. Ini ialah contoh pembungkusan…",["Tradisional","Moden","Elektronik","Bukan makanan"],"Daun pisang ialah bahan pembungkusan tradisional."],
+["Pensel warna ialah contoh produk…",["Bukan makanan","Makanan","Minuman","Bakeri"],"Pensel warna bukan makanan, tetapi tetap perlu dibungkus."],
+["Ciri pembungkusan \"mesra alam\" bermaksud pembungkus diperbuat daripada…",["Bahan mudah lupus yang tidak mencemarkan alam","Bahan yang tidak boleh reput","Plastik tebal","Besi berkarat"],"Pembungkus mesra alam mudah lupus dan tidak mencemarkan alam sekitar."],
+["Reka bentuk pembungkusan yang ringkas memudahkan…",["Penyimpanan","Pencemaran","Kerosakan","Pembaziran"],"Ciri \"mudah disimpan\": reka bentuk ringkas memudahkan penyimpanan."],
+["Maklumat seperti perisa dan \"tanpa bahan pewarna\" pada bungkusan ialah ciri…",["Maklumat pelabelan","Mesra alam","Mudah disimpan","Kekal kualiti"],"Pembungkus perlu mengandungi maklumat lengkap tentang produk."],
+["Pembungkusan yang melindungi produk daripada udara dan rosak mempunyai ciri…",["Kekal kualiti","Mesra pengguna","Mudah disimpan","Mesra alam"],"Pembungkusan menjaga kualiti produk supaya tidak terdedah kepada udara."],
+["Bungkusan tisu basah yang mudah dibuka dan ditutup mempunyai ciri…",["Mesra pengguna","Mesra alam","Kekal kualiti","Maklumat pelabelan"],"Mesra pengguna bermaksud pengguna mudah mengendalikannya."],
+["Antara berikut, yang manakah kepentingan reka bentuk pembungkusan?",["Mengelakkan produk daripada tercemar","Menambah berat produk","Menyembunyikan maklumat produk","Membazirkan bahan"],"Kepentingan: elak tercemar, kawal keselamatan, lindungi mutu dan fizikal, sampaikan maklumat."],
+["Pembungkusan yang baik dapat mengelakkan produk daripada…",["Rosak atau bocor","Dijual","Dibeli","Dimakan"],"Pembungkusan mengawal keselamatan produk daripada kerosakan atau kebocoran."],
+["Maklumat yang lengkap pada pembungkusan membantu pengguna…",["Mengetahui perkara yang berkaitan dengan produk","Membuang produk","Menyembunyikan produk","Menukar warna produk"],"Kepentingan: menyampaikan maklumat produk."],
+["Bekas makanan dalam buku teks digunakan untuk membungkus…",["Makanan segera seperti ayam goreng, kentang goreng dan kek","Air minuman","Pakaian","Alat tulis"],"Fungsi bekas makanan: membungkus makanan segera."],
+["Bahan utama untuk membina bekas makanan dalam buku teks ialah…",["Bod lekap","Kayu jati","Kaca","Besi"],"Bod lekap dipotong, dicantum dengan gam dan diberi tali pemegang."],
+["Mengapakah lubang ditambah pada bekas makanan?",["Supaya aliran udara di dalam bekas lebih baik","Supaya makanan terjatuh","Supaya bekas lebih berat","Supaya bekas tidak boleh ditutup"],"Penambahbaikan: lubang udara memberi aliran udara yang lebih baik."],
+["Lakaran yang dipilih ialah gabungan idea lakaran 1 dan 3 kerana mempunyai…",["Penutup, ruang yang besar dan tali pemegang","Warna gelap sahaja","Saiz yang paling kecil","Tiada penutup"],"Gabungan dipilih kerana ada penutup, ruang besar dan tali pemegang."],
+["Alatan yang digunakan untuk mengukur dan menanda ialah…",["Pensel dan pembaris keluli","Pen dan pisau pemotong","Gam dan tali","Gunting dan pelekat"],"Jawapan UJI MINDA: II dan III, iaitu pensel dan pembaris keluli."],
+["Bod lekap berharga RM0.40 sekeping. Berapakah harga 3 keping?",["RM1.20","RM0.43","RM3.40","RM1.40"],"RM0.40 × 3 = RM1.20."],
+["Kos keseluruhan bekas makanan (bod lekap RM1.20, gam RM0.20, tali RM0.20) ialah…",["RM1.60","RM1.40","RM1.80","RM2.00"],"RM1.20 + RM0.20 + RM0.20 = RM1.60."],
+["Urutan menghasilkan bekas makanan yang betul ialah…",["Mengukur dan menanda, memotong, mencantum, membuat kemasan","Memotong, mengukur, mencantum, kemasan","Kemasan, memotong, mengukur, mencantum","Mencantum, memotong, kemasan, mengukur"],"Ukur dan tanda dahulu, kemudian potong, cantum dengan gam dan akhir sekali hias."],
+["Mengapakah kita perlu berhati-hati semasa memotong bod lekap?",["Kerana menggunakan alatan tajam","Kerana bod lekap sangat berat","Kerana bod lekap panas","Kerana bod lekap berbau"],"Pisau dan gunting ialah alatan tajam."],
+["Kaedah \"Satu Tetap, Tiga Lilau\" digunakan semasa…",["Membentangkan produk","Memotong bahan","Mengukur bahan","Membeli bahan"],"Satu ahli tetap di stesen untuk membentang, tiga ahli lain melawat stesen kumpulan lain."],
+["Kita perlu mengamalkan kesederhanaan dalam berbelanja untuk…",["Menjimatkan wang dan mengelakkan pembaziran","Membeli lebih banyak barang","Menghabiskan wang","Menunjuk-nunjuk"],"Berbelanja secara sederhana menjimatkan wang."]
+]});
+X.push({
+b:[["Pembungkusan tradisional menggunakan bahan semula jadi seperti daun ___.","pisang|kelapa"],["Pembungkus mesra alam diperbuat daripada bahan mudah ___.","lupus"],["Pembungkus perlu mengandungi maklumat ___ yang lengkap.","pelabelan|produk"],["Bekas makanan dibina menggunakan bod ___.","lekap"],["Lubang ditambah supaya ada aliran ___ di dalam bekas.","udara"],["Bahagian bekas dicantumkan menggunakan ___.","gam"],["Bentangkan produk dengan kaedah satu tetap, tiga ___.","lilau"]],
+o:[["Susun langkah menghasilkan bekas makanan",["Mengukur dan menanda","Memotong","Mencantum","Membuat kemasan"]],["Susun proses reka bentuk pembungkusan",["Menjanakan idea","Melakarkan reka bentuk","Menilai lakaran dan membuat penambahbaikan","Mengira kos bahan","Menghasilkan produk","Membentangkan produk"]]],
+p:[["Mesra alam","Bahan mudah lupus"],["Mudah disimpan","Reka bentuk ringkas"],["Maklumat pelabelan","Perisa, tanpa pewarna"],["Mesra pengguna","Mudah dikendalikan"],["Kekal kualiti","Tidak terdedah kepada udara"],["Elak tercemar","Kesihatan terjaga"],["Kawal keselamatan","Tidak rosak atau bocor"]],
+k:[["Jelaskan kesan jika pembungkusan produk dalam keadaan tidak baik.",["Produk mudah tercemar dan menjejaskan kesihatan","Produk boleh rosak atau bocor","Mutu produk tidak tahan lama","Pengguna tidak mahu membeli"]],["Bandingkan pembungkusan produk makanan dengan produk bukan makanan.",["Sama: kedua-duanya melindungi produk dan ada maklumat","Makanan: mesti bersih, kedap udara, ada tarikh luput dan bahan","Bukan makanan: perlu kukuh dan selamat, cth kotak pensel warna","Makanan lebih mementingkan kebersihan dan kesegaran"]],["Mengapakah pembungkusan tradisional seperti daun pisang masih digunakan?",["Mesra alam kerana mudah reput","Mudah didapati dan murah","Memberi aroma yang sedap kepada makanan","Mengekalkan warisan budaya"]],["Cadangkan cara mengurangkan kos membuat bekas makanan.",["Guna kotak terpakai atau bahan kitar semula","Ukur dengan tepat supaya bahan tidak membazir","Kongsi gam dan tali dengan rakan sekumpulan"]]]
+});
+MM.push([
+["Kenali Pembungkusan",["Produk *makanan* & *bukan makanan* perlu dibungkus","Reka bentuk diubah supaya *cantik & menarik*","*Tradisional*: daun pisang, daun kelapa"]],
+["Ciri Pembungkusan",["*Mesra alam*: bahan mudah lupus","*Mudah disimpan*: reka bentuk ringkas","*Maklumat pelabelan* lengkap","*Mesra pengguna*: mudah dikendalikan","*Kekal kualiti*: tidak terdedah kepada udara"]],
+["Kepentingan",["Elak produk *tercemar*","Kawal *keselamatan* produk (tidak rosak/bocor)","Lindungi *mutu & fizikal*","Sampaikan *maklumat* produk"]],
+["Projek: Bekas Makanan",["Fungsi: bungkus *makanan segera*","Lakaran 1 + 3: *penutup*, ruang besar, *tali*","Tambah baik: *lubang udara* + *hiasan*"]],
+["Kos & Langkah",["Bod lekap 3 × RM0.40 = RM1.20","+ gam RM0.20 + tali RM0.20 = *RM1.60*","*Ukur & tanda* (pensel, pembaris keluli) → *potong* → *cantum* (gam) → *kemasan*"]],
+["Bentang & Nilai",["Kaedah *Satu Tetap, Tiga Lilau* (PAK-21)","Sediakan *bukti*: lakaran, gambar","Amalkan *kesederhanaan* berbelanja"]]
+]);
+
+// ===== UNIT 5: REKA BENTUK MAKANAN =====
+U.push({t:2,n:"Reka Bentuk Makanan",q:[
+["Reka bentuk makanan bermaksud…",["Penghasilan makanan secara hiasan atau ukiran","Memasak makanan dengan cepat","Membeli makanan di kedai","Menyimpan makanan di dalam peti sejuk"],"Reka bentuk makanan ialah menghias atau mengukir makanan supaya menarik."],
+["Tembikai yang dibentuk menjadi bintang ialah reka bentuk makanan jenis…",["Buah-buahan","Bijirin","Konfeksi","Produk bakeri"],"Tembikai ialah buah-buahan."],
+["Lobak merah yang diukir menjadi bunga ialah reka bentuk makanan jenis…",["Sayur-sayuran","Buah-buahan","Bijirin","Konfeksi"],"Lobak merah ialah sayur-sayuran."],
+["Kek dan roti yang dihias termasuk dalam jenis…",["Produk bakeri","Sayur-sayuran","Bijirin","Buah-buahan"],"Kek dan roti dibakar, jadi ia produk bakeri."],
+["Gula-gula dan coklat yang dibentuk dengan menarik termasuk dalam jenis…",["Konfeksi","Bijirin","Sayur-sayuran","Produk bakeri"],"Konfeksi ialah makanan manis seperti gula-gula dan coklat."],
+["Nasi yang dibentuk seperti watak kartun termasuk dalam jenis…",["Bijirin","Konfeksi","Buah-buahan","Sayur-sayuran"],"Beras ialah bijirin."],
+["Antara berikut, yang manakah kepentingan reka bentuk makanan?",["Memberikan pilihan kepada pengguna","Membazirkan makanan","Menjadikan makanan tidak sedap","Menyusahkan pengguna"],"Kepentingan: ikut trend, beri pilihan, penuhi kehendak, tingkatkan nilai komersial, perkenalkan budaya kaum."],
+["Reka bentuk makanan yang menarik dapat dijual dengan harga lebih tinggi. Ini dikenali sebagai…",["Meningkatkan nilai komersial","Mengikut trend semasa","Memperkenalkan budaya","Menjimatkan masa"],"Nilai komersial bermaksud nilai jualan produk."],
+["Ketupat, kuih bulan dan muruku membantu…",["Memperkenalkan budaya pelbagai kaum","Menambah berat badan","Mengurangkan pilihan","Mencemarkan alam"],"Reka bentuk makanan tradisional memperkenalkan budaya kaum di Malaysia."],
+["Bagaimanakah trend mempengaruhi reka bentuk makanan?",["Reka bentuk berubah mengikut apa yang popular pada masa itu","Trend tidak memberi kesan","Trend menjadikan makanan basi","Trend menghalang reka bentuk baharu"],"Reka bentuk makanan sering mengikut trend semasa, contohnya bentuk watak kartun popular."],
+["Elemen reka bentuk yang boleh diaplikasikan pada makanan ialah…",["Rupa, tekstur dan warna","Kontras sahaja","Harga dan berat","Bunyi dan bau"],"Jawapan UJI MINDA: rupa, tekstur dan warna (I, II dan III)."],
+["Mengapakah lakaran perlu disediakan sebelum menghasilkan reka bentuk makanan?",["Supaya idea jelas dan bahan dapat dirancang","Supaya makanan cepat masak","Supaya tidak perlu mencuci tangan","Supaya makanan lebih mahal"],"Lakaran membantu merancang rupa, bahan dan kos sebelum membuat makanan."],
+["Dalam projek sandwic, roti dibentuk menjadi…",["Karakter kartun","Bintang","Bulan sabit","Segi tiga sahaja"],"Roti dibentuk menjadi karakter kartun, tembikai menjadi bintang."],
+["Dalam penilaian lakaran sandwic, warna yang suram ditambah baik dengan…",["Mempelbagaikan bahan supaya berwarna-warni","Membuang semua sayur","Menggunakan pewarna hitam","Membakar roti sehingga hangus"],"Pelbagaikan bahan seperti salad, tomato ceri dan buah supaya berwarna-warni."],
+["Roti berharga RM0.15 sekeping. Berapakah harga 2 keping?",["RM0.30","RM0.17","RM0.15","RM1.50"],"RM0.15 × 2 = RM0.30."],
+["Salad berharga RM0.10 sehelai. Berapakah harga 4 helai?",["RM0.40","RM0.14","RM4.00","RM0.10"],"RM0.10 × 4 = RM0.40."],
+["Kos keseluruhan sandwic dalam buku teks ialah…",["RM2.20","RM1.20","RM3.20","RM2.00"],"0.30 + 0.30 + 0.40 + 0.20 + 0.50 + 0.50 = RM2.20."],
+["Teknik membentuk makanan termasuklah…",["Memotong, menekap dan membentuk","Membakar, menggoreng dan mengukus sahaja","Menyimpan dan membekukan","Membungkus dan menjual"],"Makanan boleh dipotong, ditekap dengan acuan dan dibentuk."],
+["Sepanjang proses menghasilkan reka bentuk makanan, kita mesti mengutamakan…",["Keselamatan dan kebersihan","Kelajuan sahaja","Harga yang mahal","Bunyi yang kuat"],"Tangan, alatan dan bahan mestilah bersih dan selamat."],
+["Pengambilan kalori yang berlebihan boleh menyebabkan…",["Obesiti","Gigi lebih kuat","Badan lebih tinggi","Penglihatan lebih jelas"],"Kalori berlebihan menyebabkan berat badan berlebihan atau obesiti."],
+["Bahan yang sesuai untuk menu sarapan yang sihat dalam reka bentuk makanan ialah…",["Sayur-sayuran dan buah-buahan","Gula-gula dan minuman bergas","Kerepek berperisa","Coklat sahaja"],"Guru menggalakkan sayur dan buah sebagai menu reka bentuk makanan untuk sarapan."]
+]});
+X.push({
+b:[["Reka bentuk makanan ialah penghasilan makanan secara hiasan atau ___.","ukiran"],["Gula-gula dan coklat termasuk dalam jenis ___.","konfeksi"],["Kek dan roti ialah produk ___.","bakeri"],["Beras dan gandum ialah ___.","bijirin"],["Reka bentuk makanan yang menarik meningkatkan nilai ___.","komersial"],["Kalori yang berlebihan boleh menyebabkan ___.","obesiti"],["Dalam projek sandwic, tembikai dibentuk menjadi ___.","bintang"]],
+o:[["Susun proses reka bentuk makanan",["Menjanakan idea","Melakarkan reka bentuk bermaklumat","Menilai lakaran dan membuat penambahbaikan","Mengira kos bahan","Menghasilkan reka bentuk makanan","Membentangkan produk"]],["Susun langkah menyediakan sandwic berbentuk",["Basuh tangan dan sediakan bahan","Potong dan bentukkan roti dengan acuan","Susun salad, telur dan buah","Hidangkan dan bentangkan"]]],
+p:[["Buah-buahan","Tembikai bentuk bintang"],["Sayur-sayuran","Lobak merah diukir bunga"],["Produk bakeri","Kek hari jadi"],["Bijirin","Nasi berbentuk kartun"],["Konfeksi","Gula-gula, coklat"],["Nilai komersial","Harga jualan meningkat"],["Budaya kaum","Ketupat, kuih bulan, muruku"]],
+k:[["Jelaskan reka bentuk makanan yang melambangkan kaum di Malaysia.",["Melayu: ketupat dianyam daripada daun kelapa","Cina: kuih bulan dengan corak acuan","India: muruku berbentuk lingkaran","Makanan ini memperkenalkan budaya setiap kaum"]],["Mengapakah ibu bapa suka menghias bekal makanan anak-anak?",["Makanan nampak menarik, anak berselera makan","Anak mahu cuba makanan sihat seperti sayur","Menggalakkan anak menghabiskan makanan"]],["Cadangkan penambahbaikan bagi lakaran makanan yang mempunyai warna suram.",["Tambah buah dan sayur berwarna seperti tomato ceri dan tembikai","Pelbagaikan rupa dan bentuk","Susun bahan dengan kemas dan menarik"]],["Bagaimanakah kamu menjaga kebersihan semasa menghasilkan reka bentuk makanan?",["Basuh tangan sebelum dan selepas","Gunakan alatan dan papan pemotong yang bersih","Basuh buah dan sayur","Tutup makanan dan bersihkan tempat kerja"]]]
+});
+MM.push([
+["Reka Bentuk Makanan",["Penghasilan makanan secara *hiasan* atau *ukiran*","Jadikan makanan *menarik* dan berselera"]],
+["Jenis Reka Bentuk Makanan",["*Buah-buahan*: tembikai bentuk bintang","*Sayur-sayuran*: ukiran lobak merah","*Produk bakeri*: kek, roti","*Bijirin*: nasi, beras","*Konfeksi*: gula-gula, coklat"]],
+["Kepentingan",["Mengikut *trend* semasa","Beri *pilihan* kepada pengguna","Penuhi kehendak pengguna mencuba sesuatu *baharu*","Tingkatkan *nilai komersial*","Perkenalkan *budaya* pelbagai kaum"]],
+["Projek: Sandwic Menarik",["Roti → *karakter kartun*","Tembikai → *bintang*, pisang dipotong *serong*","Salad, telur rebus, tomato ceri","Nilai: rupa, bentuk, tekstur, *warna*","Warna suram → pelbagaikan bahan"]],
+["Kos Bahan Sandwic",["Roti 2 × RM0.15 = RM0.30","Salad 4 × RM0.10 = RM0.40","Tomato ceri 2 × RM0.10 = RM0.20","Telur, pisang, tembikai = RM1.30","Kos keseluruhan = *RM2.20*"]],
+["Teknik & Kesihatan",["*Memotong*, *menekap* (acuan), *membentuk*","Utamakan *keselamatan & kebersihan*","Kalori berlebihan → *obesiti*","Pilih *sayur & buah* untuk sarapan"]]
+]);
+
+// ===== UNIT 6: REKA BENTUK PENGATURCARAAN =====
+U.push({t:3,n:"Reka Bentuk Pengaturcaraan",q:[
+["Atur cara komputer ialah…",["Urutan arahan berkod dalam perkakasan elektrik","Wayar elektrik di dalam rumah","Skrin komputer","Bateri telefon"],"Atur cara ialah urutan arahan berkod yang membolehkan data diproses."],
+["Pengaturcaraan ialah…",["Set arahan yang mengarahkan komputer melakukan suatu tindakan","Membaiki komputer yang rosak","Membeli komputer baharu","Menaip karangan"],"Pengaturcaraan memberi arahan kepada komputer untuk bertindak."],
+["Atur cara dalam jam digital membolehkan kita…",["Melihat masa dan mengaktifkan bunyi penggera","Menonton televisyen","Menyejukkan bilik","Memasak nasi"],"Jam digital memaparkan masa dan boleh berbunyi sebagai penggera."],
+["Atur cara dalam penyaman udara membantu…",["Menetapkan dan melaraskan suhu bilik secara automatik","Menukar saluran televisyen","Memaparkan masa","Mengakses Internet"],"Penyaman udara melaraskan suhu bilik secara automatik."],
+["Alat kawalan jauh membolehkan kita…",["Mengawal televisyen dari jarak jauh","Menyejukkan bilik","Memasak makanan","Mencuci pakaian"],"Atur cara dalam alat kawalan jauh menghantar arahan kepada televisyen."],
+["Langkah-langkah untuk menyelesaikan masalah atau melaksanakan tugasan dipanggil…",["Algoritma","Sprite","Stage","Ralat"],"Algoritma ialah langkah-langkah penyelesaian masalah."],
+["Set pernyataan dalam bahasa biasa yang menunjukkan langkah demi langkah dari mula hingga tamat ialah…",["Pseudokod","Carta alir","Sprite","Blok"],"Pseudokod ditulis dalam bahasa biasa, bermula dengan MULA dan berakhir dengan TAMAT."],
+["Langkah-langkah penyelesaian masalah secara grafik dipanggil…",["Carta alir","Pseudokod","Algoritma bertulis","Stage"],"Carta alir menggunakan simbol yang dihubungkan dengan anak panah."],
+["Simbol carta alir bagi MULA dan TAMAT berbentuk…",["Bujur (segi empat bersudut bulat)","Segi empat tepat","Segi empat selari","Anak panah"],"Simbol terminal yang bujur menunjukkan mula dan tamat aktiviti."],
+["Simbol segi empat tepat dalam carta alir mewakili…",["Proses atau aktiviti","Mula dan tamat","Input atau output","Aliran"],"Segi empat tepat ialah simbol proses."],
+["Simbol segi empat selari dalam carta alir mewakili…",["Input atau output","Proses","Mula","Tamat"],"Segi empat selari (condong) ialah simbol input/output."],
+["Simbol anak panah dalam carta alir menunjukkan…",["Aliran aktiviti","Mula aktiviti","Input","Tamat aktiviti"],"Anak panah menghubungkan simbol dan menunjukkan arah aliran."],
+["Dalam pseudokod, kata kerja ditulis dengan…",["Huruf besar dan tebal pada awal pernyataan","Huruf kecil di hujung ayat","Warna merah","Nombor sahaja"],"Contoh: MASUKKAN air ke dalam cerek, PANASKAN air sehingga mendidih."],
+["Pseudokod mesti bermula dan berakhir dengan perkataan…",["MULA dan TAMAT","YA dan TIDAK","BUKA dan TUTUP","ATAS dan BAWAH"],"Setiap pseudokod bermula dengan MULA dan berakhir dengan TAMAT."],
+["Langkah pertama membuat teh O dalam buku teks ialah…",["Masukkan air ke dalam cerek elektrik","Masukkan gula","Tuangkan teh ke dalam cawan","Keluarkan uncang teh"],"Air dimasukkan ke dalam cerek dan dipanaskan sehingga mendidih dahulu."],
+["Arif tidak dapat mengukur dengan betul kerana tertinggal langkah…",["Setkan nilai 0 pembaris pada tepi bahan","Letakkan pembaris di atas bahan","Buatkan satu tanda dengan jelas","MULA"],"Langkah \"SETKAN nilai 0 pembaris pada bahagian tepi bahan\" tertinggal."],
+["Apakah yang berlaku jika satu arahan dalam urutan atur cara ditiadakan?",["Berlaku kesalahan semasa melaksanakan kerja","Kerja menjadi lebih tepat","Tiada apa-apa berlaku","Komputer menjadi laju"],"Setiap langkah mesti dimasukkan dengan betul dan tepat."],
+["Scratch ialah…",["Aplikasi pengaturcaraan untuk membina animasi, permainan dan simulasi","Permainan bola sepak","Pemproses perkataan","Pelayar Internet"],"Scratch ialah aplikasi pengaturcaraan sumber terbuka yang mesra pengguna."],
+["Imej grafik dalam Scratch yang melakukan arahan dipanggil…",["Sprite (peperi)","Stage","Tabs","Menu Bar"],"Sprite ialah objek yang bergerak mengikut atur cara."],
+["Bahagian Scratch yang menjadi pentas untuk Sprite bergerak dan berinteraksi ialah…",["Stage","Scripts Area","Blocks Palette","Sprite List"],"Stage berfungsi sebagai pentas."],
+["Ikon bendera hijau dalam Scratch diklik untuk…",["Memulakan pergerakan objek","Memberhentikan pergerakan","Menyimpan fail","Memadam Sprite"],"Bendera hijau memulakan atur cara, oktagon merah memberhentikannya."],
+["Ikon oktagon merah dalam Scratch diklik untuk…",["Memberhentikan pergerakan objek","Memulakan pergerakan","Menambah bunyi","Menukar Sprite"],"Oktagon merah ialah butang berhenti."],
+["Tempat menyusun blok atur cara untuk membentuk atur cara dipanggil…",["Scripts Area","Stage","Menu Bar","Sprite List"],"Blok diseret dari Blocks Palette ke Scripts Area."],
+["Bahagian yang memaparkan semua Sprite yang digunakan dalam projek ialah…",["Sprite List","Stage","Scripts Area","Cursor Tools"],"Sprite List memaparkan Sprite dalam projek."],
+["Bahagian yang mengandungi menu blok untuk memberi arahan kepada objek ialah…",["Blocks Palette","Stage","Sprite List","Menu Bar"],"Blocks Palette mengandungi 10 menu blok."],
+["Cursor Tools digunakan untuk…",["Menduplikasi, menghapus, membesarkan dan mengecilkan Sprite","Memainkan muzik","Memulakan atur cara","Menulis dialog"],"Cursor Tools mengubah Sprite dan memberi bantuan."],
+["Tabs dalam Scratch mempunyai menu…",["Scripts, Costumes dan Sounds","Events, Motion dan Looks","Stage dan Sprite","Play dan Stop"],"Tabs: Scripts (pergerakan), Costumes (rupa) dan Sounds (bunyi)."],
+["Blok pemula seperti \"when green flag clicked\" terdapat dalam menu…",["Events","Motion","Looks","Sound"],"Menu Events mengandungi blok pemula segmen atur cara."],
+["Untuk menggerakkan Sprite, kita menggunakan blok dalam menu…",["Motion","Looks","Sound","Events"],"Motion: gerak, meluncur dan setkan kedudukan."],
+["Untuk memasukkan dialog pada Sprite, kita menggunakan blok dalam menu…",["Looks","Motion","Sound","Events"],"Looks: blok \"say\" memaparkan dialog."],
+["Untuk memasukkan bunyi, kita menggunakan blok dalam menu…",["Sound","Looks","Motion","Events"],"Sound: memainkan bunyi seperti meow atau birthday."],
+["Tetapan asal bunyi dalam Scratch ialah bunyi…",["Meow","Birthday","Loceng","Hon"],"Bunyi asal ialah meow. Bunyi lain dipilih daripada Sound Library."],
+["Pergerakan Sprite dari kiri ke kanan sepanjang garisan mendatar dikenali sebagai…",["Paksi-x","Paksi-y","Paksi-z","Stage"],"Paksi-x ialah paksi mendatar, paksi-y ialah paksi menegak."],
+["Kedudukan x: 0, y: 0 berada di…",["Tengah-tengah Stage","Sebelah kiri Stage","Sebelah kanan Stage","Bahagian atas Stage"],"(0, 0) ialah titik tengah Stage."],
+["Sprite berada di x: -100. Di manakah Sprite itu?",["Sebelah kiri tengah Stage","Sebelah kanan Stage","Tengah-tengah Stage","Atas Stage"],"Nilai x negatif bermaksud di sebelah kiri titik tengah."],
+["Atur cara yang arahannya dilaksanakan satu demi satu mengikut urutan dipanggil struktur kawalan…",["Jujukan","Pilihan","Ulangan","Rawak"],"Struktur kawalan jujukan melaksanakan arahan mengikut urutan."],
+["Dalam projek Rathi, Sprite meluncur 15 saat dari B ke C. Mengapakah ini satu ralat?",["Sprite sepatutnya bergerak lebih pantas selepas lagu hari lahir","Sprite sepatutnya berhenti","Sprite sepatutnya bergerak ke kiri","Tiada bunyi dimainkan"],"Masa meluncur ditukar daripada 15 saat kepada 2 saat supaya lebih pantas."],
+["Kesalahan dalam atur cara dipanggil…",["Ralat","Sprite","Stage","Algoritma"],"Ralat dikesan semasa uji lari dan dibetulkan."],
+["Selepas ralat dibetulkan, kita hendaklah…",["Melakukan uji lari semula","Memadam atur cara","Menutup Scratch terus","Menukar komputer"],"Uji lari memastikan atur cara berjalan dengan betul."],
+["Semakin kecil masa meluncur (contohnya 2 saat berbanding 15 saat), Sprite akan bergerak…",["Lebih pantas","Lebih perlahan","Ke belakang","Tidak bergerak"],"Jarak yang sama dalam masa yang lebih singkat bermaksud lebih pantas."]
+]});
+X.push({
+b:[["Langkah-langkah menyelesaikan masalah dipanggil ___.","algoritma"],["Pseudokod bermula dengan perkataan ___.","MULA"],["Carta alir menggunakan simbol yang dihubungkan dengan anak ___.","panah"],["Simbol segi empat tepat dalam carta alir mewakili ___.","proses"],["Objek grafik yang bergerak dalam Scratch dipanggil ___.","Sprite|peperi"],["Pentas untuk Sprite bergerak dipanggil ___.","Stage"],["Blok untuk dialog terdapat dalam menu ___.","Looks"],["Kesalahan dalam atur cara dipanggil ___.","ralat"]],
+o:[["Susun pseudokod membuat teh O",["MASUKKAN air ke dalam cerek elektrik","PANASKAN air sehingga mendidih","TUANGKAN air panas ke dalam teko","MASUKKAN seuncang teh ke dalam teko","KELUARKAN uncang teh","MASUKKAN gula dan KACAU sehingga larut","TUANGKAN teh O ke dalam cawan"]],["Susun pseudokod mengukur dan menanda yang betul",["LETAKKAN pembaris di atas bahan yang diukur","SETKAN nilai 0 pembaris pada bahagian tepi bahan","LETAKKAN mata pensel secara menegak pada bahan","BUATKAN satu tanda dengan jelas"]],["Susun pagi Arif",["BANGUN daripada tidur","BERSIHKAN diri","PAKAI baju sekolah","SOLAT subuh berjemaah","SARAPAN bersama-sama dengan keluarga","PERGI ke sekolah dengan basikal"]],["Susun perjalanan Nazri ke Johor Bahru",["NAIK teksi dari rumah di Salor, Pasir Mas","TURUN teksi di Stesen Bas Lembah Sireh, Kota Bharu","NAIK bas ekspres","TURUN di Terminal Bas Larkin Sentral","NAIK teksi dari Terminal Bas Larkin Sentral","TURUN teksi di Bandar Baru Uda"]]],
+p:[["Algoritma","Langkah menyelesaikan masalah"],["Pseudokod","Pernyataan dalam bahasa biasa"],["Carta alir","Langkah secara grafik"],["Stage","Pentas Sprite"],["Sprite","Objek grafik yang bergerak"],["Scripts Area","Tempat menyusun blok"],["Events","Blok pemula"],["Motion","Gerak dan meluncur"],["Looks","Dialog"],["Sound","Bunyi"]],
+k:[["Sekiranya satu arahan dalam urutan atur cara ditiadakan, apakah yang akan berlaku?",["Atur cara tidak berjalan seperti yang dirancang","Berlaku kesalahan atau ralat","Contoh: tanpa SETKAN nilai 0, ukuran Arif tidak tepat dan bahan tersalah potong"]],["Tulis pseudokod ringkas bagi Rathi yang membeli mihun sup dan air sirap pada waktu rehat.",["MULA","PERGI ke kantin apabila loceng rehat berbunyi","BELI mihun sup dan air sirap","DUDUK di meja murid Tahun 4","MAKAN dan MINUM","TAMAT"]],["Mengapakah uji lari perlu dibuat selepas atur cara disiapkan?",["Untuk mengesan ralat","Memastikan pergerakan, dialog dan bunyi bersesuaian dengan situasi","Ralat dapat dibetulkan sebelum dibentangkan"]],["Apakah yang berlaku jika nilai \"move 10 steps\" diubah kepada 100?",["Sprite bergerak lebih jauh","Setiap klik menggerakkan Sprite 100 langkah","Sprite mungkin cepat sampai ke tepi Stage"]],["Senaraikan empat perkakasan elektrik di rumah yang menggunakan pengaturcaraan.",["Televisyen pintar","Penyaman udara","Jam digital","Mesin basuh, ketuhar gelombang mikro atau periuk nasi elektrik"]]]
+});
+MM.push([
+["Asas Pengaturcaraan",["*Atur cara*: urutan arahan berkod","*Pengaturcaraan*: set arahan kepada komputer","Cth: *jam digital* (penggera), *TV pintar*, *alat kawalan jauh*, *penyaman udara* (suhu)"]],
+["Algoritma · Pseudokod · Carta Alir",["*Algoritma*: langkah selesaikan masalah",["*Pseudokod*: bahasa biasa, *MULA … TAMAT*",["Kata kerja *HURUF BESAR & tebal* di awal"]],"*Carta alir*: langkah secara *grafik*"]],
+["Simbol Carta Alir",["*Bujur*: MULA / TAMAT","*Segi empat tepat*: proses","*Segi empat selari*: input / output","*Anak panah*: aliran"]],
+["Nilai & Tambah Baik",["Semak: *lengkap & tertib*, kata kerja di awal, simbol betul","Langkah tertinggal → *kesalahan*","Cth Arif: tertinggal *SETKAN nilai 0* pembaris"]],
+["Antara Muka Scratch",["*Stage*: pentas · *Sprite*: objek (peperi)","*Blocks Palette*: 10 menu blok","*Scripts Area*: susun blok","*Sprite List* · *Tabs* (Scripts, Costumes, Sounds) · *Cursor Tools*","Bendera hijau = *mula*, oktagon merah = *berhenti*"]],
+["Membina Atur Cara Jujukan",["*Events*: pemula · *Motion*: gerak, meluncur","*Looks*: dialog · *Sound*: bunyi (asal: meow)","*Paksi-x* mendatar: A(-100,0) → B(0,0) → C(200,0)","*Uji lari* → cari *ralat* → betulkan (15 s → 2 s)"]]
+]);
+
+// ---------- DOODLE HELPERS ----------
+const ae=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n1=v=>Math.round(v*10)/10;
+const SV=(h,b,t)=>`<svg class="dzs" viewBox="0 0 360 ${h}" role="img" aria-label="${ae(t)}">${b}</svg>`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${o.s||14}" class="hw${o.c!=null?" t"+o.c:""}"${o.w?' font-weight="700"':""}>${ae(t)}</text>`;
+const K=c=>c==null?"ink":"s"+c;
+const R=(x,y,w,h,c,r=10,o="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${K(c)} ${c==null?"":"f"+c}" fill="${c==null?"var(--paper)":""}" stroke-width="2.2" filter="url(#rgh)" ${o}/>`;
+const P=(d,c,w=2.2,f="none",o="")=>`<path d="${d}" class="${K(c)}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const PF=(d,c,w=2.2,o="")=>`<path d="${d}" class="${K(c)} f${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const CI=(x,y,r,c,f,w=2.2)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${K(c)}${f?" "+f:""}" ${f?"":'fill="none"'} stroke-width="${w}"/>`;
+const AR=(x1,y1,x2,y2,c,w=2.4)=>{const a=Math.atan2(y2-y1,x2-x1),h=9,p=t=>`${n1(x2-h*Math.cos(a+t))} ${n1(y2-h*Math.sin(a+t))}`;return P(`M${x1} ${y1} L${x2} ${y2} M${p(.5)} L${x2} ${y2} L${p(-.5)}`,c,w)};
+const arc=(cx,cy,r,a0,a1)=>{const p=a=>`${n1(cx+r*Math.cos(a*Math.PI/180))} ${n1(cy+r*Math.sin(a*Math.PI/180))}`;return `M${p(a0)} A${r} ${r} 0 0 1 ${p(a1)}`};
+const chipW=(t,s)=>t.length*s*.47+22;
+const chips=(L,y,o={})=>{const s=o.s||13,g=8,ws=L.map(t=>chipW(t,s)),tot=ws.reduce((a,b)=>a+b,0)+g*(L.length-1);let x=180-tot/2,out="";
+  L.forEach((t,i)=>{const c=o.cyc?i%6:(o.c??0);out+=`<rect x="${n1(x)}" y="${y}" width="${n1(ws[i])}" height="${s+14}" rx="${(s+14)/2}" class="s${c} f${c}" stroke-width="1.8"/>`+T(n1(x+ws[i]/2),y+s+3,t,{s,c});x+=ws[i]+g});return out};
+const sunD=(x,y,r)=>CI(x,y,r,3,"f3",2.4)+[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return P(`M${n1(x+c*(r+5))} ${n1(y+s*(r+5))} L${n1(x+c*(r+13))} ${n1(y+s*(r+13))}`,3,2.4)}).join("");
+const leafD=(x,y,dir,c=0)=>{const d=dir;return PF(`M${x} ${y} C${x+d*10} ${y-16} ${x+d*38} ${y-16} ${x+d*50} ${y} C${x+d*38} ${y+14} ${x+d*10} ${y+14} ${x} ${y}Z`,c,2.2)+P(`M${x} ${y} L${x+d*44} ${y}`,c,1.4)};
+const fishD=(x,y,c=5)=>`<ellipse cx="${x}" cy="${y}" rx="24" ry="13" class="s${c} f${c}" stroke-width="2.2"/>`+PF(`M${x+22} ${y} L${x+36} ${y-11} L${x+36} ${y+11}Z`,c)+`<circle cx="${x-14}" cy="${y-3}" r="2.2" class="inkf"/>`+P(`M${x-6} ${y-9} Q${x-1} ${y} ${x-6} ${y+9} M${x-1} ${y-9} Q${x+4} ${y} ${x-1} ${y+9}`,c,1.8);
+const lungD=(x,y,c=2,k=1)=>{const s=v=>n1(v*k);return P(`M${x} ${y-s(26)} V${y-s(12)} M${x} ${y-s(12)} L${x-s(6)} ${y-s(4)} M${x} ${y-s(12)} L${x+s(6)} ${y-s(4)}`,null,2)+PF(`M${x-s(4)} ${y-s(10)} C${x-s(24)} ${y-s(14)} ${x-s(28)} ${y+s(10)} ${x-s(24)} ${y+s(20)} C${x-s(18)} ${y+s(26)} ${x-s(6)} ${y+s(22)} ${x-s(4)} ${y+s(14)}Z`,c)+PF(`M${x+s(4)} ${y-s(10)} C${x+s(20)} ${y-s(12)} ${x+s(24)} ${y+s(8)} ${x+s(20)} ${y+s(18)} C${x+s(15)} ${y+s(23)} ${x+s(6)} ${y+s(20)} ${x+s(4)} ${y+s(13)}Z`,c)};
+const quad=(x,y,c,title,ex,draw)=>R(x,y,165,100,c,14)+T(x+12,y+26,title,{a:"start",s:16,w:1,c})+ex.map((t,i)=>T(x+12,y+52+i*17,t,{a:"start",s:12.5})).join("")+draw(x+122,y+56);
+
+const ART=[
+// 1 Keselamatan bengkel: warna tanda + pemadam api
+()=>{let b=T(180,20,"Warna tanda keselamatan",{s:15,w:1});
+  const W=[["#d62839","Larangan"],["#ffb703","Amaran"],["#178a4c","Zon aman"],["#1c5fa6","Wajib"],["#ffffff","Informasi"]];
+  W.forEach(([c,t],i)=>{const x=14+i*68;b+=`<rect x="${x}" y="32" width="60" height="38" rx="8" fill="${c}" class="ink" stroke-width="2" filter="url(#rgh)"/>`+T(x+30,88,t,{s:12.5,w:1})});
+  b+=T(180,122,"Guna alat pemadam api",{s:15,w:1});
+  const st=["Tarik pin","Halakan muncung","Tekan tuas","Layang kiri-kanan"];
+  st.forEach((t,i)=>{const x=10+i*87;b+=R(x,134,80,44,i,10)+T(x+40,152,String(i+1),{s:14,w:1,c:i})+T(x+40,170,t,{s:11})+(i<3?AR(x+81,156,x+87,156,null,1.6):"")});
+  // extinguisher doodle
+  b+=`<rect x="150" y="200" width="44" height="86" rx="16" class="s1 F1" stroke-width="2.4"/>`+P("M162 200 V190 H186 V200 M186 194 C206 190 214 204 210 222",null,2.4)+`<rect x="158" y="224" width="28" height="24" rx="4" fill="#fff" class="ink" stroke-width="1.5"/>`+T(172,241,"API",{s:10,w:1});
+  b+=T(60,240,"Melecur:",{s:13,w:1,c:2})+T(60,258,"siram air",{s:12})+T(60,274,"mengalir",{s:12});
+  b+=T(296,240,"Renjatan:",{s:13,w:1,c:3})+T(296,258,"jangan sentuh!",{s:12})+T(296,274,"guna kayu",{s:12});
+  return {cap:"Kenali warna tanda keselamatan dan langkah memadam api",svg:SV(300,b,"Warna tanda keselamatan dan alat pemadam api")}},
+// 2 Elemen reka bentuk + jenis garisan
+()=>{let b=T(180,18,"Jenis garisan",{s:15,w:1});
+  const ln=[["halus","M20 40 H160",1.2],["tebal","M200 40 H340",5],["putus-putus","M20 80 H160",2.4,'stroke-dasharray="8 6"'],["beralun","M200 80 C220 64 240 96 260 80 S300 64 320 80 S340 90 340 80",2.4],["zig-zag","M20 120 L40 104 L60 120 L80 104 L100 120 L120 104 L140 120 L160 104",2.4],["berlingkar","M200 112 c10 -16 22 -2 10 6 c-12 8 0 -22 14 -12 c14 10 -2 20 6 10 c10 -12 22 -2 12 8 c-10 8 4 -20 16 -12 c12 8 0 18 8 10 c10 -10 22 -2 14 6",2]];
+  ln.forEach(([t,d,w,o],i)=>{b+=P(d,i%6,w,"none",o||"")+T(i%2?270:90,i<2?56:i<4?98:138,t,{s:12.5,c:i%6})});
+  b+=T(180,170,"Elemen reka bentuk",{s:15,w:1});
+  b+=PF("M30 230 L60 182 L90 230Z",2)+T(60,248,"rupa geometri",{s:11.5});
+  b+=PF("M130 230 C120 200 150 180 170 186 C176 206 160 232 130 230Z",0)+P("M130 230 L168 190",0,1.4)+T(150,248,"rupa organik",{s:11.5});
+  b+=PF("M210 200 L240 186 L270 200 L240 214Z",3)+PF("M210 200 V228 L240 242 V214Z",3)+PF("M270 200 V228 L240 242 V214Z",3)+T(240,258,"bentuk (isi padu)",{s:11.5});
+  b+=CI(316,210,22,1,"f1")+T(316,248,"saiz",{s:11.5});
+  b+=chips(["garisan","rupa","bentuk","tekstur"],262,{s:11.5,cyc:1})+chips(["saiz","warna","ruang","nilai"],290,{s:11.5,c:4});
+  return {cap:"Garisan, rupa, bentuk dan elemen lain dalam reka bentuk",svg:SV(322,b,"Jenis garisan dan elemen reka bentuk")}},
+// 3 Teknologi: konvensional vs moden + kos
+()=>{let b=T(180,20,"Teknologi peralatan",{s:15,w:1});
+  b+=R(12,32,160,150,3,14)+T(92,54,"Konvensional",{s:15,w:1,c:3})+T(92,72,"mesin ringkas",{s:12});
+  // hammer
+  b+=`<rect x="40" y="96" width="40" height="16" rx="3" class="ink inkf" stroke-width="1"/>`+P("M60 112 V160",3,5);
+  // mortar
+  b+=PF("M100 130 H160 C158 160 102 160 100 130Z",3)+P("M120 128 L146 98",null,5);
+  b+=T(92,176,"tukul · lesung batu",{s:11.5});
+  b+=R(188,32,160,150,2,14)+T(268,54,"Moden",{s:15,w:1,c:2})+T(268,72,"mesin kompleks",{s:12});
+  // blender
+  b+=PF("M232 90 H272 L266 140 H238Z",2)+`<rect x="228" y="140" width="48" height="24" rx="5" class="s2 F2" stroke-width="2"/>`+CI(252,152,4,null,"inkf",1);
+  b+=P("M290 150 C300 120 330 120 330 150",2,2.4)+`<rect x="290" y="148" width="44" height="14" rx="4" class="s2 f2" stroke-width="2"/>`+P("M310 104 V126",null,2)+T(312,100,"⚡",{s:14});
+  b+=T(268,176,"pengisar · mesin jahit",{s:11.5});
+  b+=T(180,210,"Kira kos bahan",{s:15,w:1});
+  b+=R(30,222,300,56,0,12)+T(180,244,"harga seunit × kuantiti = jumlah",{s:14,w:1,c:0})+T(180,266,"filamen RM0.50 × 5 m = RM2.50",{s:13});
+  return {cap:"Teknologi konvensional lawan moden, dan cara mengira kos",svg:SV(290,b,"Teknologi konvensional dan moden")}},
+// 4 Pembungkusan: ciri + bekas makanan
+()=>{let b=T(180,20,"Ciri pembungkusan yang baik",{s:15,w:1})+chips(["mesra alam","mudah disimpan","maklumat"],30,{s:12.5,cyc:1})+chips(["mesra pengguna","kekal kualiti"],62,{s:12.5,c:3});
+  // box with handle
+  b+=PF("M110 140 L180 120 L250 140 L180 160Z",3)+PF("M110 140 V210 L180 232 V160Z",3)+PF("M250 140 V210 L180 232 V160Z",0);
+  b+=P("M150 128 C160 96 200 96 210 128",1,2.6);
+  [[200,182],[220,176],[200,200],[220,194]].forEach(([x,y])=>b+=CI(x,y,3.5,null,"inkf",1));
+  b+=P("M126 170 l8 -6 l6 8 l8 -6",4,2)+P("M126 186 l8 -6 l6 8 l8 -6",1,2);
+  b+=T(300,132,"tali",{s:12.5,c:1,w:1})+P("M286 128 L214 112",null,1.2);
+  b+=T(310,190,"lubang udara",{s:12.5,c:0,w:1})+P("M276 186 L228 186",null,1.2);
+  b+=T(54,184,"hiasan",{s:12.5,c:4,w:1})+P("M76 180 L120 178",null,1.2);
+  b+=T(180,256,"Ukur & tanda → potong → cantum → kemasan",{s:13.5,w:1});
+  b+=T(180,278,"Kos: RM1.20 + RM0.20 + RM0.20 = RM1.60",{s:13});
+  return {cap:"Bekas makanan daripada bod lekap: ada tali, lubang udara dan hiasan",svg:SV(290,b,"Ciri pembungkusan dan bekas makanan")}},
+// 5 Reka bentuk makanan: sandwic
+()=>{let b=T(180,20,"Jenis reka bentuk makanan",{s:15,w:1})+chips(["buah-buahan","sayur-sayuran","bakeri","bijirin","konfeksi"],30,{s:10.5,cyc:1});
+  // plate
+  b+=`<ellipse cx="180" cy="160" rx="150" ry="82" class="ink" fill="var(--paper)" stroke-width="2.2"/>`+`<ellipse cx="180" cy="160" rx="128" ry="66" class="ink" fill="none" stroke-width="1" opacity=".5"/>`;
+  // bread character
+  b+=PF("M120 186 V140 C100 136 100 108 124 110 C130 96 166 96 172 110 C196 108 196 136 176 140 V186Z",3)+CI(136,140,3.5,null,"inkf",1)+CI(160,140,3.5,null,"inkf",1)+P("M138 158 Q148 168 158 158",null,2);
+  // star watermelon
+  b+=PF("M240 110 L248 128 L268 130 L252 142 L258 162 L240 151 L222 162 L228 142 L212 130 L232 128Z",1)+CI(236,136,1.6,null,"inkf",1)+CI(246,142,1.6,null,"inkf",1);
+  // banana slices
+  b+=`<ellipse cx="230" cy="190" rx="12" ry="7" class="s3 f3" stroke-width="2" transform="rotate(-25 230 190)"/><ellipse cx="256" cy="186" rx="12" ry="7" class="s3 f3" stroke-width="2" transform="rotate(-25 256 186)"/>`;
+  // salad & tomato
+  b+=leafD(80,196,1,0)+CI(96,120,9,1,"F1")+CI(80,132,8,1,"F1");
+  b+=T(64,256,"roti kartun",{s:12,c:3})+T(300,252,"tembikai bintang",{s:12,c:1});
+  b+=T(180,272,"Kos sandwic = RM2.20",{s:14,w:1});
+  return {cap:"Sandwic menarik: roti karakter kartun, tembikai bintang, pisang dipotong serong",svg:SV(284,b,"Sandwic yang dihias")}},
+// 6 Pengaturcaraan: simbol carta alir + Scratch paksi-x
+()=>{let b=T(180,18,"Simbol carta alir",{s:15,w:1});
+  b+=`<rect x="14" y="30" width="72" height="32" rx="16" class="s0 f0" stroke-width="2.2"/>`+T(50,51,"MULA",{s:12,w:1})+T(50,80,"mula/tamat",{s:11.5});
+  b+=R(102,30,72,32,2,2)+T(138,51,"PROSES",{s:12,w:1})+T(138,80,"proses",{s:11.5});
+  b+=PF("M200 62 L212 30 H272 L260 62Z",3)+T(236,51,"INPUT",{s:12,w:1})+T(236,80,"input/output",{s:11.5});
+  b+=AR(296,46,344,46,null,2.4)+T(320,80,"aliran",{s:11.5});
+  b+=T(180,110,"Scratch: Sprite bergerak di paksi-x",{s:15,w:1});
+  b+=R(20,122,320,110,5,10)+P("M30 180 H330",null,1.4,"none",'stroke-dasharray="5 4"')+P("M180 128 V226",null,1,"none",'stroke-dasharray="3 4" opacity=".6"');
+  [[-100,"A",0],[0,"B",2],[200,"C",1]].forEach(([x,l,c])=>{const px=180+x*.7;b+=CI(px,180,7,c,"F"+c,1.5)+T(px,166,l,{s:14,w:1,c})+T(px,204,"x: "+x,{s:12})});
+  b+=AR(112,150,172,150,0,2)+T(142,144,"2 saat",{s:11})+AR(190,150,314,150,1,2)+T(252,144,"2 saat (lebih pantas)",{s:11});
+  b+=T(46,226,"paksi-x →",{s:11,a:"start"});
+  b+=chips(["Events","Motion","Looks","Sound"],246,{s:12.5,cyc:1})+T(180,292,"mula · gerak · dialog · bunyi",{s:12});
+  return {cap:"Simbol carta alir dan pergerakan Sprite dari A ke B ke C",svg:SV(300,b,"Simbol carta alir dan paksi-x Scratch")}}
+];
+
+// ---------- GENERATORS (latihan tanpa had) ----------
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const rm=c=>"RM"+(c/100).toFixed(2);
+const MAT=[["bod lekap","keping",[30,40,50,60]],["kadbod","keping",[20,30,50]],["gam","botol",[80,100,120,150]],["tali","meter",[10,20,30]],["zip","unit",[50,60,80]],["kain perca","helai",[20,30,40]],["kertas warna","helai",[10,15,20,25]],["pelekat","keping",[10,20,30]],["roti","keping",[15,20,25]],["telur rebus","biji",[30,40,50]],["tomato ceri","biji",[10,15,20]],["filamen pen 3D","meter",[50,60,70]],["benang","gulung",[80,100,120]],["straw","batang",[5,10,15]]];
+function moneyOpts(c,alts){const s=new Set([c]);const o=[];alts.forEach(v=>{v=Math.round(v);if(v>0&&!s.has(v)){s.add(v);o.push(v)}});
+  let d=10;while(o.length<3){[c+d,c-d,c+5*d].forEach(v=>{if(v>0&&!s.has(v)&&o.length<3){s.add(v);o.push(v)}});d+=10}return [c,...o.slice(0,3)].map(rm)}
+function genKos(){const t=ri(0,3);
+  if(t===0){const [m,u,P]=MAT[ri(0,MAT.length-1)],p=pick(P),n=ri(2,9),c=p*n;
+    return {q:[`Harga ${m} ialah ${rm(p)} se${u}. Berapakah harga ${n} ${u} ${m}?`,moneyOpts(c,[p+n*100,c+p,c-p,p*(n+1)*10/10+10]),`${rm(p)} × ${n} = ${rm(c)}`],u:"Kira kos"}}
+  if(t===1){const L=shuf(MAT).slice(0,3).map(([m,u,P])=>{const p=pick(P),n=ri(1,4);return {m,u,p,n,c:p*n}}),tot=L.reduce((a,x)=>a+x.c,0);
+    const sumP=L.reduce((a,x)=>a+x.p,0);
+    return {q:[`Kira kos keseluruhan: ${L.map(x=>`${x.m} ${x.n} ${x.u} × ${rm(x.p)}`).join("; ")}.`,moneyOpts(tot,[sumP,tot-L[0].c,tot+L[1].p,tot+10]),L.map(x=>`${rm(x.p)} × ${x.n} = ${rm(x.c)}`).join(", ")+`. Jumlah = ${rm(tot)}`],u:"Kos keseluruhan"}}
+  if(t===2){const [m,u,P]=MAT[ri(0,MAT.length-1)],p=pick(P),n=ri(2,6),c=p*n,bayar=[200,500,1000,2000,5000].find(v=>v>c),baki=bayar-c;
+    return {q:[`Kamu membeli ${n} ${u} ${m} berharga ${rm(p)} se${u}. Kamu membayar ${rm(bayar)}. Berapakah baki wang?`,moneyOpts(baki,[c,bayar-p,baki+p,baki-10]),`Kos = ${rm(p)} × ${n} = ${rm(c)}. Baki = ${rm(bayar)} − ${rm(c)} = ${rm(baki)}`],u:"Baki wang"}}
+  const [m,u,P]=MAT[ri(0,MAT.length-1)],p=pick(P),n=ri(2,8),c=p*n;
+  return {q:[`Jumlah harga ${n} ${u} ${m} ialah ${rm(c)}. Berapakah harga se${u}?`,moneyOpts(p,[c-p,p+10,p*2,p+5]),`${rm(c)} ÷ ${n} = ${rm(p)}`],u:"Harga seunit"}}
+function genX(){const t=ri(0,3),xs=[-200,-150,-100,-50,0,50,100,150,200];
+  if(t===0){const a=pick(xs),s=pick([10,20,25,50]),k=ri(2,5),b=a+s*k;if(Math.abs(b)>240)return genX();
+    return {q:[`Sprite berada di x: ${a}. Blok "move ${s} steps" diklik ${k} kali. Di manakah kedudukan Sprite sekarang?`,[`x: ${b}`,`x: ${a-s*k}`,`x: ${a+s}`,`x: ${b+s}`],`Setiap klik menambah ${s}. ${a} + ${s} × ${k} = ${b}`],u:"Paksi-x"}}
+  if(t===1){const a=pick(xs),b=pick(xs.filter(v=>v!==a)),d=b-a;
+    return {q:[`Sprite meluncur dari x: ${a} ke x: ${b}. Ke arah manakah Sprite bergerak dan sejauh mana?`,[`${d>0?"Ke kanan":"Ke kiri"} sejauh ${Math.abs(d)} langkah`,`${d>0?"Ke kiri":"Ke kanan"} sejauh ${Math.abs(d)} langkah`,`${d>0?"Ke kiri":"Ke kanan"} sejauh ${Math.abs(d)+50} langkah`,`${d>0?"Ke kanan":"Ke kiri"} sejauh ${Math.abs(d)+50} langkah`],`${d>0?"Nilai x bertambah, jadi ke kanan":"Nilai x berkurang, jadi ke kiri"}. Jarak = ${Math.abs(d)} langkah.`],u:"Arah gerakan"}}
+  if(t===2){const x=pick(xs.filter(v=>v!==0));
+    return {q:[`Sprite berada di x: ${x}, y: 0. Di manakah Sprite pada Stage?`,[x<0?"Sebelah kiri titik tengah":"Sebelah kanan titik tengah",x<0?"Sebelah kanan titik tengah":"Sebelah kiri titik tengah","Tepat di tengah Stage","Di bahagian atas Stage"],`Titik tengah ialah x: 0. Nilai x ${x<0?"negatif berada di kiri":"positif berada di kanan"}.`],u:"Kedudukan"}}
+  const d=pick([100,200,300]),t1=pick([1,2,3]),t2=pick([5,8,10,15].filter(v=>v>t1));
+  return {q:[`Sprite A meluncur ${d} langkah dalam ${t1} saat. Sprite B meluncur ${d} langkah dalam ${t2} saat. Sprite manakah lebih pantas?`,["Sprite A","Sprite B","Sama pantas","Tidak dapat ditentukan"],`Jarak sama, tetapi Sprite A mengambil masa lebih singkat (${t1} saat), jadi ia lebih pantas.`],u:"Kelajuan"}}
+const FC=[["MULA atau TAMAT","Bujur (segi empat bersudut bulat)"],["Proses atau aktiviti","Segi empat tepat"],["Input atau output","Segi empat selari"],["Aliran aktiviti","Anak panah"]];
+const SC=[["Memulakan atur cara apabila bendera hijau diklik","Events"],["Menggerakkan Sprite 10 langkah","Motion"],["Meluncur ke x: 200 dalam 2 saat","Motion"],["Memaparkan dialog \"Hello!\"","Looks"],["Memainkan bunyi birthday","Sound"],["Setkan kedudukan x: -100, y: 0","Motion"],["Sprite beraksi apabila kekunci space diketik","Events"],["Menukar costume Sprite","Looks"]];
+const SIG=[["Larangan merokok","Merah"],["Alat pemadam api","Merah"],["Lantai licin, awas","Kuning"],["Bahan mudah terbakar","Kuning"],["Laluan keluar kecemasan","Hijau"],["Kawasan berkumpul","Hijau"],["Peti pertolongan cemas","Hijau"],["Wajib memakai apron","Biru"],["Maklumat umum bengkel","Putih"]];
+const SIGM={Merah:"larangan atau pemadam api",Kuning:"amaran atau potensi bahaya",Hijau:"zon aman atau pertolongan pertama",Biru:"wajib dipatuhi",Putih:"informasi umum"};
+function genKod(){const t=ri(0,2);
+  if(t===0){const [a,b]=pick(FC);return {q:[`Simbol carta alir manakah yang digunakan untuk: ${a}?`,[b,...FC.filter(x=>x[1]!==b).map(x=>x[1])],`${a} → ${b}.`],u:"Carta alir"}}
+  if(t===1){const [a,b]=pick(SC);return {q:[`Dalam Scratch, blok untuk "${a}" terdapat dalam menu…`,[b,...["Events","Motion","Looks","Sound"].filter(x=>x!==b)],`Menu ${b}.`],u:"Menu blok"}}
+  const [a,b]=pick(SIG);return {q:[`Tanda "${a}" biasanya berwarna…`,[b,...shuf(Object.keys(SIGM).filter(x=>x!==b)).slice(0,3)],`${b} bermaksud ${SIGM[b]}.`],u:"Warna tanda"}}
+const GEN={kos:{n:"Kira Kos Bahan",d:"Harga seunit, kos keseluruhan, baki wang",f:genKos},x:{n:"Koordinat Sprite",d:"Paksi-x, arah gerakan dan kelajuan Sprite",f:genX},kod:{n:"Simbol & Blok",d:"Simbol carta alir, menu blok Scratch, warna tanda",f:genKod}};
+const genSet=g=>{const out=[],seen=new Set();let tries=0;while(out.length<10&&tries<200){tries++;const it=GEN[g].f();if(seen.has(it.q[0]))continue;seen.add(it.q[0]);out.push(it)}return out};
+
+// ---------- BRANCH ICONS ----------
+const IC={
+flask:'<path d="M9 3h6 M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3 M7 15h10"/>',
+lungs:'<path d="M12 3v8 M12 11l-3 2 M12 11l3 2 M9 8C5 8 3 13 3 17c0 3 3 4 6 2z M15 8c4 0 6 5 6 9 0 3-3 4-6 2z"/>',
+drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+chart:'<path d="M4 20V4 M4 20h16 M8 16v-4 M12 16V8 M16 16v-6"/>',
+ruler:'<path d="M3 17L17 3l4 4L7 21z M7 13l2 2 M10 10l2 2 M13 7l2 2"/>',
+scale:'<path d="M12 3v17 M7 21h10 M4 7h16 M4 7l-2.5 6a2.5 2.5 0 0 0 5 0z M20 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+bulb:'<path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c1 1 1.5 2 1.5 3.5h5c0-1.5.5-2.5 1.5-3.5A6 6 0 0 0 12 3z"/>',
+paw:'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 17c0-3 2-6 4-6s4 3 4 6-2 3-4 3-4 0-4-3z"/>',
+fish:'<path d="M3 12c3-5 10-6 14 0-4 6-11 5-14 0z M17 12l4-4v8z"/><circle cx="8" cy="11" r=".8"/>',
+leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z M5 19L14 10"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5"/>',
+list:'<path d="M9 6h11 M9 12h11 M9 18h11 M4 6h.01 M4 12h.01 M4 18h.01"/>',
+check:'<path d="M4 12l5 5L20 6"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/>',
+mirror:'<ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16v5 M9 21h6 M9 6l2-2"/>',
+rainbow:'<path d="M3 18a9 9 0 0 1 18 0 M6.5 18a5.5 5.5 0 0 1 11 0 M10 18a2 2 0 0 1 4 0"/>',
+wave:'<path d="M3 12h2l2-6 3 12 3-9 2 6 2-3h4"/>',
+warn:'<path d="M12 3l10 18H2z M12 10v4 M12 17h.01"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+repeat:'<path d="M17 2l4 4-4 4 M3 11V9a3 3 0 0 1 3-3h15 M7 22l-4-4 4-4 M21 13v2a3 3 0 0 1-3 3H3"/>',
+gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9L7 7 M17 17l2.1 2.1 M4.9 19.1L7 17 M17 7l2.1-2.1"/>',
+star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/>',
+lever:'<path d="M2 16l20-6 M9 20l3-6 3 6z M3 9h4v4H3z"/>',
+pencil:'<path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/>'
+};
+Object.assign(IC,{
+coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5 M12 6v1.5 M12 16.5V18"/>',
+box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z M3 8l9 5 9-5 M12 13v8"/>',
+screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8 M12 16v4"/>',
+flag:'<path d="M5 21V4 M5 4h11l-2 4 2 4H5"/>',
+tooth:'<path d="M7 3c-2 0-3 2-3 4 0 3 1 5 2 8l1 6c.3 1 1.7 1 2 0l1-5c.3-1 1.7-1 2 0l1 5c.3 1 1.7 1 2 0l1-6c1-3 2-5 2-8 0-2-1-4-3-4-1.5 0-2.5 1-5 1S8.5 3 7 3z"/>',
+apple:'<path d="M12 7c-2-2-7-1.5-7 4 0 5 3 10 5 10 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-5 5-10 0-5.5-5-6-7-4z M12 7c0-2 1-4 3-4"/>',
+door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17 M3 21h18 M15 12h.01"/>',
+test:'<path d="M8 3h8 M9 3v6l-4 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-9V3 M7.5 15h9"/>',
+pulley:'<circle cx="12" cy="8" r="5"/><circle cx="12" cy="8" r="1"/><path d="M12 1v2 M7 8v11 M17 8v5 M5 19h4v3H5z M15 13l2 3 2-3"/>'
+});
+const BIC=[["peraturan bengkel", "door"], ["keselamatan diri", "shield"], ["warna", "rainbow"], ["kemalangan", "warn"], ["pemadam", "warn"], ["amalan", "check"], ["apakah reka", "pencil"], ["kepentingan", "star"], ["apresiasi", "heart"], ["elemen", "cube"], ["garisan", "wave"], ["proses", "list"], ["teknologi", "gear"], ["konvensional", "lever"], ["alatan", "gear"], ["lakaran", "pencil"], ["kos", "coin"], ["kenali", "box"], ["ciri", "check"], ["projek", "box"], ["bentang", "chart"], ["reka bentuk makanan", "apple"], ["jenis", "list"], ["teknik", "shield"], ["asas", "bulb"], ["algoritma", "list"], ["simbol", "repeat"], ["nilai", "check"], ["antara muka", "screen"], ["membina", "flag"]];
+const bic=t=>{const s=t.toLowerCase();const m=BIC.find(([k])=>s.includes(k));return m?m[1]:"pencil"};
+const icoSvg=n=>`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const PH={"0": [[1, "shoes", "Pakai kasut yang sesuai di dalam bengkel"], [0, "fan", "Pastikan pengudaraan bengkel baik"]], "1": [[3, "petronas", "Menara Berkembar Petronas: garisan dan bentuk yang unik"], [0, "istana", "Istana Kesultanan Melaka: reka bentuk tradisional"], [3, "cube", "Kiub: bentuk yang mempunyai isi padu"], [2, "clock", "Jam klasik: reka bentuk yang dihargai"]], "2": [[0, "farm", "Teknologi pertanian: ladang teh"], [3, "wood", "Kayu dipotong dengan gergaji"]], "3": [[1, "soap", "Sabun: produk bukan makanan yang perlu dibungkus"], [2, "milk", "Minuman perlu dibungkus supaya tidak tercemar"]], "4": [[1, "fruits", "Buah-buahan boleh dibentuk dan diukir"], [1, "vegetables", "Sayur-sayuran berwarna-warni untuk hiasan"], [2, "nasilemak", "Nasi lemak: makanan yang memperkenalkan budaya"], [1, "rice", "Beras: bijirin"]]};
+const DIAG=[];const IMG={"shoes": "../../tahun-3/sains/img/shoes.jpg", "fan": "../../tahun-3/sains/img/fan.jpg", "petronas": "../bahasa-melayu/img/petronas.jpg", "istana": "../bahasa-melayu/img/istana.webp", "cube": "../../tahun-3/sains/img/cube.jpg", "clock": "../../tahun-3/sains/img/clock.jpg", "farm": "../bahasa-melayu/img/farm.jpg", "wood": "../../tahun-3/sains/img/wood.jpg", "soap": "../../tahun-3/sains/img/soap.jpg", "milk": "../../tahun-3/sains/img/milk.jpg", "fruits": "../../tahun-3/sains/img/fruits.jpg", "vegetables": "../../tahun-3/sains/img/vegetables.jpg", "nasilemak": "../../tahun-3/sains/img/nasilemak.jpg", "rice": "../../tahun-3/sains/img/rice.jpg"};
+const CR={"shoes": ["Eugenepik", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Red_leather_oxford_shoes_by_Eugene_Pik_(2021)_04.jpg"], "fan": ["Muthukumaran Esakkiappan", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Fan_2024.jpg"], "petronas": ["Dcubillas", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Petronas_Towers_at_Night_-_from_the_base_upwards.jpg"], "istana": ["Adiput", "Domain awam", "https://commons.wikimedia.org/wiki/File:Malacca_Sultanate_Palace.JPG"], "cube": ["Lars Karlsson (Keqs)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Rubiks_cube_by_keqs.jpg"], "clock": ["Christoph Braun", "CC0", "https://commons.wikimedia.org/wiki/File:Pendulum_clock_by_Jacob_Kock,_antique_furniture_photography,_IMG_0931_edit.jpg"], "farm": ["Jakub Hałun", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Cameron_Bharat_Tea_Plantation,_Cameron_Highlands,_Malaysia,_20250829_1535_4120.jpg"], "wood": ["Radomianin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Pine_log_cross-sections,_Teutendorf,_2016-09-17.jpg"], "soap": ["Bernard Gagnon", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Aleppo_soap_01.jpg"], "milk": ["Bowarsiuc", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:HK_%E6%97%BA%E8%A7%92_Mongkok_%E5%A7%8B%E5%89%B5%E4%B8%AD%E5%BF%83_Pioneer_Centre_exhibition_Oct_2017_IX1_item_cocount_water_white_milk_glass_iced_drink.jpg"], "fruits": ["Suyash Dwivedi", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:A_basket_of_fruits.jpg"], "vegetables": ["Gaurav Dhwaj Khadka", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Fresh_Vegetables_for_sell.jpg"], "nasilemak": ["Mw12310", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Nasi_Lemak,_Mamak,_Sydney.jpg"], "rice": ["Penyumbang Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Rice_grains.jpg"]};
+const TJ={1:"Asas Reka Bentuk dan Teknologi",2:"Reka Bentuk Produk",3:"Pengaturcaraan"};
+const MMC=["#0d6c86","#c0392b","#178a4c","#b7791f","#7b3fa0","#1c5fa6"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return JSON.parse(localStorage.getItem("rbt4:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("rbt4:"+k,k==="theme"?v:JSON.stringify(v))}catch(e){}}};
+const GOOD=["Tepat sekali!","Betul!","Hebat!","Bagus!","Pandai!","Pereka cilik!"],BAD=["Belum tepat.","Hampir!","Cuba ingat semula.","Tidak mengapa, teruskan!"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const thm=$("thm");
+function setTheme(t){document.documentElement.dataset.theme=t;thm.textContent=t==="dark"?"Mod cerah":"Mod gelap";store.set("theme",t);if(mode==="map"&&!$("unit").hidden)drawLines()}
+thm.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+thm.textContent=document.documentElement.dataset.theme==="dark"?"Mod cerah":"Mod gelap";
+function home(){
+  $("home").hidden=false;$("unit").hidden=true;$("homeBtn").hidden=true;
+  $("hTitle").textContent="Ulang Kaji Reka Bentuk dan Teknologi Tahun 4";$("hSub").textContent="Kuiz, kad imbas, latihan dan peta minda bagi setiap unit buku teks";
+  let h="",last=0;
+  U.forEach((u,i)=>{
+    if(u.t!==last){if(last)h+="</div>";h+=`<h2 class="tj">${TJ[u.t]}</h2><div class="grid">`;last=u.t}
+    const b=store.get("best"+(i+1));
+    h+=`<button class="u" data-u="${i+1}"><div class="num">${i+1}</div><div><h3>${esc(u.n)}</h3><small>${u.q.length} soalan${b!=null?` · <span class="best">Terbaik ${b}/${u.q.length}</span>`:""}</small></div></button>`;
+  });
+  $("units").innerHTML=h+"</div>";
+  window.scrollTo(0,0);
+}
+$("units").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(b)location.hash="unit-"+b.dataset.u});
+$("gens").innerHTML=Object.entries(GEN).map(([k,g])=>`<button class="u" data-g="${k}"><div class="num" style="background:var(--yel);color:#13204a">∞</div><div><h3>${esc(g.n)}</h3><small>${esc(g.d)}</small></div></button>`).join("");
+$("gens").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)location.hash="latih-"+b.dataset.g});
+$("homeBtn").addEventListener("click",()=>{location.hash=""; if(!location.hash)route()});
+$("mixBtn").addEventListener("click",()=>{location.hash="campuran"});
+
+let S=null,mode="quiz",ro=null;
+function openSet(key){
+  let qs,title,sub;
+  if(key==="mix"){qs=shuf(U.flatMap((u,i)=>u.q.map(q=>({q,u:i+1})))).slice(0,20);title="Kuiz Campuran";sub="20 soalan rawak daripada Unit 1 hingga "+U.length}
+  else if(GEN[key]){qs=genSet(key);title=GEN[key].n;sub="Latihan tanpa had · soalan baharu setiap pusingan"}
+  else{const u=U[key-1];qs=u.q.map(q=>({q,u:key}));title=`Unit ${key}: ${u.n}`;sub=TJ[u.t]}
+  S={key,all:qs};
+  $("home").hidden=true;$("unit").hidden=false;$("homeBtn").hidden=false;
+  $("hTitle").textContent=title;$("hSub").textContent=sub;
+  const G=!!GEN[key];["tMap","tPrac","tKbat"].forEach(t=>$(t).hidden=key==="mix"||G);$("tFlash").hidden=G;if(G)mode="quiz";else if(key==="mix"&&!["quiz","flash"].includes(mode))mode="quiz";
+  setMode(mode);window.scrollTo(0,0);
+}
+function setMode(m){
+  mode=m;$("tQuiz").setAttribute("aria-selected",m==="quiz");$("tFlash").setAttribute("aria-selected",m==="flash");$("tMap").setAttribute("aria-selected",m==="map");$("tPrac").setAttribute("aria-selected",m==="prac");$("tKbat").setAttribute("aria-selected",m==="kbat");
+  if(ro){ro.disconnect();ro=null}
+  ({quiz:()=>startQuiz(),flash:startFlash,map:drawMap,prac:()=>drawPrac(),kbat:drawKbat})[m]();
+}
+$("tQuiz").addEventListener("click",()=>setMode("quiz"));
+$("tFlash").addEventListener("click",()=>setMode("flash"));
+$("tMap").addEventListener("click",()=>setMode("map"));
+$("tPrac").addEventListener("click",()=>setMode("prac"));
+$("tKbat").addEventListener("click",()=>setMode("kbat"));
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+let PS="b";
+function drawPrac(sub){
+  if(sub)PS=sub;
+  const lab={b:"Isi tempat kosong",o:"Susun mengikut urutan",p:"Padankan"};
+  $("stage").innerHTML=`<div class="seg">${Object.keys(lab).map(k=>`<button data-s="${k}" aria-pressed="${k===PS}">${lab[k]}</button>`).join("")}</div><div id="ps"></div>`;
+  $("stage").querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)drawPrac(b.dataset.s)});
+  ({b:drawBlanks,o:drawOrder,p:drawMatch})[PS]();
+}
+function drawBlanks(){
+  const d=shuf(X[S.key-1].b),bank=shuf(d.map(x=>x[1].split("|")[0]));let last=null;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Taip jawapan, atau ketik ruang kosong kemudian ketik perkataan dalam bank kata.</p>
+  <div class="bank">${bank.map(w=>`<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+  ${d.map((x,i)=>{const [a,b]=x[0].split("___");return `<p class="sent">${esc(a)}<input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jawapan ${i+1}">${esc(b)}</p>`}).join("")}
+  <div id="bres"></div><div class="row"><button class="btn" id="bchk">Semak jawapan</button><button class="btn alt" id="bnew">Ulang</button></div></div>`;
+  const ins=[...$("ps").querySelectorAll(".sent input")];
+  ins.forEach(n=>n.addEventListener("focus",()=>last=n));
+  $("ps").querySelector(".bank").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;
+    const t=last&&!last.disabled?last:ins.find(n=>!n.value&&!n.disabled);if(!t)return;t.value=c.dataset.w;c.classList.add("used");
+    const nx=ins.find(n=>!n.value&&!n.disabled);last=nx||t;if(nx)nx.focus({preventScroll:true})});
+  $("bchk").addEventListener("click",()=>{let ok=0;ins.forEach(n=>{const x=d[+n.dataset.i],v=norm(n.value),good=!!v&&x[1].split("|").map(norm).includes(v);
+    n.classList.toggle("ok",good);n.classList.toggle("no",!good);n.nextElementSibling?.classList.contains("fix")&&n.nextElementSibling.remove();
+    if(good)ok++;else n.insertAdjacentHTML("afterend",`<span class="fix">✓ ${esc(x[1].split("|")[0])}</span>`)});
+    $("bres").innerHTML=`<div class="fb"><strong>${ok}/${d.length} betul</strong>${ok===d.length?"Cemerlang! Semua tepat.":"Lihat jawapan hijau di sebelah ruang yang salah, kemudian tekan Ulang."}</div>`});
+  $("bnew").addEventListener("click",drawBlanks);
+}
+function drawOrder(){
+  const sets=X[S.key-1].o;
+  $("ps").innerHTML=sets.map((s,i)=>`<div class="card ord" data-o="${i}"><h3>${esc(s[0])}</h3><div class="pool">${shuf(s[1].map((t,j)=>({t,j}))).map(x=>`<button class="it" data-j="${x.j}"><span>${esc(x.t)}</span></button>`).join("")}</div><div class="ans"></div><div class="res"></div><div class="row"><button class="btn chk" disabled>Semak</button><button class="btn alt rst">Ulang</button></div></div>`).join("");
+  $("ps").querySelectorAll(".ord").forEach(c=>{
+    const pool=c.querySelector(".pool"),ans=c.querySelector(".ans"),chk=c.querySelector(".chk"),items=sets[+c.dataset.o][1];let done=false;
+    const upd=()=>{chk.disabled=pool.children.length>0||done};
+    pool.addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||done)return;ans.appendChild(b);upd()});
+    ans.addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||done)return;pool.appendChild(b);upd()});
+    chk.addEventListener("click",()=>{done=true;let ok=0;[...ans.children].forEach((b,k)=>{const g=+b.dataset.j===k;b.classList.add(g?"ok":"no");if(g)ok++});upd();
+      c.querySelector(".res").innerHTML=`<div class="fb"><strong>${ok===items.length?"Tepat sekali! Urutan betul.":ok+"/"+items.length+" di tempat yang betul"}</strong>${ok===items.length?"":"Urutan betul: "+items.map((t,k)=>(k+1)+". "+esc(t)).join(" → ")}</div>`});
+    c.querySelector(".rst").addEventListener("click",drawOrder);
+  });
+}
+function drawMatch(){
+  const d=X[S.key-1].p,L=shuf(d.map((x,i)=>i)),Rr=shuf(d.map((x,i)=>i));let sel=null,miss=0,got=0;
+  $("ps").innerHTML=`<div class="card"><p class="lead">Ketik satu item di kiri, kemudian padankan dengan item di kanan.</p><div class="mt"><div class="col" id="ml">${L.map(i=>`<button class="it" data-i="${i}"><span>${esc(d[i][0])}</span></button>`).join("")}</div><div class="col" id="mr">${Rr.map(i=>`<button class="it" data-i="${i}"><span>${esc(d[i][1])}</span></button>`).join("")}</div></div><div id="mres"></div><div class="row"><button class="btn alt" id="mnew">Ulang</button></div></div>`;
+  $("ml").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;$("ml").querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b});
+  $("mr").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b||b.disabled)return;
+    if(!sel){b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);return}
+    if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok");x.disabled=true});sel=null;got++;
+      if(got===d.length)$("mres").innerHTML=`<div class="fb"><strong>${miss===0?"Hebat! Semua dipadankan tanpa silap.":"Selesai!"}</strong>${miss?"Anda tersilap "+miss+" kali. Cuba lagi untuk sifar silap.":""}</div>`}
+    else{miss++;b.classList.add("no","shake");setTimeout(()=>b.classList.remove("no","shake"),500)}});
+  $("mnew").addEventListener("click",drawMatch);
+}
+function drawKbat(){
+  const d=X[S.key-1].k;
+  $("stage").innerHTML=`<p class="lead">Soalan Kemahiran Berfikir Aras Tinggi. Fikir dan tulis jawapan anda dahulu, kemudian bandingkan dengan jawapan contoh.</p>`+d.map((x,i)=>`<div class="card kb"><span class="no">SOALAN ${i+1}</span><h3>${esc(x[0])}</h3><textarea aria-label="Jawapan soalan ${i+1}" placeholder="Tulis jawapan anda di sini…"></textarea><button class="hint" data-k="${i}">Lihat jawapan contoh</button><div class="mdl"></div></div>`).join("");
+}
+$("stage").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b||mode!=="kbat")return;const x=X[S.key-1].k[+b.dataset.k],m=b.nextElementSibling;
+  if(m.innerHTML){m.innerHTML="";b.textContent="Lihat jawapan contoh";return}
+  m.innerHTML=`<div class="model"><strong>Jawapan contoh</strong><ul>${x[1].map(t=>`<li>${esc(t)}</li>`).join("")}</ul><small>Jawapan anda baik jika mengandungi sekurang-kurangnya 2–3 isi seperti di atas, walaupun ayatnya berbeza.</small></div>`;b.textContent="Sembunyikan jawapan contoh"});
+const fmt=t=>esc(t).replace(/\*([^*]+)\*/g,"<b>$1</b>");
+const li=x=>typeof x==="string"?`<li>${fmt(x)}</li>`:`<li>${fmt(x[0])}${x[1]&&x[1].length?`<ul>${x[1].map(li).join("")}</ul>`:""}</li>`;
+function drawMap(){
+  const u=U[S.key-1],br=MM[S.key-1];
+  let art="";try{const a=ART[S.key-1]();art=`<figure class="dz">${a.svg}<figcaption>${esc(a.cap)}</figcaption></figure>`}catch(e){console.error(e)}
+  $("stage").innerHTML=`<div class="mmwrap" id="mmw"><svg class="lines" id="mml" aria-hidden="true"></svg>
+  <div class="mmc" id="mmc">${esc(u.n)}<small>Unit ${S.key} · ${esc(TJ[u.t])}</small></div>${art}
+  <div class="mmg">${br.map((b,i)=>`<section class="br" style="--c:${MMC[i%MMC.length]};--r:${(i%2?0.6:-0.5)*(i%3?1:0.6)}deg"><h3>${icoSvg(bic(b[0]))}${fmt(b[0])}</h3>${phs(i)}<ul>${b[1].map(li).join("")}</ul></section>`).join("")}</div></div>
+  <p class="mmfoot">Lukisan dan peta minda ini merangkumi isi penting Unit ${S.key} dalam buku teks.</p>${creds()}`;
+  ro=new ResizeObserver(drawLines);ro.observe($("mmw"));
+}
+function phs(i){const L=(PH[S.key-1]||[]).filter(x=>x[0]===i);if(!L.length)return "";
+  return `<div class="phs">${L.map(([,k,c],j)=>`<figure class="ph${DIAG.includes(k)?" dg":""}" style="--t:${j%2?1.2:-1}deg"><img src="${IMG[k]}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`}
+function creds(){const L=PH[S.key-1]||[];if(!L.length)return "";
+  return `<details class="cred"><summary>Sumber gambar (Wikimedia Commons)</summary><ul>${L.map(([,k,c])=>{const [a,l,u]=CR[k];return `<li>${esc(c)}: ${esc(a)}, ${esc(l)}. <a href="${esc(u)}" target="_blank" rel="noopener">Lihat fail</a></li>`}).join("")}</ul></details>`}
+function drawLines(){
+  const w=$("mmw"),svg=$("mml");if(!w||!svg)return;
+  const W=w.getBoundingClientRect(),c=$("mmc").getBoundingClientRect(),bs=[...w.querySelectorAll(".br")];
+  const one=window.innerWidth<700,tx=one?17:W.width/2,ty=c.bottom-W.top-4;
+  const ink=getComputedStyle(w).getPropertyValue("--pen").trim()||"#1d2540";
+  let maxY=ty,paths="";
+  bs.forEach((b,i)=>{const r=b.getBoundingClientRect(),y=r.top-W.top+24,L=r.left-W.left,Rr=r.right-W.left;
+    const ex=L>=tx-2?L:Rr,col=`light-dark(${MMC[i%MMC.length]},color-mix(in srgb,${MMC[i%MMC.length]} 45%,#fff))`,mx=tx+(ex-tx)*.55;maxY=Math.max(maxY,y-14);
+    paths+=`<path d="M${tx} ${y-16} C${tx} ${y+2} ${mx} ${y-3} ${ex} ${y}" style="stroke:${col}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${tx+1.5} ${y-15} C${tx+1} ${y+4} ${mx} ${y-1} ${ex} ${y+1.5}" style="stroke:${col}" stroke-width="1.2" fill="none" opacity=".45"/><circle cx="${ex}" cy="${y}" r="3.5" style="fill:${col}"/>`});
+  svg.innerHTML=`<path d="M${tx} ${ty} Q${tx-4} ${(ty+maxY)/2} ${tx} ${maxY}" style="stroke:${ink}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${tx+2} ${ty+2} Q${tx+5} ${(ty+maxY)/2} ${tx+1.5} ${maxY-2}" style="stroke:${ink}" stroke-width="1.2" fill="none" opacity=".4"/>`+paths;
+}
+
+let Q=null;
+function startQuiz(list){
+  const items=shuf(list||S.all).map(x=>({...x,opts:shuf(x.q[1].map((t,i)=>({t,ok:i===0})))}));
+  Q={items,i:0,score:0,wrong:[],done:false};drawQ();
+}
+function drawQ(){
+  const it=Q.items[Q.i],n=Q.items.length,L="ABCD";
+  $("stage").innerHTML=`<div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
+  <div class="meta"><span>Soalan ${Q.i+1} / ${n}</span><span>Markah: ${Q.score}</span></div>
+  <div class="card"><div class="q">${esc(it.q[0])}</div>${S.key==="mix"?`<div class="meta" style="margin:-8px 0 12px">Unit ${it.u}</div>`:GEN[S.key]?`<div class="meta" style="margin:-8px 0 12px">${esc(it.u)}</div>`:""}
+  <div class="opts">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o.t)}</span></button>`).join("")}</div>
+  <div id="fb"></div></div>`;
+  $("stage").querySelector(".opts").addEventListener("click",answer);
+}
+function answer(e){
+  const b=e.target.closest(".opt");if(!b||Q.done)return;Q.done=true;
+  const it=Q.items[Q.i],k=+b.dataset.k,ok=it.opts[k].ok;
+  document.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(it.opts[j].ok)x.classList.add("ok")});
+  if(!ok){b.classList.add("no");Q.wrong.push(it)}else Q.score++;
+  const last=Q.i===Q.items.length-1;
+  $("fb").innerHTML=`<div class="fb"><strong>${ok?pick(GOOD):pick(BAD)}</strong>${esc(it.q[2])}</div>
+  <div class="row"><button class="btn" id="nx">${last?"Lihat keputusan":"Soalan seterusnya →"}</button></div>`;
+  $("nx").addEventListener("click",()=>{if(last)result();else{Q.i++;Q.done=false;drawQ();window.scrollTo({top:0})}});
+  $("nx").focus({preventScroll:true});
+}
+function result(){
+  const n=Q.items.length,p=Math.round(Q.score/n*100);
+  if(typeof S.key==="number"&&n===S.all.length){const k="best"+S.key,b=store.get(k);if(b==null||Q.score>b)store.set(k,Q.score)}
+  const msg=p===100?"Cemerlang! Semua betul.":p>=80?"Syabas! Hampir sempurna.":p>=50?"Bagus, teruskan berusaha!":GEN[S.key]?"Semak jalan kira dan cuba pusingan baharu.":"Ulang kaji kad imbas dan cuba lagi.";
+  $("stage").innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="card score">
+  <div class="big">${Q.score}/${n}</div><h2 style="margin:8px 0 4px">${msg}</h2><div class="meta" style="justify-content:center">${p}% betul</div>
+  <div class="row"><button class="btn" id="again">${GEN[S.key]?"Pusingan baharu":"Cuba lagi"}</button>${Q.wrong.length?`<button class="btn alt" id="redo">Ulang ${Q.wrong.length} soalan salah</button>`:""}</div>
+  ${Q.wrong.length?`<div class="rev"><h3>Semak jawapan yang salah</h3>${Q.wrong.map(w=>`<div><span>${esc(w.q[0])}</span><br><em>✓ ${esc(w.q[1][0])}</em></div>`).join("")}</div>`:""}</div>`;
+  $("again").addEventListener("click",()=>{if(GEN[S.key])S.all=genSet(S.key);startQuiz()});
+  const r=$("redo");if(r){const w=Q.wrong;r.addEventListener("click",()=>startQuiz(w))}
+  window.scrollTo({top:0});
+}
+
+let F=null;
+function startFlash(){F={items:S.all.slice(),i:0,back:false};drawF()}
+function drawF(){
+  const it=F.items[F.i],n=F.items.length;
+  $("stage").innerHTML=`<div class="bar"><i style="width:${(F.i+1)/n*100}%"></i></div>
+  <div class="meta"><span>Kad ${F.i+1} / ${n}</span><button class="hint" id="sh" style="margin:0;padding:0">Kocok kad</button></div>
+  <button class="flash${F.back?" back":""}" id="fc" aria-live="polite">${F.back?
+   `<div class="lab">JAWAPAN</div><div class="ans">${esc(it.q[1][0])}</div><div>${esc(it.q[2])}</div>`:
+   `<div class="lab">SOALAN${S.key==="mix"?" · UNIT "+it.u:""}</div><div class="q" style="margin:0">${esc(it.q[0])}</div>`}</button>
+  <p class="tip">Ketik kad untuk ${F.back?"lihat soalan":"lihat jawapan"} · guna anak panah ← → pada papan kekunci</p>
+  <div class="row"><button class="btn alt" id="pv" ${F.i===0?"disabled":""}>← Sebelum</button><button class="btn" id="nv">${F.i===n-1?"Mula semula":"Seterusnya →"}</button></div>`;
+  $("fc").addEventListener("click",()=>{F.back=!F.back;drawF();$("fc").focus()});
+  $("pv").addEventListener("click",()=>move(-1));$("nv").addEventListener("click",()=>move(1));
+  $("sh").addEventListener("click",()=>{F.items=shuf(F.items);F.i=0;F.back=false;drawF()});
+}
+function move(d){const n=F.items.length;F.i=d>0&&F.i===n-1?0:Math.max(0,F.i+d);F.back=false;drawF()}
+document.addEventListener("keydown",e=>{if($("unit").hidden||mode!=="flash"||!F)return;if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1)});
+
+function route(){
+  const h=location.hash.slice(1),m=h.match(/^unit-(\d+)$/);
+  const g=h.match(/^latih-(\w+)$/);
+  if(m&&+m[1]>=1&&+m[1]<=U.length)openSet(+m[1]);else if(h==="campuran")openSet("mix");else if(g&&GEN[g[1]])openSet(g[1]);else home();
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script><script>try{localStorage.setItem("moh:last:rbt4",Date.now());localStorage.setItem("moh:lastApp","rbt4")}catch(e){}</script><script src="../../assets/moh-loader.js"></script></body></html>
