@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moh Studi!</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("moh:theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1b1f4b">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
@@ -53,7 +54,7 @@ body{position:relative}
 <header class="top">
  <svg id="logo" viewBox="0 0 16 12" aria-hidden="true"></svg>
  <h1>Moh Studi!</h1>
- <p class="ver" id="ver">v1.0</p>
+ <p class="ver">by Bazli | <span id="ver">v1.1</span></p>
  <p>Pilih tahun, kemudian pilih subjek.</p>
 </header>
 
@@ -136,7 +137,7 @@ const SUN='..1..1..,...11...,1.1111.1,.111111.,.111111.,1.1111.1,...11...,..1..1
 const ico=m=>m.split(',').map((r,y)=>[...r].map((c,x)=>c==='1'?`<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"/>`:'').join('')).join('');
 const cur=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 function paint(){const d=cur()==='dark';document.getElementById('thmIco').innerHTML=ico(d?SUN:MOON);document.getElementById('thmTxt').textContent=d?'Mod cerah':'Mod gelap'}
-const saved=get('moh:theme');if(saved==='light'||saved==='dark')root.dataset.theme=saved;
+root.dataset.theme=get('moh:theme')==='dark'?'dark':'light';
 thm.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.dataset.theme=n;set('moh:theme',n);paint()});
 paint();
 show(get('moh:year')||(last?last.y:4));
