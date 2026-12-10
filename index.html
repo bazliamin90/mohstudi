@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Moh Studi!">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="claude:search" content="Moh Studi! is a simple pixel-art home page for nine primary-school revision apps, installable as a web app with a version label and an install button: Tahun 4 Sejarah, Bahasa Arab, Pendidikan Islam and Sains, and Tahun 3 Bahasa Arab, Pendidikan Islam, Sains and Mathematics Parts 1 and 2. Pupils pick their year, then tap a chunky retro game-style button to open a subject. Looks like an 8-bit video game menu with little pixel book sprites.">
+<meta name="claude:search" content="Moh Studi! is a simple pixel-art home page for nine primary-school revision apps, installable as a web app with a version label and an install button: Tahun 4 Sejarah, Bahasa Arab, Pendidikan Islam and Sains, and Tahun 3 Bahasa Arab, Pendidikan Islam, Science (in English) and Mathematics Parts 1 and 2. Pupils pick their year, then tap a chunky retro game-style button to open a subject. Looks like an 8-bit video game menu with little pixel book sprites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
@@ -54,7 +54,7 @@ body{position:relative}
 <header class="top">
  <svg id="logo" viewBox="0 0 16 12" aria-hidden="true"></svg>
  <h1>Moh Studi!</h1>
- <p class="ver">by Bazli | <span id="ver">v1.1</span></p>
+ <p class="ver">by Bazli | <span id="ver">v1.2</span></p>
  <p>Pilih tahun, kemudian pilih subjek.</p>
 </header>
 
@@ -112,7 +112,7 @@ const APPS=[
  {id:'mt3p1',y:3,t:'Mathematics 1',c:'#3b4cc0',u:'tahun-3/maths-1/index.html'},
  {id:'mt3p2',y:3,t:'Mathematics 2',c:'#c2410c',u:'tahun-3/maths-2/index.html'},
  {id:'pi3',y:3,t:'Pendidikan Islam',c:'#15803d',u:'tahun-3/pendidikan-islam/index.html'},
- {id:'sains3',y:3,t:'Sains',c:'#0e7490',u:'tahun-3/sains/index.html'}
+ {id:'sains3',y:3,t:'Science',c:'#0e7490',u:'tahun-3/sains/index.html'}
 ];
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
